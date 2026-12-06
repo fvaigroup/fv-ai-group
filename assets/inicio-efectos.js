@@ -9,7 +9,6 @@
      INI.raiz                       <main id="main-content">
      INI.reducido()                 true con prefers-reduced-motion (mostrar el estado final, sin animar). También INI.reducir (booleano, igual a reducido() al cargar).
      INI.escritorio()               true con ancho >= 1024 px
-     INI.puntero()                  true con mouse o trackpad (hover: hover y pointer: fine)
      INI.alVer(el, fn, umbral?)     fn() una sola vez cuando el elemento entra en pantalla (umbral 0..1, por defecto 0.3; al instante sin IntersectionObserver)
      INI.enPantalla(el, fn, margen?) fn(true|false) cada vez que el elemento entra o sale de pantalla (margen: rootMargin, por defecto '150px 0px').
                                     Úsese para arrancar y detener bucles con requestAnimationFrame. Devuelve una función para dejar de observar.
@@ -20,8 +19,8 @@
      INI.contar(el, hasta, ms?, fmt?, desde?)  cuenta de «desde» (0) a «hasta» en ms (1200); fmt(v) da el texto (entero por defecto).
                                     Con reduced-motion escribe el valor final al instante. Devuelve una función para cancelar.
      INI.raf(fn)                    requestAnimationFrame (o setTimeout de 16 ms)
-     INI.montar(clave)              el contenedor del efecto: [data-ini-montaje="clave"] (claves: hero, marcas, lineas, como, manifiesto, caos,
-                                    brecha, faqcierre, guia). Dentro están los marcadores <!-- ini:clave:inicio --><!-- ini:clave:fin -->;
+     INI.montar(clave)              el contenedor del efecto: [data-ini-montaje="clave"] (claves: lineas, como, manifiesto, caos, brecha,
+                                    faqcierre, guia; «hero» y «marcas» se quitaron el 6 dic 2026, pedido de Ricardo). Dentro están los marcadores <!-- ini:clave:inicio --><!-- ini:clave:fin -->;
                                     vacío no ocupa lugar (.ini-montaje:empty).
      INI.wa(texto)                  URL de WhatsApp (584244125386) con ese mensaje (empezar con «Hola F&V»; sin precios)
      INI.tasa(fn)                   fn({ rate, fecha, live }) con la tasa BCV (assets/bcv.js) cuando la haya; si no llega, fn no se llama.
@@ -31,17 +30,22 @@
      [data-ini-cuenta="90"]         cifra que cuenta al verse (opcional data-ini-desde="0"); el HTML ya trae el valor final
      [data-paralaje="0.2"]          capa de paralaje
      [data-ini-pausa]               sus animaciones CSS se pausan fuera de pantalla (clase .is-pausa)
-     .ini-mesh                      malla de degradados: se pausa (clase .is-pausa) fuera de pantalla; en secciones de más de 2 pantallas pasa a .ini-mesh-fija */
+     .ini-mesh                      malla de degradados: se pausa (clase .is-pausa) fuera de pantalla; en secciones de más de 2 pantallas pasa a .ini-mesh-fija
+   En el inicio nada sigue al mouse (6 dic 2026, pedido de Ricardo): ningún efecto escucha mousemove ni pointermove, salvo el arrastre del comparador de #caos-tablero. */
 (function () {
   'use strict';
   var raiz = document.getElementById('main-content');
   if (!raiz || !document.getElementById('inicio')) return;
   document.documentElement.classList.add('ini-fx');
+
+  // TEMPORAL: quitar al elegir. Vista previa de las 4 texturas de la malla (6 dic 2026, pedido de Ricardo): ?fondo=a|b|c|d pone html[data-fondo];
+  // sin parámetro es la A (sin textura). El CSS está en «Texturas de la malla» del bloque inicio:base de src/tailwind.css.
+  var fondo = /[?&]fondo=([abcd])(?:&|$)/i.exec(location.search);
+  document.documentElement.setAttribute('data-fondo', fondo ? fondo[1].toLowerCase() : 'a');
   var mq = function (q) { return !!(window.matchMedia && window.matchMedia(q).matches); };
   var reducir = mq('(prefers-reduced-motion: reduce)');
   function reducido() { return mq('(prefers-reduced-motion: reduce)'); }
   function escritorio() { return mq('(min-width: 1024px)'); }
-  function puntero() { return mq('(hover: hover) and (pointer: fine)'); }
   var hayIO = 'IntersectionObserver' in window;
 
   var raf = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
@@ -103,7 +107,6 @@
     reducir: reducir,
     reducido: reducido,
     escritorio: escritorio,
-    puntero: puntero,
     alVer: alVer,
     enPantalla: enPantalla,
     contar: contar,

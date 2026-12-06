@@ -799,6 +799,27 @@ html .tarjeta:has(.tarjeta-boton:focus-visible) { border-color: var(--acento-1);
 /* 24 nov 2026 (revisión): el texto no pasa del borde izquierdo del aro. Entre 1024 y 1279 px la escena va más a la derecha (84 %) y el aro es menor (560 px). */
 @media (min-width: 1024px) { .ini-portada .ini-h1, .ini-portada .ini-sub, .ini-portada .ini-desc { max-width: min(760px, 58%); } }
 @media (min-width: 1024px) and (max-width: 1279px) { .ini-portada .ini-hexgiro { left: 84%; width: 560px; height: 560px; } .ini-portada .ini-hexmarca { left: 84%; width: 184px; } }
+/* Chispas de la luciérnaga de la portada (solo CSS, en la capa de paralaje de la luciérnaga): puntos de luz que suben de su abdomen.
+   6 dic 2026 (pedido de Ricardo): se quitaron el halo, el barrido de luz del aro y las tarjetas de vidrio (el efecto «hero» entero); las chispas se quedan.
+   --m: ancho de la luciérnaga · --esc: escala del recorrido. Con prefers-reduced-motion no se muestran. */
+.ini-portada .ini-chispas { position: absolute; left: 79%; top: 54%; width: 0; height: 0; --m: 230px; --esc: 1; margin-top: calc(var(--m) * .2); pointer-events: none; }
+.ini-chispas i { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(0, 255, 255, .8); opacity: 0; animation: ini-chispa var(--t, 5s) cubic-bezier(.3, .6, .4, 1) var(--r, 0s) infinite; }
+.ini-chispas i:nth-child(1) { --x: -70px; --y: -150px; --t: 5.2s; --r: .2s; }
+.ini-chispas i:nth-child(2) { --x: 60px; --y: -170px; --t: 6s; --r: 1.3s; background: #ffd9a8; box-shadow: 0 0 6px 2px rgba(255, 140, 0, .8); }
+.ini-chispas i:nth-child(3) { --x: -30px; --y: -210px; --t: 6.6s; --r: 2.4s; }
+.ini-chispas i:nth-child(4) { --x: 110px; --y: -110px; --t: 5.6s; --r: 3.1s; width: 3px; height: 3px; }
+.ini-chispas i:nth-child(5) { --x: -120px; --y: -90px; --t: 5.8s; --r: 4s; background: #ffd9a8; box-shadow: 0 0 6px 2px rgba(255, 140, 0, .8); }
+.ini-chispas i:nth-child(6) { --x: 20px; --y: -240px; --t: 7s; --r: .9s; width: 3px; height: 3px; }
+.ini-chispas i:nth-child(7) { --x: -10px; --y: 120px; --t: 6.2s; --r: 2s; width: 3px; height: 3px; }
+@keyframes ini-chispa {
+  0% { opacity: 0; translate: 0 0; scale: .5; }
+  15% { opacity: 1; }
+  70% { opacity: .55; }
+  100% { opacity: 0; translate: calc(var(--x) * var(--esc)) calc(var(--y) * var(--esc)); scale: 1.1; }
+}
+@media (max-width: 1023px) { .ini-portada .ini-chispas { left: 50%; top: 50%; --m: clamp(64px, 19vw, 110px); --esc: .45; } }
+@media (min-width: 1024px) and (max-width: 1279px) { .ini-portada .ini-chispas { left: 84%; --m: 184px; --esc: .8; } }
+@media (prefers-reduced-motion: reduce) { .ini-portada .ini-chispas { display: none; } }
 .ini-portada .ini-boton-pill { min-height: 52px; padding: .875rem 36px; border-radius: 999px; font-size: 17px; font-weight: 700; color: #0b0d12; }
 .ini-etq-naranja { display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1rem; padding: .5rem 1rem; border: 1px solid rgba(0, 255, 255, .4); border-radius: 999px; background: rgba(0, 255, 255, .07); font-family: 'Space Grotesk', sans-serif; font-size: clamp(12px, 1.2vw, 14px); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #00FFFF; }
 .ini-etq-dos::after { content: ""; order: -1; flex: none; width: 8px; height: 8px; margin-right: -.3rem; border-radius: 50%; background: #00FFFF; box-shadow: 0 0 10px #00FFFF; }
@@ -1075,9 +1096,7 @@ a.ini-aviso-link:focus-visible, .ini-aviso-x:focus-visible { outline: 2px solid 
 .ini-aviso-x { flex: none; width: 44px; min-height: 44px; border: 0; border-radius: 0 1rem 1rem 0; background: transparent; color: #cbd5e1; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .ini-aviso { transition: none; transform: none; } }
 
-/* ---- D. Linterna del cursor (solo escritorio; la capa la crea assets/linterna.js y va detrás del contenido) ---- */
-.ini-linterna { position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0; transition: opacity .4s ease; background: radial-gradient(circle 280px at var(--x, 50%) var(--y, 50%), rgba(255, 214, 102, .10), rgba(0, 255, 255, .05) 45%, transparent 70%); }
-.ini-linterna.is-on { opacity: 1; }
+/* D. Linterna del cursor: quitada el 6 dic 2026 (pedido de Ricardo: en el inicio nada sigue al mouse). assets/linterna.js ya no se carga. */
 
 /* Barrita de los títulos de detalle en la línea Hexagonal: cian -> blanco -> naranja (sin verde en el medio) */
 .linea-hex .det-h2::before { background: linear-gradient(90deg, #00FFFF, #FFFFFF, #FF8C00); }
@@ -3721,11 +3740,13 @@ html:not(.log-js) .log-calc { display: none; }
    - .ini-mesh           malla de degradados (manchas cian / blanco / naranja que flotan lento). Variantes: .ini-mesh-suave, .ini-mesh-intensa, .ini-mesh-tri (verde/morado)
                          La malla se recorta sola (overflow: clip): la sección NO necesita overflow hidden (así el sticky de dentro funciona).
                          Fuera de pantalla se pausa (.is-pausa, lo pone assets/inicio-efectos.js). En secciones de más de 2 pantallas pasa a .ini-mesh-fija (sticky de 100vh).
-   - .ini-hexgrid        rejilla hexagonal sutil dentro de la malla (panal cian muy tenue, con brillo lento)
-   - .ini-vidrio         glassmorphism con borde de luz cian → blanco → naranja (::before). Variantes: .ini-vidrio-tri (verde/morado), .ini-vidrio-gris, .ini-vidrio-banda
+   - Textura de la malla: 6 dic 2026, se quitó la rejilla hexagonal (.ini-hexgrid) a pedido de Ricardo. TEMPORAL: cuatro opciones para que elija
+                         (html[data-fondo], ?fondo=a|b|c|d en la URL; ver «Texturas de la malla» más abajo).
+   - .ini-vidrio         glassmorphism con borde de luz cian → blanco → naranja (::before). Variantes: .ini-vidrio-tri (verde/morado), .ini-vidrio-gris
                          Las listas cuyo marcado no se puede tocar (pasos de #como-trabajamos, <details> de #faq y la consola .ini-ps) reciben el mismo vidrio por selector.
                          En celular el desenfoque baja (8 px) para no cargar la GPU.
-   - .ini-sep            separador hexagonal en el borde superior de la sección (línea de luz + hexágono con la luz de la luciérnaga al centro)
+   - .ini-sep            separador hexagonal en el borde superior de la sección (línea de luz + hexágono con la luz de la luciérnaga al centro).
+                         Desde el 6 dic 2026 (pedido de Ricardo) solo en #delta-app y #faq: quedan justo arriba y abajo de la franja Delta.
    - [data-paralaje="v"] capa que se desplaza a esa fracción del scroll respecto al centro de su sección (lo hace assets/inicio-efectos.js; nunca con reduced-motion)
    - [data-ini-ve]       aparece suave al entrar en pantalla (solo con JS: html.ini-fx)
    - [data-ini-pausa]    sus animaciones CSS se pausan fuera de pantalla (.is-pausa)
@@ -3742,14 +3763,51 @@ html:not(.log-js) .log-calc { display: none; }
 .ini-mesh-tri .ini-mancha-1 { background: radial-gradient(circle at 40% 40%, rgba(74, 222, 128, .45), rgba(74, 222, 128, 0) 65%); }
 .ini-mesh-tri .ini-mancha-2 { background: radial-gradient(circle at 60% 55%, rgba(168, 85, 247, .5), rgba(168, 85, 247, 0) 65%); }
 .ini-mesh-tri .ini-mancha-3 { background: radial-gradient(circle, rgba(196, 181, 253, .16), rgba(74, 222, 128, .06) 45%, rgba(168, 85, 247, 0) 70%); }
-.ini-hexgrid { position: absolute; inset: 0; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='49' viewBox='0 0 28 49'%3E%3Cpath fill='rgb(0,255,255)' fill-rule='evenodd' d='M13.99 9.25l13 7.5v15l-13 7.5L1 31.75v-15l12.99-7.5zM3 17.9v12.7l10.99 6.34 11-6.35V17.9l-11-6.34L3 17.9zM0 15l12.98-7.5V0h-2v6.35L0 12.69v2.3zm0 18.5L12.98 41v8h-2v-6.85L0 35.81v-2.3zM15 0v7.5L27.99 15H28v-2.31h-.01L17 6.35V0h-2zm0 49v-8l12.99-7.5H28v2.31h-.01L17 42.15V49h-2z'/%3E%3C/svg%3E"); background-size: 42px 73.5px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000, transparent 75%); animation: ini-panal 14s ease-in-out infinite alternate; }
-.ini-mesh-tri .ini-hexgrid { opacity: .05; }
 @keyframes ini-flota { from { translate: 0 0; } to { translate: 5% 7%; } }
-@keyframes ini-panal { from { opacity: .05; } to { opacity: .11; } }
-.ini-mesh.is-pausa .ini-mancha, .ini-mesh.is-pausa .ini-hexgrid { animation-play-state: paused; }
+.ini-mesh.is-pausa .ini-mancha, .ini-mesh.is-pausa::before, .ini-mesh.is-pausa::after { animation-play-state: paused; }
+/* las texturas C y D (html[data-fondo] …, especificidad 0,2,2) reponen play-state con el atajo animation: esta regla (0,3,2) les gana */
+html[data-fondo] .ini-mesh.is-pausa::before, html[data-fondo] .ini-mesh.is-pausa::after { animation-play-state: paused; }
 /* secciones de más de 2 pantallas: la malla es un bloque sticky de 100vh que acompaña el scroll (clase y márgenes los pone assets/inicio-efectos.js) */
 .ini-mesh.ini-mesh-fija { position: sticky; inset: auto; top: 0; height: 100vh; -webkit-mask-image: none; mask-image: none; }
 @media (max-width: 767px) { .ini-mancha { filter: blur(44px); } }
+/* Texturas de la malla — TEMPORAL: quitar al elegir (dejar solo la opción que elija Ricardo y borrar las otras y el atributo data-fondo).
+   6 dic 2026: Ricardo pidió quitar la rejilla de hexágonos y ver opciones. Se eligen en la vista previa con ?fondo=a|b|c|d
+   (assets/inicio-efectos.js pone html[data-fondo]; sin parámetro, o sin JS, es la A).
+   A: sin textura, solo las manchas de luz · B: grano fino de película (estático) · C: polvo de luciérnaga (puntos que titilan lento)
+   D: pocos hexágonos sueltos, grandes y difuminados, a la deriva muy lenta (en la franja ▲, triángulos verde/morado).
+   Todas en ::before / ::after de la malla: solo opacity y transform, en pausa fuera de pantalla (.ini-mesh.is-pausa) y quietas con reduced-motion. */
+.ini-mesh { --fx1: 0, 255, 255; --fx2: 255, 140, 0; --hx: 1; }
+.ini-mesh-tri { --fx1: 74, 222, 128; --fx2: 168, 85, 247; }
+@media (max-width: 767px) { .ini-mesh { --hx: .6; } }
+html[data-fondo="b"] .ini-mesh::after,
+html[data-fondo="c"] .ini-mesh::before, html[data-fondo="c"] .ini-mesh::after,
+html[data-fondo="d"] .ini-mesh::before, html[data-fondo="d"] .ini-mesh::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
+/* B: grano fino (ruido feTurbulence en blanco, muy tenue y quieto) */
+html[data-fondo="b"] .ini-mesh::after { opacity: .2; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.5 -.7'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") 0 0 / 180px 180px repeat; }
+/* C: polvo de luciérnaga — diez puntos de luz en dos grupos que titilan a destiempo */
+html[data-fondo="c"] .ini-mesh::before { background:
+    radial-gradient(circle 13px at 12% 22%, rgba(255, 255, 255, .95), rgba(var(--fx1), .7) 18%, rgba(var(--fx1), .16) 45%, rgba(var(--fx1), 0)),
+    radial-gradient(circle 11px at 34% 68%, rgba(255, 255, 255, .9), rgba(var(--fx2), .7) 18%, rgba(var(--fx2), .14) 45%, rgba(var(--fx2), 0)),
+    radial-gradient(circle 12px at 58% 16%, rgba(255, 255, 255, .9), rgba(var(--fx1), .7) 18%, rgba(var(--fx1), .14) 45%, rgba(var(--fx1), 0)),
+    radial-gradient(circle 10px at 81% 47%, rgba(255, 255, 255, .9), rgba(var(--fx1), .6) 18%, rgba(var(--fx1), .12) 45%, rgba(var(--fx1), 0)),
+    radial-gradient(circle 12px at 91% 84%, rgba(255, 255, 255, .9), rgba(var(--fx2), .7) 18%, rgba(var(--fx2), .14) 45%, rgba(var(--fx2), 0));
+  animation: ini-polvo 6.5s ease-in-out infinite alternate; }
+html[data-fondo="c"] .ini-mesh::after { background:
+    radial-gradient(circle 11px at 6% 61%, rgba(255, 255, 255, .9), rgba(var(--fx2), .65) 18%, rgba(var(--fx2), .12) 45%, rgba(var(--fx2), 0)),
+    radial-gradient(circle 13px at 26% 40%, rgba(255, 255, 255, .95), rgba(var(--fx1), .7) 18%, rgba(var(--fx1), .16) 45%, rgba(var(--fx1), 0)),
+    radial-gradient(circle 10px at 47% 88%, rgba(255, 255, 255, .9), rgba(var(--fx1), .6) 18%, rgba(var(--fx1), .12) 45%, rgba(var(--fx1), 0)),
+    radial-gradient(circle 12px at 69% 31%, rgba(255, 255, 255, .9), rgba(var(--fx2), .7) 18%, rgba(var(--fx2), .14) 45%, rgba(var(--fx2), 0)),
+    radial-gradient(circle 11px at 88% 9%, rgba(255, 255, 255, .9), rgba(var(--fx1), .65) 18%, rgba(var(--fx1), .12) 45%, rgba(var(--fx1), 0));
+  animation: ini-polvo 8.5s ease-in-out -4s infinite alternate-reverse; }
+@keyframes ini-polvo { from { opacity: .12; } to { opacity: .85; } }
+/* D: hexágonos sueltos (contorno fino con el degradado de la marca, visto a través de una máscara); dos por capa, cuatro por sección */
+html[data-fondo="d"] .ini-mesh::before, html[data-fondo="d"] .ini-mesh::after { opacity: .2; filter: blur(1.2px); background: linear-gradient(135deg, rgba(var(--fx1), 1), rgba(255, 255, 255, .9) 50%, rgba(var(--fx2), 1));
+  --hexd: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,4 90,27 90,73 50,96 10,73 10,27' fill='none' stroke='%23000' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+html[data-fondo="d"] .ini-mesh-tri::before, html[data-fondo="d"] .ini-mesh-tri::after {
+  --hexd: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon points='50,8 94,88 6,88' fill='none' stroke='%23000' stroke-width='1.4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E"); }
+html[data-fondo="d"] .ini-mesh::before { -webkit-mask: var(--hexd) 7% 16% / calc(260px * var(--hx)) calc(260px * var(--hx)) no-repeat, var(--hexd) 90% 74% / calc(170px * var(--hx)) calc(170px * var(--hx)) no-repeat; mask: var(--hexd) 7% 16% / calc(260px * var(--hx)) calc(260px * var(--hx)) no-repeat, var(--hexd) 90% 74% / calc(170px * var(--hx)) calc(170px * var(--hx)) no-repeat; animation: ini-deriva 44s ease-in-out infinite alternate; }
+html[data-fondo="d"] .ini-mesh::after { -webkit-mask: var(--hexd) 76% 10% / calc(120px * var(--hx)) calc(120px * var(--hx)) no-repeat, var(--hexd) 24% 86% / calc(200px * var(--hx)) calc(200px * var(--hx)) no-repeat; mask: var(--hexd) 76% 10% / calc(120px * var(--hx)) calc(120px * var(--hx)) no-repeat, var(--hexd) 24% 86% / calc(200px * var(--hx)) calc(200px * var(--hx)) no-repeat; animation: ini-deriva 56s ease-in-out -20s infinite alternate-reverse; }
+@keyframes ini-deriva { from { transform: translate3d(0, 0, 0) rotate(0deg); } to { transform: translate3d(2.5%, -3%, 0) rotate(2deg); } }
 
 /* Vidrio con borde de luz */
 .ini-vidrio, .ini-pasos-lista > li, .ini-faq-lista > details, .ini-ps { position: relative; border: 1px solid rgba(255, 255, 255, .08); background: linear-gradient(145deg, rgba(255, 255, 255, .085), rgba(255, 255, 255, .025)), rgba(9, 11, 16, .55); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 50px rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); }
@@ -3757,15 +3815,10 @@ html:not(.log-js) .log-calc { display: none; }
 .ini-ps::before { inset: 0; } /* .ini-ps recorta (overflow hidden): el borde de luz va por dentro */
 .ini-vidrio-tri::before { background: linear-gradient(135deg, rgba(74, 222, 128, .6), rgba(255, 255, 255, .12) 40%, rgba(255, 255, 255, .05) 60%, rgba(168, 85, 247, .6)); }
 .ini-vidrio-gris::before { background: linear-gradient(135deg, rgba(148, 163, 184, .4), rgba(148, 163, 184, .08) 50%, rgba(148, 163, 184, .3)); }
-.ini-vidrio-banda { border-left: 0; border-right: 0; border-radius: 0; }
 .ini-fig.ini-vidrio { background: linear-gradient(180deg, rgba(var(--acento-1-rgb), .09), transparent 45%), linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)), rgba(9, 11, 16, .55); }
 .ini-antes.ini-vidrio { border-style: dashed; border-color: rgba(148, 163, 184, .35); }
 .ini-despues.ini-vidrio { background: linear-gradient(135deg, rgba(0, 255, 255, .08), rgba(255, 255, 255, .05), rgba(255, 140, 0, .08)), rgba(9, 11, 16, .55); }
 .ini-delta-fila.ini-vidrio { border-radius: 1.25rem; background: linear-gradient(120deg, rgba(74, 222, 128, .09), rgba(255, 255, 255, .03) 50%, rgba(168, 85, 247, .11)), rgba(9, 11, 16, .55); }
-.ini-marcas { padding: 1.5rem 0 1.75rem; }
-.ini-marcas .ini-logos-titulo { position: relative; z-index: 1; }
-/* Celular: el hero es más bajo y la franja entra en la primera pantalla, justo donde está Luci (fija abajo a la izquierda): el título le deja libre esa esquina */
-@media (max-width: 767px) { .ini-marcas .ini-logos-titulo { padding-left: 104px; padding-right: .5rem; text-align: left; } }
 .ini-cierre-caja { padding: 2.5rem 1.25rem; border-radius: 1.5rem; }
 @media (min-width: 640px) { .ini-cierre-caja { padding: 3.5rem 2.5rem; } }
 /* Celular, tableta y pantallas táctiles: sin backdrop-filter (cada panel volvería a desenfocar la malla animada en cada cuadro) y con el fondo más opaco;
@@ -3778,7 +3831,6 @@ html:not(.log-js) .log-calc { display: none; }
 /* Separador hexagonal entre secciones */
 .ini-sep::before { content: ""; position: absolute; left: 50%; top: -.5px; z-index: 2; width: min(560px, 72%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, rgba(0, 255, 255, 0), rgba(0, 255, 255, .5) 28%, rgba(255, 255, 255, .7) 50%, rgba(255, 140, 0, .5) 72%, rgba(255, 140, 0, 0)); pointer-events: none; }
 .ini-sep::after { content: ""; position: absolute; left: 50%; top: 0; z-index: 2; width: 24px; height: 26px; transform: translate(-50%, -50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,255)'/%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='rgb(255,140,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5 22 7.25v11.5L12 24.5 2 18.75V7.25z' fill='rgb(5,7,11)' stroke='url(%23g)' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='13' r='2.6' fill='rgb(255,140,0)'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .5)); pointer-events: none; }
-.ini-manifiesto.ini-sep::after { transform: translate(-50%, 0); } /* el manifiesto recorta (overflow: clip): el hexágono va por dentro */
 
 /* Títulos de sección: blancos, en minúsculas; la parte resaltada en .ini-h1-grad (cian → blanco → naranja). Los de la franja ▲ usan .ini-grad-tri. */
 h2.ini-h2 { color: #fff; }
@@ -3790,168 +3842,19 @@ h2.ini-h2 { color: #fff; }
 .ini-montaje:empty { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .ini-mancha, .ini-hexgrid { animation: none; }
+  .ini-mancha, .ini-mesh::before, .ini-mesh::after { animation: none; }
+  /* texturas C y D (TEMPORAL: quitar al elegir): misma especificidad que html[data-fondo="x"] … más una clase, para ganarles; C queda fija a media luz */
+  html[data-fondo] .ini-mesh.ini-mesh::before, html[data-fondo] .ini-mesh.ini-mesh::after { animation: none; }
+  html[data-fondo="c"] .ini-mesh.ini-mesh::before, html[data-fondo="c"] .ini-mesh.ini-mesh::after { opacity: .5; }
   .ini-fx [data-ini-ve] { opacity: 1; transform: none; transition: none; }
 }
 /* ===== /inicio:base ===== */
 
-/* ===== inicio:hero ===== */
-/* ===== inicio:hero ===== */
-/* Portada del inicio (#inicio): el hexágono y la luciérnaga como protagonistas (assets/inicio-hero.js).
-   - .ini-hr             capa del efecto, encima de la escena del hexágono (.ini-hexescena) y debajo del texto. Variables: --cx/--cy (centro del hexágono),
-                         --R (diámetro visible del aro), --m (ancho de la luciérnaga), --esc (escala de las chispas).
-   - .ini-hr-capa        envoltorios con paralaje de scroll (data-paralaje, misma velocidad que el aro o la luciérnaga) y de puntero (style.translate, lo pone el JS).
-                         Se mezclan con la escena (mix-blend-mode): la luz solo se suma, nunca tapa. Sin z-index ni transform propio en .ini-hr (si no, la mezcla se aísla).
-   - .ini-hr-barrido     luz que recorre el aro (degradado cónico que gira; color-dodge: solo se ve sobre el aro)
-   - .ini-hr-halo        resplandor que respira detrás de la luciérnaga; .ini-hr-chispas: chispas de luz que suben de su abdomen
-   - .ini-hr-cartas      tarjetas de vidrio flotando alrededor (tablero, tasa BCV en vivo, aviso de WhatsApp, alerta). Rótulo «Ejemplo ilustrativo»; la tasa
-                         solo aparece si llegó en vivo (sin cifra no se muestra). Sin precios: las cifras las escribe el JS.
-   - Celular (< 1024 px): dos fichas a los lados del hexágono, dentro de su espacio (no tapan el texto ni el botón).
-   Sin JS se ven las tarjetas quietas. Con prefers-reduced-motion: sin chispas, sin barrido, sin flotación ni paralaje. */
-.ini-portada [data-ini-montaje="hero"] { position: absolute; inset: 0; pointer-events: none; }
-.ini-hr { position: absolute; inset: 0; pointer-events: none; --cx: 50%; --cy: 50%; --H: clamp(150px, 42vw, 300px); --R: calc(var(--H) * .92); --m: clamp(64px, 19vw, 110px); --esc: .45; }
-.ini-hr-capa { position: absolute; left: var(--cx); top: var(--cy); width: 0; height: 0; mix-blend-mode: screen; } /* anclada al centro del hexágono: la capa mezclada es pequeña */
-.ini-hr-capa:first-child { mix-blend-mode: color-dodge; }
-.ini-hr-barrido { position: absolute; left: 0; top: 0; width: var(--R); height: var(--R); border-radius: 50%; opacity: .55; transform: translate(-50%, -50%); background: conic-gradient(from 0deg, rgba(0, 255, 255, 0) 0deg, rgba(0, 255, 255, 0) 230deg, rgba(0, 255, 255, .55) 300deg, rgba(255, 255, 255, .95) 340deg, rgba(255, 140, 0, .6) 352deg, rgba(255, 140, 0, 0) 360deg); -webkit-mask-image: radial-gradient(closest-side, transparent 70%, #000 80%, #000 95%, transparent 100%); mask-image: radial-gradient(closest-side, transparent 70%, #000 80%, #000 95%, transparent 100%); animation: ini-hr-barre 9s linear infinite; }
-@keyframes ini-hr-barre { from { transform: translate(-50%, -50%) rotate(0deg); } to { transform: translate(-50%, -50%) rotate(360deg); } }
-.ini-hr-halo { position: absolute; left: 0; top: 0; width: calc(var(--m) * 1.7); height: calc(var(--m) * 1.7); border-radius: 50%; transform: translate(-50%, -50%); background: radial-gradient(circle, rgba(255, 255, 255, .28), rgba(0, 255, 255, .18) 32%, rgba(255, 255, 255, .1) 42%, rgba(255, 140, 0, .08) 52%, rgba(255, 140, 0, 0) 70%); animation: ini-hr-respira 3.6s ease-in-out infinite alternate; }
-@keyframes ini-hr-respira { from { opacity: .55; scale: .9; } to { opacity: 1; scale: 1.06; } }
-.ini-hr-chispas { position: absolute; left: 0; top: calc(var(--m) * .2); width: 0; height: 0; }
-.ini-hr-chispas i { position: absolute; left: -2px; top: -2px; width: 4px; height: 4px; border-radius: 50%; background: #fff; box-shadow: 0 0 6px 2px rgba(0, 255, 255, .8); opacity: 0; animation: ini-hr-chispa var(--t, 5s) cubic-bezier(.3, .6, .4, 1) var(--r, 0s) infinite; }
-.ini-hr-chispas i:nth-child(1) { --x: -70px; --y: -150px; --t: 5.2s; --r: .2s; }
-.ini-hr-chispas i:nth-child(2) { --x: 60px; --y: -170px; --t: 6s; --r: 1.3s; background: #ffd9a8; box-shadow: 0 0 6px 2px rgba(255, 140, 0, .8); }
-.ini-hr-chispas i:nth-child(3) { --x: -30px; --y: -210px; --t: 6.6s; --r: 2.4s; }
-.ini-hr-chispas i:nth-child(4) { --x: 110px; --y: -110px; --t: 5.6s; --r: 3.1s; width: 3px; height: 3px; }
-.ini-hr-chispas i:nth-child(5) { --x: -120px; --y: -90px; --t: 5.8s; --r: 4s; background: #ffd9a8; box-shadow: 0 0 6px 2px rgba(255, 140, 0, .8); }
-.ini-hr-chispas i:nth-child(6) { --x: 20px; --y: -240px; --t: 7s; --r: .9s; width: 3px; height: 3px; }
-.ini-hr-chispas i:nth-child(7) { --x: -10px; --y: 120px; --t: 6.2s; --r: 2s; width: 3px; height: 3px; }
-@keyframes ini-hr-chispa {
-  0% { opacity: 0; translate: 0 0; scale: .5; }
-  15% { opacity: 1; }
-  70% { opacity: .55; }
-  100% { opacity: 0; translate: calc(var(--x) * var(--esc)) calc(var(--y) * var(--esc)); scale: 1.1; }
-}
-
-/* Tarjetas de vidrio */
-.ini-hr-cartas { position: absolute; inset: 0; z-index: 2; }
-.ini-hr-carta { position: absolute; margin: 0; padding: .8rem .95rem .85rem; border-radius: 16px; font-family: 'Space Grotesk', sans-serif; color: #fff; text-align: left; animation: ini-hr-flota var(--f, 7s) ease-in-out infinite alternate; }
-.ini-hr-carta[hidden] { display: none; }
-.ini-hr-carta > * { position: relative; z-index: 1; }
-@keyframes ini-hr-flota { from { translate: 0 0; } to { translate: 0 var(--fa, -10px); } }
-.ini-hr-on .ini-hr-carta { opacity: 0; scale: .92; transition: opacity .8s cubic-bezier(.23, 1, .32, 1) var(--d, 0s), scale .8s cubic-bezier(.23, 1, .32, 1) var(--d, 0s); }
-.ini-hr-on.is-in .ini-hr-carta { opacity: 1; scale: 1; }
-.ini-hr-rotulo { display: flex; align-items: center; gap: .4rem; margin: 0 0 .3rem; font-size: 10.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #94a3b8; }
-.ini-hr-titulo { margin: 0; font-size: 13.5px; font-weight: 600; line-height: 1.3; color: #fff; }
-.ini-hr-texto { margin: .3rem 0 0; font-family: 'Plus Jakarta Sans', 'Geist', sans-serif; font-size: 12.5px; line-height: 1.4; color: #cbd5e1; }
-.ini-hr-pie { display: flex; align-items: center; gap: .4rem; margin: .5rem 0 0; font-size: 11px; color: #94a3b8; }
-.ini-hr-punto { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #00FFFF; box-shadow: 0 0 8px #00FFFF; }
-.ini-hr-fila { display: flex; align-items: flex-start; gap: .55rem; }
-.ini-hr-icono { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; color: #00FFFF; background: rgba(0, 255, 255, .1); border: 1px solid rgba(0, 255, 255, .3); }
-.ini-hr-alerta .ini-hr-icono { color: #FF8C00; background: rgba(255, 140, 0, .1); border-color: rgba(255, 140, 0, .35); }
-.ini-hr-checks { color: #00FFFF; letter-spacing: -.15em; font-size: 12px; transition: color .4s ease; }
-.ini-hr-wa.is-nuevo { animation: ini-hr-aviso .7s cubic-bezier(.23, 1, .32, 1), ini-hr-flota var(--f, 7s) ease-in-out infinite alternate; }
-@keyframes ini-hr-aviso { 0% { scale: 1; } 35% { scale: 1.05; box-shadow: 0 0 0 1px rgba(0, 255, 255, .45), 0 0 30px rgba(0, 255, 255, .3); } 100% { scale: 1; } }
-.ini-hr-wa.is-nuevo .ini-hr-checks { color: #fff; }
-.ini-hr-barras { display: flex; align-items: flex-end; gap: 5px; height: 48px; margin-top: .6rem; }
-.ini-hr-barras span { flex: 1; height: 100%; border-radius: 3px 3px 1px 1px; background: linear-gradient(180deg, rgba(255, 255, 255, .95), rgba(0, 255, 255, .8) 40%, rgba(0, 255, 255, .22)); transform-origin: 50% 100%; scale: 1 var(--h, .5); transition: scale .9s cubic-bezier(.23, 1, .32, 1); }
-.ini-hr-barras span:last-child { background: linear-gradient(180deg, #FFFFFF, rgba(255, 140, 0, .9) 40%, rgba(255, 140, 0, .25)); box-shadow: 0 0 14px rgba(255, 140, 0, .35); }
-.ini-hr-on:not(.is-in) .ini-hr-barras span { scale: 1 .04; }
-.ini-hr-barras span:nth-child(2) { transition-delay: .05s; } .ini-hr-barras span:nth-child(3) { transition-delay: .1s; } .ini-hr-barras span:nth-child(4) { transition-delay: .15s; }
-.ini-hr-barras span:nth-child(5) { transition-delay: .2s; } .ini-hr-barras span:nth-child(6) { transition-delay: .25s; } .ini-hr-barras span:nth-child(7) { transition-delay: .3s; }
-.ini-hr-vivo { color: #00FFFF; }
-.ini-hr-cifra { margin: .35rem 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .4rem; }
-.ini-hr-cifra strong { font-size: 24px; font-weight: 700; line-height: 1.1; font-variant-numeric: tabular-nums; background-image: linear-gradient(90deg, #00FFFF, #FFFFFF, #FF8C00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-.ini-hr-cifra span { font-size: 11px; color: #94a3b8; }
-
-/* Celular y tableta: dos fichas a los lados del hexágono, dentro de su espacio arriba del texto */
-@media (max-width: 1023px) {
-  .ini-hr { inset: .75rem 0 auto; height: var(--H); }
-  .ini-hr-tablero, .ini-hr-texto, .ini-hr-tasa .ini-hr-titulo, .ini-hr-tasa .ini-hr-pie, .ini-hr-wa .ini-hr-pie { display: none; }
-  .ini-hr.con-tasa .ini-hr-alerta { display: none; }
-  .ini-hr-carta { --W: min(176px, calc(50% - var(--H) * .3 - 16px)); width: var(--W); padding: .55rem .65rem .6rem; border-radius: 12px; }
-  .ini-hr-wa { right: calc(50% + var(--H) * .3); top: 36%; }
-  .ini-hr-tasa, .ini-hr-alerta { left: calc(50% + var(--H) * .3); top: 3%; }
-  .ini-hr-rotulo { font-size: 10px; letter-spacing: .02em; text-transform: none; margin-bottom: .2rem; }
-  .ini-hr-titulo { font-size: 12px; line-height: 1.25; }
-  .ini-hr-cifra { margin-top: .1rem; }
-  .ini-hr-cifra strong { font-size: 17px; }
-  .ini-hr-cifra span { font-size: 10px; }
-  .ini-hr-carta { --f: 6s; --fa: -5px; }
-}
-/* Celular (< 640 px): no hay lugar a los lados del aro; sin tarjetas, para que el hexágono y la luciérnaga se lean limpios (24 nov 2026, revisión) */
-@media (max-width: 639px) { .ini-hr-icono, .ini-hr-cartas { display: none; } }
-
-/* Escritorio: el hexágono a la derecha (left 79 %, top 54 %, 700 px); las tarjetas flotan alrededor del aro */
-@media (min-width: 1024px) {
-  .ini-hr { --cx: 79%; --cy: 54%; --R: 500px; --m: 230px; --esc: 1; }
-  .ini-hr-carta { left: var(--cx); top: var(--cy); }
-  .ini-hr-tablero { width: 212px; margin: -312px 0 0 -24px; --f: 8s; }
-  .ini-hr-tasa { width: 188px; margin: -150px 0 0 -322px; --f: 6.5s; }
-  .ini-hr-wa { width: 214px; margin: 150px 0 0 -304px; --f: 7.5s; }
-  .ini-hr-alerta { width: 206px; margin: 188px 0 0 36px; --f: 6s; }
-}
-/* Pantallas medianas (1024-1279 px): el texto llega casi hasta el hexágono; solo dos tarjetas, el tablero arriba y, debajo a la izquierda,
-   la tasa en vivo (o el aviso de WhatsApp si la tasa no llegó) */
-@media (min-width: 1024px) and (max-width: 1279px) {
-  .ini-hr { --cx: 84%; --R: 400px; --m: 184px; --esc: .8; }
-  .ini-hr-alerta, .ini-hr.con-tasa .ini-hr-wa { display: none; }
-  .ini-hr-tablero { margin: -262px 0 0 -110px; }
-  .ini-hr-tasa, .ini-hr-wa { margin: 118px 0 0 -230px; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ini-hr-barrido, .ini-hr-chispas { display: none; }
-  .ini-hr-halo { animation: none; opacity: .8; }
-  .ini-hr-carta, .ini-hr-wa.is-nuevo { animation: none; }
-  .ini-hr-on .ini-hr-carta { opacity: 1; scale: 1; transition: none; }
-  .ini-hr-barras span { transition: none; }
-  .ini-hr-on:not(.is-in) .ini-hr-barras span { scale: 1 var(--h, .5); }
-}
-/* ===== /inicio:hero ===== */
-/* ===== /inicio:hero ===== */
-
-/* ===== inicio:marcas ===== */
-/* Franja «Marcas con las que hemos trabajado» (assets/inicio-marcas.js). Va dentro de la portada, en la banda .ini-marcas.ini-vidrio.
-   Logos en gris y a color al pasar o con foco; pausa con hover, foco o el botón (.is-detenida); bordes que se desvanecen (máscara);
-   hexágonos de separación (.ini-marcas-hex, los pone el JS). Con prefers-reduced-motion: lista quieta que envuelve, sin copias. */
-.ini-marcas .marquee { position: relative; z-index: 1; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); padding: .5rem 0; }
-/* Sin gap: cada elemento lleva su margen a la derecha, así la mitad de la pista mide justo un ciclo y translateX(-50%) no da saltos */
-.ini-marcas .marquee-track { gap: 0; align-items: center; }
-.ini-marcas .marquee-track > * { margin-right: 2.5rem; }
-.ini-marcas.ini-marcas-js .marquee-track > * { margin-right: 1.25rem; }
-.ini-marcas .marquee:hover .marquee-track, .ini-marcas:focus-within:not(.is-sigue) .marquee-track, .ini-marcas.is-detenida .marquee-track { animation-play-state: paused; }
-.ini-marcas .marquee-track > div { filter: grayscale(1) brightness(.9) contrast(1.05); opacity: .82; transition: filter .45s var(--ease-estado, ease), opacity .45s var(--ease-estado, ease), transform .45s var(--ease-estado, ease), box-shadow .45s var(--ease-estado, ease); }
-.ini-marcas:focus-within .marquee-track > div { filter: none; opacity: 1; }
-@media (hover: hover) and (pointer: fine) {
-  .ini-marcas .marquee-track > div:hover { filter: none; opacity: 1; transform: translateY(-3px); box-shadow: 0 0 0 1px rgba(0, 255, 255, .35), 0 10px 28px rgba(0, 255, 255, .14), 0 4px 18px rgba(255, 140, 0, .12); }
-}
-@media (hover: none) { .ini-marcas .marquee-track > div { filter: grayscale(.45) brightness(.92); opacity: .9; } }
-.ini-marcas-hex { position: relative; flex: none; width: 10px; height: 11px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(135deg, #00FFFF, #FFFFFF, #FF8C00); opacity: .55; }
-.ini-marcas-hex::after { content: ""; position: absolute; inset: 1.5px; clip-path: inherit; background: #07090d; }
-.ini-montaje[data-ini-montaje="marcas"] { position: relative; z-index: 1; display: flex; justify-content: center; margin-top: .75rem; }
-.ini-montaje[data-ini-montaje="marcas"]:has(> .ini-marcas-pausa[hidden]) { display: none; }
-.ini-marcas-pausa { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; min-width: 44px; padding: 0 1rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(9, 11, 16, .6); color: #cbd5e1; font: 500 .8125rem/1 'Space Grotesk', sans-serif; letter-spacing: .04em; cursor: pointer; transition: border-color .25s ease, color .25s ease, background-color .25s ease; }
-.ini-marcas-pausa[hidden] { display: none; }
-.ini-marcas-pausa:hover { border-color: rgba(0, 255, 255, .45); color: #fff; }
-.ini-marcas-pausa:focus-visible { outline: 2px solid #00FFFF; outline-offset: 3px; }
-.ini-marcas-pausa-ico { position: relative; width: 14px; height: 16px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(135deg, #00FFFF, #FFFFFF, #FF8C00); }
-.ini-marcas-pausa-ico::after { content: ""; position: absolute; left: 50%; top: 50%; width: 6px; height: 6px; transform: translate(-50%, -50%); border-left: 2px solid #07090d; border-right: 2px solid #07090d; }
-.ini-marcas.is-detenida .ini-marcas-pausa-ico::after { width: 0; height: 0; border-right: 0; border-left: 5px solid #07090d; border-top: 3.5px solid transparent; border-bottom: 3.5px solid transparent; transform: translate(-35%, -50%); }
-@media (prefers-reduced-motion: reduce) {
-  .ini-marcas .marquee { -webkit-mask-image: none; mask-image: none; padding: .25rem 1rem; }
-  .ini-marcas .marquee-track, .ini-marcas.ini-marcas-js .marquee-track { width: auto; flex-wrap: wrap; justify-content: center; gap: .75rem; animation: none; transform: none; }
-  .ini-marcas .marquee-track > div:nth-of-type(n+9), .ini-marcas .marquee-track > .ini-marcas-hex { display: none; }
-  .ini-marcas .marquee-track > *, .ini-marcas.ini-marcas-js .marquee-track > * { margin-right: 0; }
-  .ini-marcas .marquee-track > div { flex: 0 1 calc((100% - 1.5rem) / 3); width: auto !important; max-width: 9rem; height: 4rem !important; transition: none; }
-  .ini-marcas .marquee-track > div:hover { transform: none; }
-  .ini-marcas-pausa { display: none; }
-}
-/* ===== /inicio:marcas ===== */
-
 /* ===== inicio:lineas ===== */
 /* ===== inicio:lineas ===== */
 /* #lineas (assets/inicio-lineas.js): malla propia por tarjeta, la Hexagonal más protagonista, lados que se encienden uno por uno,
-   la luciérnaga que recorre el hexágono y termina en su centro, y la tarjeta de detalle en vidrio con transición.
+   la luciérnaga que recorre el hexágono y se despide en el último vértice (6 dic 2026, pedido de Ricardo: ya no termina en el centro),
+   y la tarjeta de detalle en vidrio con transición.
    Las clases ini-lin-* las pone el JS; sin JS nada de esto aplica y la lista de respaldo se lee completa. */
 
 /* La Hexagonal manda: columna más ancha en escritorio, más luz y un hexágono más grande. La Triangular, un escalón más abajo. */
@@ -3997,16 +3900,20 @@ h2.ini-h2 { color: #fff; }
 /* El lado con foco de teclado o elegido siempre se ve, aunque su entrada no haya empezado o esté en curso (!important: gana también a la animación) */
 .ini-lin-fx .ini-lado-svg:focus-visible .vis, .ini-lin-fx .ini-lado-svg:focus-visible .num, .ini-lin-fx .ini-lado-svg.is-activo .vis, .ini-lin-fx .ini-lado-svg.is-activo .num { opacity: 1 !important; }
 
-/* La luciérnaga del hexágono: vuela por el perímetro y se queda en el centro, levitando (posición y giro los escribe el JS) */
+/* La luciérnaga del hexágono: vuela por el perímetro (posición y giro los escribe el JS) y en el último vértice se despide (.ini-lin-luci-adios):
+   sube un poco, se encoge y se apaga mientras un destello cian → blanco (círculo aparte, no se encoge con ella) crece y se desvanece;
+   al terminar el JS quita los dos del SVG. */
 .ini-lin-luci { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
-.ini-lin-luci-vuela, .ini-lin-luci-reposo, .ini-lin-luci-quieta { opacity: 1; }
+.ini-lin-luci-vuela, .ini-lin-luci-adios { opacity: 1; }
 .ini-lin-luci-img { filter: drop-shadow(0 0 6px rgba(0, 255, 255, .55)); }
-.ini-lin-luci-halo { transform-box: fill-box; transform-origin: center; }
-.ini-lin-luci-vuela .ini-lin-luci-halo, .ini-lin-luci-reposo .ini-lin-luci-halo { animation: ini-lin-halo 2.4s ease-in-out infinite alternate; }
-.ini-lin-luci-reposo .ini-lin-luci-mov { animation: ini-lin-levita 3.6s ease-in-out infinite alternate; }
-@keyframes ini-lin-levita { from { transform: translateY(-5px); } to { transform: translateY(5px); } }
+.ini-lin-luci-halo, .ini-lin-luci-destello { transform-box: fill-box; transform-origin: center; }
+.ini-lin-luci-destello { opacity: 0; pointer-events: none; animation: ini-lin-destello .85s ease-out forwards; }
+.ini-lin-luci-vuela .ini-lin-luci-halo { animation: ini-lin-halo 2.4s ease-in-out infinite alternate; }
+.ini-lin-luci-adios .ini-lin-luci-img, .ini-lin-luci-adios .ini-lin-luci-halo { animation: ini-lin-apaga .85s ease-out forwards; }
 @keyframes ini-lin-halo { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
-.ini-lin-pausa .ini-lin-m, .ini-lin-pausa .ini-lin-luci-mov, .ini-lin-pausa .ini-lin-luci-halo { animation-play-state: paused; }
+@keyframes ini-lin-apaga { 0%, 30% { opacity: 1; } 70%, 100% { opacity: 0; } } /* sube y se encoge visible; se apaga en el pico del destello */
+@keyframes ini-lin-destello { 0% { opacity: 0; transform: scale(.3); } 45% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+.ini-lin-pausa .ini-lin-m, .ini-lin-pausa .ini-lin-luci-halo { animation-play-state: paused; }
 
 /* Tarjeta de detalle en vidrio: entra suave, su contenido sube en cascada y un barrido de luz la recorre cada vez que cambia de lado */
 .ini-lineas .ini-tarjeta { position: relative; isolation: isolate; overflow: hidden; overflow: clip; border-color: rgba(var(--acento-1-rgb), .45); background: linear-gradient(145deg, rgba(var(--acento-1-rgb), .15), rgba(255, 255, 255, .04) 50%, rgba(var(--acento-2-rgb), .1)), rgba(9, 11, 16, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 18px 40px rgba(0, 0, 0, .35), 0 0 32px rgba(var(--acento-1-rgb), .12); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
@@ -4027,10 +3934,11 @@ h2.ini-h2 { color: #fff; }
 
 
 @media (prefers-reduced-motion: reduce) {
-  .ini-lin-m, .ini-lin-luci-mov, .ini-lin-luci-halo, .ini-lin-on .ini-lado-svg .vis, .ini-lin-on .ini-lado-svg .num,
+  .ini-lin-m, .ini-lin-luci, .ini-lin-luci-halo, .ini-lin-on .ini-lado-svg .vis, .ini-lin-on .ini-lado-svg .num,
   .ini-fx .ini-lineas .ini-tarjeta:not([hidden]), .ini-fx .ini-lineas .ini-tarjeta > *, .ini-lineas .ini-tarjeta.ini-lin-brillo::after,
   .ini-lin-js .ini-lado-svg .num, .ini-lin-js .ini-lado-svg .vis { animation: none; }
   .ini-lin-espera .ini-lado-svg .vis, .ini-lin-espera .ini-lado-svg .num { opacity: 1; }
+  .ini-lin-luci, .ini-lin-luci-destello { display: none; } /* con reduced-motion la luciérnaga ni se crea; por si se activa a mitad de la visita */
 }
 /* ===== /inicio:lineas ===== */
 /* ===== /inicio:lineas ===== */
@@ -4111,11 +4019,12 @@ h2.ini-h2 { color: #fff; }
 /* ===== inicio:manifiesto ===== */
 /* ===== inicio:manifiesto ===== */
 /* Efecto del manifiesto (assets/inicio-manifiesto.js, 24 nov 2026). Las capas .ini-mf-* las crea el JS alrededor de <fv-logo-3d>:
-   .ini-mf-paralaje (paralaje de scroll) > .ini-mf-tilt (giro hacia el puntero) > halo que respira, aro hexagonal, luciérnaga y destellos.
+   .ini-mf-paralaje (paralaje de scroll) > .ini-mf-nucleo > halo que respira, aro hexagonal, luciérnaga y destellos.
+   6 dic 2026 (pedido de Ricardo): sin giro hacia el puntero; en el inicio nada sigue al mouse.
    Sin JS no existen. Fuera de pantalla: .ini-mf-quieto pausa todo. Con reduced-motion: quieto y sin destellos. */
 .ini-mf-paralaje { position: relative; display: block; }
-.ini-mf-tilt { position: relative; display: block; width: var(--fv-size); aspect-ratio: 420 / 370; will-change: transform; }
-.ini-mf-tilt fv-logo-3d { position: relative; z-index: 2; }
+.ini-mf-nucleo { position: relative; display: block; width: var(--fv-size); aspect-ratio: 420 / 370; }
+.ini-mf-nucleo fv-logo-3d { position: relative; z-index: 2; }
 .ini-mf-halo { position: absolute; inset: -38% -30%; z-index: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(0, 255, 255, .26), rgba(255, 255, 255, .07) 48%, rgba(255, 140, 0, .14) 62%, rgba(255, 140, 0, 0) 100%); animation: ini-mf-respira 5.2s ease-in-out infinite alternate; will-change: transform, opacity; }
 .ini-mf-halo::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .45), rgba(0, 255, 255, .2) 50%, rgba(0, 255, 255, 0) 100%); opacity: 0; }
 .ini-mf-aro { position: absolute; inset: -12% -6%; z-index: 1; pointer-events: none; opacity: .5; animation: ini-mf-gira 48s linear infinite; will-change: transform; }
@@ -4125,7 +4034,7 @@ h2.ini-h2 { color: #fff; }
 .ini-mf-c { background: #00FFFF; box-shadow: 0 0 8px 2px rgba(0, 255, 255, .7); }
 .ini-mf-b { background: #FFFFFF; box-shadow: 0 0 8px 2px rgba(255, 255, 255, .6); }
 .ini-mf-n { background: #FF8C00; box-shadow: 0 0 8px 2px rgba(255, 140, 0, .7); }
-.ini-mf-tilt.ini-mf-listo .ini-mf-halo::after { animation: ini-mf-destello 1.6s ease-out 1; }
+.ini-mf-nucleo.ini-mf-listo .ini-mf-halo::after { animation: ini-mf-destello 1.6s ease-out 1; }
 @keyframes ini-mf-respira { from { transform: scale(.9); opacity: .55; } to { transform: scale(1.08); opacity: 1; } }
 @keyframes ini-mf-gira { to { transform: rotate(360deg); } }
 @keyframes ini-mf-titila { 0%, 100% { opacity: 0; transform: translateY(4px) scale(.4); } 45% { opacity: .95; transform: translateY(-6px) scale(1); } 70% { opacity: .3; } }
@@ -4144,7 +4053,6 @@ h2.ini-h2 { color: #fff; }
   .ini-mf-halo, .ini-mf-aro, .ps-l.ini-mf-vista, .ps-fin.ini-mf-vista, .ps-ok.ini-mf-vista .ps-v, .ini-ps.ini-mf-listo { animation: none; }
   .ini-mf-halo { opacity: .8; }
   .ini-mf-chispas { display: none; }
-  .ini-mf-tilt { transform: none !important; will-change: auto; }
 }
 /* ===== /inicio:manifiesto ===== */
 /* ===== /inicio:manifiesto ===== */
@@ -4345,12 +4253,9 @@ h2.ini-h2 { color: #fff; }
 @keyframes ini-fc-levita { from { translate: 0 -4px; } to { translate: 0 4px; } }
 @keyframes ini-fc-pulso { from { opacity: .7; scale: .94; } to { opacity: 1; scale: 1.06; } }
 
-/* Botones del cierre: brillo que sigue al puntero (.ini-fc-brillo) y barrido de luz en WhatsApp (.ini-fc-barrido). Las capas las agrega el JS. */
+/* Botón de WhatsApp del cierre: barrido de luz (.ini-fc-barrido; la capa la agrega el JS). Sin brillo que siga al puntero (6 dic 2026, pedido de Ricardo). */
 .ini-fc-btn { position: relative; overflow: hidden; isolation: isolate; }
-.ini-fc-brillo, .ini-fc-barrido { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
-.ini-fc-brillo { opacity: 0; background: radial-gradient(140px circle at var(--fc-x, 50%) var(--fc-y, 50%), rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 70%); transition: opacity .25s cubic-bezier(.23, 1, .32, 1); }
-.btn-secondary .ini-fc-brillo { background: radial-gradient(140px circle at var(--fc-x, 50%) var(--fc-y, 50%), rgba(0, 255, 255, .28), rgba(255, 255, 255, .14) 25%, rgba(255, 140, 0, .12) 45%, rgba(0, 255, 255, 0) 70%); }
-.ini-fc-btn.is-brillo .ini-fc-brillo { opacity: 1; }
+.ini-fc-barrido { position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; }
 .ini-fc-barrido { background: linear-gradient(105deg, rgba(255, 255, 255, 0) 35%, rgba(255, 255, 255, .6) 50%, rgba(255, 255, 255, 0) 65%) no-repeat; background-size: 250% 100%; background-position: 150% 0; animation: ini-fc-barre 6s cubic-bezier(.45, 0, .2, 1) 1.2s infinite; }
 @keyframes ini-fc-barre { 0% { background-position: 150% 0; } 22%, 100% { background-position: -50% 0; } }
 
@@ -4358,7 +4263,6 @@ h2.ini-h2 { color: #fff; }
   .ini-faq-lista > details, .ini-faq-lista summary::before, .ini-faq-lista summary::after, .ini-faq-lista details[open] summary::after { transition: none; }
   .ini-fc-halo, .ini-fc-aro, .ini-fc-luci, .ini-fc-barrido { animation: none; }
   .ini-fc-barrido { display: none; }
-  .ini-fc-brillo { transition: none; }
 }
 /* ===== /inicio:faqcierre ===== */
 

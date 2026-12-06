@@ -1,12 +1,12 @@
 /* Inicio (index.html) — efecto «manifiesto» del rediseño (24 nov 2026).
    Lo que ya hacía assets/inicio.js se queda allí: el tecleo de la consola ([data-ps]), el cursor y la luciérnaga 3D que gira con el scroll.
    Este archivo suma, alrededor de esa luciérnaga y de la consola:
-     - capas que envuelven a <fv-logo-3d>: paralaje de scroll (INI.paralaje) y, con mouse en escritorio, un leve giro hacia el puntero;
+     - capas que envuelven a <fv-logo-3d>: paralaje de scroll (INI.paralaje). Sin giro hacia el puntero: en el inicio nada sigue al mouse (6 dic 2026, pedido de Ricardo);
      - un halo cian/blanco/naranja que respira, un aro hexagonal que gira lento y destellos sutiles (todo decorativo, aria-hidden);
      - en la consola: cada línea se ilumina al aparecer, la ✔ «salta» y, al terminar, la consola y el halo dan un destello.
    Usa el núcleo window.INI (assets/inicio-efectos.js). CSS en el bloque inicio:manifiesto de src/tailwind.css (prefijo ini-mf-).
    Sin JS no pasa nada de esto (la consola y la frase ya se leen completas). Con prefers-reduced-motion: halo y aro quietos, sin destellos,
-   sin giro ni paralaje y sin observar el tecleo. Fuera de pantalla se pausan las animaciones CSS (clase ini-mf-quieto) y el bucle del puntero.
+   sin paralaje y sin observar el tecleo. Fuera de pantalla se pausan las animaciones CSS (clase ini-mf-quieto).
    No guarda datos ni llama a servidores. */
 (function () {
   'use strict';
@@ -21,10 +21,10 @@
   function div(cls) { var d = document.createElement('div'); d.className = cls; d.setAttribute('aria-hidden', 'true'); return d; }
 
   /* ---------------------------------------------------------------- capas alrededor de la luciérnaga 3D */
-  var capaTilt = null;
+  var nucleo = null;
   if (logo && pegado && pegado.classList.contains('ini-manif-giro-pegado')) {
     var capaPar = div('ini-mf-paralaje');       // la mueve INI.paralaje (style.transform propio)
-    capaTilt = div('ini-mf-tilt');              // la gira el puntero (otro transform, por eso es otra capa)
+    nucleo = div('ini-mf-nucleo');              // halo, aro, luciérnaga y destellos (tamaño de la escena)
     var halo = div('ini-mf-halo');
     var aro = div('ini-mf-aro');
     var svg = document.createElementNS(NS, 'svg');
@@ -54,41 +54,17 @@
       chispas.appendChild(s);
     });
     pegado.insertBefore(capaPar, logo);
-    capaPar.appendChild(capaTilt);
-    capaTilt.appendChild(halo); capaTilt.appendChild(aro);
-    capaTilt.appendChild(logo);                 // <fv-logo-3d> se re-conecta sin problema (connectedCallback lo contempla)
-    capaTilt.appendChild(chispas);
+    capaPar.appendChild(nucleo);
+    nucleo.appendChild(halo); nucleo.appendChild(aro);
+    nucleo.appendChild(logo);                   // <fv-logo-3d> se re-conecta sin problema (connectedCallback lo contempla)
+    nucleo.appendChild(chispas);
     capaPar.setAttribute('data-paralaje', '0.06');
     INI.paralaje(capaPar, 0.06);
     sec.classList.add('ini-mf-on');
   }
 
-  /* ---------------------------------------------------------------- pausa fuera de pantalla + giro hacia el puntero */
-  var visible = false, corriendo = false;
-  var obj = { x: 0, y: 0 }, act = { x: 0, y: 0 };
-  function pinta() {
-    act.x += (obj.x - act.x) * 0.08; act.y += (obj.y - act.y) * 0.08;
-    if (capaTilt) capaTilt.style.transform = 'translate3d(' + (act.x * 14).toFixed(2) + 'px,' + (act.y * 10).toFixed(2) + 'px,0) rotateX(' + (-act.y * 7).toFixed(2) + 'deg) rotateY(' + (act.x * 9).toFixed(2) + 'deg)';
-    if (visible && (Math.abs(obj.x - act.x) > 0.002 || Math.abs(obj.y - act.y) > 0.002)) INI.raf(pinta);
-    else corriendo = false;
-  }
-  var conPuntero = !!capaTilt && !reducido && INI.puntero() && INI.escritorio();
-  function arranca() { if (conPuntero && !corriendo && visible) { corriendo = true; INI.raf(pinta); } }
-  if (conPuntero) {
-    window.addEventListener('pointermove', function (e) {
-      if (!visible || e.pointerType === 'touch') return;
-      var w = window.innerWidth || 1, h = window.innerHeight || 1;
-      obj.x = Math.max(-1, Math.min(1, (e.clientX / w - 0.5) * 2));
-      obj.y = Math.max(-1, Math.min(1, (e.clientY / h - 0.5) * 2));
-      arranca();
-    }, { passive: true });
-    document.documentElement.addEventListener('pointerleave', function () { obj.x = 0; obj.y = 0; arranca(); });
-  }
-  INI.enPantalla(sec, function (si) {
-    visible = si;
-    sec.classList.toggle('ini-mf-quieto', !si);
-    if (si) arranca();
-  });
+  /* ---------------------------------------------------------------- pausa fuera de pantalla */
+  INI.enPantalla(sec, function (si) { sec.classList.toggle('ini-mf-quieto', !si); });
 
   /* ---------------------------------------------------------------- consola: líneas que se iluminan al aparecer
      El tecleo lo hace assets/inicio.js mostrando cada línea con style.visibility; aquí solo se mira ese cambio. */
@@ -102,7 +78,7 @@
       el.classList.add('ini-mf-vista');
       if (el.classList.contains('ps-fin')) {
         ps.classList.add('ini-mf-listo');
-        if (capaTilt) capaTilt.classList.add('ini-mf-listo');
+        if (nucleo) nucleo.classList.add('ini-mf-listo');
         mo.disconnect();
       }
     });
