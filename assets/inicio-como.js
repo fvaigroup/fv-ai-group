@@ -4,7 +4,8 @@
      la barra de progreso avanza desde donde iba (la entrada suave de cada pregunta es CSS) y, al dar el resultado, se agrega
      la figura de la línea recomendada (hexágono cian/blanco/naranja con la luciérnaga, o triángulo verde/morado) que se dibuja sola.
    - Cómo trabajamos: riel de los 3 pasos (marcado entre <!-- ini:como:inicio --> y <!-- ini:como:fin -->) que se dibuja al bajar,
-     con la luciérnaga recorriéndolo y nodos hexagonales que se encienden; horizontal desde 768 px, vertical en celular.
+     con una luz azul (orbe .ini-como-orbe) recorriéndolo y nodos circulares que se encienden; horizontal desde 768 px, vertical en celular.
+     6 dic 2026 (ronda 2), pedido de Ricardo: nodos e íconos circulares (antes hexagonales) y una luz azul en lugar de la imagen de la luciérnaga.
    Con prefers-reduced-motion: riel completo, nodos encendidos y figura ya dibujada, sin animar. Sin JS no se agrega nada
    (el riel queda oculto y los pasos y el cuestionario se leen igual). No guarda datos ni llama a servidores. */
 (function () {
@@ -77,8 +78,8 @@
   if (!sec || !via || !ol) return;
   var pasos = [].slice.call(ol.children);
   var nodos = [].slice.call(via.querySelectorAll('.ini-como-nodo'));
-  var riel = via.querySelector('.ini-como-riel'), luz = via.querySelector('.ini-como-luz'), luci = via.querySelector('.ini-como-luci');
-  if (pasos.length !== 3 || nodos.length !== 3 || !riel || !luz || !luci) return;
+  var riel = via.querySelector('.ini-como-riel'), luz = via.querySelector('.ini-como-luz'), orbe = via.querySelector('.ini-como-orbe');
+  if (pasos.length !== 3 || nodos.length !== 3 || !riel || !luz || !orbe) return;
   sec.classList.add('ini-como-on');
 
   var geo = null, pendiente = false, activo = false;
@@ -109,7 +110,7 @@
     ultimo = p;
     luz.style.transform = (geo.vertical ? 'scaleY(' : 'scaleX(') + p.toFixed(4) + ')';
     var d = geo.ini + p * geo.largo;
-    luci.style.transform = geo.vertical ? 'translate(' + geo.eje + 'px,' + d + 'px)' : 'translate(' + d + 'px,' + geo.eje + 'px)';
+    orbe.style.transform = geo.vertical ? 'translate(' + geo.eje + 'px,' + d + 'px)' : 'translate(' + d + 'px,' + geo.eje + 'px)';
     nodos.forEach(function (n, i) {
       var on = p >= (geo.pos[i] - geo.ini) / geo.largo - 0.002;
       n.classList.toggle('is-on', on);

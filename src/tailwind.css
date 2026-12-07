@@ -824,9 +824,10 @@ html .tarjeta:has(.tarjeta-boton:focus-visible) { border-color: var(--acento-1);
 .ini-etq-naranja { display: inline-flex; align-items: center; gap: .65rem; margin: 0 0 1rem; padding: .5rem 1rem; border: 1px solid rgba(0, 255, 255, .4); border-radius: 999px; background: rgba(0, 255, 255, .07); font-family: 'Space Grotesk', sans-serif; font-size: clamp(12px, 1.2vw, 14px); font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #00FFFF; }
 .ini-etq-dos::after { content: ""; order: -1; flex: none; width: 8px; height: 8px; margin-right: -.3rem; border-radius: 50%; background: #00FFFF; box-shadow: 0 0 10px #00FFFF; }
 .ini-etq-naranja::before { content: ''; flex: none; width: 8px; height: 8px; border-radius: 50%; background: #00FFFF; box-shadow: 0 0 10px #00FFFF; }
-/* Títulos h2 del inicio con la tipografía del título del hero (Plus Jakarta Sans 800). En minúsculas desde el 24 nov 2026 (decisión de Ricardo,
-   como en las páginas ▲): el texto se escribe tal cual en el HTML y la parte resaltada va en .ini-h1-grad (cian → blanco → naranja). Solo el H1 sigue en mayúsculas. */
-h2.ini-h2 { font-family: 'Plus Jakarta Sans', 'Geist', sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; text-transform: none; }
+/* Títulos h2 del inicio con la tipografía del título del hero (Plus Jakarta Sans 800). La parte resaltada va en .ini-h1-grad (cian → blanco → naranja).
+   6 dic 2026 (ronda 2), pedido de Ricardo: en MAYÚSCULAS, como el H1 (revierte la decisión del 24 nov de dejarlos en minúsculas). El texto sigue
+   escrito tal cual en el HTML (lo que leen los lectores de pantalla y el SEO); las mayúsculas las pone el CSS. */
+h2.ini-h2 { font-family: 'Plus Jakarta Sans', 'Geist', sans-serif; font-weight: 800; letter-spacing: -.02em; line-height: 1.12; text-transform: uppercase; }
 .ini-camino { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.25rem; margin: 2.5rem 0 0; padding: 0; list-style: none; }
 @media (min-width: 640px) { .ini-camino { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { .ini-camino { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -1059,17 +1060,19 @@ h2.ini-h2 { font-family: 'Plus Jakarta Sans', 'Geist', sans-serif; font-weight: 
 @media (min-width: 1024px) { .ini-frase { min-height: 0; padding: 2.25rem 0; font-size: clamp(2rem, 4.2vw, 3.4rem); } }
 .ini-frase > span { display: block; }
 .ini-frase em { font-style: normal; background-image: linear-gradient(90deg, #00FFFF, #FFFFFF, #FF8C00); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-/* Consola del manifiesto (24 nov 2026): vidrio de marca, sin «Windows PowerShell» ni el azul de Windows. El vidrio y el borde de luz salen de
-   .ini-vidrio (bloque inicio:base, que también se aplica a .ini-ps). El texto se teclea al entrar en pantalla (assets/inicio.js). */
+/* Consola del manifiesto (24 nov 2026): vidrio de marca, sin el azul de fondo de Windows. El vidrio y el borde de luz salen de
+   .ini-vidrio (bloque inicio:base, que también se aplica a .ini-ps). El texto se teclea al entrar en pantalla (assets/inicio.js).
+   6 dic 2026 (ronda 2), pedido de Ricardo: la barra dice «Windows PowerShell», con el logo de PowerShell (SVG en línea en index.html)
+   en lugar del hexágono y los botones de ventana minimizar / maximizar / cerrar a la derecha en lugar de los tres puntos. El resto no cambia. */
 .ini-ps { margin: 0 0 3rem; max-width: 640px; border-radius: 1rem; overflow: hidden; font-family: 'Cascadia Mono', Consolas, 'Courier New', monospace; }
 .ini-ps-barra { display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; border-bottom: 1px solid rgba(255, 255, 255, .08); background: rgba(5, 7, 11, .45); color: #cbd5e1; font: 600 12px/1 'Space Grotesk', system-ui, sans-serif; letter-spacing: .06em; }
-.ini-ps-ico { display: inline-block; flex: none; width: 14px; height: 16px; clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); background: linear-gradient(160deg, #00FFFF, #FFFFFF 50%, #FF8C00); box-shadow: 0 0 12px rgba(0, 255, 255, .6); }
-.ini-ps-tit { flex: 1; min-width: 0; }
+.ini-ps-ico { display: inline-flex; flex: none; width: 16px; height: 16px; }
+.ini-ps-ico svg { display: block; width: 100%; height: 100%; }
+.ini-ps-tit { flex: 1; min-width: 0; letter-spacing: .02em; }
 .ini-ps-rotulo { flex: none; padding: .2rem .5rem; border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; color: #cbd5e1; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; } /* las cifras de la consola son de ejemplo, no resultados reales */
-.ini-ps-ctl { display: inline-flex; gap: .4rem; }
-.ini-ps-ctl i { width: .6rem; height: .6rem; border-radius: 50%; background: rgba(255, 255, 255, .22); }
-.ini-ps-ctl i:first-child { background: #00FFFF; }
-.ini-ps-ctl i:last-child { background: #FF8C00; }
+.ini-ps-ctl { display: inline-flex; flex: none; align-items: center; gap: 1.05rem; margin-left: .35rem; color: #cbd5e1; }
+.ini-ps-ctl svg { display: block; width: 10px; height: 10px; overflow: visible; fill: none; stroke: currentColor; stroke-width: 1; }
+@media (max-width: 420px) { .ini-ps-barra { flex-wrap: wrap; row-gap: .5rem; } .ini-ps-tit { flex-basis: calc(100% - 16px - 6.5rem); } .ini-ps-rotulo { order: 3; } .ini-ps-ctl { gap: .85rem; margin-left: 0; } }
 .ini-ps-cuerpo { padding: 1rem 1.1rem 1.2rem; font-size: clamp(11px, 3vw, 14px); line-height: 1.65; color: #e2e8f0; }
 .ini-ps-cuerpo p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .ps-p { color: #FF8C00; }
@@ -3832,7 +3835,7 @@ html[data-fondo="d"] .ini-mesh::after { -webkit-mask: var(--hexd) 76% 10% / calc
 .ini-sep::before { content: ""; position: absolute; left: 50%; top: -.5px; z-index: 2; width: min(560px, 72%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, rgba(0, 255, 255, 0), rgba(0, 255, 255, .5) 28%, rgba(255, 255, 255, .7) 50%, rgba(255, 140, 0, .5) 72%, rgba(255, 140, 0, 0)); pointer-events: none; }
 .ini-sep::after { content: ""; position: absolute; left: 50%; top: 0; z-index: 2; width: 24px; height: 26px; transform: translate(-50%, -50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,255)'/%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='rgb(255,140,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5 22 7.25v11.5L12 24.5 2 18.75V7.25z' fill='rgb(5,7,11)' stroke='url(%23g)' stroke-width='1.6'/%3E%3Ccircle cx='12' cy='13' r='2.6' fill='rgb(255,140,0)'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .5)); pointer-events: none; }
 
-/* Títulos de sección: blancos, en minúsculas; la parte resaltada en .ini-h1-grad (cian → blanco → naranja). Los de la franja ▲ usan .ini-grad-tri. */
+/* Títulos de sección: blancos, en mayúsculas (6 dic 2026, ronda 2); la parte resaltada en .ini-h1-grad (cian → blanco → naranja). Los de la franja ▲ usan .ini-grad-tri. */
 h2.ini-h2 { color: #fff; }
 
 /* Apariciones, pausa y puntos de montaje */
@@ -3972,8 +3975,10 @@ h2.ini-h2 { color: #fff; }
 @keyframes ini-como-aparece { to { opacity: 1; } }
 @keyframes ini-como-brota { from { opacity: 0; transform: scale(.55); } to { opacity: 1; transform: none; } }
 
-/* Cómo trabajamos: riel de los 3 pasos con la luciérnaga (solo con JS: .ini-como-on lo pone assets/inicio-como.js).
-   El riel y la lista comparten la misma celda de la rejilla; la lista abre relleno arriba (escritorio) o a la izquierda (celular). */
+/* Cómo trabajamos: riel de los 3 pasos con una luz azul que lo recorre (solo con JS: .ini-como-on lo pone assets/inicio-como.js).
+   El riel y la lista comparten la misma celda de la rejilla; la lista abre relleno arriba (escritorio) o a la izquierda (celular).
+   6 dic 2026 (ronda 2), pedido de Ricardo: nodos del riel e íconos de los pasos circulares (antes hexagonales) y, en lugar de la imagen
+   de la luciérnaga, un orbe de luz azul (núcleo blanco azulado y halo #00BFFF / #00FFFF). */
 .ini-como-via { display: none; }
 .ini-como-on > .max-w-6xl { display: grid; grid-template-columns: minmax(0, 1fr); }
 .ini-como-on .ini-pasos-lista, .ini-como-on [data-ini-montaje="como"] { grid-row: 2; grid-column: 1; }
@@ -3987,22 +3992,22 @@ h2.ini-h2 { color: #fff; }
 .ini-como-via.is-vertical .ini-como-riel, .ini-como-via.is-vertical .ini-como-luz { width: 2px; height: auto; margin: 0 0 0 -1px; }
 .ini-como-via.is-vertical .ini-como-riel { background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .22) 0 6px, transparent 6px 12px); }
 .ini-como-via.is-vertical .ini-como-luz { transform-origin: center top; transform: scaleY(0); background: linear-gradient(180deg, #00FFFF, #FFFFFF, #FF8C00); }
-.ini-como-nodo { position: absolute; left: 0; top: 0; width: 28px; height: 26px; margin: -13px 0 0 -14px; }
+.ini-como-nodo { position: absolute; left: 0; top: 0; width: 28px; height: 28px; margin: -14px 0 0 -14px; }
 .ini-como-nodo svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.ini-como-nodo path { fill: #0b0d12; stroke: rgba(255, 255, 255, .28); stroke-width: 1.5; transition: stroke .4s, filter .4s; }
-.ini-como-nodo circle { fill: rgba(255, 255, 255, .22); transition: fill .4s; }
-.ini-como-nodo.is-on path { stroke: #00FFFF; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .8)); }
-.ini-como-nodo.is-on circle { fill: #FF8C00; }
-.ini-como-luz + .ini-como-nodo + .ini-como-nodo.is-on path { stroke: #FFFFFF; filter: drop-shadow(0 0 6px rgba(255, 255, 255, .7)); }
-.ini-como-luz + .ini-como-nodo + .ini-como-nodo + .ini-como-nodo.is-on path { stroke: #FF8C00; filter: drop-shadow(0 0 6px rgba(255, 140, 0, .85)); }
-.ini-como-luz + .ini-como-nodo + .ini-como-nodo + .ini-como-nodo.is-on circle { fill: #00FFFF; }
-.ini-como-luci { position: absolute; left: 0; top: 0; width: 40px; height: 40px; margin: -20px 0 0 -20px; will-change: transform; }
-.ini-como-luci::before { content: ""; position: absolute; inset: -14px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 255, 255, .35), rgba(0, 255, 255, .22) 35%, rgba(255, 255, 255, .12) 45%, rgba(255, 140, 0, .1) 55%, rgba(255, 140, 0, 0) 70%); animation: ini-como-pulso 2.4s ease-in-out infinite alternate; }
-.ini-como-luci img { position: relative; display: block; width: 100%; height: 100%; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .6)); }
-.ini-como-via.is-pausa .ini-como-luci::before { animation-play-state: paused; }
+.ini-como-nodo-aro { fill: #0b0d12; stroke: rgba(255, 255, 255, .28); stroke-width: 1.5; transition: stroke .4s, filter .4s; }
+.ini-como-nodo-punto { fill: rgba(255, 255, 255, .22); transition: fill .4s; }
+.ini-como-nodo.is-on .ini-como-nodo-aro { stroke: #00FFFF; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .8)); }
+.ini-como-nodo.is-on .ini-como-nodo-punto { fill: #FF8C00; }
+.ini-como-luz + .ini-como-nodo + .ini-como-nodo.is-on .ini-como-nodo-aro { stroke: #FFFFFF; filter: drop-shadow(0 0 6px rgba(255, 255, 255, .7)); }
+.ini-como-luz + .ini-como-nodo + .ini-como-nodo + .ini-como-nodo.is-on .ini-como-nodo-aro { stroke: #FF8C00; filter: drop-shadow(0 0 6px rgba(255, 140, 0, .85)); }
+.ini-como-luz + .ini-como-nodo + .ini-como-nodo + .ini-como-nodo.is-on .ini-como-nodo-punto { fill: #00FFFF; }
+/* la luz azul que recorre el riel: núcleo blanco azulado con resplandor azul (box-shadow) y un halo que respira (::before) */
+.ini-como-orbe { position: absolute; left: 0; top: 0; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: radial-gradient(circle, #FFFFFF 0, #E6F9FF 24%, #7FDBFF 48%, #00BFFF 72%, rgba(0, 191, 255, .6) 100%); box-shadow: 0 0 8px 2px rgba(0, 191, 255, .9), 0 0 22px 6px rgba(0, 191, 255, .45), 0 0 46px 14px rgba(0, 255, 255, .16); will-change: transform; }
+.ini-como-orbe::before { content: ""; position: absolute; inset: -20px; border-radius: 50%; background: radial-gradient(circle, rgba(0, 191, 255, .4), rgba(0, 191, 255, .14) 45%, rgba(0, 191, 255, 0) 70%); animation: ini-como-pulso 2.4s ease-in-out infinite alternate; }
+.ini-como-via.is-pausa .ini-como-orbe::before { animation-play-state: paused; }
 @keyframes ini-como-pulso { from { opacity: .55; transform: scale(.85); } to { opacity: 1; transform: scale(1.1); } }
-/* pasos: ícono hexagonal y tarjeta que se enciende cuando la luciérnaga llega a su nodo */
-.ini-como-on .ini-paso-ico { border-radius: 0; clip-path: polygon(25% 4%, 75% 4%, 100% 50%, 75% 96%, 25% 96%, 0 50%); transition: background .5s, color .5s; }
+/* pasos: ícono circular (el círculo de .ini-paso-ico, sin recorte) y tarjeta que se enciende cuando la luz llega a su nodo */
+.ini-como-on .ini-paso-ico { border-radius: 999px; transition: background .5s, color .5s; }
 .ini-como-on .ini-pasos-lista > li { transition: box-shadow .5s; }
 .ini-como-on .ini-pasos-lista > li.ini-como-activo { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .14), 0 20px 50px rgba(0, 0, 0, .35), 0 0 42px rgba(0, 255, 255, .1); }
 .ini-como-on .ini-como-activo .ini-paso-ico { color: #fff; background: linear-gradient(135deg, rgba(0, 255, 255, .45), rgba(255, 255, 255, .25), rgba(255, 140, 0, .45)); }
@@ -4010,25 +4015,24 @@ h2.ini-h2 { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .ini-fx .ini-quiz-ui > .ini-prog-txt, .ini-fx .ini-quiz-ui > .ini-pregunta, .ini-fx .ini-opciones > .ini-opcion, .ini-fx .ini-quiz-ui > .ini-resultado { animation: none; }
   .ini-como-fig-trazo, .ini-como-fig-fondo, .ini-como-fig-punto, .ini-como-fig-luci { animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; }
-  .ini-como-luci::before { animation: none; }
+  .ini-como-orbe::before { animation: none; }
   .ini-prog > i { transition: none; }
-  .ini-como-nodo path, .ini-como-nodo circle, .ini-como-on .ini-paso-ico, .ini-como-on .ini-pasos-lista > li { transition: none; }
+  .ini-como-nodo-aro, .ini-como-nodo-punto, .ini-como-on .ini-paso-ico, .ini-como-on .ini-pasos-lista > li { transition: none; }
 }
 /* ===== /inicio:como ===== */
 
 /* ===== inicio:manifiesto ===== */
 /* ===== inicio:manifiesto ===== */
 /* Efecto del manifiesto (assets/inicio-manifiesto.js, 24 nov 2026). Las capas .ini-mf-* las crea el JS alrededor de <fv-logo-3d>:
-   .ini-mf-paralaje (paralaje de scroll) > .ini-mf-nucleo > halo que respira, aro hexagonal, luciérnaga y destellos.
+   .ini-mf-paralaje (paralaje de scroll) > .ini-mf-nucleo > halo que respira, luciérnaga y destellos.
    6 dic 2026 (pedido de Ricardo): sin giro hacia el puntero; en el inicio nada sigue al mouse.
+   6 dic 2026 (ronda 2), pedido de Ricardo: sin el aro de dos hexágonos (contorno y punteado) alrededor de la luciérnaga.
    Sin JS no existen. Fuera de pantalla: .ini-mf-quieto pausa todo. Con reduced-motion: quieto y sin destellos. */
 .ini-mf-paralaje { position: relative; display: block; }
 .ini-mf-nucleo { position: relative; display: block; width: var(--fv-size); aspect-ratio: 420 / 370; }
 .ini-mf-nucleo fv-logo-3d { position: relative; z-index: 2; }
 .ini-mf-halo { position: absolute; inset: -38% -30%; z-index: 0; border-radius: 50%; pointer-events: none; background: radial-gradient(closest-side, rgba(0, 255, 255, .26), rgba(255, 255, 255, .07) 48%, rgba(255, 140, 0, .14) 62%, rgba(255, 140, 0, 0) 100%); animation: ini-mf-respira 5.2s ease-in-out infinite alternate; will-change: transform, opacity; }
 .ini-mf-halo::after { content: ""; position: absolute; inset: 18%; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 255, 255, .45), rgba(0, 255, 255, .2) 50%, rgba(0, 255, 255, 0) 100%); opacity: 0; }
-.ini-mf-aro { position: absolute; inset: -12% -6%; z-index: 1; pointer-events: none; opacity: .5; animation: ini-mf-gira 48s linear infinite; will-change: transform; }
-.ini-mf-aro svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .45)); }
 .ini-mf-chispas { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .ini-mf-chispa { position: absolute; display: block; border-radius: 50%; opacity: 0; animation: ini-mf-titila 4.4s ease-in-out infinite; will-change: transform, opacity; }
 .ini-mf-c { background: #00FFFF; box-shadow: 0 0 8px 2px rgba(0, 255, 255, .7); }
@@ -4036,7 +4040,6 @@ h2.ini-h2 { color: #fff; }
 .ini-mf-n { background: #FF8C00; box-shadow: 0 0 8px 2px rgba(255, 140, 0, .7); }
 .ini-mf-nucleo.ini-mf-listo .ini-mf-halo::after { animation: ini-mf-destello 1.6s ease-out 1; }
 @keyframes ini-mf-respira { from { transform: scale(.9); opacity: .55; } to { transform: scale(1.08); opacity: 1; } }
-@keyframes ini-mf-gira { to { transform: rotate(360deg); } }
 @keyframes ini-mf-titila { 0%, 100% { opacity: 0; transform: translateY(4px) scale(.4); } 45% { opacity: .95; transform: translateY(-6px) scale(1); } 70% { opacity: .3; } }
 @keyframes ini-mf-destello { 0% { opacity: 0; transform: scale(.7); } 30% { opacity: 1; } 100% { opacity: 0; transform: scale(1.25); } }
 /* consola: la ✔ en cian; cada línea se ilumina al aparecer y la consola destella al terminar */
@@ -4048,9 +4051,9 @@ h2.ini-h2 { color: #fff; }
 @keyframes ini-mf-linea { from { background-color: rgba(0, 255, 255, .11); box-shadow: inset 2px 0 0 #00FFFF; } to { background-color: rgba(0, 255, 255, 0); box-shadow: inset 2px 0 0 rgba(0, 255, 255, 0); } }
 @keyframes ini-mf-ok { from { transform: scale(.2) rotate(-25deg); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes ini-mf-consola { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 50px rgba(0, 0, 0, .35); } 30% { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 50px rgba(0, 0, 0, .35), 0 0 42px rgba(0, 255, 255, .32), 0 0 90px rgba(255, 140, 0, .16); } }
-.ini-mf-quieto .ini-mf-halo, .ini-mf-quieto .ini-mf-aro, .ini-mf-quieto .ini-mf-chispa, .ini-mf-quieto .ps-cur { animation-play-state: paused; }
+.ini-mf-quieto .ini-mf-halo, .ini-mf-quieto .ini-mf-chispa, .ini-mf-quieto .ps-cur { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .ini-mf-halo, .ini-mf-aro, .ps-l.ini-mf-vista, .ps-fin.ini-mf-vista, .ps-ok.ini-mf-vista .ps-v, .ini-ps.ini-mf-listo { animation: none; }
+  .ini-mf-halo, .ps-l.ini-mf-vista, .ps-fin.ini-mf-vista, .ps-ok.ini-mf-vista .ps-v, .ini-ps.ini-mf-listo { animation: none; }
   .ini-mf-halo { opacity: .8; }
   .ini-mf-chispas { display: none; }
 }

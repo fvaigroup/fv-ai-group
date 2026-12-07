@@ -128,7 +128,9 @@ ok(secciones.every(s => /class="[^"]*\bini-sec\b/.test(s.html) && /<div class="i
 // 6 dic 2026, pedido de Ricardo: el separador hexagonal solo queda arriba y abajo de la franja Delta (antes iba en todas las secciones después de la portada)
 ok(JSON.stringify(secciones.filter(s => /class="[^"]*\bini-sep\b/.test(s.html)).map(s => s.id)) === JSON.stringify(['delta-app', 'faq']) && ORDEN.indexOf('faq') === ORDEN.indexOf('delta-app') + 1, 'inicio: separador hexagonal solo en #delta-app y #faq (arriba y abajo de la franja Delta)');
 ok((main.match(/data-paralaje="/g) || []).length >= 25 && (main.match(/ini-vidrio/g) || []).length >= 8, 'inicio: paralaje y vidrio en el recorrido');
-ok(/h2\.ini-h2 \{[^}]*text-transform: none/.test(cssTw) && !/h2\.ini-h2 \{[^}]*uppercase/.test(cssTw) && !/<h2[^>]*class="[^"]*\buppercase\b/.test(main), 'inicio: los h2 van en minúsculas (decisión del 24 nov 2026); solo el h1 sigue en mayúsculas');
+// 6 dic 2026 (ronda 2), pedido de Ricardo: los h2 pasan a MAYÚSCULAS (antes esta prueba exigía text-transform: none, decisión del 24 nov 2026).
+// Las mayúsculas las pone el CSS: el HTML sigue con el texto normal (sin la clase uppercase ni el texto escrito en mayúsculas).
+ok(/h2\.ini-h2 \{[^}]*text-transform: uppercase/.test(cssTw) && !/h2\.ini-h2 \{[^}]*text-transform: none/.test(cssTw) && !/<h2[^>]*class="[^"]*\buppercase\b/.test(main), 'inicio: los h2 van en mayúsculas por CSS (6 dic 2026, ronda 2), igual que el h1');
 // 6 dic 2026: la regla de reduced-motion ya no nombra .ini-hexgrid (quitada); detiene también las texturas de la malla (::before / ::after).
 // 6 dic 2026, pedido de Ricardo (revisión): entre la malla y las apariciones van las reglas TEMPORALES de las texturas C y D (ver prueba de especificidad más abajo)
 ok(/\.ini-fx \[data-ini-ve\] \{ opacity: 0/.test(cssTw) && /prefers-reduced-motion: reduce\) \{\s*\.ini-mancha, \.ini-mesh::before, \.ini-mesh::after \{ animation: none; \}[^{}]*(?:\{[^{}]*\}[^{}]*){0,3}\.ini-fx \[data-ini-ve\] \{ opacity: 1/.test(cssTw), 'inicio: apariciones solo con JS (html.ini-fx) y malla quieta (con sus texturas) y todo visible con prefers-reduced-motion');
@@ -157,9 +159,10 @@ const frasesM = [...manifiesto.matchAll(/<p class="ini-frase" data-frase>([\s\S]
 ok(JSON.stringify(frasesM) === JSON.stringify(['Decidir con datos no es solo para empresas grandes.']), `manifiesto: una sola frase de texto, la primera (hay: ${frasesM.join(' | ')})`);
 ok((manifiesto.match(/<em class="ini-clave">/g) || []).length === 1 && !/<a\b|<button\b/.test(manifiesto), 'manifiesto: una palabra clave resaltada y sin botón ni enlace');
 const ps = (manifiesto.match(/<figure class="ini-ps"[\s\S]*?<\/figure>/) || [''])[0];
-// 24 nov 2026 (rediseño del inicio): la ventana deja de imitar «Windows PowerShell» (azul de Windows, fuera de marca) y pasa a ser una consola de vidrio
-// en los colores de la marca, con los mismos comandos. Antes esta prueba EXIGÍA «Windows PowerShell»; ahora exige que no esté.
-ok(texto(ps).includes('La inteligencia artificial es el cómo. Su empresa es el qué.') && !/PowerShell/.test(ps) && /Get-Cobranza/.test(ps) && /Conciliar-Pagos/.test(ps) && /Update-Tablero/.test(ps) && !/Nos quedamos/.test(manifiesto), 'manifiesto: la segunda frase es una consola de marca (sin «Windows PowerShell») con el mismo código de automatización y se quitó «Nos quedamos…»');
+// 24 nov 2026 (rediseño del inicio): la ventana dejó de imitar «Windows PowerShell» y pasó a ser una consola de vidrio en los colores de la marca.
+// 6 dic 2026 (ronda 2), pedido de Ricardo: la barra vuelve a decir «Windows PowerShell» con su logo (el vidrio, los colores y los comandos se quedan).
+// Antes esta prueba exigía que «PowerShell» NO estuviera; ahora exige el título exacto en la barra.
+ok(texto(ps).includes('La inteligencia artificial es el cómo. Su empresa es el qué.') && /<span class="ini-ps-tit">Windows PowerShell<\/span>/.test(ps) && /Get-Cobranza/.test(ps) && /Conciliar-Pagos/.test(ps) && /Update-Tablero/.test(ps) && !/Nos quedamos/.test(manifiesto), 'manifiesto: la consola lleva la barra «Windows PowerShell» con el mismo código de automatización y se quitó «Nos quedamos…»');
 ok(!/#012456/i.test(cssTw) && /\.ini-ps \{[^}]*border-radius/.test(cssTw) && cssTw.includes('.ini-faq-lista > details, .ini-ps {'), 'manifiesto: la consola ya no usa el azul de Windows y lleva el vidrio de la marca');
 ok(/\[data-ps\]/.test(js) && /createTreeWalker/.test(js) && /prefers-reduced-motion: reduce/.test(js.slice(js.indexOf('data-ps'), js.indexOf('data-ps') + 400)) && /\.ini-frase \{[^}]*Plus Jakarta Sans[^}]*font-weight: 800/.test(cssTw), 'manifiesto: el tecleo arranca al verse, respeta reduced-motion y la frase usa la tipografía del H1');
 ok(/\.ini-clave|\.ini-frase em \{[^}]*linear-gradient\(90deg, #00FFFF, #FFFFFF, #FF8C00\)/.test(cssTw) && cssTw.includes('.ini-frase { opacity: 1; transform: none; transition: none; } }') && /min-height: 78svh/.test(cssTw), 'manifiesto: tipografía de títulos, palabra clave en cian/naranja, una frase por pantalla en celular y sin animación con prefers-reduced-motion');
@@ -389,7 +392,9 @@ ok(/Ejemplo ilustrativo con datos ficticios\./.test(texto(caos)) && /role="slide
 ok(/data-sin-precios-excepcion="brecha"/.test(sec('brecha')) && sec('brecha').includes('data-brecha-graf') && !/\$|Bs\.|%/.test(texto(montaje('brecha'))) && /FV_BRECHA/.test(efJs.brecha), 'rediseño: la mini gráfica de la brecha usa la fórmula de FV_BRECHA y su HTML no trae montos');
 ok(/href="#delta-app"[^>]*>[\s\S]*?<polygon points="12,3\.5 21,19\.5 3,19\.5"/.test(montaje('guia')) && (montaje('guia').match(/data-guia="/g) || []).length === secciones.length, 'rediseño: la guía tiene un paso por sección y la franja Delta va con el triángulo ▲');
 ok(/href="\/triangular\/delta"/.test(delta) && !/href="\/delta-app"/.test(main), 'rediseño: Delta lleva a /triangular/delta y el inicio ya no enlaza a /delta-app');
-ok(!/PowerShell/i.test(html) && !/#012456/i.test(html), 'rediseño: sin «PowerShell» ni el azul de Windows en el inicio');
+// 6 dic 2026 (ronda 2), pedido de Ricardo: «PowerShell» vuelve, pero solo en la consola del manifiesto (barra y aria-label de la figura); el azul de fondo de Windows sigue fuera.
+// Se revisa el HTML crudo (atributos, meta, JSON-LD, scripts y comentarios) y sin distinguir mayúsculas, con la misma fuerza que la prueba anterior.
+ok(ps.length > 0 && !/PowerShell/i.test(html.replace(ps, ' ')) && !/#012456/i.test(html), 'rediseño: «PowerShell» solo aparece en la consola del manifiesto y sin el azul de fondo de Windows');
 ok((html.match(/<p class="ps-l ps-ok"><span class="ps-v">✔<\/span> /g) || []).length === 3, 'rediseño: las 3 líneas ✔ de la consola llevan la marca en cian (.ps-v)');
 // 24 nov 2026 (revisión): la guía pasa de >= 1024 px a >= 1360 px (entre 1024 y 1360 pisaba el borde de las tarjetas) y solo se muestra con JS.
 ok(/\.ini-guia\.is-oculta \{[^}]*visibility: hidden/.test(cssTw) && /min-width: 1360px\) and \(min-height: 640px\) \{\s*html\.ini-fx \.ini-guia \{\s*display: block/.test(bloqueCss('guia')) && efJs.guia.includes("matchMedia('(min-width: 1360px) and (min-height: 640px)')"), 'rediseño: la guía solo se muestra con JS en escritorio ancho (>= 1360 px) y se esconde (portada y pie)');
@@ -444,5 +449,36 @@ ok(!/ini-marcas-pausa|Pausar el carrusel|Reanudar el carrusel/.test(html) && !/m
 // 8. la luciérnaga de #lineas recorre el perímetro y se despide en el último vértice (no termina en el centro ni se inclina hacia el lado elegido)
 ok(!/CENTRO|inclinar|ini-lin-luci-reposo|ini-lin-luci-quieta/.test(efJs.lineas) && /trazar\(n \+ 1\);[^\n]*\n\s*despedir\(\);/.test(efJs.lineas) && /ini-lin-luci-adios/.test(efJs.lineas) && /\[g, luz\]\.forEach\(function \(n\) \{ if \(n\.parentNode\) n\.parentNode\.removeChild\(n\); \}\)/.test(efJs.lineas),'6 dic: la luciérnaga de #lineas deja todos los lados dibujados y se despide en el último vértice (no va al centro ni se inclina)');
 ok(/if \(reducido\) return;[^\n]*\n\s*var luci = esHex \? luciernaga\(/.test(efJs.lineas) && /\.ini-lin-luci-destello \{[^}]*animation: ini-lin-destello \.85s/.test(bloqueCss('lineas')) && /@keyframes ini-lin-destello/.test(bloqueCss('lineas')) && /\.ini-lin-luci, \.ini-lin-luci-destello \{ display: none; \}/.test(bloqueCss('lineas')), '6 dic: la despedida es un destello cian → blanco de 850 ms; con reduced-motion la luciérnaga no aparece');
+
+// ------------------------------------------------------------ ronda 2 del 6 dic 2026 (5 pedidos de Ricardo sobre la vista previa)
+// 1. sin la luz del medio del hero: la mancha 3 (blanco/cian, centrada entre el texto y el hexágono) ya no está en la portada; las otras dos sí
+{
+  const mallaPortada = (portada.match(/<div class="ini-mesh[^"]*" aria-hidden="true">[\s\S]*?<\/div>/) || [''])[0];
+  ok(/ini-mancha-1/.test(mallaPortada) && /ini-mancha-2/.test(mallaPortada) && !/ini-mancha-3/.test(mallaPortada) && secciones.filter(s => s.id !== 'inicio').every(s => /ini-mancha-3/.test(s.html)), 'ronda 2: el hero no tiene la mancha de luz del medio (.ini-mancha-3); las demás secciones la conservan');
+}
+// 2. Cómo trabajamos: íconos y nodos circulares; una luz azul (orbe) recorre el riel en lugar de la imagen de la luciérnaga
+{
+  const mc = montaje('como'), bc = bloqueCss('como');
+  const nodosC = mc.match(/<span class="ini-como-nodo">[\s\S]*?<\/span>/g) || [];
+  ok(nodosC.length === 3 && nodosC.every(nd => /<circle class="ini-como-nodo-aro"/.test(nd) && !/<path\b|<polygon\b/.test(nd)), 'ronda 2: los 3 nodos del riel son círculos (sin hexágonos)');
+  ok(/<span class="ini-como-orbe"><\/span>/.test(mc) && !/<img\b|logo-mark|ini-como-luci/.test(mc) && /querySelector\('\.ini-como-orbe'\)/.test(efJs.como) && !/ini-como-luci['"\s]/.test(efJs.como), 'ronda 2: por el riel pasa una luz (orbe), no la imagen de la luciérnaga');
+  ok(/\.ini-como-orbe \{[^}]*border-radius: 50%[^}]*#00BFFF[^}]*box-shadow:[^}]*rgba\(0, 191, 255/.test(bc) && /\.ini-como-orbe::before \{[^}]*rgba\(0, 191, 255/.test(bc) && /prefers-reduced-motion: reduce\) \{[\s\S]*\.ini-como-orbe::before \{ animation: none; \}/.test(bc), 'ronda 2: el orbe es una luz azul (núcleo claro, halo #00BFFF) y su pulso se apaga con reduced-motion');
+  ok(!/\.ini-paso-ico \{[^}]*clip-path/.test(cssTw) && /\.ini-como-on \.ini-paso-ico \{ border-radius: 999px;/.test(bc) && /\.ini-paso-ico \{[^}]*border-radius: 999px/.test(cssTw), 'ronda 2: los íconos de los 3 pasos son circulares (sin recorte hexagonal)');
+}
+// 3. consola: barra de Windows PowerShell con su logo en SVG en línea y los botones de ventana (minimizar, maximizar, cerrar), todo decorativo
+{
+  const barra = (ps.match(/<div class="ini-ps-barra" aria-hidden="true">[\s\S]*?<\/div>/) || [''])[0];
+  ok(/<span class="ini-ps-ico"><svg [^>]*viewBox="0 0 24 24"[\s\S]*?<\/svg><\/span>/.test(barra) && /stop-color="#5391FE"/i.test(barra) && /stroke="#fff"/.test(barra) && !/<img\b|url\((?!#)|https?:/.test(barra), 'ronda 2: el logo de PowerShell (paralelogramo azul con «>_» blanco) va dibujado en SVG en línea, sin imágenes externas');
+  ok(/<span class="ini-ps-ctl"><svg class="ini-ps-min"[\s\S]*?<svg class="ini-ps-max"[\s\S]*?<svg class="ini-ps-cerrar"[\s\S]*?<\/span>/.test(barra) && !/<i><\/i>/.test(barra) && !/\.ini-ps-ctl i\b/.test(cssTw), 'ronda 2: los 3 puntos de color se cambiaron por minimizar, maximizar y cerrar, en ese orden');
+  ok(barra.indexOf('ini-ps-ico') < barra.indexOf('ini-ps-tit') && barra.indexOf('ini-ps-rotulo') < barra.indexOf('ini-ps-ctl') && /<span class="ini-ps-rotulo">Ejemplo ilustrativo<\/span>/.test(barra) && !/\.ini-ps-ico \{[^}]*clip-path/.test(cssTw), 'ronda 2: logo y título a la izquierda, rótulo «Ejemplo ilustrativo» y botones de ventana a la derecha; sin el hexágono');
+  ok(/<figure class="ini-ps" data-ps aria-label="[^"]*Windows PowerShell[^"]*ejemplo ilustrativo\)">/.test(ps), 'ronda 2: el aria-label de la consola habla de Windows PowerShell y de ejemplo ilustrativo');
+}
+// 4. manifiesto: sin el aro de dos hexágonos (contorno y punteado) alrededor de la luciérnaga 3D; halo y destellos se quedan
+ok(!/ini-mf-aro|polygon|stroke-dasharray/.test(sinComentariosJs(efJs.manifiesto)) && !/\.ini-mf-aro\b|ini-mf-gira/.test(cssTw) && /ini-mf-halo/.test(efJs.manifiesto) && /ini-mf-chispa/.test(efJs.manifiesto), 'ronda 2: la luciérnaga 3D del manifiesto ya no tiene los hexágonos de contorno ni punteado; conserva halo y destellos');
+// 5. todos los h2 del inicio llevan .ini-h2 (para que el CSS los ponga en mayúsculas)
+{
+  const h2s = main.match(/<h2\b[^>]*>/g) || [];
+  ok(h2s.length >= 8 && h2s.every(t => /class="[^"]*\bini-h2\b/.test(t)), `ronda 2: los ${h2s.length} h2 del inicio llevan .ini-h2 (mayúsculas por CSS)`);
+}
 
 console.log(`inicio: ${n} comprobaciones${process.exitCode ? ' (CON FALLAS)' : ' correctas'}`);
