@@ -152,4 +152,16 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(!/"price"|"offers"/.test(p.ld || ''), 'triangular: JSON-LD sin precios');
 }
 
+// =========================================================== /hexagonal/consultoria (sección 7.1 del encargo)
+{
+  const p = pagina('hexagonal/consultoria.html');
+  [/Asesor financiero con IA/i, /Acompañamiento Estándar|Acompañamiento Prioritario|Estándar y Prioritario/i, /Director de IA/i].concat(TODAS.map(x => x[0])).forEach(re =>
+    ok(!re.test(p.txt) && !re.test(p.metas), 'consultoría: sin ' + re.source));
+  ok(p.txt.includes('Para que el plan se cumpla y su equipo sepa usarlo.'), 'consultoría: subtítulo de «Después, alguien a su lado»');
+  ok(p.txt.includes('Revisión trimestral') && p.txt.includes('Cada tres meses revisamos los avances del plan y ajustamos el rumbo.'), 'consultoría: tarjeta Revisión trimestral');
+  const waInicio = (leer('index.html').match(/(https:\/\/wa\.me\/584244125386\?text=[^"]+)"[^>]*data-product="revision-trimestral"/) || [])[1] || 'x';
+  ok(p.main.includes('href="' + waInicio + '"'), 'consultoría: Revisión trimestral con el WhatsApp del inicio');
+  ok(p.txt.includes('Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.') && /href="\/hexagonal\/capacitacion"[^>]*>Ver la capacitación/.test(p.main), 'consultoría: tarjeta Capacitación con «Ver la capacitación»');
+}
+
 if (!process.exitCode) console.log(`✓ hexagonal y triangular: ${n} comprobaciones`);
