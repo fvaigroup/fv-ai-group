@@ -4394,28 +4394,122 @@ h2.ini-h2 { color: #fff; }
 @media (prefers-reduced-motion: reduce) { .fx-vuelo.is-reposo .fx-luci-flota, .fx-vuelo.is-reposo .fx-luci-brillo { animation: none; } .fx-luci { transition: none; } }
 /* ===== /fx:vuelo ===== */
 
-/* ===== nosotros:equipo ===== */
-/* /nosotros (21 dic 2026): Ricardo en cian (lo técnico) y Cristhian en naranja (.fx-luz-2). Sin verde ni morado. */
+/* ===== nosotros:base ===== */
+/* /nosotros (21 dic 2026, segundo encargo): página armada con el kit compartido (bloques kit:<clave>); aquí solo lo propio. Cian y naranja. */
+/* Portada: los dos socios conectados a un proyecto que avanza (data-paso 1…4 de assets/kit-escena.js; sin data-paso = estado final) */
+.nhm { width: min(100%, 27rem); }
+.nhm-socios { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.nhm-socio { display: flex; align-items: center; gap: .6rem; min-width: 0; padding: .75rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04); }
+.nhm-socio > div { min-width: 0; }
+.nhm-socio .kit-maq-s { font-size: .6875rem; }
+.nhm-lazos { display: block; width: 100%; height: 2.6rem; overflow: visible; }
+.nhm-lazos path { fill: none; stroke: rgba(var(--k1), .55); stroke-width: 2; stroke-dasharray: 5 6; vector-effect: non-scaling-stroke; animation: nhm-flujo 1.4s linear infinite; }
+.nhm-lazos path + path { stroke: rgba(var(--k2), .6); }
+@keyframes nhm-flujo { to { stroke-dashoffset: -22; } }
+.nhm-proyecto { padding: 1rem; border-radius: 1.1rem; border: 1px solid rgba(var(--k1), .35); background: linear-gradient(135deg, rgba(var(--k1), .08), rgba(var(--k2), .08)); }
+.nhm-proy-cab { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin: 0 0 .85rem; }
+.nhm-etapas { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .3rem; margin: 0; padding: 0; list-style: none; counter-reset: e; }
+.nhm-etapas li { position: relative; display: grid; justify-items: center; gap: .4rem; color: #64748b; font: 600 .6875rem/1.2 'Space Grotesk', sans-serif; text-align: center; transition: color .4s; }
+.nhm-etapas li + li::before { content: ""; position: absolute; top: .55rem; right: 50%; width: 100%; height: 2px; background: rgba(255, 255, 255, .12); z-index: 0; }
+.nhm-punto { position: relative; z-index: 1; width: 1.1rem; height: 1.1rem; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .25); background: #0b0e14; transition: background-color .4s, border-color .4s, box-shadow .4s; }
+.nhm-ahora { margin: .9rem 0 0; padding: .55rem .75rem; border-radius: .8rem; background: rgba(255, 255, 255, .05); color: #e2e8f0; font-size: .8125rem; }
+.nhm-ahora-t { color: var(--k-claro); font-weight: 700; }
+.nhm-txt { display: none; }
+/* estado final (sin JS, reduced-motion o paso 4) */
+.nhm:not([data-paso]) .nhm-etapas li, .nhm[data-paso="4"] .nhm-etapas li { color: #fff; }
+.nhm:not([data-paso]) .nhm-punto, .nhm[data-paso="4"] .nhm-punto { border-color: transparent; background: var(--k-btn); }
+.nhm:not([data-paso]) .nhm-t4 { display: inline; }
+.nhm:not([data-paso]) .nhm-etapas li + li::before, .nhm[data-paso="4"] .nhm-etapas li + li::before { background: var(--k-btn); }
+/* pasos 1…4: las etapas hechas en color, la actual con brillo */
+.nhm[data-paso="1"] [data-e="1"], .nhm[data-paso="2"] :is([data-e="1"], [data-e="2"]), .nhm[data-paso="3"] :is([data-e="1"], [data-e="2"], [data-e="3"]) { color: #fff; }
+.nhm[data-paso="1"] [data-e="1"] .nhm-punto, .nhm[data-paso="2"] :is([data-e="1"], [data-e="2"]) .nhm-punto, .nhm[data-paso="3"] :is([data-e="1"], [data-e="2"], [data-e="3"]) .nhm-punto { border-color: transparent; background: var(--k-btn); }
+.nhm[data-paso="2"] [data-e="2"]::before, .nhm[data-paso="3"] :is([data-e="2"], [data-e="3"])::before { background: var(--k-btn); }
+.nhm[data-paso="1"] [data-e="1"] .nhm-punto, .nhm[data-paso="2"] [data-e="2"] .nhm-punto, .nhm[data-paso="3"] [data-e="3"] .nhm-punto, .nhm[data-paso="4"] [data-e="4"] .nhm-punto { box-shadow: 0 0 0 5px rgba(var(--k1), .18), 0 0 16px rgba(var(--k1), .6); }
+.nhm[data-paso="0"] .nhm-t1, .nhm[data-paso="1"] .nhm-t1, .nhm[data-paso="2"] .nhm-t2, .nhm[data-paso="3"] .nhm-t3, .nhm[data-paso="4"] .nhm-t4 { display: inline; }
+@media (prefers-reduced-motion: reduce) { .nhm-lazos path { animation: none; } .nhm-etapas li, .nhm-punto { transition: none; } }
+/* Equipo: tarjetas que se voltean */
 .nos-equipo { display: grid; gap: 1.5rem; }
-@media (min-width: 768px) { .nos-equipo { grid-template-columns: 1fr 1fr; } }
-.nos-socio { padding: 2.25rem 2rem; display: grid; gap: .875rem; align-content: start; }
-.nos-monograma { display: inline-flex; align-items: center; justify-content: center; width: 4.5rem; height: 4.5rem; margin-bottom: .5rem; border-radius: 999px; border: 1.5px solid rgb(var(--acento)); box-shadow: 0 0 12px rgba(var(--acento), .55), inset 0 0 12px rgba(var(--acento), .25); font-family: 'Space Grotesk', sans-serif; font-size: 1.375rem; font-weight: 700; letter-spacing: .06em; color: rgb(var(--acento)); text-shadow: 0 0 10px rgba(var(--acento), .6); }
-.nos-cargo { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; color: rgb(var(--acento)); }
-/* ===== /nosotros:equipo ===== */
-
-/* ===== nosotros:historia ===== */
+@media (min-width: 768px) { .nos-equipo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nos-socio .kit-volteo-frente, .nos-socio .kit-volteo-reverso { display: flex; flex-direction: column; gap: .6rem; min-height: 17rem; border-radius: var(--k-radio); }
+.nos-monograma { display: grid; place-items: center; width: 4rem; height: 4rem; margin-bottom: .5rem; border-radius: 1.2rem; background: var(--k-btn); color: #05070B; font: 800 1.35rem/1 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.nos-nombre { margin: 0; color: #fff; font: 800 1.6rem/1.15 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.nos-cargo { margin: 0; color: var(--k-claro); font: 600 .875rem/1.3 'Space Grotesk', sans-serif; letter-spacing: .04em; }
+.nos-rev-t { margin: 0; color: var(--k-claro-2); font: 700 .8125rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.nos-socio .kit-volteo-reverso p:not([class]) { margin: 0; color: #e2e8f0; font-size: 1.0625rem; line-height: 1.6; }
+.nos-socio:focus-within .kit-volteo-frente, .nos-socio:focus-within .kit-volteo-reverso { border-color: rgba(var(--k1), .5); }
+/* Proceso: quién hace qué en cada paso */
+.nos-quien { display: grid; gap: .3rem; margin: .75rem 0 0; padding: 0; list-style: none; color: #cbd5e1; font-size: .9375rem; line-height: 1.5; }
+.nos-quien b { color: #fff; }
+.nos-arq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .4rem; margin: 0 0 .6rem; }
+.nos-arq span { padding: .55rem .3rem; border-radius: .7rem; border: 1px solid rgba(var(--k1), .35); background: rgba(var(--k1), .08); color: #e2e8f0; font: 600 .6875rem/1.2 'Space Grotesk', sans-serif; text-align: center; }
+/* Antes y después: piezas del desorden */
+.nos-caos-1 { left: 4%; top: 16%; transform: rotate(-3deg); }
+.nos-caos-2 { left: 34%; top: 42%; transform: rotate(3deg); }
+.nos-caos-3 { left: 62%; top: 14%; }
+.nos-caos-4 { left: 6%; top: 70%; }
+.nos-caos-5 { right: 8%; bottom: 10%; }
+@media (max-width: 639px) {
+  .nos-caos-1 { left: 3%; top: 12%; } .nos-caos-2 { left: 18%; top: 40%; } .nos-caos-3 { left: 30%; top: 64%; }
+  .nos-caos-4 { left: 4%; top: 82%; } .nos-caos-5 { right: 4%; top: 12%; bottom: auto; }
+}
+/* Por qué F&V: una animación pequeña por razón (corren una detrás de otra) */
+.nos-razones { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .nos-razones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nos-razon h3 { margin-top: 1.1rem !important; }
+.nos-demo { position: relative; display: flex; flex-wrap: wrap; align-content: center; gap: .45rem; min-height: 7.5rem; padding: .9rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .08); background: rgba(5, 7, 11, .5); }
+.nos-demo > span { padding: .4rem .7rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .14); color: #cbd5e1; font: 600 .75rem/1.2 'Space Grotesk', sans-serif; }
+.nos-demo-r { width: 100%; margin: .2rem 0 0; color: var(--k-claro); font: 700 .8125rem/1.3 'Space Grotesk', sans-serif; }
+.nos-demo-prov .nos-elegida { transition: background-color .4s, color .4s, border-color .4s; }
+.nos-demo-prov:not([data-paso]) .nos-elegida, .nos-demo-prov:is([data-paso="2"], [data-paso="3"]) .nos-elegida { border-color: transparent; background: var(--k-btn); color: #05070B; }
+.nos-demo-ciclo > span { position: relative; }
+.nos-demo-ciclo > span:not(:last-child)::after { content: "→"; position: absolute; right: -.45rem; top: 50%; transform: translate(50%, -50%); color: #64748b; font-size: .7rem; }
+.nos-demo-ciclo:not([data-paso]) > span, .nos-demo-ciclo[data-paso] > span[data-kit-n] { border-color: rgba(var(--k1), .5); background: rgba(var(--k1), .1); color: #fff; }
+.nos-razon .nos-demo[data-paso="0"] [data-kit-n] { opacity: .16; transform: none; }
+.nos-demo-humano, .nos-demo-medido { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
+.nos-demo-humano p { display: flex; align-items: center; gap: .5rem; margin: 0; padding: .4rem .6rem; border-radius: .7rem; background: rgba(255, 255, 255, .05); color: #e2e8f0; font-size: .8125rem; }
+.nos-demo-humano p b { display: grid; place-items: center; width: 1.6rem; height: 1.3rem; border-radius: .4rem; background: rgba(255, 255, 255, .12); color: #fff; font: 700 .625rem/1 'Space Grotesk', sans-serif; }
+.nos-demo-humano .nos-revisa b { background: var(--k-btn); color: #05070B; }
+.nos-demo-humano .nos-ok { background: rgba(var(--k1), .12); color: var(--k-claro); font-weight: 700; }
+.nos-barra { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); align-items: center; gap: .6rem; margin: 0; color: #cbd5e1; font-size: .8125rem; }
+.nos-barra i { display: block; height: .7rem; border-radius: 999px; }
+.nos-barra-a { width: 92%; background: rgba(255, 255, 255, .25); }
+.nos-barra-d { width: 38%; background: var(--k-btn); }
+.nos-demo-medido[data-paso] .nos-barra i { transform-origin: left; }
+.nos-demo-medido[data-paso="2"] .nos-barra-d, .nos-demo-medido[data-paso="3"] .nos-barra-d { animation: nos-crece .8s var(--k-curva) both; }
+@keyframes nos-crece { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) { .nos-demo * { animation: none !important; transition: none !important; } }
+/* Historia y Por qué Valencia */
 .nos-historia { display: grid; gap: 1.5rem; }
-@media (min-width: 1024px) { .nos-historia { grid-template-columns: 1.15fr 1fr; } }
-.nos-ubicacion .fx-texto { margin-top: .75rem; }
-.nos-mapa { margin-top: 1.75rem; height: 360px; border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); background: #0a0a0a; }
-@media (max-width: 767px) { .nos-mapa { height: 280px; } }
-/* ===== /nosotros:historia ===== */
-
-/* ===== nosotros:diferencial ===== */
-.nos-bento { display: grid; gap: 1.25rem; }
-@media (min-width: 768px) { .nos-bento { grid-template-columns: 1fr 1fr; } }
-@media (min-width: 1280px) { .nos-bento { grid-template-columns: 1.3fr 1fr; } }
-/* ===== /nosotros:diferencial ===== */
+@media (min-width: 1024px) { .nos-historia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nos-bloque { padding: 2rem 1.75rem; }
+.nos-bloque p:not([class]) { color: #cbd5e1; font-size: 1.0625rem; line-height: 1.7; }
+.nos-dato { margin: 0 0 1rem; color: var(--k-claro); font: 600 .9375rem/1.5 'Space Grotesk', sans-serif; }
+/* Dónde estamos: mapa ilustrado (mismo lenguaje que el mapa de ruta de Logística) */
+.nos-ubic { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 1024px) { .nos-ubic { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); } }
+.nos-mapa { position: relative; aspect-ratio: 480 / 320; padding: 0; overflow: hidden; background: radial-gradient(120% 90% at 30% 20%, rgba(var(--k1), .1), transparent 60%), radial-gradient(90% 80% at 80% 80%, rgba(var(--k2), .1), transparent 60%), rgba(5, 7, 11, .6); }
+.nos-mapa-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nos-mapa-relieve path { fill: none; stroke: rgba(255, 255, 255, .06); stroke-width: 1.2; }
+.nos-mapa-calles path { fill: none; stroke: rgba(255, 255, 255, .08); stroke-width: 3; stroke-linecap: round; }
+.nos-mapa-av { fill: none; stroke: rgba(255, 255, 255, .18); stroke-width: 8; stroke-linecap: round; }
+.nos-mapa-ruta { fill: none; stroke: url(#nos-ruta-grad); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .45)); }
+.nos-mapa[data-paso] .nos-mapa-ruta { opacity: 1; transform: none; stroke-dashoffset: 1; transition: stroke-dashoffset .9s var(--k-curva); }
+.nos-mapa[data-paso]:not([data-paso="0"]) .nos-mapa-ruta { stroke-dashoffset: 0; }
+.nos-mapa-c { fill: #FF8C00; stroke: #05070B; stroke-width: 2; }
+.nos-mapa-aro { fill: none; stroke: rgba(255, 140, 0, .6); stroke-width: 2; }
+.nos-mapa-onda { fill: none; stroke: rgba(255, 140, 0, .5); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: nos-onda 2.4s var(--k-curva) infinite; }
+@keyframes nos-onda { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.4); opacity: 0; } }
+.nos-mapa-etq { position: absolute; margin: 0; color: #e2e8f0; font: 600 .75rem/1.25 'Space Grotesk', sans-serif; }
+.nos-mapa-etq-av { left: 6%; top: 64%; color: #94a3b8; transform: rotate(-8deg); }
+.nos-mapa-etq-torre { left: 68%; top: 30%; display: grid; padding: .45rem .7rem; border-radius: .7rem; border: 1px solid rgba(var(--k2), .45); background: rgba(5, 7, 11, .85); }
+.nos-mapa-etq-torre b { color: #fff; font-size: .875rem; }
+.nos-mapa-etq-torre span { color: var(--k-claro-2); font-size: .6875rem; }
+.nos-mapa-etq-p { left: 58%; top: 62%; display: flex; align-items: center; gap: .4rem; padding: .35rem .6rem; border-radius: 999px; border: 1px solid rgba(var(--k1), .4); background: rgba(5, 7, 11, .85); }
+.nos-mapa-etq-p b { display: grid; place-items: center; width: 1.2rem; height: 1.2rem; border-radius: .3rem; background: #2563eb; color: #fff; font-size: .7rem; }
+.nos-mapa-pie { position: absolute; left: .9rem; bottom: .6rem; margin: 0; color: #94a3b8; font-size: .6875rem; }
+@media (max-width: 479px) { .nos-mapa-etq-torre { left: 56%; top: 18%; } .nos-mapa-etq-p { left: 40%; top: 66%; } .nos-mapa-etq-av { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nos-mapa-onda { animation: none; opacity: .6; } .nos-mapa-ruta { transition: none !important; } }
+/* ===== /nosotros:base ===== */
 
 /* ===== inicio:servicios-hex ===== */
 /* Servicios de la Línea Hexagonal debajo del hexágono (21 dic 2026): los lados ahora son las 6 áreas que analiza la consultoría */
