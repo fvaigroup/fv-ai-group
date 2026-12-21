@@ -86,7 +86,7 @@ const figs = [...lineas.matchAll(/<article id="fig-(hex|tri)"[\s\S]*?<\/article>
 ok(figs.length === 2 && figs[0].k === 'hex' && figs[1].k === 'tri', 'dos figuras, la Hexagonal primero');
 ok(texto(lineas).includes('DOS LÍNEAS · UNA FORMA DE TRABAJAR') && /Elija el camino que le <span class="ini-h1-grad">corresponde<\/span>/.test(lineas) && texto(lineas).includes('Más de 20 personas, varias sedes o junta directiva: Línea Hexagonal. Si usted decide solo en su negocio: Línea Triangular.'), 'antetítulo, título y ayuda de la sección');
 // 21 dic 2026 (encargo de Ricardo): los lados del hexágono son las 6 áreas que analiza la consultoría; los servicios van debajo, cada uno con su WhatsApp
-const ESPERADOS = { hex: ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'], tri: ['Taller de 3 horas', 'Plan Arranque', 'Curso Finanzas con IA'] };
+const ESPERADOS = { hex: ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'], tri: ['Delta', 'Páginas web', 'Cursos'] };
 figs.forEach(f => {
   const lados = [...f.html.matchAll(/<g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-\w+" aria-label="([^"]+)" data-lado="(\d)">/g)].map(m => m[1]);
   ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
@@ -94,10 +94,10 @@ figs.forEach(f => {
   ok(JSON.stringify(lista) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: la lista de respaldo (sin JS y lectores de pantalla) trae los mismos lados`);
   ok(/<linearGradient id="grad-\w+" gradientUnits="userSpaceOnUse" x1="\d+" y1="\d+" x2="\d+" y2="\d+">/.test(f.html), `${f.k}: el degradado es userSpaceOnUse con coordenadas absolutas (si no, los lados horizontales desaparecen)`);
   ok(/<svg[^>]*viewBox="0 0 400 3\d0" role="group" aria-label="[^"]+">/.test(f.html), `${f.k}: el SVG tiene role="group" y aria-label`);
-  const AVISO = { hex: 'Toque un lado para ver qué analizamos en su empresa', tri: 'Toque un lado para ver cada producto' };
+  const AVISO = { hex: 'Toque un lado para ver qué analizamos en su empresa', tri: 'Toque un lado para ver cada opción' };
   ok(f.html.includes('data-aviso>' + AVISO[f.k] + '</p>') && /data-tarjeta aria-live="polite" hidden>/.test(f.html), `${f.k}: al cargar no hay tarjeta abierta y se invita a tocar un lado`);
   const was = [...f.html.matchAll(/<a class="ini-wa[^"]*" href="(https:\/\/wa\.me\/584244125386\?text=[^"]+)" target="_blank" rel="noopener" data-evento="(inicio_(?:lado|servicio)_\w+)"/g)];
-  const WA_ESPERADOS = { hex: 3, tri: ESPERADOS.tri.length };
+  const WA_ESPERADOS = { hex: 3, tri: 0 };
   ok(was.length === WA_ESPERADOS[f.k], `${f.k}: botones de WhatsApp (${was.length})`);
   was.forEach(w => { const t = decodeURIComponent(w[1].split('text=')[1]); ok(/^Hola F&V, vi .+ en la web y quiero saber más\.$/.test(t), `${f.k}: mensaje de WhatsApp prellenado y codificado («${t}»)`); });
   ok(new Set(was.map(w => w[1])).size === was.length && new Set(was.map(w => w[2])).size === was.length, `${f.k}: cada botón con mensaje y data-evento distintos`);
@@ -117,7 +117,15 @@ const servHex = (figs[0].html.match(/<div class="ini-servicios"[\s\S]*?<\/ul>\s*
 ok(servHex && figs[0].html.indexOf('ini-servicios') > figs[0].html.indexOf('<ul class="ini-lados"') && figs[0].html.indexOf('ini-servicios') < figs[0].html.indexOf('Ver la Línea Hexagonal'), 'hex: los servicios van debajo del hexágono y antes de «Ver la Línea Hexagonal»');
 ok(/var boton = li\.querySelector\('\.ini-wa'\);/.test(js) && /if \(boton\) tarjeta\.appendChild/.test(js), 'inicio.js: el panel del lado funciona sin botón (las áreas del hexágono no llevan)');
 ok(figs[0].html.includes('href="/hexagonal"') && figs[0].html.includes('Ver la Línea Hexagonal') && figs[1].html.includes('href="/triangular"') && figs[1].html.includes('Ver la Línea Triangular'), 'enlaces «Ver la Línea Hexagonal» → /hexagonal y «Ver la Línea Triangular» → /triangular');
-ok(/Plan Arranque pausado en la propuesta de catálogo/.test(html), 'Plan Arranque marcado con el comentario REVISAR');
+// Triangular (21 dic 2026): cada lado lleva a su página (sin WhatsApp); fuera Taller de 3 horas y Plan Arranque
+const triLados = [...figs[1].html.matchAll(/<li class="ini-lado"[\s\S]*?<\/li>/g)].map(m => m[0]);
+[['Apps para su negocio: Logística, Cobranza, Distribución y Contabilidad. En dólares y bolívares a la tasa BCV.', '/triangular/delta', 'Conocer Delta'],
+ ['Su página lista para vender, con pedidos por WhatsApp y precios en dólares y bolívares. Desde $10 al mes, o pago único.', '/triangular/paginas-web', 'Conocer las páginas web'],
+ ['Curso Finanzas con IA para dueños de negocio.', '/triangular/cursos', 'Ver los cursos']].forEach(([fr, h, b], i) => {
+  ok(triLados[i] && triLados[i].includes(fr) && triLados[i].includes('href="' + h + '"') && triLados[i].includes('>' + b + '</a>') && !/wa\.me/.test(triLados[i]), `tri: lado ${i + 1} con su frase y «${b}» → ${h}`);
+  ok(fs.existsSync(path.join(RAIZ, h.slice(1) + '.html')), `tri: la página ${h} existe`);
+});
+ok(!/Plan Arranque|Taller de 3 horas/.test(html), 'tri: sin Plan Arranque ni Taller de 3 horas');
 ok(/<div id="video-socios" class="ini-video" hidden><\/div>/.test(html) && html.indexOf('id="video-socios"') > html.indexOf('id="lineas"') && html.indexOf('id="video-socios"') < html.indexOf('id="diagnostico"') && /<!-- VIDEO: activar cuando exista el archivo/.test(html), 'espacio de video oculto entre las líneas y el diagnóstico');
 
 // ------------------------------------------------------------ 4. diagnóstico de 60 segundos
@@ -232,13 +240,16 @@ if (ld) {
 const visible = texto(main);
 // La calculadora de la brecha (#brecha) muestra montos del USUARIO, no precios de F&V: es la ÚNICA zona exenta de la regla de cero precios
 const mainSinExcepcion = main.replace(/<section\b[^>]*data-sin-precios-excepcion="brecha"[\s\S]*?<\/section>/, '');
-const visiblePrecios = texto(mainSinExcepcion);
+// 21 dic 2026 (encargo de Ricardo): únicas frases con precio fuera de #brecha, escritas tal cual en el encargo (lado «Páginas web» y respuesta de «¿Cuánto cuesta?»)
+const FRASES_CON_PRECIO = ['Desde $10 al mes, o pago único.', 'En la Línea Triangular los precios están publicados: las apps de Delta desde $30 al mes y las páginas web desde $10 al mes.'];
+const quitarFrases = (s, lista) => lista.reduce((acc, f) => acc.split(f).join(' '), s);
+const visiblePrecios = quitarFrases(texto(mainSinExcepcion), FRASES_CON_PRECIO);
 ok(mainSinExcepcion.length < main.length && (main.match(/data-sin-precios-excepcion=/g) || []).length === 1, 'solo hay una zona exenta de la regla de precios: #brecha');
 ok(!/\$|USD|Bs\.|%|\bdesde\b/i.test(visiblePrecios), 'CERO precios en el texto visible (fuera de #brecha): ni «$», «USD», «Bs.», «%» ni «desde»');
 ok(!/\bExpress\b/i.test(texto(html)), '«Express» no existe');
 ok(!/10x|garantizad|testimonio|casos? de éxito/i.test(visible), 'sin «10x», «garantizado», testimonios ni casos inventados');
 ok(!/Zelle|Pago M[oó]vil|PayPal|Binance|USDT|transferencia|tarjeta|efectivo/i.test(visible), 'no se muestran métodos de pago');
-ok(!/contabilidad|n[oó]mina|bot 24\/7|lectura mensual|contadores|cupos|quedan \d/i.test(visible), 'nada de productos que no existen todavía ni de cupos o urgencia');
+ok(!/contabilidad|n[oó]mina|bot 24\/7|lectura mensual|contadores|cupos|quedan \d/i.test(quitarFrases(visible, ['Logística, Cobranza, Distribución y Contabilidad.'])), 'nada de productos que no existen todavía ni de cupos o urgencia');
 ok(!pal('tú|tu|tus|ti|puedes|quieres|necesitas|decides|pagas|tienes').test(visible), 'todo el inicio habla de «usted» (sin «tú»)');
 ok(!/Asesor F&V|Sesión Clara|datos en vivo/i.test(visible), 'no aparecen «Asesor F&V», «Sesión Clara» ni «datos en vivo»');
 const cabecera = (html.match(/<!-- header:inicio[^>]*-->[\s\S]*?<!-- header:fin -->/) || [''])[0];
