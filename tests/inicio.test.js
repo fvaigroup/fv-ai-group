@@ -232,7 +232,10 @@ if (ld) {
   ok(org.email === 'contacto@fvaigroup.com' && org.telephone === '+58-424-412-5386' && neg.address.addressLocality === 'Valencia' && neg.openingHoursSpecification[0].opens === '09:00' && neg.openingHoursSpecification[0].closes === '17:00', 'JSON-LD: datos de contacto, dirección y horario');
   ok(!/L[ií]nea (Hexagonal|Triangular)|Express/.test(JSON.stringify(org)), 'JSON-LD: la descripción de la organización no nombra las líneas');
   ok(f.mainEntity.length === 4 && f.mainEntity.every((q, i) => q.name === preguntas[i][0] && q.acceptedAnswer.text === preguntas[i][1]), 'JSON-LD: las 4 preguntas y respuestas son EXACTAMENTE las de la página');
-  ok(!/\$|USD|desde/.test(JSON.stringify(f)), 'JSON-LD: el FAQPage no trae precios');
+  // 21 dic 2026 (encargo de Ricardo): «¿Cuánto cuesta?» y «¿En qué moneda se paga?» llevan precios y formas de pago, tal cual el encargo; el resto del FAQPage, no
+  const RESP_NUEVAS = ["Depende de la línea. En la Línea Triangular los precios están publicados: las apps de Delta desde $30 al mes y las páginas web desde $10 al mes. En la Línea Hexagonal el precio depende del alcance y se lo damos después del diagnóstico gratis de 30 minutos.","En dólares a la tasa BCV del día. Puede pagar por Pago Móvil, transferencia, Zelle o USDT."];
+  ok(f.mainEntity[0].acceptedAnswer.text === RESP_NUEVAS[0] && f.mainEntity[1].acceptedAnswer.text === RESP_NUEVAS[1], 'JSON-LD y página: respuestas nuevas de «¿Cuánto cuesta?» y «¿En qué moneda se paga?»');
+  ok(!/\$|USD|desde/.test(JSON.stringify(f.mainEntity.slice(2))), 'JSON-LD: el resto del FAQPage no trae precios');
   // TODO del dueño: ProfessionalService.priceRange ($4.99 - $3000) sigue en el JSON-LD; no se toca hasta que decida
 }
 
@@ -242,13 +245,14 @@ const visible = texto(main);
 const mainSinExcepcion = main.replace(/<section\b[^>]*data-sin-precios-excepcion="brecha"[\s\S]*?<\/section>/, '');
 // 21 dic 2026 (encargo de Ricardo): únicas frases con precio fuera de #brecha, escritas tal cual en el encargo (lado «Páginas web» y respuesta de «¿Cuánto cuesta?»)
 const FRASES_CON_PRECIO = ['Desde $10 al mes, o pago único.', 'En la Línea Triangular los precios están publicados: las apps de Delta desde $30 al mes y las páginas web desde $10 al mes.'];
+const FRASES_PAGO = ['Puede pagar por Pago Móvil, transferencia, Zelle o USDT.'];   // única mención de formas de pago (respuesta de «¿En qué moneda se paga?»)
 const quitarFrases = (s, lista) => lista.reduce((acc, f) => acc.split(f).join(' '), s);
-const visiblePrecios = quitarFrases(texto(mainSinExcepcion), FRASES_CON_PRECIO);
+const visiblePrecios = quitarFrases(texto(mainSinExcepcion), FRASES_CON_PRECIO.concat(FRASES_PAGO));
 ok(mainSinExcepcion.length < main.length && (main.match(/data-sin-precios-excepcion=/g) || []).length === 1, 'solo hay una zona exenta de la regla de precios: #brecha');
 ok(!/\$|USD|Bs\.|%|\bdesde\b/i.test(visiblePrecios), 'CERO precios en el texto visible (fuera de #brecha): ni «$», «USD», «Bs.», «%» ni «desde»');
 ok(!/\bExpress\b/i.test(texto(html)), '«Express» no existe');
 ok(!/10x|garantizad|testimonio|casos? de éxito/i.test(visible), 'sin «10x», «garantizado», testimonios ni casos inventados');
-ok(!/Zelle|Pago M[oó]vil|PayPal|Binance|USDT|transferencia|tarjeta|efectivo/i.test(visible), 'no se muestran métodos de pago');
+ok(!/Zelle|Pago M[oó]vil|PayPal|Binance|USDT|transferencia|tarjeta|efectivo/i.test(quitarFrases(visible, FRASES_PAGO)), 'no se muestran métodos de pago');
 ok(!/contabilidad|n[oó]mina|bot 24\/7|lectura mensual|contadores|cupos|quedan \d/i.test(quitarFrases(visible, ['Logística, Cobranza, Distribución y Contabilidad.'])), 'nada de productos que no existen todavía ni de cupos o urgencia');
 ok(!pal('tú|tu|tus|ti|puedes|quieres|necesitas|decides|pagas|tienes').test(visible), 'todo el inicio habla de «usted» (sin «tú»)');
 ok(!/Asesor F&V|Sesión Clara|datos en vivo/i.test(visible), 'no aparecen «Asesor F&V», «Sesión Clara» ni «datos en vivo»');
