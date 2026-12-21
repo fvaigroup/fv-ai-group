@@ -106,8 +106,9 @@ PAGINAS.forEach(f => {
   PROHIBIDO.forEach(re => ok(!re.test(txt), f + ' contiene un texto viejo: ' + re));
   // index.html: la franja Delta del inicio (#delta-app) dice que Delta es la familia de apps ▲ (decisión de Ricardo, 24 nov 2026).
   // Solo esa sección (y el paso de la luciérnaga guía que lleva a ella) queda exenta: en el resto del inicio «Delta» suelta sigue prohibida.
-  // 21 dic 2026 (encargo de Ricardo): el lado «Delta» del triángulo de #lineas (#fig-tri) y la respuesta de «¿Cuánto cuesta?» (#faq) también nombran la familia de apps ▲.
-  if (f === 'index.html') ok(!DELTA_RE.test(visible(leer(f).replace(/<section id="delta-app"[\s\S]*?<\/section>/, '').replace(/<article id="fig-tri"[\s\S]*?<\/article>/, '').replace(/<section id="faq"[\s\S]*?<\/section>/, '').replace(/<a [^>]*href="#delta-app" data-guia="delta-app"[^>]*>[\s\S]*?<\/a>/, ''))), f + ' (fuera de #delta-app) contiene un texto viejo: ' + DELTA_RE);
+  // 21 dic 2026 (encargo de Ricardo): el lado «Delta» del triángulo de #lineas y la respuesta de «¿Cuánto cuesta?» también nombran la familia de apps ▲.
+  // Se quitan solo esas frases exactas (no las secciones enteras), así la regla sigue vigilando el resto del triángulo y de las preguntas frecuentes.
+  if (f === 'index.html') ok(!DELTA_RE.test(visible(leer(f).replace(/<section id="delta-app"[\s\S]*?<\/section>/, '').split('<span>Delta</span>').join('').split('Apps para su negocio: Logística, Cobranza, Distribución y Contabilidad.').join('').split('>Conocer Delta</a>').join('></a>').split('las apps de Delta desde $30 al mes').join('').replace(/<a [^>]*href="#delta-app" data-guia="delta-app"[^>]*>[\s\S]*?<\/a>/, ''))), f + ' (fuera de #delta-app) contiene un texto viejo: ' + DELTA_RE);
   else if (f !== 'triangular.html') ok(!DELTA_RE.test(txt), f + ' contiene un texto viejo: ' + DELTA_RE);
 });
 ['assets/luci.js', 'assets/search.js', 'assets/eventos.js'].forEach(f => {
