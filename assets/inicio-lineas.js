@@ -43,22 +43,11 @@
     I.enPantalla(art, function (ve) { art.classList.toggle('ini-lin-pausa', !ve); });
   }
 
-  /* ---------- trazo de los lados, uno por uno ---------- */
-  function preparar(art, paso) {
-    var lados = [].slice.call(art.querySelectorAll('.ini-lado-svg'));
-    lados.forEach(function (g, i) {
-      var vis = g.querySelector('.vis');
-      if (vis) vis.setAttribute('pathLength', '1');
-      g.style.setProperty('--i', i);
-    });
-    art.style.setProperty('--paso', paso + 's');
-    if (!reducido) art.classList.add('ini-lin-espera');
-    return lados;
-  }
-  function encender(art) {
-    art.classList.remove('ini-lin-espera');
-    art.classList.add('ini-lin-on');
-  }
+  /* ---------- trazo de los lados, uno por uno: FIG.preparar / FIG.encender (assets/figuras.js, compartido con /hexagonal y /triangular) ---------- */
+  var FIG = window.FIG;
+  if (!FIG) return;
+  function preparar(art, paso) { return FIG.preparar(art, paso, reducido); }
+  var encender = FIG.encender;
 
   /* ---------- la luciérnaga del hexágono (no se crea con reduced-motion) ---------- */
   var VERT = [[275, 50], [350, 180], [275, 310], [125, 310], [50, 180], [125, 50]]; // vértices en el orden de los lados 0..5
@@ -164,7 +153,6 @@
     var svg = art.querySelector('.ini-svg');
     if (!svg) return;
     var paso = esHex ? .5 : .55;
-    art.classList.add('ini-lin-fx');
     malla(art);
     preparar(art, paso);
     tarjeta(art);

@@ -15,45 +15,8 @@
   }
 
   /* ------------------------------------------------------------ las dos líneas */
-  function figura(art) {
-    var lados = [].slice.call(art.querySelectorAll('.ini-lado-svg'));
-    var items = [].slice.call(art.querySelectorAll('.ini-lado'));
-    var botones = items.map(function (li) { return li.querySelector('.ini-lado-btn'); });
-    var tarjeta = art.querySelector('[data-tarjeta]');
-    var aviso = art.querySelector('[data-aviso]');
-    var actual = -1;
-
-    function elegir(i, desdeTeclado) {
-      if (i === actual && !desdeTeclado) { return; }
-      actual = i;
-      lados.forEach(function (g, k) { var on = k === i; g.classList.toggle('is-activo', on); g.setAttribute('aria-pressed', on ? 'true' : 'false'); });
-      botones.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
-      var li = items[i];
-      tarjeta.textContent = '';
-      var linea = document.createElement('p'); linea.className = 'ini-tarj-linea';
-      linea.textContent = art.getAttribute('data-nombre-linea') + ' · ' + art.getAttribute('data-para');
-      var nombre = document.createElement('h4'); nombre.className = 'ini-tarj-nombre';
-      nombre.textContent = botones[i].textContent.replace(/^\d+/, '').trim();
-      var frase = li.querySelector('.ini-lado-frase').cloneNode(true);
-      // el botón es opcional: las 6 áreas del hexágono no llevan (los servicios van debajo); en el triángulo es un enlace a su página
-      var boton = li.querySelector('.ini-wa');
-      tarjeta.appendChild(linea); tarjeta.appendChild(nombre); tarjeta.appendChild(frase);
-      if (boton) tarjeta.appendChild(boton.cloneNode(true));
-      tarjeta.hidden = false;
-      if (aviso) aviso.hidden = true;
-      evento('inicio_lado_ver', { linea: art.getAttribute('data-linea'), lado: li.getAttribute('data-area') || (boton && boton.getAttribute('data-product')) || String(i) });
-    }
-
-    lados.forEach(function (g, i) {
-      g.addEventListener('click', function () { elegir(i); });
-      g.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); elegir(i, true); }
-      });
-      g.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') elegir(i); });
-    });
-    botones.forEach(function (b, i) { b.addEventListener('click', function () { elegir(i, true); }); });
-  }
-  [].slice.call(document.querySelectorAll('.ini-fig')).forEach(figura);
+  // La lógica de las figuras es compartida con /hexagonal y /triangular: assets/figuras.js (window.FIG), cargado antes que este archivo.
+  if (window.FIG) [].slice.call(document.querySelectorAll('.ini-fig')).forEach(function (art) { window.FIG.activar(art); });
 
   /* ------------------------------------------------------------ diagnóstico de 60 segundos */
   var caja = document.querySelector('[data-quiz]');

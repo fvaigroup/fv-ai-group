@@ -1,0 +1,45 @@
+        <svg class="ini-svg ini-svg-tri" viewBox="0 0 400 340" role="group" aria-label="Triángulo con las tres opciones de la Línea Triangular">
+          <defs>
+            <linearGradient id="grad-tri" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="350" y2="300"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+          </defs>
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Delta" data-lado="0">
+            <line class="hit" x1="200" y1="40" x2="350" y2="300"/>
+            <line class="vis" x1="200" y1="40" x2="350" y2="300" stroke="url(#grad-tri)"/>
+            <g class="num" aria-hidden="true"><circle cx="275" cy="170" r="15"/><text x="275" y="170">1</text></g>
+          </g>
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Páginas web" data-lado="1">
+            <line class="hit" x1="350" y1="300" x2="50" y2="300"/>
+            <line class="vis" x1="350" y1="300" x2="50" y2="300" stroke="url(#grad-tri)"/>
+            <g class="num" aria-hidden="true"><circle cx="200" cy="300" r="15"/><text x="200" y="300">2</text></g>
+          </g>
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Cursos" data-lado="2">
+            <line class="hit" x1="50" y1="300" x2="200" y2="40"/>
+            <line class="vis" x1="50" y1="300" x2="200" y2="40" stroke="url(#grad-tri)"/>
+            <g class="num" aria-hidden="true"><circle cx="125" cy="170" r="15"/><text x="125" y="170">3</text></g>
+          </g>
+        </svg>
+        <p class="ini-fig-aviso" data-aviso>Toque un lado para ver cada opción</p>
+        <div id="tarj-tri" class="ini-tarjeta" data-tarjeta aria-live="polite" hidden></div>
+        <ul class="ini-lados" aria-label="Opciones de la Línea Triangular">
+            <li class="ini-lado" data-lado="0" data-area="delta">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-tri"><span class="ini-lado-n" aria-hidden="true">1</span><span>Delta</span></button>
+              <div class="ini-lado-det">
+                <p class="ini-lado-frase">Apps para su negocio: Logística, Cobranza, Distribución y Contabilidad. En dólares y bolívares a la tasa BCV.</p>
+                <a class="ini-wa ini-ir btn-linea estado-interactivo" href="/triangular/delta" data-evento="inicio_lado_tri_delta" data-cta="inicio_lineas" data-product="delta" data-linea="tri">Conocer Delta</a>
+              </div>
+            </li>
+            <li class="ini-lado" data-lado="1" data-area="paginas-web">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-tri"><span class="ini-lado-n" aria-hidden="true">2</span><span>Páginas web</span></button>
+              <div class="ini-lado-det">
+                <p class="ini-lado-frase">Su página lista para vender, con pedidos por WhatsApp y precios en dólares y bolívares. Desde $10 al mes, o pago único.</p>
+                <a class="ini-wa ini-ir btn-linea estado-interactivo" href="/triangular/paginas-web" data-evento="inicio_lado_tri_paginas_web" data-cta="inicio_lineas" data-product="paginas-web" data-linea="tri">Conocer las páginas web</a>
+              </div>
+            </li>
+            <li class="ini-lado" data-lado="2" data-area="cursos">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-tri"><span class="ini-lado-n" aria-hidden="true">3</span><span>Cursos</span></button>
+              <div class="ini-lado-det">
+                <p class="ini-lado-frase">Curso Finanzas con IA para dueños de negocio.</p>
+                <a class="ini-wa ini-ir btn-linea estado-interactivo" href="/triangular/cursos" data-evento="inicio_lado_tri_cursos" data-cta="inicio_lineas" data-product="cursos" data-linea="tri">Ver los cursos</a>
+              </div>
+            </li>
+        </ul>

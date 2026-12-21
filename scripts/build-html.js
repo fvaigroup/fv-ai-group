@@ -24,7 +24,10 @@
 //   2) en cada página se rellenan las tarjetas de los marcadores
 //        <!-- tarjetas:inicio ids="diagnostico,asesor-financiero" cols="4" -->  ...  <!-- tarjetas:fin -->
 //      (cols = 2, 3 o 4 en escritorio; 1 en el teléfono y 2 en tablet; opcional nivel="3" = encabezado del nombre);
-//   3) se rellenan el encabezado y el pie compartidos;
+//   3) se rellenan las figuras interactivas compartidas (hexágono y triángulo de las líneas), una por marcador:
+//        <!-- figura:inicio forma="hex" -->  ...  <!-- figura:fin -->      (forma = hex | tri; el contenido sale de partials/figura-<forma>.html)
+//      Así los lados y sus textos se editan en un solo lugar y el inicio, /hexagonal y /triangular no se desincronizan;
+//   3b) se rellenan el encabezado y el pie compartidos;
 //   4) se genera sitemap.xml (scripts/catalogo/sitemap.js): catálogo + páginas estáticas vivas; con --check se compara.
 //   Las páginas generadas llevan un comentario «no editar a mano»: el build las reescribe.
 const fs = require('fs');
@@ -74,6 +77,8 @@ const PAGINAS = {
 
 const RE_HEADER = /<!-- header:inicio([^>]*?)-->[\s\S]*?<!-- header:fin -->/;
 const RE_FOOTER = /<!-- footer:inicio\s*-->[\s\S]*?<!-- footer:fin -->/;
+const RE_FIGURA = /([ \t]*)<!-- figura:inicio([^>]*?)-->[\s\S]*?<!-- figura:fin -->/g;
+const FORMAS = ['hex', 'tri'];
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -239,11 +244,20 @@ function insertar(html, opciones) {
     .replace(RE_FOOTER, () => `<!-- footer:inicio -->\n${renderFooter(cat)}\n<!-- footer:fin -->`);
 }
 
-// Una página completa: tarjetas de los marcadores + encabezado y pie. opciones: { catalogo, archivo }
+// Figuras compartidas (partials/figura-hex.html y figura-tri.html) entre sus marcadores
+function insertarFiguras(html, archivo) {
+  return html.replace(RE_FIGURA, (m, sangria, attrs) => {
+    const a = leerAtributos(attrs);
+    if (!FORMAS.includes(a.forma)) throw new Error(`${archivo || '(página)'}: el marcador figura:inicio necesita forma="${FORMAS.join('" o "')}"`);
+    return `${sangria}<!-- figura:inicio${attrs.replace(/\s+$/, '')} -->\n${leerParcial('figura-' + a.forma + '.html')}\n${sangria}<!-- figura:fin -->`;
+  });
+}
+
+// Una página completa: tarjetas de los marcadores + figuras + encabezado y pie. opciones: { catalogo, archivo }
 function procesarPagina(html, opciones) {
   opciones = opciones || {};
   const cat = opciones.catalogo || cargarCatalogo();
-  const conTarjetas = reemplazarMarcadores(html.replace(/\r\n/g, '\n'), cat, opciones.archivo);
+  const conTarjetas = insertarFiguras(reemplazarMarcadores(html.replace(/\r\n/g, '\n'), cat, opciones.archivo), opciones.archivo);
   return insertar(conTarjetas, { catalogo: cat, archivo: opciones.archivo });
 }
 
@@ -367,7 +381,7 @@ function main(argv) {
 
 module.exports = {
   RAIZ, LEGACY, SALTAR, ACTIVOS, PAGINAS, AVISO_GENERADA, obsoletas,
-  cargarCatalogo, lineasDeCategoria, renderHeader, renderFooter, insertar, procesarPagina, tieneMarcadores, listarPaginas, leerAtributos,
+  cargarCatalogo, lineasDeCategoria, renderHeader, renderFooter, insertar, insertarFiguras, procesarPagina, tieneMarcadores, listarPaginas, leerAtributos,
 };
 
 if (require.main === module) {

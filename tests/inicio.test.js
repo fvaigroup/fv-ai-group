@@ -115,7 +115,10 @@ const servHex = (figs[0].html.match(/<div class="ini-servicios"[\s\S]*?<\/ul>\s*
   ok(servHex.includes('<h5 class="ini-servicio-nombre">' + n + '</h5>') && servHex.includes(fr) && msgs.includes(m), `hex: servicio «${n}» con su frase y su WhatsApp`);
 });
 ok(servHex && figs[0].html.indexOf('ini-servicios') > figs[0].html.indexOf('<ul class="ini-lados"') && figs[0].html.indexOf('ini-servicios') < figs[0].html.indexOf('Ver la Línea Hexagonal'), 'hex: los servicios van debajo del hexágono y antes de «Ver la Línea Hexagonal»');
-ok(/var boton = li\.querySelector\('\.ini-wa'\);/.test(js) && /if \(boton\) tarjeta\.appendChild/.test(js), 'inicio.js: el panel del lado funciona sin botón (las áreas del hexágono no llevan)');
+const figJs = fs.readFileSync(path.join(RAIZ, 'assets/figuras.js'), 'utf8');
+ok(/var boton = li\.querySelector\('\.ini-wa'\);/.test(figJs) && /if \(boton\) tarjeta\.appendChild/.test(figJs), 'figuras.js: el panel del lado funciona sin botón (las áreas del hexágono no llevan)');
+ok(/window\.FIG\.activar\(art\)/.test(js) && html.indexOf('<script defer src="/assets/figuras.js"></script>') > 0 && html.indexOf('/assets/figuras.js') < html.indexOf('/assets/inicio.js'), 'el inicio usa las figuras compartidas (assets/figuras.js antes de inicio.js)');
+ok(/<!-- figura:inicio forma="hex"[^>]*-->/.test(html) && /<!-- figura:inicio forma="tri"[^>]*-->/.test(html), 'los lados del inicio salen de partials/figura-hex.html y figura-tri.html');
 ok(figs[0].html.includes('href="/hexagonal"') && figs[0].html.includes('Ver la Línea Hexagonal') && figs[1].html.includes('href="/triangular"') && figs[1].html.includes('Ver la Línea Triangular'), 'enlaces «Ver la Línea Hexagonal» → /hexagonal y «Ver la Línea Triangular» → /triangular');
 // Triangular (21 dic 2026): cada lado lleva a su página (sin WhatsApp); fuera Taller de 3 horas y Plan Arranque
 const triLados = [...figs[1].html.matchAll(/<li class="ini-lado"[\s\S]*?<\/li>/g)].map(m => m[0]);
