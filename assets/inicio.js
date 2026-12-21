@@ -70,7 +70,13 @@
       { q: '¿Qué quiere ver primero?', o: [
         { t: 'Mis números claros' }, { t: 'Ahorrar horas de trabajo' }, { t: 'Vender más' }] },
     ];
-    var RECOMIENDA = { hex: { linea: 'Hexagonal', empezar: 'Diagnóstico financiero', clase: 'linea-hex' }, tri: { linea: 'Triangular', empezar: 'Taller de 3 horas', clase: 'linea-tri' } };
+    // 21 dic 2026: catálogo nuevo. Hexagonal empieza por la Consultoría. Triangular: Páginas web si lo que más le cuesta es atender
+    // clientes por WhatsApp o quiere vender más; si no, Delta (apps de cobranza, contabilidad, logística y distribución).
+    var RECOMIENDA = { hex: { linea: 'Hexagonal', empezar: 'Consultoría', clase: 'linea-hex' }, tri: { linea: 'Triangular', empezar: 'Delta', clase: 'linea-tri' } };
+    function empezarPor(k) {
+      if (k === 'tri' && (resp[1].t === 'Atender clientes por WhatsApp' || resp[2].t === 'Vender más')) return 'Páginas web';
+      return RECOMIENDA[k].empezar;
+    }
     var paso = 0, resp = [], empezo = false;
 
     function limpiar() { while (ui.firstChild) ui.removeChild(ui.firstChild); }
@@ -107,7 +113,7 @@
       limpiar();
       var caja2 = el('div', 'ini-resultado ' + r.clase);
       var h = el('h3', null, 'Su línea: ' + r.linea); h.tabIndex = -1; h.id = 'quiz-resultado';
-      var p = el('p', null, 'Le recomendamos empezar por: ' + r.empezar);
+      var p = el('p', null, 'Le recomendamos empezar por: ' + empezarPor(k));
       var botones = el('div', 'ini-resultado-botones');
       var a = el('a', 'ini-wa btn-linea estado-interactivo', 'Hablar por WhatsApp');
       a.href = WA + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
