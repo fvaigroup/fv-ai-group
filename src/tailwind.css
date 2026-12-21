@@ -4333,6 +4333,8 @@ h2.ini-h2 { color: #fff; }
 .fx-botones-centro { justify-content: center; }
 @media (max-width: 639px) { .fx-botones-centro { flex-direction: column; } .fx-botones-centro .fx-boton { width: 100%; } }
 .fx-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .875rem 1.75rem; border-radius: .75rem; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1rem; text-decoration: none; }
+/* Línea pequeña que invita a la otra línea (en /hexagonal y /triangular) */
+.fx-otra-linea { margin: 2rem 0 0; font-size: .9375rem; line-height: 1.6; color: #94a3b8; }
 @media (prefers-reduced-motion: reduce) { .fx-grad { animation: none; background-position: 0% 50%; } }
 /* ===== /fx:base ===== */
 
@@ -4422,3 +4424,49 @@ h2.ini-h2 { color: #fff; }
 .ini-servicios-lista { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
 .ini-servicio-nombre { margin: 0 0 .25rem; font-size: 1.125rem; font-weight: 600; line-height: 1.3; color: #fff; }
 /* ===== /inicio:servicios-hex ===== */
+
+/* ===== figuras:grande ===== */
+/* Hexágono y triángulo en versión grande (/hexagonal y /triangular; marcado de partials/figura-*.html, lógica de assets/figuras.js → FIG.montar).
+   Escritorio: figura a la izquierda y panel del lado elegido a la derecha. Celular: figura arriba y panel abajo. El aviso queda siempre como guía
+   y la tarjeta reserva su alto para que abrir el lado 1 al cargar no mueva la página. */
+.fig-grande.ini-fig { gap: 1.25rem; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, .08); background: rgba(10, 10, 10, .6); box-shadow: none; }
+.fig-grande .ini-svg { max-width: 500px; }
+.fig-grande .ini-fig-aviso[hidden] { display: block; }
+.fig-grande .ini-tarjeta { min-height: 12.5rem; padding: 1.5rem; border-color: rgba(var(--acento-1-rgb), .45); background: linear-gradient(145deg, rgba(var(--acento-1-rgb), .12), rgba(255, 255, 255, .03) 55%, rgba(var(--acento-2-rgb), .08)); }
+.fig-grande .ini-tarjeta[hidden] { display: block; visibility: hidden; }
+.fig-grande .ini-tarj-nombre { font-size: 1.625rem; }
+.fig-js .ini-lado-det { display: none; }
+@media (min-width: 640px) { .fig-grande .ini-lados { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) {
+  .fig-grande.ini-fig { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: 3.5rem; row-gap: 1.25rem; align-items: start; padding: 2.5rem 3rem; }
+  .fig-grande .ini-svg { grid-column: 1; grid-row: 1 / span 3; align-self: center; max-width: 560px; }
+  .fig-grande .ini-fig-aviso { grid-column: 2; text-align: left; }
+  .fig-grande .ini-tarjeta, .fig-grande .ini-lados { grid-column: 2; }
+}
+/* ===== /figuras:grande ===== */
+
+/* ===== hexagonal:base ===== */
+/* /hexagonal (21 dic 2026, encargo de Ricardo): cian y naranja, sin verde ni morado. Sistema visual en los bloques fx:<clave>. */
+.hx-publico { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .hx-publico { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hx-publico .fx-h3 { text-transform: none; font-size: 1.1875rem; letter-spacing: 0; line-height: 1.35; }
+.hx-servicios { display: grid; gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 900px) { .hx-servicios { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.hx-servicio { display: flex; flex-direction: column; gap: 1rem; padding: 2.25rem 2rem; }
+.hx-servicio-nombre { margin: 0; font-family: 'Geist', sans-serif; font-size: 1.375rem; font-weight: 700; letter-spacing: .04em; color: #fff; }
+.hx-servicio-boton { margin-top: auto; align-self: flex-start; }
+.hx-precio { max-width: 52rem; }
+/* ===== /hexagonal:base ===== */
+
+/* ===== hexagonal:pasos ===== */
+/* Línea de tiempo: una línea fina gris y, encima, la luz (cian → blanco → naranja) que crece con el scroll (--hx-avance, assets/hexagonal.js) */
+.hx-pasos { --hx-avance: 1; position: relative; display: grid; gap: 2.75rem; max-width: 48rem; margin: 0; padding: 0 0 0 3.75rem; list-style: none; }
+.hx-pasos::before, .hx-pasos::after { content: ""; position: absolute; left: 1.125rem; top: 1.125rem; bottom: 1.5rem; width: 1px; }
+.hx-pasos::before { background: rgba(255, 255, 255, .14); }
+.hx-pasos::after { background: linear-gradient(180deg, #00FFFF, #FFFFFF, #FF8C00); box-shadow: 0 0 8px rgba(0, 255, 255, .55); transform-origin: top; transform: scaleY(var(--hx-avance)); }
+.hx-paso { position: relative; display: grid; gap: .5rem; }
+.hx-paso-n { position: absolute; left: -3.75rem; top: -.3rem; display: inline-flex; align-items: center; justify-content: center; width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); background: #000; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #94a3b8; transition: border-color .4s ease, color .4s ease, box-shadow .4s ease; }
+.hx-pasos:not(.hx-pasos-js) .hx-paso-n, .hx-paso.is-on .hx-paso-n { border-color: #00FFFF; color: #fff; box-shadow: 0 0 12px rgba(0, 255, 255, .5); }
+.hx-pasos:not(.hx-pasos-js) .hx-paso:nth-child(2) .hx-paso-n, .hx-paso.is-on:nth-child(2) .hx-paso-n { border-color: #FF8C00; box-shadow: 0 0 12px rgba(255, 140, 0, .5); }
+@media (prefers-reduced-motion: reduce) { .hx-paso-n { transition: none; } }
+/* ===== /hexagonal:pasos ===== */

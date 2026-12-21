@@ -9,7 +9,8 @@
      op.hover             false = pasar el mouse no elige (por defecto true)
      op.alElegir(i, li, usuario)  después de elegir; usuario = true si fue un clic o el teclado
    FIG.preparar(art, paso, reducido)  prepara la entrada (lados que se dibujan uno por uno; «paso» en segundos). Con reducido, todo queda dibujado.
-   FIG.encender(art)      arranca esa entrada. CSS: bloque inicio:lineas de src/tailwind.css (.ini-lin-espera / .ini-lin-on). */
+   FIG.encender(art)      arranca esa entrada. CSS: bloque inicio:lineas de src/tailwind.css (.ini-lin-espera / .ini-lin-on).
+   FIG.montar(art, op)    figura grande de /hexagonal y /triangular: activar + entrada al verse (op.paso en segundos). CSS: bloque figuras:grande. */
 (function () {
   'use strict';
   function evento(nombre, datos) {
@@ -75,5 +76,24 @@
     art.classList.add('ini-lin-on');
   }
 
-  window.FIG = { activar: activar, preparar: preparar, encender: encender };
+  // Figura grande de /hexagonal y /triangular: activa los lados (op igual que en activar), oculta el detalle de la lista
+  // (queda en la tarjeta) y dibuja los lados uno por uno cuando la figura entra en pantalla. Con reduced-motion ya están dibujados.
+  function montar(art, op) {
+    if (!art) return;
+    var reducido = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    art.classList.add('fig-js');
+    activar(art, op);
+    preparar(art, (op && op.paso) || .4, reducido);
+    if (reducido) return;
+    var svg = art.querySelector('.ini-svg') || art;
+    if (!('IntersectionObserver' in window)) { encender(art); return; }
+    var o = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { o.disconnect(); encender(art); }
+    }, { threshold: .35 });
+    o.observe(svg);
+    // con el teclado el navegador hace el scroll mínimo: al recibir el foco, la entrada empieza ya
+    svg.addEventListener('focusin', function () { o.disconnect(); encender(art); });
+  }
+
+  window.FIG = { activar: activar, preparar: preparar, encender: encender, montar: montar };
 })();

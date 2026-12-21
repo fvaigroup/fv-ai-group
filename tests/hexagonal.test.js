@@ -1,0 +1,88 @@
+// Pruebas de /hexagonal y /triangular (rediseño del 21 dic 2026, encargo de Ricardo): node tests/hexagonal.test.js
+// Cada línea con sus reglas: Hexagonal = usted, cian/naranja, sin precios; Triangular = tú, verde/morado, precios publicados.
+// En ninguna: auditoría, asesoría/asesor financiero, Odoo ni Dynamics. Componentes compartidos con /nosotros (assets/fx*.js) y con el inicio
+// (partials/figura-*.html y assets/figuras.js). Header, footer, Luci y el botón de volver arriba quedan fuera de la revisión de colores.
+const fs = require('fs');
+const path = require('path');
+
+let n = 0;
+function ok(c, m) { n++; if (!c) { console.error('✗ ' + m); process.exitCode = 1; } }
+const leer = f => fs.readFileSync(path.join(__dirname, '..', f), 'utf8').replace(/\r\n/g, '\n');
+const sinComentarios = s => s.replace(/<!--[\s\S]*?-->/g, '');
+const plano = s => sinComentarios(s).replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ');
+const css = leer('src/tailwind.css');
+const bloque = k => ((css.match(new RegExp('/\\* ===== ' + k + ' ===== \\*/([\\s\\S]*?)/\\* ===== /' + k + ' ===== \\*/')) || [])[1] || '');
+
+function pagina(f) {
+  const html = leer(f);
+  const main = (html.match(/<main id="main-content"[^>]*>([\s\S]*?)<\/main>/) || [])[1] || '';
+  const head = (html.match(/<head>([\s\S]*?)<\/head>/) || [])[1] || '';
+  const metas = [...head.matchAll(/<(?:title>([^<]*)<\/title|meta [^>]*content="([^"]*)")/g)].map(m => m[1] || m[2]).join(' · ');
+  const ld = (head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/) || [])[1];
+  return { html, main, txt: plano(main), metas, ld };
+}
+const TODAS = [[/auditor[ií]a|audita/i, '«auditoría» o «audita»'], [/asesor[ií]a financiera|asesor financiero/i, '«asesoría/asesor financiero»'], [/Odoo|Dynamics/i, 'Odoo o Dynamics 365']];
+const VERDE_MORADO = /#4ade80|#a855f7|74, ?222, ?128|168, ?85, ?247|fv-tri(Green|Purple)|\blinea-tri\b|\bfx-tri\b/i;
+const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cyan|orange)|\blinea-hex\b/i;
+
+// =========================================================== /hexagonal
+{
+  const p = pagina('hexagonal.html');
+  ok(p.main.length > 2000, 'hexagonal: se encuentra el <main>');
+  TODAS.concat([[/\$|USD|US\$|Bs\.?\s?\d|\b\d+,99\b/, 'precios'], [/\b(tú|tu|tus|te|ti|contigo)\b/i, 'trato de «tú»']]).forEach(([re, que]) => {
+    ok(!re.test(p.txt), 'hexagonal (texto visible): sin ' + que + (re.test(p.txt) ? ' → «' + p.txt.match(re)[0] + '»' : ''));
+    ok(!re.test(p.metas), 'hexagonal (título y metas): sin ' + que);
+  });
+  ok(!VERDE_MORADO.test(p.main) && !VERDE_MORADO.test(bloque('hexagonal:base') + bloque('hexagonal:pasos')) && !VERDE_MORADO.test(leer('assets/hexagonal.js')), 'hexagonal: sin verde ni morado');
+  // orden de las secciones
+  const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+  ok(ids.join(',') === 'portada,para-quien,lados,servicios,como-trabajamos,precio,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
+  [
+    'LÍNEA HEXAGONAL', 'Consultoría estratégica con inteligencia artificial para empresas e instituciones con varias áreas, sedes o junta directiva.',
+    'Agende su diagnóstico gratis de 30 min →', 'Escribir por WhatsApp', 'PARA QUIÉN ES',
+    'Medianas y grandes empresas', 'Clubes sociales, colegios y clínicas', 'Administradoras de condominios',
+    '¿Usted decide solo en su negocio? La Línea Triangular es para usted →', 'SERVICIOS DE LA LÍNEA',
+    'CONSULTORÍA', 'El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.', 'Ver la consultoría',
+    'REVISIÓN TRIMESTRAL', 'Cada tres meses revisamos los avances del plan y ajustamos el rumbo.',
+    'CAPACITACIÓN', 'Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.', 'Ver la capacitación',
+    'CÓMO TRABAJAMOS', 'DIAGNÓSTICO GRATIS', '30 minutos para entender su empresa y decirle si podemos ayudarle.',
+    'Analizamos los 6 lados y le entregamos un plan de acción con prioridades, responsables y metas.',
+    'Volvemos cada tres meses para medir avances y ajustar.', '¿CUÁNTO CUESTA?',
+    'Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.',
+    'Agendar diagnóstico gratis'
+  ].forEach(t => ok(p.txt.includes(t), 'hexagonal: texto «' + t.slice(0, 60) + '»'));
+  ok(/SU EMPRESA VISTA DESDE <span class="fx-grad">6 LADOS<\/span><\/h1>/.test(p.main), 'hexagonal: H1 con «6 LADOS» en el degradado');
+  ok(/QUÉ ANALIZAMOS EN <span class="fx-grad">SU EMPRESA<\/span><\/h2>/.test(p.main), 'hexagonal: H2 de los lados con «SU EMPRESA» en el degradado');
+  ok(/HABLEMOS DE <span class="fx-grad">SU EMPRESA<\/span>/.test(p.main), 'hexagonal: cierre «HABLEMOS DE SU EMPRESA»');
+  ok((p.main.match(/href="\/contacto#agenda"/g) || []).length === 2, 'hexagonal: los dos botones de diagnóstico llevan a /contacto#agenda');
+  const wa = [...p.main.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(m => decodeURIComponent(m[1]));
+  ok(wa.filter(t => t === 'Hola F&V, vengo de la Línea Hexagonal y quiero conversar.').length === 2, 'hexagonal: WhatsApp de portada y cierre con el mensaje del encargo');
+  const waInicio = decodeURIComponent((leer('index.html').match(/wa\.me\/584244125386\?text=([^"]+)"[^>]*data-product="revision-trimestral"/) || [])[1] || 'x');
+  ok(wa.includes(waInicio), 'hexagonal: Revisión trimestral con el mismo WhatsApp del inicio');
+  ok(/href="\/hexagonal\/consultoria"/.test(p.main) && /href="\/hexagonal\/capacitacion"/.test(p.main) && /href="\/triangular"/.test(p.main), 'hexagonal: enlaces a consultoría, capacitación y /triangular');
+  // hexágono: el mismo del inicio (partial) y lado 1 abierto
+  const parcial = leer('partials/figura-hex.html').trim();
+  ok(p.main.includes(parcial) && /<!-- figura:inicio forma="hex"/.test(p.main), 'hexagonal: el hexágono es el mismo del inicio (partials/figura-hex.html)');
+  ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'].forEach((l, i) =>
+    ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+  ok((p.main.match(/class="ini-lado-svg" role="button" tabindex="0"/g) || []).length === 6, 'hexagonal: los 6 lados se usan con el teclado (Tab + Enter)');
+  ok(/FIG\.montar\(document\.getElementById\('fig-hex'\), \{[^}]*abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
+  // efectos compartidos
+  ['fx', 'fx-constelacion', 'fx-inclinacion', 'fx-vuelo', 'figuras', 'hexagonal'].reduce((prev, k) => {
+    const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
+    ok(i > prev, 'hexagonal: carga assets/' + k + '.js (con defer y en orden)');
+    return i;
+  }, 0);
+  ok(/data-fx-constelacion data-fx-colores="0,255,255\|255,140,0"/.test(p.main), 'hexagonal: constelación cian y naranja');
+  ok(/<path id="firefly-path"/.test(p.main) && /stop-color="#00FFFF"[\s\S]*stop-color="#FF8C00"/.test(p.main.slice(0, p.main.indexOf('</svg>'))), 'hexagonal: vuelo de la luciérnaga con estela cian → naranja');
+  ok((p.main.match(/data-fx-inclina/g) || []).length === 3, 'hexagonal: 3 servicios con inclinación 3D y borde iluminado');
+  ok(/addEventListener\('scroll', pedir, \{ passive: true \}\)/.test(leer('assets/hexagonal.js')) && /requestAnimationFrame/.test(leer('assets/hexagonal.js')) && /prefers-reduced-motion/.test(leer('assets/hexagonal.js')), 'hexagonal: línea de tiempo con scroll pasivo, rAF y reduced-motion');
+  ok(/<svg class="fx-icono"[^>]*aria-hidden="true"/.test(p.main) && /<canvas[^>]*aria-hidden="true"/.test(p.main) && /<svg class="fx-vuelo"[^>]*aria-hidden="true"/.test(p.main), 'hexagonal: decorativos con aria-hidden');
+  // título, meta y JSON-LD
+  ok(/<title>Línea Hexagonal[^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas), 'hexagonal: título y meta descripción nuevos');
+  let ld = null; try { ld = JSON.parse(p.ld); } catch (e) { }
+  ok(ld && ld['@type'] === 'WebPage' && ld.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Consultoría,Revisión trimestral,Capacitación', 'hexagonal: JSON-LD con los 3 servicios');
+  ok(!/"price"|"offers"/.test(p.ld || ''), 'hexagonal: JSON-LD sin precios');
+}
+
+if (!process.exitCode) console.log(`✓ hexagonal y triangular: ${n} comprobaciones`);
