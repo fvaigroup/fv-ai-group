@@ -4470,3 +4470,25 @@ h2.ini-h2 { color: #fff; }
 .hx-pasos:not(.hx-pasos-js) .hx-paso:nth-child(2) .hx-paso-n, .hx-paso.is-on:nth-child(2) .hx-paso-n { border-color: #FF8C00; box-shadow: 0 0 12px rgba(255, 140, 0, .5); }
 @media (prefers-reduced-motion: reduce) { .hx-paso-n { transition: none; } }
 /* ===== /hexagonal:pasos ===== */
+
+/* ===== triangular:base ===== */
+/* /triangular (21 dic 2026, encargo de Ricardo): verde #4ade80 y morado #a855f7, sin cian ni naranja. Sistema visual en los bloques fx:<clave> (.fx-main.fx-tri). */
+.tr-apps { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .tr-apps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tr-apps > li { display: flex; }
+.tr-app, .tr-curso { display: flex; flex-direction: column; gap: .75rem; width: 100%; padding: 2rem 1.75rem; color: inherit; text-decoration: none; }
+.tr-app:focus-visible, .tr-curso:focus-visible { outline: 2px solid #4ade80; outline-offset: 3px; }
+.tr-estado { align-self: flex-start; padding: .3rem .7rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); font-family: 'Space Grotesk', sans-serif; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #cbd5e1; }
+.tr-estado-demo { border-color: rgba(74, 222, 128, .55); color: #86efac; background: rgba(74, 222, 128, .08); }
+.tr-app-nombre { margin: 0; font-family: 'Geist', sans-serif; font-size: 1.375rem; font-weight: 700; letter-spacing: .02em; color: #fff; }
+.tr-app-frase { margin: 0; font-weight: 600; color: #e2e8f0; }
+.tr-app-precio { margin: auto 0 0; padding-top: .5rem; font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #86efac; }
+/* «Próximamente»: atenuadas y sin inclinación (no llevan data-fx-inclina ni fx-luz) */
+.tr-app-pronto { opacity: .6; }
+.tr-app-pronto:hover, .tr-app-pronto:focus-visible { opacity: .8; }
+.tr-planes { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { .tr-planes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tr-plan-precio { margin: .25rem 0 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.125rem; font-weight: 700; color: #86efac; }
+.tr-cursos { display: grid; gap: 1.25rem; max-width: 40rem; margin: 0 auto; padding: 0; list-style: none; }
+.tr-curso-ir { display: inline-block; margin-top: auto; font-weight: 600; color: #86efac; }
+/* ===== /triangular:base ===== */

@@ -27,7 +27,8 @@
     var actual = -1;
 
     function elegir(i, desdeTeclado, usuario) {
-      if (i === actual && !desdeTeclado) { return; }
+      // ya abierto (p. ej. el mouse lo abrió al pasar): un clic igual avisa a alElegir (en /triangular baja a su sección)
+      if (i === actual && !desdeTeclado) { if (usuario && op.alElegir) op.alElegir(i, items[i], true); return; }
       actual = i;
       lados.forEach(function (g, k) { var on = k === i; g.classList.toggle('is-activo', on); g.setAttribute('aria-pressed', on ? 'true' : 'false'); });
       botones.forEach(function (b, k) { b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });

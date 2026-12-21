@@ -85,4 +85,65 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(!/"price"|"offers"/.test(p.ld || ''), 'hexagonal: JSON-LD sin precios');
 }
 
+// =========================================================== /triangular
+{
+  const p = pagina('triangular.html');
+  const js = leer('assets/triangular.js');
+  ok(p.main.length > 2000, 'triangular: se encuentra el <main>');
+  TODAS.concat([[/\busted(es)?\b/i, 'trato de «usted»']]).forEach(([re, que]) => {
+    ok(!re.test(p.txt), 'triangular (texto visible): sin ' + que + (re.test(p.txt) ? ' → «' + p.txt.match(re)[0] + '»' : ''));
+    ok(!re.test(p.metas), 'triangular (título y metas): sin ' + que);
+  });
+  ok(!CIAN_NARANJA.test(p.main) && !CIAN_NARANJA.test(bloque('triangular:base')) && !CIAN_NARANJA.test(js), 'triangular: sin cian ni naranja' + (CIAN_NARANJA.test(p.main) ? ' → «' + p.main.match(CIAN_NARANJA)[0] + '»' : ''));
+  const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+  ok(ids.join(',') === 'portada,triangulo,delta,paginas-web,cursos,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
+  [
+    'LÍNEA TRIANGULAR', 'Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.',
+    '[ EMPRENDEDORES ]', '[ BODEGAS, PANADERÍAS, PELUQUERÍAS Y TALLERES ]', '[ PROFESIONALES Y CONSULTORIOS ]', 'Escríbenos por WhatsApp',
+    '¿Tu empresa tiene más de 20 personas, varias sedes o junta directiva? Mira la Línea Hexagonal →', 'TRES FORMAS DE AYUDARTE',
+    'DELTA', 'Delta es la familia de apps de F&V AI Group. Empiezas con la que necesitas hoy y sumas otra cuando crezcas.',
+    'Delta Logística', 'Cobranza', 'Cont App', 'Dist App', 'Pide tu demo', 'Próximamente', 'Desde $30 al mes', 'Conoce Delta',
+    'TU NEGOCIO TAMBIÉN EN INTERNET', 'MENSUAL', 'desde $10 al mes', 'PÁGINA PROPIA', 'desde $100, pago único y es tuya para siempre', 'Ver planes y precios',
+    'APRENDE A VER TU PLATA CLARA', 'Cursos presenciales en Valencia, en grupos pequeños, para usar la IA sin depender de nadie.', 'Finanzas con IA', 'Ver los cursos',
+    '¿NO SABES POR DÓNDE EMPEZAR?', 'Escríbenos y te decimos qué te sirve, sin compromiso.'
+  ].forEach(t => ok(p.txt.includes(t), 'triangular: texto «' + t.slice(0, 60) + '»'));
+  ok(/HERRAMIENTAS PARA TU NEGOCIO, A <span class="fx-grad">PRECIO FIJO<\/span><\/h1>/.test(p.main), 'triangular: H1 con «PRECIO FIJO» en el degradado');
+  ok(/LAS APPS DE <span class="fx-grad">TU NEGOCIO<\/span><\/h2>/.test(p.main), 'triangular: H2 de Delta con «TU NEGOCIO» en el degradado');
+  ok(!/[Tt]aller de 3 horas|La plata de tu negocio clara/.test(p.txt), 'triangular: sin el taller de 3 horas');
+  // precios: los mismos de sus páginas
+  ok(/\$30/.test(leer('triangular/delta/logistica.html')) && /\$10\b/.test(leer('triangular/paginas-web.html')) && /\$100\b/.test(leer('triangular/paginas-web.html')), 'triangular: precios copiados de logística y páginas web');
+  ok([...new Set(p.txt.match(/\$\d+/g) || [])].sort().join(',') === '$10,$100,$30', 'triangular: solo los precios de Delta Logística y páginas web (' + (p.txt.match(/\$\d+/g) || []).join(',') + ')');
+  const wa = [...p.main.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(m => decodeURIComponent(m[1]));
+  ok(wa.length === 2 && wa.every(t => t === 'Hola F&V, vengo de la Línea Triangular y quiero saber qué me sirve.'), 'triangular: WhatsApp de portada y cierre con el mensaje del encargo');
+  ['/hexagonal', '/triangular/delta', '/triangular/delta/logistica', '/triangular/cobranza', '/triangular/paginas-web', '/triangular/cursos', '/triangular/cursos/finanzas-con-ia'].forEach(u =>
+    ok(p.main.includes('href="' + u + '"'), 'triangular: enlace a ' + u));
+  // Delta: inclinación solo en las dos que se pueden pedir; «Próximamente» atenuadas y sin inclinación
+  const apps = (p.main.match(/<ul class="tr-apps">([\s\S]*?)<\/ul>/) || [])[1] || '';
+  const tarjetas = apps.split('<li>').slice(1);
+  ok(tarjetas.length === 4, 'triangular: 4 apps de Delta');
+  ok(tarjetas.slice(0, 2).every(t => /data-fx-inclina/.test(t) && /fx-luz/.test(t)) && tarjetas.slice(2).every(t => !/data-fx-inclina|fx-luz/.test(t) && /tr-app-pronto/.test(t)), 'triangular: Logística y Cobranza con inclinación; Cont App y Dist App atenuadas y sin inclinación');
+  ok(/\.tr-app-pronto \{ opacity/.test(bloque('triangular:base')), 'triangular: CSS de «Próximamente» atenuado');
+  // triángulo: el mismo del inicio, lado 1 abierto, al elegir baja a su sección
+  ok(/<!-- figura:inicio forma="tri"/.test(p.main) && /<article id="fig-tri"/.test(p.main), 'triangular: el triángulo del inicio (partials/figura-tri.html)');
+  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+  ok((p.main.match(/class="ini-lado-svg" role="button" tabindex="0"/g) || []).length === 3, 'triangular: los 3 lados se usan con el teclado');
+  ok(/FIG\.montar\(document\.getElementById\('fig-tri'\), \{[^]*abrir: 0/.test(js), 'triangular: el lado 1 abierto al cargar');
+  ok(/alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js) && /prefers-reduced-motion/.test(js), 'triangular: al tocar un lado baja con suavidad a su sección (inmediato con reduced-motion)');
+  ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
+  ['fx', 'fx-constelacion', 'fx-inclinacion', 'fx-vuelo', 'figuras', 'triangular'].reduce((prev, k) => {
+    const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
+    ok(i > prev, 'triangular: carga assets/' + k + '.js (con defer y en orden)');
+    return i;
+  }, 0);
+  ok(/class="fx-main fx-tri linea-tri"/.test(p.main.length ? p.html : ''), 'triangular: <main> con la variante verde y morado (fx-tri)');
+  ok(/data-fx-constelacion data-fx-colores="74,222,128\|168,85,247"/.test(p.main), 'triangular: constelación verde y morada');
+  ok(/stop-color="#4ade80"[\s\S]*stop-color="#a855f7"/.test(p.main.slice(0, p.main.indexOf('</svg>'))), 'triangular: estela de la luciérnaga verde → morado');
+  ok(/#trail-cyan \{ background: #4ade80/.test(p.html) && /from-fv-triGreen via-white to-fv-triPurple/.test(p.html), 'triangular: rastro y volver arriba en verde y morado');
+  ok(/<canvas[^>]*aria-hidden="true"/.test(p.main) && /<svg class="fx-vuelo"[^>]*aria-hidden="true"/.test(p.main), 'triangular: decorativos con aria-hidden');
+  ok(/<title>Línea Triangular[^<]*<\/title>/.test(p.html), 'triangular: título nuevo');
+  let ld = null; try { ld = JSON.parse(p.ld); } catch (e) { }
+  ok(ld && ld['@type'] === 'WebPage' && ld.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Delta,Páginas web,Cursos', 'triangular: JSON-LD con los 3 lados');
+  ok(!/"price"|"offers"/.test(p.ld || ''), 'triangular: JSON-LD sin precios');
+}
+
 if (!process.exitCode) console.log(`✓ hexagonal y triangular: ${n} comprobaciones`);
