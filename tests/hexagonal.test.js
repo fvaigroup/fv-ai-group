@@ -164,4 +164,12 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(p.txt.includes('Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.') && /href="\/hexagonal\/capacitacion"[^>]*>Ver la capacitación/.test(p.main), 'consultoría: tarjeta Capacitación con «Ver la capacitación»');
 }
 
+// =========================================================== /triangular/cursos (sección 7.2 del encargo)
+{
+  const p = pagina('triangular/cursos.html');
+  ok(!/[Tt]aller|plata de tu negocio clara|3 horas presenciales|Reserva tu cupo/.test(p.txt) && !/[Tt]aller/.test(p.metas), 'cursos: sin el taller de 3 horas (página y metas)');
+  ok((p.main.match(/class="linea-tri x-card/g) || []).length === 1 && p.txt.includes('Finanzas con IA'), 'cursos: solo Finanzas con IA');
+  ok(/<div class="max-w-3xl mx-auto">\s*<a href="\/triangular\/cursos\/finanzas-con-ia"/.test(p.main), 'cursos: la tarjeta centrada y más ancha');
+}
+
 if (!process.exitCode) console.log(`✓ hexagonal y triangular: ${n} comprobaciones`);

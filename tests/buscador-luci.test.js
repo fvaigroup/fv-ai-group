@@ -223,6 +223,10 @@ L.respuestas.forEach(r => ok(!/[uú]nico descuento/i.test(typeof r.a === 'functi
 L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/Asesor financiero|asesoría financiera|Acompañamiento (Continuo|Estándar|Prioritario)|Director de IA/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin los servicios retirados de la consultoría'); });
 ok(!/Asesor financiero|Acompañamiento Continuo|Director de IA/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]), 'contacto: el formulario no ofrece los servicios retirados');
 
+// 21 dic 2026 (7.2): Luci ya no ofrece el taller «La plata de tu negocio clara» (3 horas)
+L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/plata de tu negocio clara|taller de 3 horas|\$24,99/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin el taller de 3 horas'); });
+ok(!/[Tt]aller/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]), 'contacto: el formulario no ofrece el taller');
+
 // 10 preguntas típicas (y algunas más): la respuesta, el botón y los precios
 const P = [
   ['¿Cuánto cuesta el Diagnóstico?', '/servicios/diagnostico|wa', /\$270/],
@@ -236,7 +240,8 @@ const P = [
   ['¿Cuánto cuesta Caja Clara?', 'wa', /\$14,99.*\$29,99.*\$39,99/],
   ['¿Cuánto cuesta el tablero ejecutivo?', 'wa', /\$79,99.*\$149,99/],
   ['¿Cuánto cuesta el asistente de WhatsApp?', 'wa', /\$119,99.*\$179,99/],
-  ['¿Cuándo es el próximo taller?', 'wa', /\$24,99/],
+  ['¿Cuándo es el próximo taller?', '/triangular/cursos', /Finanzas con IA/],
+  ['¿Cuándo es el próximo curso?', '/triangular/cursos/finanzas-con-ia', /Finanzas con IA/],
   ['¿Cuánto cuesta el curso de Finanzas con IA?', '/triangular/cursos/finanzas-con-ia', /\$299,99/],
   ['¿Cuánto cuesta una página web?', '/triangular/paginas-web', /Básico \$10, Intermedio \$30 y Avanzado \$70 al mes.*\$20, \$60 o \$140.*12 meses por el precio de 10.*Página Propia.*\$100, \$300 o \$700, en dos partes/],
   ['¿El dominio es mío?', '/triangular/paginas-web', /dominio se registra a nombre de tu negocio/],
