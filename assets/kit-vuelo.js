@@ -38,11 +38,14 @@
   // Catmull-Rom → Bézier cúbicas: curvas orgánicas suaves que pasan por cada punto
   function aPath(p) {
     if (!p.length) return 'M 0 0';
+    // la curva queda dentro de sus puntos de control: se limitan al ancho visible para que la luciérnaga no salga de pantalla
+    var W = document.documentElement.clientWidth, mx = Math.max(24, W * 0.03);
+    function cx(x) { return Math.min(W - mx, Math.max(mx, x)); }
     var d = 'M ' + p[0][0].toFixed(1) + ' ' + p[0][1].toFixed(1);
     for (var i = 0; i < p.length - 1; i++) {
       var p0 = p[i - 1] || p[i], p1 = p[i], p2 = p[i + 1], p3 = p[i + 2] || p2;
-      var c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
-      var c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+      var c1x = cx(p1[0] + (p2[0] - p0[0]) / 6), c1y = p1[1] + (p2[1] - p0[1]) / 6;
+      var c2x = cx(p2[0] - (p3[0] - p1[0]) / 6), c2y = p2[1] - (p3[1] - p1[1]) / 6;
       d += ' C ' + c1x.toFixed(1) + ' ' + c1y.toFixed(1) + ' ' + c2x.toFixed(1) + ' ' + c2y.toFixed(1) + ' ' + p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
     }
     return d;
@@ -99,17 +102,23 @@
     timerReposo = setTimeout(function () { svg.classList.add('is-reposo'); }, 150);
   }, { passive: true });
 
-  var rearmar = KIT.porCuadro(function () {
-    var w = window.innerWidth, hDoc = document.documentElement.scrollHeight;
-    if (w === anchoPrevio && hDoc === altoDoc) { pintar(); return; }
-    anchoPrevio = w; armar();
-  });
+  // Rearmar el recorrido es caro (maquetación forzada + cientos de getPointAtLength): se agrupan los cambios de tamaño
+  // (las maquetas animadas y las fuentes cambian el alto de la página a menudo) y se rearma una sola vez, 250 ms después.
+  var timerArmar = 0, armado = false;
+  function rearmar() {
+    if (!armado) return;
+    clearTimeout(timerArmar);
+    timerArmar = setTimeout(function () {
+      var w = window.innerWidth, hDoc = document.documentElement.scrollHeight;
+      if (w === anchoPrevio && Math.abs(hDoc - altoDoc) < 2) { pintar(); return; }
+      anchoPrevio = w; armar();
+    }, 250);
+  }
   window.addEventListener('resize', rearmar, { passive: true });
-  window.addEventListener('load', function () { anchoPrevio = 0; rearmar(); });
   if ('ResizeObserver' in window) new ResizeObserver(rearmar).observe(document.body);
   if (KIT.mqReducido.addEventListener) KIT.mqReducido.addEventListener('change', pintar);
 
-  anchoPrevio = window.innerWidth;
-  armar();
-  if (!KIT.reducido()) svg.classList.add('is-reposo');
+  // el primer armado espera a que la página termine de cargar (fuentes e imágenes ya en su sitio): no compite con el primer pintado
+  function primero() { anchoPrevio = window.innerWidth; armar(); armado = true; if (!KIT.reducido()) svg.classList.add('is-reposo'); }
+  if (document.readyState === 'complete') primero(); else window.addEventListener('load', primero, { once: true });
 })();

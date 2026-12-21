@@ -1,7 +1,8 @@
 /* Efecto compartido · constelación de la portada: puntos y líneas finas (baja opacidad) en canvas 2D.
    Colores por página: data-kit-colores="R,G,B|R,G,B" en el canvas (1.º color y 2.º color, uno de cada tres nodos); sin él, cian y naranja.
    Con el mouse, los nodos cercanos se conectan al cursor y se iluminan un poco hacia él.
-   Pocos nodos en el celular; se pausa fuera de pantalla o con la pestaña oculta; con reduced-motion se dibuja quieta. */
+   En el celular se dibuja quieta (ahorra batería y CPU); en escritorio arranca cuando la página terminó de cargar,
+   se pausa fuera de pantalla o con la pestaña oculta; con reduced-motion se dibuja quieta. */
 (function () {
   'use strict';
   var KIT = window.KIT;
@@ -74,9 +75,10 @@
     dibujar(true);
     raf = corriendo ? requestAnimationFrame(cuadro) : 0;
   }
+  var listo = false, quieta = KIT.movil();
   function arrancar() {
-    if (KIT.reducido()) { corriendo = false; dibujar(false); return; }
-    if (corriendo || !visible) return;
+    if (KIT.reducido() || quieta) { corriendo = false; dibujar(false); return; }
+    if (corriendo || !visible || !listo) return;
     corriendo = true; raf = requestAnimationFrame(cuadro);
   }
   function parar() { corriendo = false; if (raf) cancelAnimationFrame(raf); raf = 0; }
@@ -101,5 +103,6 @@
     }, { passive: true });
     sec.addEventListener('pointerleave', function () { mouse.activo = false; }, { passive: true });
   }
-  arrancar();
+  function empezar() { setTimeout(function () { listo = true; arrancar(); }, 1200); }
+  if (document.readyState === 'complete') empezar(); else window.addEventListener('load', empezar, { once: true });
 })();

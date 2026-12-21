@@ -1,6 +1,6 @@
 // Pruebas de /hexagonal y /triangular (rediseño del 21 dic 2026, encargo de Ricardo): node tests/hexagonal.test.js
 // Cada línea con sus reglas: Hexagonal = usted, cian/naranja, sin precios; Triangular = tú, verde/morado, precios publicados.
-// En ninguna: auditoría, asesoría/asesor financiero, Odoo ni Dynamics. Componentes compartidos con /nosotros (assets/fx*.js) y con el inicio
+// En ninguna: auditoría, asesoría/asesor financiero, Odoo ni Dynamics. Componentes compartidos con /nosotros (assets/kit*.js) y con el inicio
 // (partials/figura-*.html y assets/figuras.js). Header, footer, Luci y el botón de volver arriba quedan fuera de la revisión de colores.
 const fs = require('fs');
 const path = require('path');

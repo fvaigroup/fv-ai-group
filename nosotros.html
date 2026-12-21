@@ -964,25 +964,6 @@
   })();
 
 </script>
-<script>
-  // ---- Mapa: el iframe se crea al acercarse a la sección (así la URL del mapa no queda como texto en la página) ----
-  (function () {
-    var box = document.getElementById('mapa-embed');
-    if (!box) return;
-    function load() {
-      if (box.querySelector('iframe')) return;
-      var f = document.createElement('iframe');
-      f.title = box.dataset.title; f.src = box.dataset.src; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.className = 'w-full h-full border-0';
-      box.textContent = ''; box.classList.remove('flex', 'items-center', 'justify-center'); box.classList.add('relative'); box.appendChild(f);
-      var sk = document.createElement('div'); sk.className = 'skeleton absolute inset-0 transition-opacity duration-300'; sk.setAttribute('aria-hidden', 'true'); box.appendChild(sk); box.setAttribute('aria-busy', 'true');
-      f.addEventListener('load', function () { sk.style.opacity = '0'; box.removeAttribute('aria-busy'); setTimeout(function () { sk.remove(); }, 320); });
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '400px' }).observe(box);
-    } else { load(); }
-  })();
-</script>
 <script defer src="/assets/eventos.js"></script>
 <script defer src="/assets/estados.js"></script>
 <script defer src="/assets/kit.js"></script>
