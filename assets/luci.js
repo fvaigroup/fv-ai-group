@@ -31,10 +31,10 @@
   var VER_AMBOS = { l: 'Ver las líneas', h: '/hexagonal' };
   var VER_SOFT = { l: 'Ver el software', h: '/productos#software' };
   var VER_IMPL = { l: 'Ver la implementación a medida', h: '/servicios#implementacion' };
-  // En las páginas de servicios (⬡) la llamada gratuita se llama «Consulta gratis de 20 min» (para no confundirla con el Diagnóstico de $270).
+  // En las páginas de servicios (⬡) la llamada gratuita se llama «Consulta gratis de 30 min» (para no confundirla con el Diagnóstico de $270).
   var RUTA = location.pathname.replace(/\/$/, '') || '/';
   var PAGINA_HEX = /^\/(servicios|ejecutivos|calculadora-roi)/.test(RUTA);
-  var DIAG = { l: PAGINA_HEX ? 'Agendar consulta gratis de 20 min' : 'Agendar diagnóstico gratis', h: '/contacto#agenda' };
+  var DIAG = { l: PAGINA_HEX ? 'Agendar consulta gratis de 30 min' : 'Agendar diagnóstico gratis', h: '/contacto#agenda' };
   var DIAG270 = { l: 'Agendar el Diagnóstico por WhatsApp', h: wa('Hola F&V, quiero agendar el Diagnóstico «¿En qué se va la plata de su empresa?» (⬡, $270).'), wa: true, p: 'diagnostico-270' };
   var VER_DIAG = { l: 'Ver el Diagnóstico', h: '/servicios/diagnostico' };
   var VER_EJEC = { l: 'Ver la página para dueños', h: '/ejecutivos' };

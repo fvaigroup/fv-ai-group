@@ -263,7 +263,7 @@ ok(tab.a.indexOf('Tablero Gerencial') < tab.a.indexOf('Tablero Ejecutivo'), 'tab
 ['¿Qué es el Asesor financiero con IA?', '¿Cuánto cuesta la formación ejecutiva?', '¿Cuánto cuesta el Diagnóstico?'].forEach(q => ok(!/\b(tu|tus|tienes|puedes|quieres)\b/i.test(resp(L, q).a), 'registro «usted»: ' + q));
 ['¿Qué incluye el Plan Arranque?', '¿Cuánto cuesta Caja Clara?', '¿Cuánto cuesta el tablero ejecutivo?'].forEach(q => ok(!/\b(usted|su empresa|le entregamos)\b/i.test(resp(L, q).a), 'registro «tú»: ' + q));
 // botón de la consulta gratis según la página
-ok(resp(L, 'quiero agendar una cita').c.l === 'Agendar diagnóstico gratis' && resp(LH, 'quiero agendar una cita').c.l === 'Agendar consulta gratis de 20 min', 'consulta gratis: nombre según la página');
+ok(resp(L, 'quiero agendar una cita').c.l === 'Agendar diagnóstico gratis' && resp(LH, 'quiero agendar una cita').c.l === 'Agendar consulta gratis de 30 min', 'consulta gratis: nombre según la página');
 // mensajes de WhatsApp del catálogo: los de Luci coinciden con los del catálogo (misma forma y mismo precio)
 const mensajes = items.map(i => i.wa.mensaje);
 [['¿Cuánto cuesta la formación ejecutiva?'], ['¿Qué es el Asesor financiero con IA?'], ['¿Qué incluye el Plan Arranque?'], ['quiero Mis Finanzas Claras']].forEach(([q]) => {

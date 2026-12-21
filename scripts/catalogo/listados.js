@@ -167,7 +167,7 @@ function htmlCierre(cat, tipo, conf) {
   const legible = tipo === 'servicio' ? ' hex-legible' : '';
   const wa = `https://wa.me/${WA_NUMERO}?text=${encodeURIComponent(conf.mensaje)}`;
   const consulta = conf.consulta
-    ? `\n        <a href="/contacto#agenda" data-evento="servicios_consulta_gratis" data-cta="${conf.cta}" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-7 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 20 min</a>` : '';
+    ? `\n        <a href="/contacto#agenda" data-evento="servicios_consulta_gratis" data-cta="${conf.cta}" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-7 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>` : '';
   return [
     `<section class="py-16 lg:py-24${legible}" aria-labelledby="cierre-titulo">`,
     '  <div class="max-w-4xl mx-auto px-6 lg:px-8">',

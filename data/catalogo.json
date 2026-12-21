@@ -164,7 +164,7 @@
         "pago": "$270, pago único. Reserva con el 50 % para fijar la fecha. Se paga en bolívares a la tasa BCV del día, en dólares, por Pago Móvil o USDT. Si después contrata la implementación, los $270 se abonan al proyecto.",
         "faq": [
           {
-            "p": "¿Qué diferencia hay con la consulta gratis de 20 min?",
+            "p": "¿Qué diferencia hay con la consulta gratis de 30 min?",
             "r": "La consulta gratis es una llamada corta para conocernos y ver si podemos ayudarle. El Diagnóstico es un día completo en su empresa, con sus números, y termina en un informe escrito y un plan de 30 días."
           },
           {
@@ -2202,7 +2202,7 @@
       "texto": "Un mismo equipo acompaña cada etapa, sin traspasos entre proveedores. Todo empieza por el Diagnóstico; lo demás se arma a la medida de su empresa.",
       "pasos": [
         {
-          "titulo": "Consulta gratis de 20 min",
+          "titulo": "Consulta gratis de 30 min",
           "texto": "Una llamada corta, sin costo, para conocernos y ver si podemos ayudarle."
         },
         {

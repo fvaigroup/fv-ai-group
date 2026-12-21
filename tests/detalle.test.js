@@ -100,7 +100,7 @@ for (const d of detalles) {
   enlacesWa.forEach(a => ok(!PROHIBIDO.test(decodeURIComponent(a.href.split('?text=')[1] || '')), `${archivo}: ningún mensaje de WhatsApp nombra la línea`));
   const cantidadBotones = (html.match(/data-cta="detalle(?:_plan|_nivel|_cierre)?"/g) || []).length;
   ok(cantidadBotones >= 2, `${archivo}: botón en la cabecera y en el cierre`);
-  if (it.tipo === 'servicio' && !esCompartida) ok(/href="\/contacto#agenda"[^>]*>Consulta gratis de 20 min</.test(html), `${archivo}: los servicios llevan «Consulta gratis de 20 min»`);
+  if (it.tipo === 'servicio' && !esCompartida) ok(/href="\/contacto#agenda"[^>]*>Consulta gratis de 30 min</.test(html), `${archivo}: los servicios llevan «Consulta gratis de 30 min»`);
 
   // head y meta
   const url = `https://www.fvaigroup.com${d.ruta}`;

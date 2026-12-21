@@ -134,7 +134,7 @@ const PRECIOS_HEX = { '$270': 'Diagnóstico / Programa ejecutivo individual', '$
 ['ejecutivos.html'].forEach(f => {
   const txt = plano(visible(leer(f)));
   Object.entries(PRECIOS_HEX).forEach(([p, que]) => ok(new RegExp('\\' + p + '(?![\\d.,])').test(txt), f + ' debe publicar ' + p + ' (' + que + ')'));
-  ok(/Formaci[óo]n ejecutiva 1 a 1/.test(txt) && /Programa ejecutivo/.test(txt) && /Asesor financiero con IA/.test(txt) && /Consulta gratis de 20 min/.test(txt), f + ': productos nuevos y «Consulta gratis de 20 min»');
+  ok(/Formaci[óo]n ejecutiva 1 a 1/.test(txt) && /Programa ejecutivo/.test(txt) && /Asesor financiero con IA/.test(txt) && /Consulta gratis de 30 min/.test(txt), f + ': productos nuevos y «Consulta gratis de 30 min»');
 });
 ['ejecutivos.html', 'servicios/diagnostico.html'].forEach(f => {
   const txt = plano(visible(leer(f)));

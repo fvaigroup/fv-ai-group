@@ -144,7 +144,7 @@ function botonWa(o) {
 }
 
 function botonConsulta(cta) {
-  return `<a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="${esc(cta)}" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 20 min</a>`;
+  return `<a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="${esc(cta)}" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>`;
 }
 
 // Un h2 de sección. nivel por defecto 2.

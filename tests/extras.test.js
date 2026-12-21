@@ -88,7 +88,7 @@ if (extra.servicios) {
   ok(tt.includes('Terminal — Claude Code') && tt.includes('Ejemplo ilustrativo de una automatización con MCP — no es la salida de un sistema real.'), 'Detalle técnico: el bloque de terminal sigue marcado como ejemplo ilustrativo');
   // «Empecemos por 20 minutos» NO se repite: la página ya genera su cierre con la consulta gratis
   ok(!/Empecemos por/i.test(e), 'servicios-extra: no duplica el cierre «Empecemos por 20 minutos» (la página ya trae el suyo)');
-  ok(/class="[^"]*"[^>]*>Consulta gratis de 20 min</.test(html.servicios) && /id="cierre-titulo"/.test(html.servicios), 'servicios.html: el cierre propio con la consulta gratis de 20 min sigue ahí');
+  ok(/class="[^"]*"[^>]*>Consulta gratis de 30 min</.test(html.servicios) && /id="cierre-titulo"/.test(html.servicios), 'servicios.html: el cierre propio con la consulta gratis de 30 min sigue ahí');
   // orden de la página: categorías -> Cómo trabajamos -> Detalle técnico -> cierre
   const p = html.servicios;
   const iCat = p.lastIndexOf('<section id="acompanamiento"'), iM = p.indexOf('id="metodologia"'), iD = p.indexOf('id="detalle-tecnico"'), iC = p.indexOf('id="cierre-titulo"');

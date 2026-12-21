@@ -72,7 +72,7 @@ for (const tipo of ['servicio', 'producto']) {
   const cierre = decodeURIComponent(((html.match(/href="(https:\/\/wa\.me\/584244125386\?text=[^"]+)"[^>]*data-evento="(?:servicios|productos)_whatsapp"/) || [])[1]) || '');
   ok(cierre && !PROHIBIDO.test(cierre), `${archivo}: el mensaje del cierre no nombra la línea`);
   if (tipo === 'servicio') {
-    ok(/href="\/contacto#agenda"[^>]*>Consulta gratis de 20 min</.test(html), `${archivo}: «Consulta gratis de 20 min» → /contacto#agenda`);
+    ok(/href="\/contacto#agenda"[^>]*>Consulta gratis de 30 min</.test(html), `${archivo}: «Consulta gratis de 30 min» → /contacto#agenda`);
     ok(html.includes(`class="link-underline !whitespace-normal">${t.otro_enlace.texto.replace(" →", " →")}</a>`), `${archivo}: enlace discreto «${t.otro_enlace.texto}»`);
     ok((html.match(new RegExp(`href="${t.otro_enlace.href}" class="link-underline`, 'g')) || []).length === t.categorias.length, `${archivo}: el enlace a /productos al final de cada categoría`);
     ok(/<main id="main-content" class="linea-hex">/.test(html), `${archivo}: envolvente .linea-hex`);
