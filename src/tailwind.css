@@ -4297,3 +4297,111 @@ h2.ini-h2 { color: #fff; }
   .ini-guia-paso.is-llega .ini-guia-forma { animation: none; }
 }
 /* ===== /inicio:guia ===== */
+
+/* ===== nosotros:base ===== */
+/* /nosotros (21 dic 2026, encargo de Ricardo): fondo negro absoluto, acentos cian (Ricardo, lo técnico) y naranja (Cristhian, llamados a la acción). Sin verde ni morado. */
+.nos-main { position: relative; background: #000; color: #cbd5e1; font-family: 'Geist', sans-serif; }
+.nos-main > section { position: relative; z-index: 1; }
+.nos-contenedor { position: relative; max-width: 80rem; margin: 0 auto; padding: 0 1.5rem; }
+@media (min-width: 1024px) { .nos-contenedor { padding: 0 2rem; } }
+.nos-sec { padding: 6rem 0; }
+@media (max-width: 767px) { .nos-sec { padding: 4.5rem 0; } }
+.nos-cabecera { max-width: 48rem; margin: 0 0 3rem; }
+.nos-etiqueta { margin: 0 0 1rem; font-family: 'Space Grotesk', sans-serif; font-size: .8125rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: #00FFFF; }
+.nos-h1 { margin: 0; max-width: 56rem; font-family: 'Plus Jakarta Sans', 'Geist', sans-serif; font-size: clamp(30px, 5.2vw, 64px); font-weight: 800; line-height: 1.08; letter-spacing: -.02em; text-transform: uppercase; color: #fff; text-wrap: balance; }
+.nos-h2 { margin: 0; font-family: 'Geist', sans-serif; font-size: clamp(28px, 3.6vw, 40px); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; text-transform: uppercase; color: #fff; text-wrap: balance; }
+.nos-h3 { margin: 0; font-family: 'Geist', sans-serif; font-size: 1.125rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: #fff; }
+.nos-intro { margin: 1rem 0 0; font-size: 1.125rem; line-height: 1.6; color: #cbd5e1; }
+.nos-texto { margin: 0; font-size: 1rem; line-height: 1.7; color: #cbd5e1; }
+.nos-parrafos { display: grid; gap: 1rem; margin-top: 1.25rem; }
+.nos-dato { margin: .5rem 0 0; font-family: 'Space Grotesk', sans-serif; font-size: .9375rem; color: #e2e8f0; }
+.nos-enlace { color: #00FFFF; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(0, 255, 255, .45); }
+.nos-enlace:hover { text-decoration-color: #00FFFF; }
+.nos-enlace:focus-visible, .nos-boton:focus-visible, .nos-indicador:focus-visible { outline: 2px solid #00FFFF; outline-offset: 3px; }
+/* Degradado insignia: cian → blanco → naranja → blanco → cian, en movimiento (shimmer, 8 s lineal). El encargo traía naranja → cian directo;
+   se agregó blanco entre los dos porque esa mezcla da verde (prohibido en esta página; misma regla que el resto del sitio). */
+.nos-grad { background-image: linear-gradient(120deg, #00FFFF, #FFFFFF, #FF8C00, #FFFFFF, #00FFFF); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; animation: nos-shimmer 8s linear infinite; }
+@keyframes nos-shimmer { from { background-position: 0% 50%; } to { background-position: 300% 50%; } }
+/* Tarjeta de vidrio oscuro */
+.nos-vidrio { position: relative; background: rgba(10, 10, 10, .6); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, .08); border-radius: 1.25rem; }
+.nos-bloque { padding: 2rem; }
+@media (min-width: 768px) { .nos-bloque { padding: 2.5rem; } }
+.nos-botones { display: flex; flex-wrap: wrap; gap: .875rem; margin-top: 2rem; }
+.nos-botones-centro { justify-content: center; }
+@media (max-width: 639px) { .nos-botones-centro { flex-direction: column; } .nos-botones-centro .nos-boton { width: 100%; } }
+.nos-boton { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: .875rem 1.75rem; border-radius: .75rem; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1rem; text-decoration: none; }
+@media (prefers-reduced-motion: reduce) { .nos-grad { animation: none; background-position: 0% 50%; } }
+/* ===== /nosotros:base ===== */
+
+/* ===== nosotros:portada ===== */
+.nos-portada { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 8rem 0 6rem; overflow: hidden; }
+.nos-constelacion { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.nos-portada-texto { z-index: 1; width: 100%; }
+.nos-pastilla { display: inline-block; margin: 0 0 1.5rem; padding: .4rem .9rem; border: 1px solid rgba(0, 255, 255, .3); border-radius: 999px; background: rgba(0, 255, 255, .05); font-family: 'Space Grotesk', sans-serif; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; color: #00FFFF; }
+.nos-sub { margin: 1.5rem 0 0; max-width: 40rem; font-size: clamp(16px, 1.6vw, 20px); line-height: 1.6; color: #cbd5e1; }
+.nos-corchetes { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; margin: 2.25rem 0 0; padding: 0; list-style: none; font-family: 'Space Grotesk', sans-serif; font-size: .75rem; font-weight: 600; letter-spacing: .14em; color: #94a3b8; }
+.nos-indicador { position: absolute; left: 50%; bottom: 1.75rem; z-index: 1; transform: translateX(-50%); display: inline-flex; gap: .5rem; align-items: center; min-height: 44px; font-family: 'Space Grotesk', sans-serif; font-size: .6875rem; font-weight: 600; letter-spacing: .18em; color: #94a3b8; text-decoration: none; white-space: nowrap; }
+.nos-indicador span { display: inline-block; animation: nos-baja 2.4s ease-in-out infinite; }
+@keyframes nos-baja { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+/* En el celular el indicador queda a la derecha del botón de Luci (fijo abajo a la izquierda, 24–80 px) para que no lo tape */
+@media (max-width: 767px) { .nos-portada { padding: 7rem 0 7.5rem; } .nos-corchetes { flex-direction: column; } .nos-indicador { display: block; left: 96px; right: 1.5rem; bottom: 1.5rem; transform: none; text-align: center; white-space: normal; line-height: 1.6; } }
+@media (prefers-reduced-motion: reduce) { .nos-indicador span { animation: none; } }
+/* ===== /nosotros:portada ===== */
+
+/* ===== nosotros:equipo ===== */
+.nos-equipo { display: grid; gap: 1.5rem; }
+@media (min-width: 768px) { .nos-equipo { grid-template-columns: 1fr 1fr; } }
+.nos-socio { --acento: 0, 255, 255; --mouse-x: 50%; --mouse-y: 50%; padding: 2.25rem 2rem; display: grid; gap: .875rem; align-content: start; transition: transform .5s cubic-bezier(.16, 1, .3, 1); will-change: transform; }
+.nos-socio-naranja { --acento: 255, 140, 0; }
+.nos-monograma { display: inline-flex; align-items: center; justify-content: center; width: 4.5rem; height: 4.5rem; margin-bottom: .5rem; border-radius: 999px; border: 1.5px solid rgb(var(--acento)); box-shadow: 0 0 12px rgba(var(--acento), .55), inset 0 0 12px rgba(var(--acento), .25); font-family: 'Space Grotesk', sans-serif; font-size: 1.375rem; font-weight: 700; letter-spacing: .06em; color: rgb(var(--acento)); text-shadow: 0 0 10px rgba(var(--acento), .6); }
+.nos-cargo { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: .8125rem; font-weight: 600; letter-spacing: .12em; color: rgb(var(--acento)); }
+/* Borde iluminado que sigue al cursor (variables --mouse-x / --mouse-y que escribe assets/nosotros-equipo.js) */
+.nos-socio::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(260px circle at var(--mouse-x) var(--mouse-y), rgba(var(--acento), .95), rgba(var(--acento), 0) 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .4s ease; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) { .nos-socio:hover::before { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nos-socio { transition: none; transform: none !important; will-change: auto; } }
+/* ===== /nosotros:equipo ===== */
+
+/* ===== nosotros:historia ===== */
+.nos-historia { display: grid; gap: 1.5rem; }
+@media (min-width: 1024px) { .nos-historia { grid-template-columns: 1.15fr 1fr; } }
+.nos-ubicacion .nos-texto { margin-top: .75rem; }
+.nos-mapa { margin-top: 1.75rem; height: 360px; border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255, 255, 255, .08); background: #0a0a0a; }
+@media (max-width: 767px) { .nos-mapa { height: 280px; } }
+/* ===== /nosotros:historia ===== */
+
+/* ===== nosotros:diferencial ===== */
+.nos-bento { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .nos-bento { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1280px) { .nos-bento { grid-template-columns: 1.3fr 1fr; } .nos-criterio:nth-child(2), .nos-criterio:nth-child(3) { } }
+.nos-criterio { padding: 2rem; display: grid; gap: .875rem; align-content: start; }
+.nos-icono { width: 2.25rem; height: 2.25rem; fill: none; stroke: #00FFFF; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
+.nos-criterio:nth-child(even) .nos-icono { stroke: #FF8C00; }
+/* Borde en degradado (cian → blanco → naranja: sin pasar directo de cian a naranja) que se enciende al pasar el mouse */
+.nos-criterio::before { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: linear-gradient(135deg, #00FFFF, #FFFFFF, #FF8C00); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); opacity: 0; transition: opacity .4s cubic-bezier(.16, 1, .3, 1); pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .nos-criterio:hover::before { opacity: 1; }
+  .nos-criterio:hover .nos-icono { transform: translateY(-2px); }
+}
+@media (prefers-reduced-motion: reduce) { .nos-icono, .nos-criterio::before { transition: none; } }
+/* ===== /nosotros:diferencial ===== */
+
+/* ===== nosotros:cierre ===== */
+.nos-cierre { padding-bottom: 7rem; }
+.nos-cierre-caja { padding: 3.5rem 2rem; text-align: center; }
+@media (min-width: 768px) { .nos-cierre-caja { padding: 4.5rem 3rem; } }
+/* ===== /nosotros:cierre ===== */
+
+/* ===== nosotros:vuelo ===== */
+/* Capa detrás del contenido (z-index 0; las secciones van en z-index 1). El encargo pedía position: fixed; se dejó absolute sobre todo el <main>
+   (alto que fija assets/nosotros-vuelo.js) para que la estela se desplace con la página sin retraso: fija y movida por JS temblaba contra las tarjetas en scroll rápido. */
+.nos-vuelo { position: absolute; top: 0; left: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.nos-estela { opacity: .32; }
+.nos-luci { opacity: 0; transition: opacity .6s ease; }
+.nos-vuelo.is-lista .nos-luci { opacity: 1; }
+.nos-luci-flota { transform-box: fill-box; transform-origin: center; }
+.nos-vuelo.is-reposo .nos-luci-flota { animation: nos-flota 3s ease-in-out infinite; }
+.nos-vuelo.is-reposo .nos-luci-brillo { animation: nos-pulso 3s ease-in-out infinite; }
+@keyframes nos-flota { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes nos-pulso { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nos-vuelo.is-reposo .nos-luci-flota, .nos-vuelo.is-reposo .nos-luci-brillo { animation: none; } .nos-luci { transition: none; } }
+/* ===== /nosotros:vuelo ===== */
