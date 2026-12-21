@@ -1,7 +1,7 @@
 /* Inicio (index.html) — efecto «faqcierre» del rediseño (24 nov 2026).
    #faq: acordeón de vidrio (CSS del bloque inicio:faqcierre). La apertura suave la hace el script en línea de index.html; este archivo solo
          marca .is-cerrando para que el × vuelva a + (y la viñeta hexagonal se apague) en cuanto empieza a cerrarse.
-   #cierre: el sello (hexágono girando con la luciérnaga levitando) es HTML+CSS del marcador ini:faqcierre (sin JS se ve quieto).
+   #cierre: el sello (solo el hexágono girando; 21 dic 2026 se quitaron la luciérnaga y la esfera oscura) es HTML+CSS del marcador ini:faqcierre.
          Este archivo agrega un barrido de luz periódico en «Escribir por WhatsApp» (CSS; se pausa fuera de pantalla por data-ini-pausa de #cierre).
          6 dic 2026 (pedido de Ricardo): se quitó el brillo que seguía al puntero en los dos botones; en el inicio nada sigue al mouse.
    Usa window.INI (assets/inicio-efectos.js). No guarda datos ni llama a servidores. No cambia textos ni enlaces. */

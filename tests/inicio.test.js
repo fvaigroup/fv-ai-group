@@ -435,7 +435,8 @@ ok(/feTurbulence/.test(bloqueCss('base')) && /@keyframes ini-polvo \{ from \{ op
 ok(!/\.ini-manifiesto\.ini-sep/.test(cssTw) && /\.ini-sep::before \{[^}]*top: -\.5px/.test(cssTw) && /\.ini-sep::after \{[^}]*top: 0;[^}]*translate\(-50%, -50%\)/.test(cssTw), '6 dic: el separador se dibuja sobre el borde superior de la sección (#delta-app = arriba de Delta, #faq = abajo de Delta)');
 // 3 y 6. sin halo, sin barrido de luz y sin las 4 tarjetas de vidrio alrededor del hexágono (el efecto «hero» se quitó entero); las chispas quedan, solo CSS
 ok(!/ini-hr[-"\s]/.test(htmlSinComentarios) && !/\.ini-hr[-\s{]/.test(cssTw) && !fs.existsSync(path.join(RAIZ, 'assets/inicio-hero.js')) && !/inicio-hero\.js/.test(html), '6 dic: sin halo, barrido de luz ni tarjetas de vidrio en la portada (ni .ini-hr-* ni assets/inicio-hero.js)');
-ok(/<div class="ini-hexcapa" data-paralaje="[\d.]+"><img [^>]*class="ini-hexmarca"><span class="ini-chispas">(<i><\/i>){7}<\/span><\/div>/.test(portada) && /prefers-reduced-motion: reduce\) \{ \.ini-portada \.ini-chispas \{ display: none; \} \}/.test(cssTw) && !/Ejemplo ilustrativo|BCV|WhatsApp/.test(texto(portada.slice(0, portada.indexOf('hero-copy')))), '6 dic: las chispas de la luciérnaga quedan (solo CSS, en su capa de paralaje de scroll; ocultas con reduced-motion) y no quedan tarjetas');
+// 21 dic 2026, pedido de Ricardo: también se quitan las 7 chispas que salían de la luciérnaga
+ok(/<div class="ini-hexcapa" data-paralaje="[\d.]+"><img [^>]*class="ini-hexmarca"><\/div>/.test(portada) && !/ini-chispa/.test(html + cssTw) && !/Ejemplo ilustrativo|BCV|WhatsApp/.test(texto(portada.slice(0, portada.indexOf('hero-copy')))), '21 dic: la luciérnaga de la portada ya no suelta chispas y no quedan tarjetas');
 // 4. nada sigue al mouse: sin mousemove/pointermove ni coordenadas del cursor, salvo el arrastre del comparador de #caos-tablero
 ok(!/mousemove|pointermove|clientX|clientY|mouseAttract|mouse-spotlight|trail-cyan|trail-orange|firefly-trail/.test(htmlSinComentarios), '6 dic: el HTML del inicio no tiene spotlight, estela del cursor ni partículas atraídas por el mouse');
 archivosIni.filter(f => f !== 'inicio-caos.js').forEach(f => ok(!/mousemove|pointermove|clientX|clientY|\.translate\s*=|rotateX|rotateY/.test(sinComentariosJs(jsIni[f])), `6 dic: ${f} no mueve nada según la posición del cursor`));
@@ -473,12 +474,21 @@ ok(/if \(reducido\) return;[^\n]*\n\s*var luci = esHex \? luciernaga\(/.test(efJ
   ok(barra.indexOf('ini-ps-ico') < barra.indexOf('ini-ps-tit') && barra.indexOf('ini-ps-rotulo') < barra.indexOf('ini-ps-ctl') && /<span class="ini-ps-rotulo">Ejemplo ilustrativo<\/span>/.test(barra) && !/\.ini-ps-ico \{[^}]*clip-path/.test(cssTw), 'ronda 2: logo y título a la izquierda, rótulo «Ejemplo ilustrativo» y botones de ventana a la derecha; sin el hexágono');
   ok(/<figure class="ini-ps" data-ps aria-label="[^"]*Windows PowerShell[^"]*ejemplo ilustrativo\)">/.test(ps), 'ronda 2: el aria-label de la consola habla de Windows PowerShell y de ejemplo ilustrativo');
 }
-// 4. manifiesto: sin el aro de dos hexágonos (contorno y punteado) alrededor de la luciérnaga 3D; halo y destellos se quedan
-ok(!/ini-mf-aro|polygon|stroke-dasharray/.test(sinComentariosJs(efJs.manifiesto)) && !/\.ini-mf-aro\b|ini-mf-gira/.test(cssTw) && /ini-mf-halo/.test(efJs.manifiesto) && /ini-mf-chispa/.test(efJs.manifiesto), 'ronda 2: la luciérnaga 3D del manifiesto ya no tiene los hexágonos de contorno ni punteado; conserva halo y destellos');
+// 4. manifiesto: sin el aro de dos hexágonos (contorno y punteado) alrededor de la luciérnaga 3D; 21 dic 2026: tampoco halo ni destellos
+ok(!/ini-mf-aro|polygon|stroke-dasharray/.test(sinComentariosJs(efJs.manifiesto)) && !/\.ini-mf-aro\b|ini-mf-gira/.test(cssTw), 'ronda 2: la luciérnaga 3D del manifiesto ya no tiene los hexágonos de contorno ni punteado');
 // 5. todos los h2 del inicio llevan .ini-h2 (para que el CSS los ponga en mayúsculas)
 {
   const h2s = main.match(/<h2\b[^>]*>/g) || [];
   ok(h2s.length >= 8 && h2s.every(t => /class="[^"]*\bini-h2\b/.test(t)), `ronda 2: los ${h2s.length} h2 del inicio llevan .ini-h2 (mayúsculas por CSS)`);
 }
+
+// 21 dic 2026 (ronda 3), pedidos de Ricardo
+ok(!/ini-mf-halo|ini-mf-chispa/.test(sinComentariosJs(efJs.manifiesto) + cssTw), 'ronda 3: la luciérnaga 3D del manifiesto sin halo que respira ni los 9 destellos');
+ok(/\.ini-sep::after \{[^}]*url\(/.test(cssTw) && !/%3Ccircle/.test((cssTw.match(/\.ini-sep::after \{[^}]*\}/) || [''])[0]), 'ronda 3: el hexagonito de los separadores (Delta y FAQ) va sin el punto del centro');
+{
+  const sello = (main.match(/<div class="ini-fc-sello"[^>]*>[\s\S]*?<\/div>/) || [''])[0];
+  ok(/class="ini-fc-aro"/.test(sello) && !/logo-mark|ini-fc-luci|ini-fc-halo/.test(sello) && !/\.ini-fc-(luci|halo)\b/.test(cssTw), 'ronda 3: el sello del cierre es solo el aro girando, sin luciérnaga ni esfera oscura');
+}
+ok(!/ini-guia-luci|logo-mark/.test(sinComentariosJs(efJs.guia) + bloqueCss('guia')) && /ini-guia-luz/.test(efJs.guia), 'ronda 3: la guía lateral sin luciérnaga; queda la estela de luz del riel');
 
 console.log(`inicio: ${n} comprobaciones${process.exitCode ? ' (CON FALLAS)' : ' correctas'}`);

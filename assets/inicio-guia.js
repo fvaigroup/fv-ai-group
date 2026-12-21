@@ -1,11 +1,11 @@
-/* Inicio (index.html) — efecto «guia» del rediseño (24 nov 2026): la luciérnaga guía del recorrido.
+/* Inicio (index.html) — efecto «guia» del rediseño (24 nov 2026): la guía del recorrido.
    En pantallas de 1360 px o más (y 640 px de alto; por debajo la columna pisaría el borde del contenido), una columna fina en el margen derecho con un hexágono por sección
-   (la franja Delta lleva un triángulo verde/morado, porque es de la línea ▲). La luciérnaga (assets/logo-mark-hex.webp) baja por el riel
-   con el scroll, la luz del riel (cian → blanco → naranja) se llena detrás de ella y el hexágono de la sección actual se enciende
+   (la franja Delta lleva un triángulo verde/morado, porque es de la línea ▲). La luz del riel (cian → blanco → naranja) se llena con el scroll
+   (21 dic 2026, pedido de Ricardo: ya no hay luciérnaga sobre el riel) y el hexágono de la sección actual se enciende
    (aria-current="location"). Clic o Enter en un hexágono lleva a su sección, sin quedar tapada por la barra fija, y le pasa el foco.
    El HTML (un <nav> con enlaces normales) está en index.html entre <!-- ini:guia:inicio --> y <!-- ini:guia:fin -->: sin JS los enlaces funcionan igual.
    En el celular no se muestra (lo oculta el CSS del bloque inicio:guia; aquí no se escucha el scroll).
-   Se esconde mientras el pie llega a su altura. Con prefers-reduced-motion la luciérnaga salta al hexágono actual, sin deslizarse ni brillar.
+   Se esconde mientras el pie llega a su altura. Con prefers-reduced-motion la luz salta al hexágono actual, sin deslizarse.
    En cada cuadro solo lee scrollY e innerHeight (las medidas van en caché) y escribe transform y clases. No guarda datos ni llama a servidores. */
 (function () {
   'use strict';
@@ -26,8 +26,8 @@
   });
   if (pasos.length < 2) return;
 
-  var riel, luz, luci, construido = false, activo = false;
-  var c0 = 0, cN = 0, navAbajo = 0, pieTop = Infinity, altoPortada = 0, docAlto = 0, actual = -1, oculto = false, ultY = null, ultP = null;
+  var riel, luz, construido = false, activo = false;
+  var c0 = 0, cN = 0, navAbajo = 0, pieTop = Infinity, altoPortada = 0, docAlto = 0, actual = -1, oculto = false, ultP = null;
   var pie = document.querySelector('footer');
 
   function construir() {
@@ -39,12 +39,7 @@
     luz = document.createElement('span');
     luz.className = 'ini-guia-luz';
     riel.appendChild(luz);
-    luci = document.createElement('span');
-    luci.className = 'ini-guia-luci';
-    luci.setAttribute('aria-hidden', 'true');
-    luci.innerHTML = '<img src="/assets/logo-mark-hex.webp" width="500" height="500" alt="" decoding="async">';
     nav.insertBefore(riel, lista);
-    nav.appendChild(luci);
     nav.classList.add('is-viva');
   }
 
@@ -60,7 +55,7 @@
     navAbajo = nr.bottom; pieTop = pt; altoPortada = pasos[0].sec.offsetHeight; docAlto = document.documentElement.scrollHeight;
     riel.style.top = c0 + 'px';
     riel.style.height = (cN - c0) + 'px';
-    ultY = ultP = null;
+    ultP = null;
     actualizar();
   }
 
@@ -82,7 +77,7 @@
       pos = pasos[i].c + (pasos[i + 1].c - pasos[i].c) * f;
     }
     var prog = cN > c0 ? (pos - c0) / (cN - c0) : 0;
-    if (pos !== ultY) { luci.style.transform = 'translate3d(-50%,' + (pos - 15).toFixed(1) + 'px,0)'; ultY = pos; }
+    // 21 dic 2026, pedido de Ricardo: sin la luciérnaga sobre el riel; solo queda la estela de luz.
     if (prog !== ultP) { luz.style.transform = 'scaleY(' + prog.toFixed(4) + ')'; ultP = prog; }
     if (i !== actual) marcar(i);
     // integración: en la portada manda la luciérnaga del hexágono (y la columna no pisa la banda de logos); la guía aparece al dejarla atrás
