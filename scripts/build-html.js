@@ -82,6 +82,9 @@ const RE_FIGURA = /([ \t]*)<!-- figura:inicio([^>]*?)-->[\s\S]*?<!-- figura:fin 
 const FORMAS = ['hex', 'tri'];
 // trato="tu" en el marcador: los textos de la figura pasan de «usted» a «tú» (/triangular; el inicio los deja como se dictaron).
 // Si un texto cambia en el partial y ya no aparece, el build falla para que se actualice esta lista.
+// Lista corta con los nombres de los lados de una figura, sacados del mismo partial (aria-label de cada lado):
+//   <!-- lados:inicio forma="hex" clase="…" -->  ...  <!-- lados:fin -->     (la usa /hexagonal/consultoria)
+const RE_LADOS = /([ \t]*)<!-- lados:inicio([^>]*?)-->[\s\S]*?<!-- lados:fin -->/g;
 const TRATO_TU = [
   ['Toque un lado para ver cada opción', 'Toca un lado para ver cada opción'],
   ['Apps para su negocio:', 'Apps para tu negocio:'],
@@ -266,11 +269,21 @@ function insertarFiguras(html, archivo) {
   });
 }
 
+function insertarLados(html, archivo) {
+  return html.replace(RE_LADOS, (m, sangria, attrs) => {
+    const a = leerAtributos(attrs);
+    if (!FORMAS.includes(a.forma)) throw new Error(`${archivo || '(página)'}: el marcador lados:inicio necesita forma="${FORMAS.join('" o "')}"`);
+    const nombres = [...leerParcial('figura-' + a.forma + '.html').matchAll(/aria-label="([^"]+)" data-lado="\d+"/g)].map(x => x[1]);
+    const items = nombres.map(n => `${sangria}  <li>${n}</li>`).join('\n');
+    return `${sangria}<!-- lados:inicio${attrs.replace(/\s+$/, '')} -->\n${sangria}<ul${a.clase ? ` class="${a.clase}"` : ''}>\n${items}\n${sangria}</ul>\n${sangria}<!-- lados:fin -->`;
+  });
+}
+
 // Una página completa: tarjetas de los marcadores + figuras + encabezado y pie. opciones: { catalogo, archivo }
 function procesarPagina(html, opciones) {
   opciones = opciones || {};
   const cat = opciones.catalogo || cargarCatalogo();
-  const conTarjetas = insertarFiguras(reemplazarMarcadores(html.replace(/\r\n/g, '\n'), cat, opciones.archivo), opciones.archivo);
+  const conTarjetas = insertarLados(insertarFiguras(reemplazarMarcadores(html.replace(/\r\n/g, '\n'), cat, opciones.archivo), opciones.archivo), opciones.archivo);
   return insertar(conTarjetas, { catalogo: cat, archivo: opciones.archivo });
 }
 
@@ -394,7 +407,7 @@ function main(argv) {
 
 module.exports = {
   RAIZ, LEGACY, SALTAR, ACTIVOS, PAGINAS, AVISO_GENERADA, obsoletas,
-  cargarCatalogo, lineasDeCategoria, renderHeader, renderFooter, insertar, insertarFiguras, procesarPagina, tieneMarcadores, listarPaginas, leerAtributos,
+  cargarCatalogo, lineasDeCategoria, renderHeader, renderFooter, insertar, insertarFiguras, insertarLados, procesarPagina, tieneMarcadores, listarPaginas, leerAtributos,
 };
 
 if (require.main === module) {

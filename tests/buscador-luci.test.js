@@ -229,7 +229,7 @@ ok(!/[Tt]aller/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]
 
 // 10 preguntas típicas (y algunas más): la respuesta, el botón y los precios
 const P = [
-  ['¿Cuánto cuesta el Diagnóstico?', '/servicios/diagnostico|wa', /\$270/],
+  ['¿Cuánto cuesta el Diagnóstico?', '/hexagonal/consultoria', /diagnóstico gratis de 30 minutos.*Consultoría.*6 lados/],
   ['¿Qué es la revisión trimestral?', 'wa', /cada tres meses revisamos los avances del plan y ajustamos el rumbo/],
   ['¿Cuánto cuesta la formación ejecutiva?', 'wa', /\$960/],
   ['¿Cuánto cuesta el programa ejecutivo?', '/ejecutivos#programa-ejecutivo', /\$270 individual o \$180 por persona/],
@@ -265,7 +265,10 @@ P.forEach(([q, destino, re]) => {
   else destino.split('|').forEach(d => d === 'wa' || ok(u === d || !u, 'Luci «' + q + '»: botón a ' + d + ' (salió ' + r.c.h + ')'));
   if (u) ok(!existe(u), 'Luci «' + q + '» -> ' + u + ': ' + existe(u));
 });
-ok(urlLuci(resp(L, '¿Cuánto cuesta el Diagnóstico?').c) === null && /diagn/i.test(decodeURIComponent(resp(L, '¿Cuánto cuesta el Diagnóstico?').c.h)), 'el botón del Diagnóstico agenda por WhatsApp');
+// 21 dic 2026 (7.3): el Diagnóstico de $270 («un día en su empresa», plan de 30 días) se reemplazó por el diagnóstico gratis de 30 minutos + la Consultoría
+L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/un día (presencial )?en su empresa|En qué se va la plata de su empresa|próximos 30 días|plan de (acción de )?30 días|Diagnóstico de \$270|\(\$270\)/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin el Diagnóstico de un día'); });
+ok(!/En qué se va la plata|\$270|un día presencial|30 días/.test(leer('contacto.html').replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')), 'contacto: sin el Diagnóstico de un día ni sus $270');
+ok(resp(L, '¿Qué es la consultoría?').c.h === '/hexagonal/consultoria', 'el atajo «¿Qué es la consultoría?» lleva a /hexagonal/consultoria');
 // «tablero» a secas nombra los dos, Hexagonal primero
 const tab = resp(L, 'tablero');
 ok(tab.a.indexOf('Tablero Gerencial') < tab.a.indexOf('Tablero Ejecutivo'), 'tablero: ⬡ antes que ▲');

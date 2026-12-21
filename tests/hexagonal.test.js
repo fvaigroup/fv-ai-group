@@ -172,4 +172,18 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(/<div class="max-w-3xl mx-auto">\s*<a href="\/triangular\/cursos\/finanzas-con-ia"/.test(p.main), 'cursos: la tarjeta centrada y más ancha');
 }
 
+// =========================================================== /hexagonal/consultoria (sección 7.3 del encargo)
+{
+  const p = pagina('hexagonal/consultoria.html');
+  [/Empiece por el diagnóstico/i, /un día en su empresa/i, /En qué se va la plata de su empresa/i, /próximos 30 días/i, /\$270/].forEach(re =>
+    ok(!re.test(p.txt) && !re.test(p.metas), 'consultoría: sin ' + re.source));
+  ok(p.txt.includes('Diagnóstico gratis de 30 minutos') && p.txt.includes('Conversamos sobre su empresa y le decimos si podemos ayudarle y cómo.'), 'consultoría: paso 1, diagnóstico gratis');
+  ok(/href="\/contacto#agenda"[^>]*>Agende su diagnóstico gratis/.test(p.main), 'consultoría: «Agende su diagnóstico gratis» → /contacto#agenda');
+  ok(p.txt.includes('El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.'), 'consultoría: paso 2, consultoría');
+  const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="([^"]+)" data-lado="\d"/g)].map(m => m[1]);
+  const lista = ((p.main.match(/<!-- lados:inicio[^>]*-->\s*<ul[^>]*>([\s\S]*?)<\/ul>/) || [])[1] || '').match(/<li>([^<]+)<\/li>/g) || [];
+  ok(lados.length === 6 && lista.map(x => x.replace(/<\/?li>/g, '')).join('|') === lados.join('|'), 'consultoría: los 6 lados salen del mismo partial del inicio');
+  ok((p.html.match(/PROVISIONAL: revisar con Ricardo/g) || []).length >= 2, 'consultoría: textos de relleno marcados PROVISIONAL');
+}
+
 if (!process.exitCode) console.log(`✓ hexagonal y triangular: ${n} comprobaciones`);
