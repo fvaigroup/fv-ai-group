@@ -321,34 +321,34 @@
 <div id="scroll-progress"></div>
 
 
-<main id="main-content" class="nos-main">
+<main id="main-content" class="fx-main">
 
 <!-- Rediseño de /nosotros (21 dic 2026, encargo de Ricardo): página 100 % corporativa, trato de «usted», sin precios ni productos ▲.
-     Efectos: assets/nosotros.js (núcleo window.NOS) + nosotros-constelacion.js, nosotros-equipo.js, nosotros-vuelo.js. CSS en /* ===== nosotros:<clave> ===== */ de src/tailwind.css. -->
+     Efectos compartidos con /hexagonal y /triangular: assets/fx.js (núcleo window.FX) + fx-constelacion.js, fx-inclinacion.js, fx-vuelo.js. CSS en /* ===== fx:<clave> ===== */ y /* ===== nosotros:<clave> ===== */ de src/tailwind.css. -->
 
-<!-- Vuelo de la luciérnaga: capa detrás del contenido (del alto del <main>). El path #firefly-path lo recalcula assets/nosotros-vuelo.js según dónde quedan las secciones. -->
-<svg class="nos-vuelo" data-nos-vuelo aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<!-- Vuelo de la luciérnaga: capa detrás del contenido (del alto del <main>). El path #firefly-path lo recalcula assets/fx-vuelo.js con los puntos de cada sección (data-fx-puntos). -->
+<svg class="fx-vuelo" data-fx-vuelo aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
   <defs>
-    <linearGradient id="nos-estela-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="4000" data-nos-grad>
+    <linearGradient id="fx-estela-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="4000" data-fx-grad>
       <stop offset="0" stop-color="#00FFFF"/>
       <stop offset="0.45" stop-color="#FFFFFF"/>
       <stop offset="1" stop-color="#FF8C00"/>
     </linearGradient>
-    <filter id="nos-estela-blur" x="-20%" y="-5%" width="140%" height="110%">
+    <filter id="fx-estela-blur" x="-20%" y="-5%" width="140%" height="110%">
       <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="difuso"/>
       <feMerge><feMergeNode in="difuso"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
-    <radialGradient id="nos-luci-halo">
+    <radialGradient id="fx-luci-halo">
       <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
       <stop offset=".45" stop-color="#00FFFF" stop-opacity=".18"/>
       <stop offset="1" stop-color="#00FFFF" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <g class="nos-vuelo-mundo" data-nos-mundo>
-    <path id="firefly-path" class="nos-estela" d="M 0 0" fill="none" stroke="url(#nos-estela-grad)" stroke-width="2" stroke-linecap="round" filter="url(#nos-estela-blur)"/>
-    <g class="nos-luci" data-nos-luci transform="translate(-200 -200)">
-      <g class="nos-luci-flota">
-        <circle class="nos-luci-brillo" r="34" fill="url(#nos-luci-halo)"/>
+  <g class="fx-vuelo-mundo" data-fx-mundo>
+    <path id="firefly-path" class="fx-estela" d="M 0 0" fill="none" stroke="url(#fx-estela-grad)" stroke-width="2" stroke-linecap="round" filter="url(#fx-estela-blur)"/>
+    <g class="fx-luci" data-fx-luci transform="translate(-200 -200)">
+      <g class="fx-luci-flota">
+        <circle class="fx-luci-brillo" r="34" fill="url(#fx-luci-halo)"/>
         <image href="/assets/logo-mark-hex.webp" x="-26" y="-26" width="52" height="52"/>
       </g>
     </g>
@@ -356,123 +356,123 @@
 </svg>
 
 <!-- ============ PORTADA ============ -->
-<section id="portada" class="nos-portada" aria-labelledby="nos-h1" data-nos-ancla="portada">
-  <canvas class="nos-constelacion" data-nos-constelacion aria-hidden="true"></canvas>
-  <div class="nos-contenedor nos-portada-texto">
-    <p class="nos-pastilla">VALENCIA, VENEZUELA</p>
-    <h1 id="nos-h1" class="nos-h1">UN EQUIPO DE <span class="nos-grad">VALENCIA</span> QUE SE QUEDA DESPUÉS DE ENTREGAR</h1>
-    <p class="nos-sub">Consultoría estratégica de IA, automatización e ingeniería web para empresas que exigen resultados medibles.</p>
-    <div class="nos-botones">
-      <a href="/contacto#agenda" data-evento="diagnostico_gratis" data-cta="nosotros_portada" class="nos-boton btn-primary btn-glow-on-hover">Agende su diagnóstico gratis →</a>
+<section id="portada" class="fx-portada" aria-labelledby="fx-h1" data-fx-ancla data-fx-puntos="0.8,0.42" data-fx-puntos-movil="0.84,0.2">
+  <canvas class="fx-constelacion" data-fx-constelacion aria-hidden="true"></canvas>
+  <div class="fx-contenedor fx-portada-texto">
+    <p class="fx-pastilla">VALENCIA, VENEZUELA</p>
+    <h1 id="fx-h1" class="fx-h1">UN EQUIPO DE <span class="fx-grad">VALENCIA</span> QUE SE QUEDA DESPUÉS DE ENTREGAR</h1>
+    <p class="fx-sub">Consultoría estratégica de IA, automatización e ingeniería web para empresas que exigen resultados medibles.</p>
+    <div class="fx-botones">
+      <a href="/contacto#agenda" data-evento="diagnostico_gratis" data-cta="nosotros_portada" class="fx-boton btn-primary btn-glow-on-hover">Agende su diagnóstico gratis →</a>
     </div>
-    <ul class="nos-corchetes">
+    <ul class="fx-corchetes">
       <li>[ 2 SOCIOS, UN MISMO ESTÁNDAR ]</li>
       <li>[ ACOMPAÑAMIENTO DESPUÉS DE ENTREGAR ]</li>
     </ul>
   </div>
-  <a href="#equipo" class="nos-indicador">SCROLL PARA VER NUESTRO RECORRIDO <span aria-hidden="true">↓</span></a>
+  <a href="#equipo" class="fx-indicador">SCROLL PARA VER NUESTRO RECORRIDO <span aria-hidden="true">↓</span></a>
 </section>
 
 <!-- ============ EL EQUIPO ============ -->
-<section id="equipo" class="nos-sec scroll-mt" aria-labelledby="equipo-titulo" data-nos-ancla="equipo">
-  <div class="nos-contenedor">
-    <div class="nos-cabecera">
-      <p class="nos-etiqueta">NUESTRO EQUIPO</p>
-      <h2 id="equipo-titulo" class="nos-h2">EL EQUIPO <span class="nos-grad">DETRÁS DE F&amp;V</span></h2>
-      <p class="nos-intro">Dos socios, un mismo estándar en cada proyecto. Quienes fundamos F&amp;V somos quienes lideramos su solución.</p>
+<section id="equipo" class="fx-sec scroll-mt" aria-labelledby="equipo-titulo" data-fx-ancla data-fx-puntos="0.62,0.3;0.4,0.72" data-fx-puntos-movil="0.88,0.5">
+  <div class="fx-contenedor">
+    <div class="fx-cabecera">
+      <p class="fx-etiqueta">NUESTRO EQUIPO</p>
+      <h2 id="equipo-titulo" class="fx-h2">EL EQUIPO <span class="fx-grad">DETRÁS DE F&amp;V</span></h2>
+      <p class="fx-intro">Dos socios, un mismo estándar en cada proyecto. Quienes fundamos F&amp;V somos quienes lideramos su solución.</p>
     </div>
     <div class="nos-equipo">
-      <article class="nos-vidrio nos-socio nos-socio-cian" data-nos-socio>
+      <article class="fx-vidrio fx-luz nos-socio" data-fx-inclina>
         <span class="nos-monograma" aria-hidden="true">RF</span>
-        <h3 class="nos-h3">RICARDO FREITAS</h3>
+        <h3 class="fx-h3">RICARDO FREITAS</h3>
         <p class="nos-cargo">FUNDADOR · DIRECCIÓN TÉCNICA Y FINANZAS</p>
-        <p class="nos-texto">Dirige la arquitectura técnica, la ingeniería de IA y la estructura financiera de cada proyecto. Su obsesión: que cada implementación entregue resultados medibles, estables y sin fricción.</p>
+        <p class="fx-texto">Dirige la arquitectura técnica, la ingeniería de IA y la estructura financiera de cada proyecto. Su obsesión: que cada implementación entregue resultados medibles, estables y sin fricción.</p>
       </article>
-      <article class="nos-vidrio nos-socio nos-socio-naranja" data-nos-socio>
+      <article class="fx-vidrio fx-luz fx-luz-2 nos-socio" data-fx-inclina>
         <span class="nos-monograma" aria-hidden="true">CV</span>
-        <h3 class="nos-h3">CRISTHIAN VARGAS</h3>
+        <h3 class="fx-h3">CRISTHIAN VARGAS</h3>
         <p class="nos-cargo">SOCIO · MARKETING, DISEÑO Y LEGAL</p>
-        <p class="nos-texto">Lidera la dirección visual, la experiencia de usuario, la estrategia comercial y los marcos legales. Se asegura de que cada solución sea clara, cumpla lo prometido y eleve el valor percibido del negocio.</p>
+        <p class="fx-texto">Lidera la dirección visual, la experiencia de usuario, la estrategia comercial y los marcos legales. Se asegura de que cada solución sea clara, cumpla lo prometido y eleve el valor percibido del negocio.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ============ NUESTRA HISTORIA Y POR QUÉ VALENCIA ============ -->
-<section id="historia" data-historia class="nos-sec scroll-mt" aria-labelledby="historia-titulo" data-nos-ancla="historia">
-  <div class="nos-contenedor nos-historia">
-    <div class="nos-vidrio nos-bloque">
-      <h2 id="historia-titulo" class="nos-h2">NUESTRA <span class="nos-grad">HISTORIA</span></h2>
-      <div class="nos-texto nos-parrafos">
+<section id="historia" data-historia class="fx-sec scroll-mt" aria-labelledby="historia-titulo" data-fx-ancla data-fx-puntos="0.1,0.5">
+  <div class="fx-contenedor nos-historia">
+    <div class="fx-vidrio fx-bloque">
+      <h2 id="historia-titulo" class="fx-h2">NUESTRA <span class="fx-grad">HISTORIA</span></h2>
+      <div class="fx-texto fx-parrafos">
         <!-- PENDIENTE: historia real. Este texto es de EJEMPLO; reemplácelo por la historia verdadera de F&V (cómo y por qué nació, qué los mueve). -->
         <p>F&amp;V AI Group nació en Valencia, Carabobo, con una idea simple: que cualquier negocio venezolano pueda usar IA y automatización sin pagar como si fuera una multinacional.</p>
         <p>Somos dos socios que participan en cada proyecto: uno cuida lo técnico y lo financiero; el otro, la marca, el diseño y lo legal.</p>
       </div>
     </div>
-    <div class="nos-vidrio nos-bloque">
-      <h2 class="nos-h2">POR QUÉ <span class="nos-grad">VALENCIA</span></h2>
-      <div class="nos-texto nos-parrafos">
+    <div class="fx-vidrio fx-bloque">
+      <h2 class="fx-h2">POR QUÉ <span class="fx-grad">VALENCIA</span></h2>
+      <div class="fx-texto fx-parrafos">
         <p>Estamos en Valencia, Carabobo, en pleno centro industrial del país: trabajamos cerca de los negocios y las empresas que atendemos, y damos aquí mismo los talleres y cursos presenciales.</p>
-        <p class="nos-dato">Torre Trébol, Valencia · estacionamiento gratuito · <a href="#ubicacion" class="nos-enlace">Ver el mapa</a></p>
+        <p class="fx-dato">Torre Trébol, Valencia · estacionamiento gratuito · <a href="#ubicacion" class="fx-enlace">Ver el mapa</a></p>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ DÓNDE ESTAMOS (mapa diferido, mismo patrón que /contacto) ============ -->
-<section id="ubicacion" aria-labelledby="ubicacion-title" class="nos-sec scroll-mt" data-nos-ancla="ubicacion">
-  <div class="nos-contenedor">
-    <div class="nos-vidrio nos-bloque nos-ubicacion">
-      <h2 id="ubicacion-title" class="nos-h2">DÓNDE <span class="nos-grad">ESTAMOS</span></h2>
-      <p class="nos-dato">Torre Trébol, Valencia · estacionamiento gratuito</p>
-      <p class="nos-texto">Edificio Torre Trébol, Av. La Rosario, Urb. Lomas del Este — Valencia 2001, Carabobo, Venezuela · <a href="https://maps.app.goo.gl/P9tT39XcgRCV7rVeA" target="_blank" rel="noopener" data-evento="nosotros_mapa" class="nos-enlace">Ver en Google Maps</a></p>
+<section id="ubicacion" aria-labelledby="ubicacion-title" class="fx-sec scroll-mt" data-fx-ancla data-fx-puntos="0.88,0.35" data-fx-puntos-movil="0.12,0.5">
+  <div class="fx-contenedor">
+    <div class="fx-vidrio fx-bloque nos-ubicacion">
+      <h2 id="ubicacion-title" class="fx-h2">DÓNDE <span class="fx-grad">ESTAMOS</span></h2>
+      <p class="fx-dato">Torre Trébol, Valencia · estacionamiento gratuito</p>
+      <p class="fx-texto">Edificio Torre Trébol, Av. La Rosario, Urb. Lomas del Este — Valencia 2001, Carabobo, Venezuela · <a href="https://maps.app.goo.gl/P9tT39XcgRCV7rVeA" target="_blank" rel="noopener" data-evento="nosotros_mapa" class="fx-enlace">Ver en Google Maps</a></p>
       <div id="mapa-embed" class="nos-mapa flex items-center justify-center" data-src="https://maps.google.com/maps?q=Trebol%2C%20Av.%20La%20Rosario%2C%20Edif.%20Torre%20Trebol%2C%20Urb.%20Lomas%20del%20Este%2C%20Valencia%202001%2C%20Carabobo%2C%20Venezuela&amp;t=&amp;z=17&amp;ie=UTF8&amp;iwloc=&amp;output=embed" data-title="Ubicación de F&amp;V AI Group en Valencia">
-        <a href="https://maps.app.goo.gl/P9tT39XcgRCV7rVeA" target="_blank" rel="noopener" class="nos-enlace">Abrir la ubicación en Google Maps</a>
+        <a href="https://maps.app.goo.gl/P9tT39XcgRCV7rVeA" target="_blank" rel="noopener" class="fx-enlace">Abrir la ubicación en Google Maps</a>
       </div>
     </div>
   </div>
 </section>
 
 <!-- ============ ¿POR QUÉ ELEGIR A F&V? ============ -->
-<section id="diferencial" class="nos-sec scroll-mt" aria-labelledby="diferencial-titulo" data-nos-ancla="diferencial">
-  <div class="nos-contenedor">
-    <div class="nos-cabecera">
-      <h2 id="diferencial-titulo" class="nos-h2">¿POR QUÉ <span class="nos-grad">ELEGIR A F&amp;V</span>?</h2>
-      <p class="nos-intro">Criterios estrictos que guían cada proyecto, grande o mediano.</p>
+<section id="diferencial" class="fx-sec scroll-mt" aria-labelledby="diferencial-titulo" data-fx-ancla data-fx-puntos="0.62,0.35;0.3,0.75">
+  <div class="fx-contenedor">
+    <div class="fx-cabecera">
+      <h2 id="diferencial-titulo" class="fx-h2">¿POR QUÉ <span class="fx-grad">ELEGIR A F&amp;V</span>?</h2>
+      <p class="fx-intro">Criterios estrictos que guían cada proyecto, grande o mediano.</p>
     </div>
     <div class="nos-bento">
-      <article class="nos-vidrio nos-criterio">
-        <svg class="nos-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>
-        <h3 class="nos-h3">INDEPENDIENTES DE PROVEEDOR</h3>
-        <p class="nos-texto">Elegimos la herramienta o el software según lo que de verdad le convenga a su empresa, sin amarrarlo a una marca ni a licencias.</p>
+      <article class="fx-vidrio fx-criterio">
+        <svg class="fx-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/></svg>
+        <h3 class="fx-h3">INDEPENDIENTES DE PROVEEDOR</h3>
+        <p class="fx-texto">Elegimos la herramienta o el software según lo que de verdad le convenga a su empresa, sin amarrarlo a una marca ni a licencias.</p>
       </article>
-      <article class="nos-vidrio nos-criterio">
-        <svg class="nos-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>
-        <h3 class="nos-h3">CICLO COMPLETO, UN SOLO EQUIPO</h3>
-        <p class="nos-texto">Diagnóstico, arquitectura, implementación y soporte continuo. Todo resuelto por nosotros, sin subcontratistas.</p>
+      <article class="fx-vidrio fx-criterio">
+        <svg class="fx-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 12a8 8 0 1 1-2.34-5.66"/><path d="M20 4v4.5h-4.5"/></svg>
+        <h3 class="fx-h3">CICLO COMPLETO, UN SOLO EQUIPO</h3>
+        <p class="fx-texto">Diagnóstico, arquitectura, implementación y soporte continuo. Todo resuelto por nosotros, sin subcontratistas.</p>
       </article>
-      <article class="nos-vidrio nos-criterio">
-        <svg class="nos-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
-        <h3 class="nos-h3">SUPERVISIÓN HUMANA, SIEMPRE</h3>
-        <p class="nos-texto">La IA potencia la velocidad, pero el criterio es humano. Validamos cada flujo y cada número antes de entregar.</p>
+      <article class="fx-vidrio fx-criterio">
+        <svg class="fx-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></svg>
+        <h3 class="fx-h3">SUPERVISIÓN HUMANA, SIEMPRE</h3>
+        <p class="fx-texto">La IA potencia la velocidad, pero el criterio es humano. Validamos cada flujo y cada número antes de entregar.</p>
       </article>
-      <article class="nos-vidrio nos-criterio">
-        <svg class="nos-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg>
-        <h3 class="nos-h3">RESULTADOS VERIFICABLES</h3>
-        <p class="nos-texto">Cero promesas vacías. Cada ahorro de tiempo y de recursos se mide y se demuestra con datos.</p>
+      <article class="fx-vidrio fx-criterio">
+        <svg class="fx-icono" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20V4M4 20h16"/><path d="M8 15l3.5-4 3 2.5L20 7"/></svg>
+        <h3 class="fx-h3">RESULTADOS VERIFICABLES</h3>
+        <p class="fx-texto">Cero promesas vacías. Cada ahorro de tiempo y de recursos se mide y se demuestra con datos.</p>
       </article>
     </div>
   </div>
 </section>
 
 <!-- ============ CIERRE ============ -->
-<section id="cierre" class="nos-sec nos-cierre" aria-labelledby="cierre-titulo" data-nos-ancla="cierre">
-  <div class="nos-contenedor">
-    <div class="nos-vidrio nos-cierre-caja">
-      <h2 id="cierre-titulo" class="nos-h2">HABLEMOS DE <span class="nos-grad">SU EMPRESA</span></h2>
-      <div class="nos-botones nos-botones-centro">
-        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20conocerlos%20mejor.%20%C2%BFPodemos%20hablar%3F" target="_blank" rel="noopener" data-cta="nosotros_cta" data-evento="whatsapp_nosotros" class="nos-boton nos-boton-sec btn-secondary">Escribir por WhatsApp</a>
-        <a href="/contacto#agenda" data-evento="diagnostico_gratis" data-cta="nosotros_cierre" class="nos-boton btn-primary btn-glow-on-hover">Agendar diagnóstico gratis</a>
+<section id="cierre" class="fx-sec fx-cierre" aria-labelledby="cierre-titulo" data-fx-ancla data-fx-puntos="0.5,0.5" data-fx-puntos-movil="0.5,0.5">
+  <div class="fx-contenedor">
+    <div class="fx-vidrio fx-cierre-caja">
+      <h2 id="cierre-titulo" class="fx-h2">HABLEMOS DE <span class="fx-grad">SU EMPRESA</span></h2>
+      <div class="fx-botones fx-botones-centro">
+        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20conocerlos%20mejor.%20%C2%BFPodemos%20hablar%3F" target="_blank" rel="noopener" data-cta="nosotros_cta" data-evento="whatsapp_nosotros" class="fx-boton fx-boton-sec btn-secondary">Escribir por WhatsApp</a>
+        <a href="/contacto#agenda" data-evento="diagnostico_gratis" data-cta="nosotros_cierre" class="fx-boton btn-primary btn-glow-on-hover">Agendar diagnóstico gratis</a>
       </div>
     </div>
   </div>
@@ -707,10 +707,10 @@
 </script>
 <script defer src="/assets/eventos.js"></script>
 <script defer src="/assets/estados.js"></script>
-<script defer src="/assets/nosotros.js"></script>
-<script defer src="/assets/nosotros-constelacion.js"></script>
-<script defer src="/assets/nosotros-equipo.js"></script>
-<script defer src="/assets/nosotros-vuelo.js"></script>
+<script defer src="/assets/fx.js"></script>
+<script defer src="/assets/fx-constelacion.js"></script>
+<script defer src="/assets/fx-inclinacion.js"></script>
+<script defer src="/assets/fx-vuelo.js"></script>
 <script defer src="/assets/luci.js"></script>
 <script defer src="/assets/medicion.js"></script>
 <script defer src="/assets/search.js"></script>

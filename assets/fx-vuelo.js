@@ -1,19 +1,20 @@
-/* /nosotros · vuelo de la luciérnaga: capa SVG detrás del contenido (z-index 0), del alto de todo el <main> (absolute: se desplaza con la página
+/* Efecto compartido · vuelo de la luciérnaga: capa SVG detrás del contenido (z-index 0), del alto de todo el <main> (absolute: se desplaza con la página
    sin retraso; fija y movida por JS temblaba contra las tarjetas). En el celular la estela va sin feGaussianBlur (costaba el doble por cuadro).
-   El path #firefly-path se arma en coordenadas del <main> a partir de las secciones (data-nos-ancla): baja desde la portada,
-   pasa por detrás de las tarjetas del equipo y termina en «¿Por qué elegir a F&V?» y el cierre. En < 768 px usa menos curvas.
+   El path #firefly-path se arma en coordenadas del <main> con los puntos que declara cada sección, en el orden de la página:
+     data-fx-ancla data-fx-puntos="0.8,0.42;0.4,0.72" data-fx-puntos-movil="0.84,0.2"
+   (x = fracción del ancho de la pantalla, y = fracción del alto de la sección; en < 768 px se usan los «-movil», con menos curvas; sin ellos la sección no suma puntos).
    La luciérnaga (assets/logo-mark-hex.webp, la misma del inicio) va al punto del path que queda a media pantalla y la estela se
-   dibuja hasta ahí (stroke-dashoffset). Al dejar de hacer scroll 150 ms flota (0 → -4 px → 0, 3 s) con un pulso leve.
-   Con reduced-motion: quieta en la portada y sin recorrido. Scroll pasivo + requestAnimationFrame. */
+   dibuja hasta ahí (stroke-dashoffset). El color de la estela es el degradado del SVG de cada página. Al dejar de hacer scroll 150 ms flota
+   (0 → -4 px → 0, 3 s) con un pulso leve. Con reduced-motion: quieta en la portada y sin recorrido. Scroll pasivo + requestAnimationFrame. */
 (function () {
   'use strict';
-  var NOS = window.NOS;
-  var svg = document.querySelector('[data-nos-vuelo]');
-  if (!NOS || !svg) return;
-  var mundo = svg.querySelector('[data-nos-mundo]');
+  var FX = window.FX;
+  var svg = document.querySelector('[data-fx-vuelo]');
+  if (!FX || !svg) return;
+  var mundo = svg.querySelector('[data-fx-mundo]');
   var path = document.getElementById('firefly-path');
-  var luci = svg.querySelector('[data-nos-luci]');
-  var grad = svg.querySelector('[data-nos-grad]');
+  var luci = svg.querySelector('[data-fx-luci]');
+  var grad = svg.querySelector('[data-fx-grad]');
   if (!mundo || !path || !luci || typeof path.getTotalLength !== 'function') return;
 
   var main = svg.parentElement;
@@ -21,25 +22,17 @@
   var tabla = [], largo = 0, yIni = 0, yFin = 0, idx = 0, altoDoc = 0, anchoPrevio = 0, timerReposo = 0, topMain = 0;
 
   function anclas() {
-    var w = document.documentElement.clientWidth, base = main.getBoundingClientRect().top, pts = [];
-    function sec(n) { var el = document.querySelector('[data-nos-ancla="' + n + '"]'); if (!el) return null; var r = el.getBoundingClientRect(); return { top: r.top - base, h: r.height }; }
-    var por = sec('portada'), eq = sec('equipo'), hi = sec('historia'), ub = sec('ubicacion'), di = sec('diferencial'), ci = sec('cierre');
-    if (!por || !ci) return pts;
-    if (NOS.movil()) {
-      // celular: pocas curvas y amplias
-      pts.push([w * 0.84, por.top + por.h * 0.2]);
-      if (eq) pts.push([w * 0.88, eq.top + eq.h * 0.5]);
-      if (ub) pts.push([w * 0.12, ub.top + ub.h * 0.5]);
-      pts.push([w * 0.5, ci.top + ci.h * 0.5]);
-    } else {
-      pts.push([w * 0.8, por.top + por.h * 0.42]);
-      if (eq) { pts.push([w * 0.62, eq.top + eq.h * 0.3]); pts.push([w * 0.4, eq.top + eq.h * 0.72]); }
-      if (hi) pts.push([w * 0.1, hi.top + hi.h * 0.5]);
-      if (ub) pts.push([w * 0.88, ub.top + ub.h * 0.35]);
-      if (di) { pts.push([w * 0.62, di.top + di.h * 0.35]); pts.push([w * 0.3, di.top + di.h * 0.75]); }
-      pts.push([w * 0.5, ci.top + ci.h * 0.5]);
-    }
-    return pts;
+    var w = document.documentElement.clientWidth, base = main.getBoundingClientRect().top, pts = [], movil = FX.movil();
+    [].forEach.call(main.querySelectorAll('[data-fx-ancla]'), function (el) {
+      var lista = el.getAttribute(movil ? 'data-fx-puntos-movil' : 'data-fx-puntos');
+      if (!lista) return;
+      var r = el.getBoundingClientRect(), top = r.top - base;
+      lista.split(';').forEach(function (par) {
+        var xy = par.split(',');
+        pts.push([w * parseFloat(xy[0]), top + r.height * parseFloat(xy[1])]);
+      });
+    });
+    return pts.length > 1 ? pts : [];
   }
 
   // Catmull-Rom → Bézier cúbicas: curvas orgánicas suaves que pasan por cada punto
@@ -58,12 +51,12 @@
   function armar() {
     topMain = main.getBoundingClientRect().top + window.scrollY;
     svg.style.height = main.offsetHeight + 'px';
-    if (NOS.movil()) path.removeAttribute('filter'); else if (filtro) path.setAttribute('filter', filtro);
+    if (FX.movil()) path.removeAttribute('filter'); else if (filtro) path.setAttribute('filter', filtro);
     var p = anclas();
     path.setAttribute('d', aPath(p));
     largo = path.getTotalLength();
     tabla = [];
-    var n = NOS.movil() ? 160 : 320;
+    var n = FX.movil() ? 160 : 320;
     for (var i = 0; i <= n; i++) { var L = largo * i / n, q = path.getPointAtLength(L); tabla.push([L, q.x, q.y]); }
     yIni = p.length ? p[0][1] : 0; yFin = p.length ? p[p.length - 1][1] : 0; idx = 0;
     altoDoc = document.documentElement.scrollHeight;
@@ -86,7 +79,7 @@
   function pintar() {
     var s = window.scrollY - topMain;
     var pt;
-    if (NOS.reducido()) {
+    if (FX.reducido()) {
       pt = tabla.length ? [0, tabla[0][1], tabla[0][2]] : [0, 0, 0];
       path.style.strokeDashoffset = largo.toFixed(1);
     } else {
@@ -94,19 +87,19 @@
       pt = puntoEn(objetivo);
       path.style.strokeDashoffset = Math.max(0, largo - pt[0]).toFixed(1);
     }
-    luci.setAttribute('transform', 'translate(' + pt[1].toFixed(1) + ' ' + pt[2].toFixed(1) + ')' + (NOS.movil() ? ' scale(0.75)' : ''));
+    luci.setAttribute('transform', 'translate(' + pt[1].toFixed(1) + ' ' + pt[2].toFixed(1) + ')' + (FX.movil() ? ' scale(0.75)' : ''));
   }
 
-  var alScroll = NOS.porCuadro(pintar);
+  var alScroll = FX.porCuadro(pintar);
   window.addEventListener('scroll', function () {
     alScroll();
-    if (NOS.reducido()) return;
+    if (FX.reducido()) return;
     svg.classList.remove('is-reposo');
     clearTimeout(timerReposo);
     timerReposo = setTimeout(function () { svg.classList.add('is-reposo'); }, 150);
   }, { passive: true });
 
-  var rearmar = NOS.porCuadro(function () {
+  var rearmar = FX.porCuadro(function () {
     var w = window.innerWidth, hDoc = document.documentElement.scrollHeight;
     if (w === anchoPrevio && hDoc === altoDoc) { pintar(); return; }
     anchoPrevio = w; armar();
@@ -114,9 +107,9 @@
   window.addEventListener('resize', rearmar, { passive: true });
   window.addEventListener('load', function () { anchoPrevio = 0; rearmar(); });
   if ('ResizeObserver' in window) new ResizeObserver(rearmar).observe(document.body);
-  if (NOS.mqReducido.addEventListener) NOS.mqReducido.addEventListener('change', pintar);
+  if (FX.mqReducido.addEventListener) FX.mqReducido.addEventListener('change', pintar);
 
   anchoPrevio = window.innerWidth;
   armar();
-  if (!NOS.reducido()) svg.classList.add('is-reposo');
+  if (!FX.reducido()) svg.classList.add('is-reposo');
 })();
