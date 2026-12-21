@@ -125,6 +125,12 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(/\.tr-app-pronto \{ opacity/.test(bloque('triangular:base')), 'triangular: CSS de «Próximamente» atenuado');
   // triángulo: el mismo del inicio, lado 1 abierto, al elegir baja a su sección
   ok(/<!-- figura:inicio forma="tri"/.test(p.main) && /<article id="fig-tri"/.test(p.main), 'triangular: el triángulo del inicio (partials/figura-tri.html)');
+  // el triángulo compartido trae textos en «usted» (los dictó el encargo del inicio): aquí se pasan a «tú» con trato="tu" (scripts/build-html.js, TRATO_TU)
+  ok(/<!-- figura:inicio forma="tri" trato="tu"/.test(p.main), 'triangular: el triángulo con trato="tu"');
+  [/\bToque\b/, /\b[Ss]u negocio\b/, /\bSu página\b/].forEach(re => ok(!re.test(p.txt), 'triangular: el triángulo sin «usted» (' + re.source + ')'));
+  ['Toca un lado para ver cada opción', 'Apps para tu negocio:', 'Tu página lista para vender'].forEach(t => ok(p.txt.includes(t), 'triangular: triángulo en «tú»: «' + t + '»'));
+  const inicioTri = plano(leer('index.html'));
+  ok(inicioTri.includes('Apps para su negocio:') && inicioTri.includes('Su página lista para vender'), 'inicio: el triángulo sigue en «usted», como se dictó');
   ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
   ok((p.main.match(/class="ini-lado-svg" role="button" tabindex="0"/g) || []).length === 3, 'triangular: los 3 lados se usan con el teclado');
   ok(/FIG\.montar\(document\.getElementById\('fig-tri'\), \{[^]*abrir: 0/.test(js), 'triangular: el lado 1 abierto al cargar');

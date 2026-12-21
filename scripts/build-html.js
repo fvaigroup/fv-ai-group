@@ -25,7 +25,8 @@
 //        <!-- tarjetas:inicio ids="diagnostico,asesor-financiero" cols="4" -->  ...  <!-- tarjetas:fin -->
 //      (cols = 2, 3 o 4 en escritorio; 1 en el teléfono y 2 en tablet; opcional nivel="3" = encabezado del nombre);
 //   3) se rellenan las figuras interactivas compartidas (hexágono y triángulo de las líneas), una por marcador:
-//        <!-- figura:inicio forma="hex" -->  ...  <!-- figura:fin -->      (forma = hex | tri; el contenido sale de partials/figura-<forma>.html)
+//        <!-- figura:inicio forma="hex" -->  ...  <!-- figura:fin -->      (forma = hex | tri; el contenido sale de partials/figura-<forma>.html;
+//        con trato="tu" los textos en «usted» pasan a «tú», ver TRATO_TU)
 //      Así los lados y sus textos se editan en un solo lugar y el inicio, /hexagonal y /triangular no se desincronizan;
 //   3b) se rellenan el encabezado y el pie compartidos;
 //   4) se genera sitemap.xml (scripts/catalogo/sitemap.js): catálogo + páginas estáticas vivas; con --check se compara.
@@ -79,6 +80,13 @@ const RE_HEADER = /<!-- header:inicio([^>]*?)-->[\s\S]*?<!-- header:fin -->/;
 const RE_FOOTER = /<!-- footer:inicio\s*-->[\s\S]*?<!-- footer:fin -->/;
 const RE_FIGURA = /([ \t]*)<!-- figura:inicio([^>]*?)-->[\s\S]*?<!-- figura:fin -->/g;
 const FORMAS = ['hex', 'tri'];
+// trato="tu" en el marcador: los textos de la figura pasan de «usted» a «tú» (/triangular; el inicio los deja como se dictaron).
+// Si un texto cambia en el partial y ya no aparece, el build falla para que se actualice esta lista.
+const TRATO_TU = [
+  ['Toque un lado para ver cada opción', 'Toca un lado para ver cada opción'],
+  ['Apps para su negocio:', 'Apps para tu negocio:'],
+  ['Su página lista para vender', 'Tu página lista para vender'],
+];
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -249,7 +257,12 @@ function insertarFiguras(html, archivo) {
   return html.replace(RE_FIGURA, (m, sangria, attrs) => {
     const a = leerAtributos(attrs);
     if (!FORMAS.includes(a.forma)) throw new Error(`${archivo || '(página)'}: el marcador figura:inicio necesita forma="${FORMAS.join('" o "')}"`);
-    return `${sangria}<!-- figura:inicio${attrs.replace(/\s+$/, '')} -->\n${leerParcial('figura-' + a.forma + '.html')}\n${sangria}<!-- figura:fin -->`;
+    let parcial = leerParcial('figura-' + a.forma + '.html');
+    if (a.trato === 'tu') for (const [usted, tu] of TRATO_TU) {
+      if (a.forma === 'tri' && !parcial.includes(usted)) throw new Error(`${archivo || '(página)'}: trato="tu": no está «${usted}» en partials/figura-${a.forma}.html`);
+      parcial = parcial.split(usted).join(tu);
+    }
+    return `${sangria}<!-- figura:inicio${attrs.replace(/\s+$/, '')} -->\n${parcial}\n${sangria}<!-- figura:fin -->`;
   });
 }
 
