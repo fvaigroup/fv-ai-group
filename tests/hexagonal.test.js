@@ -25,64 +25,83 @@ const TODAS = [[/auditor[ií]a|audita/i, '«auditoría» o «audita»'], [/aseso
 const VERDE_MORADO = /#4ade80|#a855f7|74, ?222, ?128|168, ?85, ?247|fv-tri(Green|Purple)|\blinea-tri\b|\bfx-tri\b/i;
 const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cyan|orange)|\blinea-hex\b/i;
 
-// =========================================================== /hexagonal
+// =========================================================== /hexagonal (segundo encargo del 21 dic 2026: patrones de Cobranza y Logística con el kit)
 {
   const p = pagina('hexagonal.html');
+  const calc = (p.main.match(/<section id="calculadora"[\s\S]*?<\/section>/) || [''])[0];
+  const sinCalc = plano(p.main.replace(calc, ''));
   ok(p.main.length > 2000, 'hexagonal: se encuentra el <main>');
-  TODAS.concat([[/\$|USD|US\$|Bs\.?\s?\d|\b\d+,99\b/, 'precios'], [/\b(tú|tu|tus|te|ti|contigo)\b/i, 'trato de «tú»']]).forEach(([re, que]) => {
+  TODAS.concat([[/\b(tú|tu|tus|te|ti|contigo)\b/i, 'trato de «tú»']]).forEach(([re, que]) => {
     ok(!re.test(p.txt), 'hexagonal (texto visible): sin ' + que + (re.test(p.txt) ? ' → «' + p.txt.match(re)[0] + '»' : ''));
     ok(!re.test(p.metas), 'hexagonal (título y metas): sin ' + que);
   });
-  ok(!VERDE_MORADO.test(p.main) && !VERDE_MORADO.test(bloque('hexagonal:base') + bloque('hexagonal:pasos')) && !VERDE_MORADO.test(leer('assets/hexagonal.js')), 'hexagonal: sin verde ni morado');
-  // orden de las secciones
+  const PRECIO = /\$|\bUSD\b|US\$|Bs\.?\s?\d|\b\d+,99\b/;
+  ok(!PRECIO.test(sinCalc) && !PRECIO.test(p.metas), 'hexagonal: sin precios fuera de la calculadora' + (PRECIO.test(sinCalc) ? ' → «' + sinCalc.match(PRECIO)[0] + '»' : ''));
+  ok(/data-sin-precios-excepcion="calculadora"/.test(calc), 'hexagonal: la calculadora marcada como excepción');
+  [TODAS[0][0], TODAS[1][0], TODAS[2][0], /\b(tú|tus|contigo)\b/].forEach(re => ok(!re.test(leer('assets/hexagonal.js')) && !re.test(leer('assets/hexagonal-calc.js')), 'hexagonal (JS): sin ' + re.source));
+  ok(!VERDE_MORADO.test(p.main) && !VERDE_MORADO.test(bloque('hexagonal:base') + bloque('hexagonal:lados')) && !VERDE_MORADO.test(leer('assets/hexagonal.js')), 'hexagonal: sin verde ni morado');
+  ok(/<main id="main-content" class="kit linea-hex" data-kit>/.test(p.html), 'hexagonal: <main> con el kit en cian y naranja');
   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-  ok(ids.join(',') === 'portada,para-quien,lados,servicios,como-trabajamos,precio,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
+  ok(ids.join(',') === 'portada,esencial,problema,antes-despues,lados,como-trabajamos,plan,calculadora,servicios,preguntas,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
+  ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:9">Hexagonal<\/span><span class="kit-titular">Su empresa vista desde 6 lados\.<\/span><\/h1>/.test(p.main), 'hexagonal: un solo H1 con «HEXAGONAL» y el titular');
   [
-    'LÍNEA HEXAGONAL', 'Consultoría estratégica con inteligencia artificial para empresas e instituciones con varias áreas, sedes o junta directiva.',
-    'Agende su diagnóstico gratis de 30 min →', 'Escribir por WhatsApp', 'PARA QUIÉN ES',
-    'Medianas y grandes empresas', 'Clubes sociales, colegios y clínicas', 'Administradoras de condominios',
-    '¿Usted decide solo en su negocio? La Línea Triangular es para usted →', 'SERVICIOS DE LA LÍNEA',
-    'CONSULTORÍA', 'El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.', 'Ver la consultoría',
-    'REVISIÓN TRIMESTRAL', 'Cada tres meses revisamos los avances del plan y ajustamos el rumbo.',
-    'CAPACITACIÓN', 'Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.', 'Ver la capacitación',
-    'CÓMO TRABAJAMOS', 'DIAGNÓSTICO GRATIS', '30 minutos para entender su empresa y decirle si podemos ayudarle.',
-    'Analizamos los 6 lados y le entregamos un plan de acción con prioridades, responsables y metas.',
-    'Volvemos cada tres meses para medir avances y ajustar.', '¿CUÁNTO CUESTA?',
-    'Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.',
-    'Agendar diagnóstico gratis'
+    'Línea para empresas e instituciones', 'Consultoría estratégica con inteligencia artificial para empresas e instituciones con varias áreas, sedes o junta directiva.',
+    '¿Qué organización dirige?', 'Empresa', 'Club social', 'Colegio', 'Clínica', 'Condominios',
+    'Agende su diagnóstico gratis de 30 min', 'Escribir por WhatsApp', '¿Le suena familiar?', 'Qué analizamos en su empresa.',
+    'Diagnóstico gratis', 'Consultoría', 'Revisión trimestral', 'Capacitación',
+    'El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.', 'Ver la consultoría',
+    'Cada tres meses revisamos los avances del plan y ajustamos el rumbo.',
+    'Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.', 'Ver la capacitación',
+    'Cálculo aproximado con la variación que usted indique. No es una predicción ni una recomendación financiera.',
+    '¿Cuánto cuesta?', 'Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.',
+    '¿En qué moneda se paga?', 'En dólares a la tasa BCV del día. Puede pagar por Pago Móvil, transferencia, Zelle o USDT.',
+    '¿Quién hace el trabajo?', 'Sin subcontratistas', '¿Y si mi negocio es pequeño?'
   ].forEach(t => ok(p.txt.includes(t), 'hexagonal: texto «' + t.slice(0, 60) + '»'));
-  ok(/SU EMPRESA VISTA DESDE <span class="fx-grad">6 LADOS<\/span><\/h1>/.test(p.main), 'hexagonal: H1 con «6 LADOS» en el degradado');
-  ok(/QUÉ ANALIZAMOS EN <span class="fx-grad">SU EMPRESA<\/span><\/h2>/.test(p.main), 'hexagonal: H2 de los lados con «SU EMPRESA» en el degradado');
-  ok(/HABLEMOS DE <span class="fx-grad">SU EMPRESA<\/span>/.test(p.main), 'hexagonal: cierre «HABLEMOS DE SU EMPRESA»');
-  ok((p.main.match(/href="\/contacto#agenda"/g) || []).length === 2, 'hexagonal: los dos botones de diagnóstico llevan a /contacto#agenda');
-  const wa = [...p.main.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(m => decodeURIComponent(m[1]));
-  ok(wa.filter(t => t === 'Hola F&V, vengo de la Línea Hexagonal y quiero conversar.').length === 2, 'hexagonal: WhatsApp de portada y cierre con el mensaje del encargo');
+  ok((p.main.match(/data-kit-sel="/g) || []).length === 5 && /aria-pressed="true"[^>]*data-kit-sel="empresa"|data-kit-sel="empresa"[^>]*aria-pressed="true"/.test(p.main), 'hexagonal: selector de 5 organizaciones, «Empresa» elegida');
+  ok((p.main.match(/href="\/contacto#agenda"/g) || []).length >= 2, 'hexagonal: botones de diagnóstico a /contacto#agenda');
+  ok(/href="\/hexagonal\/consultoria"/.test(p.main) && /href="\/hexagonal\/capacitacion"/.test(p.main) && /href="\/triangular"/.test(p.main) && /href="\/nosotros"/.test(p.main), 'hexagonal: enlaces a consultoría, capacitación, /triangular y /nosotros');
   const waInicio = decodeURIComponent((leer('index.html').match(/wa\.me\/584244125386\?text=([^"]+)"[^>]*data-product="revision-trimestral"/) || [])[1] || 'x');
+  const wa = [...p.main.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(m => decodeURIComponent(m[1]));
   ok(wa.includes(waInicio), 'hexagonal: Revisión trimestral con el mismo WhatsApp del inicio');
-  ok(/href="\/hexagonal\/consultoria"/.test(p.main) && /href="\/hexagonal\/capacitacion"/.test(p.main) && /href="\/triangular"/.test(p.main), 'hexagonal: enlaces a consultoría, capacitación y /triangular');
-  // hexágono: el mismo del inicio (partial) y lado 1 abierto
+  ok(wa.every(t => /^Hola F&V/.test(t)), 'hexagonal: los WhatsApp empiezan con «Hola F&V»');
+  // medición
+  ['data-evento', 'data-cta', 'data-product'].forEach(a => ok((p.main.match(new RegExp(a + '="', 'g')) || []).length >= 3, 'hexagonal: botones con ' + a));
+  // maquetas: rotuladas, ocultas a lectores y sin JS
+  ok((p.main.match(/Ejemplo ilustrativo/g) || []).length >= 2, 'hexagonal: maquetas con «Ejemplo ilustrativo»');
+  ok(/class="kit-maq hxm kit-maqueta"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="kit-maq hxm/.test(p.main) || /hxm[^"]*"[^>]*aria-hidden="true"/.test(p.main), 'hexagonal: la maqueta de portada con aria-hidden');
+  ok(/<input[^>]*type="range"[^>]*data-kit-antes-rango|data-kit-antes-rango[^>]*type="range"/.test(p.main) && /class="kit-dos/.test(p.main), 'hexagonal: comparador con input range y respaldo sin JS');
+  ok(/data-kit-tiempo/.test(p.main) && /kit-tiempo-doc/.test(p.main), 'hexagonal: línea de tiempo sobre un documento (no un teléfono)');
+  ok(/data-kit-tablero\b/.test(p.main) && /data-kit-tablero-resp/.test(p.main), 'hexagonal: tablero del plan con respaldo legible');
+  // hexágono: el mismo del inicio
   const parcial = leer('partials/figura-hex.html').trim();
   ok(p.main.includes(parcial) && /<!-- figura:inicio forma="hex"/.test(p.main), 'hexagonal: el hexágono es el mismo del inicio (partials/figura-hex.html)');
   ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'].forEach((l, i) =>
     ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
-  ok((p.main.match(/class="ini-lado-svg" role="button" tabindex="0"/g) || []).length === 6, 'hexagonal: los 6 lados se usan con el teclado (Tab + Enter)');
-  ok(/FIG\.montar\(document\.getElementById\('fig-hex'\), \{[^}]*abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
-  // efectos compartidos
-  ['fx', 'fx-constelacion', 'fx-inclinacion', 'fx-vuelo', 'figuras', 'hexagonal'].reduce((prev, k) => {
+  ok(/abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
+  // scripts: solo los que usa, con defer y en orden; nada de fx*
+  ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].reduce((prev, k) => {
     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
     ok(i > prev, 'hexagonal: carga assets/' + k + '.js (con defer y en orden)');
     return i;
   }, 0);
-  ok(/data-fx-constelacion data-fx-colores="0,255,255\|255,140,0"/.test(p.main), 'hexagonal: constelación cian y naranja');
+  ok(!/assets\/fx[.-]|kit-pestanas|kit-volteo/.test(p.html), 'hexagonal: no carga efectos que no usa');
+  ok(/data-kit-constelacion data-kit-colores="0,255,255\|255,140,0"/.test(p.main), 'hexagonal: constelación cian y naranja (solo en la portada)');
+  ok((p.main.match(/data-kit-constelacion/g) || []).length === 1, 'hexagonal: una sola constelación');
   ok(/<path id="firefly-path"/.test(p.main) && /stop-color="#00FFFF"[\s\S]*stop-color="#FF8C00"/.test(p.main.slice(0, p.main.indexOf('</svg>'))), 'hexagonal: vuelo de la luciérnaga con estela cian → naranja');
-  ok((p.main.match(/data-fx-inclina/g) || []).length === 3, 'hexagonal: 3 servicios con inclinación 3D y borde iluminado');
-  ok(/addEventListener\('scroll', pedir, \{ passive: true \}\)/.test(leer('assets/hexagonal.js')) && /requestAnimationFrame/.test(leer('assets/hexagonal.js')) && /prefers-reduced-motion/.test(leer('assets/hexagonal.js')), 'hexagonal: línea de tiempo con scroll pasivo, rAF y reduced-motion');
-  ok(/<svg class="fx-icono"[^>]*aria-hidden="true"/.test(p.main) && /<canvas[^>]*aria-hidden="true"/.test(p.main) && /<svg class="fx-vuelo"[^>]*aria-hidden="true"/.test(p.main), 'hexagonal: decorativos con aria-hidden');
   // título, meta y JSON-LD
-  ok(/<title>Línea Hexagonal[^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas), 'hexagonal: título y meta descripción nuevos');
-  let ld = null; try { ld = JSON.parse(p.ld); } catch (e) { }
-  ok(ld && ld['@type'] === 'WebPage' && ld.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Consultoría,Revisión trimestral,Capacitación', 'hexagonal: JSON-LD con los 3 servicios');
-  ok(!/"price"|"offers"/.test(p.ld || ''), 'hexagonal: JSON-LD sin precios');
+  ok(/<title>Hexagonal: [^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas) && !/Línea Hexagonal/.test(p.metas), 'hexagonal: título y meta descripción nuevos (sin «Línea Hexagonal»)');
+  const lds = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => { try { return JSON.parse(m[1]); } catch (e) { return null; } });
+  const web = lds.find(x => x && x['@type'] === 'WebPage'), faq = lds.find(x => x && x['@type'] === 'FAQPage');
+  ok(web && web.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Consultoría,Revisión trimestral,Capacitación', 'hexagonal: JSON-LD con los 3 servicios');
+  ok(faq && faq.mainEntity.length === 4 && faq.mainEntity.every(q => p.txt.includes(q.name)), 'hexagonal: FAQPage con las 4 preguntas visibles');
+  ok(!/"price"|"offers"/.test(p.html.match(/<head>[\s\S]*<\/head>/)[0]), 'hexagonal: JSON-LD sin precios');
+  // calculadora (fórmula del encargo)
+  const c = require('../assets/hexagonal-calc.js');
+  ok(c.calcular(10000, 15, 0.10).perdida === 465, 'hexagonal: calculadora $10.000, 15 días, 10 % → $465 (da ' + c.calcular(10000, 15, 0.10).perdida + ')');
+  ok(c.calcular(10000, 30, 0.10).perdida === 909 && c.calcular(5000, 15, 0).perdida === 0, 'hexagonal: calculadora 30 días → $909 y sin variación → $0');
+  ok(c.calcular(-5, 999, 5).dias === 60 && c.calcular(-5, 999, 5).variacion === 0.3 && c.calcular(-5, 0, 0).monto === 100, 'hexagonal: la calculadora limita las entradas');
+  ok(/data-calc="wa"/.test(calc) && /KIT\.wa\(/.test(leer('assets/hexagonal-calc.js')), 'hexagonal: el resultado pasa al mensaje de WhatsApp');
+  ok(/type="range"[^>]*aria-describedby|aria-valuetext|<label/.test(calc), 'hexagonal: controles de la calculadora con etiqueta');
 }
 
 // =========================================================== /triangular
@@ -191,7 +210,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   const hx = pagina('hexagonal.html'), tr = pagina('triangular.html');
   ok(!/hex-legible/.test(hx.html.match(/<main[^>]*>/)[0]), 'hexagonal: <main> sin hex-legible (agrandaba las etiquetas fx)');
   const cierre = (hx.main.match(/<section id="cierre"[\s\S]*?<\/section>/) || [''])[0];
-  ok(cierre.indexOf('Agendar diagnóstico gratis') !== -1 && cierre.indexOf('Agendar diagnóstico gratis') < cierre.indexOf('Escribir por WhatsApp'), 'hexagonal: en el cierre va primero «Agendar diagnóstico gratis»');
+  ok(cierre.indexOf('Agende su diagnóstico gratis') !== -1 && cierre.indexOf('Agende su diagnóstico gratis') < cierre.indexOf('Escribir por WhatsApp'), 'hexagonal: en el cierre va primero «Agende su diagnóstico gratis»');
   ok(!/og-triangular\.png/.test(tr.html), 'triangular: imagen para compartir sin el precio viejo de og-triangular.png');
   ok(!/"@type": "Product"/.test(tr.ld || ''), 'triangular: JSON-LD sin Product sin oferta');
   ok(/forma="tri" trato="tu" eventos="triangular"/.test(tr.main) && !/inicio_lado_tri_|data-cta="inicio_lineas"/.test(tr.main), 'triangular: la analítica del triángulo con nombre de /triangular');
