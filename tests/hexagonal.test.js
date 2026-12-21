@@ -84,7 +84,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
     ok(i > prev, 'hexagonal: carga assets/' + k + '.js (con defer y en orden)');
     return i;
   }, 0);
-  ok(!/assets\/fx[.-]|kit-pestanas|kit-volteo/.test(p.html), 'hexagonal: no carga efectos que no usa');
+  ok(!/assets\/(fx[.-]|kit-pestanas|kit-volteo)/.test(p.html), 'hexagonal: no carga efectos que no usa');
   ok(/data-kit-constelacion data-kit-colores="0,255,255\|255,140,0"/.test(p.main), 'hexagonal: constelación cian y naranja (solo en la portada)');
   ok((p.main.match(/data-kit-constelacion/g) || []).length === 1, 'hexagonal: una sola constelación');
   ok(/<path id="firefly-path"/.test(p.main) && /stop-color="#00FFFF"[\s\S]*stop-color="#FF8C00"/.test(p.main.slice(0, p.main.indexOf('</svg>'))), 'hexagonal: vuelo de la luciérnaga con estela cian → naranja');
@@ -104,7 +104,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(/type="range"[^>]*aria-describedby|aria-valuetext|<label/.test(calc), 'hexagonal: controles de la calculadora con etiqueta');
 }
 
-// =========================================================== /triangular
+// =========================================================== /triangular (segundo encargo del 21 dic 2026: patrones de Cobranza y Logística con el kit)
 {
   const p = pagina('triangular.html');
   const js = leer('assets/triangular.js');
@@ -113,62 +113,81 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
     ok(!re.test(p.txt), 'triangular (texto visible): sin ' + que + (re.test(p.txt) ? ' → «' + p.txt.match(re)[0] + '»' : ''));
     ok(!re.test(p.metas), 'triangular (título y metas): sin ' + que);
   });
+  [TODAS[0][0], TODAS[1][0], TODAS[2][0], /\busted\b/i].forEach(re => ok(!re.test(js) && !re.test(leer('assets/triangular-calc.js')), 'triangular (JS): sin ' + re.source));
   ok(!CIAN_NARANJA.test(p.main) && !CIAN_NARANJA.test(bloque('triangular:base')) && !CIAN_NARANJA.test(js), 'triangular: sin cian ni naranja' + (CIAN_NARANJA.test(p.main) ? ' → «' + p.main.match(CIAN_NARANJA)[0] + '»' : ''));
+  ok(/<main id="main-content" class="kit linea-tri" data-kit>/.test(p.html), 'triangular: <main> con el kit en verde y morado');
   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-  ok(ids.join(',') === 'portada,triangulo,delta,paginas-web,cursos,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
+  ok(ids.join(',') === 'portada,esencial,problema,triangulo,delta,antes-despues,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
+  ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio, a precio fijo\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
   [
-    'LÍNEA TRIANGULAR', 'Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.',
-    '[ EMPRENDEDORES ]', '[ BODEGAS, PANADERÍAS, PELUQUERÍAS Y TALLERES ]', '[ PROFESIONALES Y CONSULTORIOS ]', 'Escríbenos por WhatsApp',
-    '¿Tu empresa tiene más de 20 personas, varias sedes o junta directiva? Mira la Línea Hexagonal →', 'TRES FORMAS DE AYUDARTE',
-    'DELTA', 'Delta es la familia de apps de F&V AI Group. Empiezas con la que necesitas hoy y sumas otra cuando crezcas.',
-    'Delta Logística', 'Cobranza', 'Cont App', 'Dist App', 'Pide tu demo', 'Próximamente', 'Desde $30 al mes', 'Conoce Delta',
-    'TU NEGOCIO TAMBIÉN EN INTERNET', 'MENSUAL', 'desde $10 al mes', 'PÁGINA PROPIA', 'desde $100, pago único y es tuya para siempre', 'Ver planes y precios',
-    'APRENDE A VER TU PLATA CLARA', 'Cursos presenciales en Valencia, en grupos pequeños, para usar la IA sin depender de nadie.', 'Finanzas con IA', 'Ver los cursos',
-    '¿NO SABES POR DÓNDE EMPEZAR?', 'Escríbenos y te decimos qué te sirve, sin compromiso.'
+    'Línea para negocios pequeños', 'Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.',
+    '¿Qué quieres resolver?', 'Cobrar a tiempo', 'Controlar mi flota', 'Vender en internet', 'Aprender a usar la IA', 'Escríbenos por WhatsApp',
+    '¿Te suena familiar?', 'Delta es la familia de apps de F&V AI Group. Empiezas con la que necesitas hoy y sumas otra cuando crezcas.',
+    'Delta Logística', 'Cuánto te deja cada viaje.', 'Cobranza', 'Cont App', 'Dist App', 'Pide tu demo', 'Próximamente', 'Desde $30 al mes', 'Conoce Delta',
+    'desde $10 al mes', 'desde $100, pago único y es tuya para siempre', 'Ver planes y precios', '12 meses por el precio de 10',
+    'Cursos presenciales en Valencia, en grupos pequeños, para usar la IA sin depender de nadie.', 'Finanzas con IA', 'Ver los cursos',
+    '¿Cuánto cuesta?', '¿En qué moneda se paga?', '¿Puedo empezar con una sola app?', '¿Mi empresa es más grande?',
+    'Escríbenos y te decimos qué te sirve, sin compromiso.'
   ].forEach(t => ok(p.txt.includes(t), 'triangular: texto «' + t.slice(0, 60) + '»'));
-  ok(/HERRAMIENTAS PARA TU NEGOCIO, A <span class="fx-grad">PRECIO FIJO<\/span><\/h1>/.test(p.main), 'triangular: H1 con «PRECIO FIJO» en el degradado');
-  ok(/LAS APPS DE <span class="fx-grad">TU NEGOCIO<\/span><\/h2>/.test(p.main), 'triangular: H2 de Delta con «TU NEGOCIO» en el degradado');
   ok(!/[Tt]aller de 3 horas|La plata de tu negocio clara/.test(p.txt), 'triangular: sin el taller de 3 horas');
-  // precios: los mismos de sus páginas
+  // precios: los mismos de sus páginas, y solo esos en el texto
   ok(/\$30/.test(leer('triangular/delta/logistica.html')) && /\$10\b/.test(leer('triangular/paginas-web.html')) && /\$100\b/.test(leer('triangular/paginas-web.html')), 'triangular: precios copiados de logística y páginas web');
-  ok([...new Set(p.txt.match(/\$\d+/g) || [])].sort().join(',') === '$10,$100,$30', 'triangular: solo los precios de Delta Logística y páginas web (' + (p.txt.match(/\$\d+/g) || []).join(',') + ')');
-  const wa = [...p.main.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(m => decodeURIComponent(m[1]));
-  ok(wa.length === 2 && wa.every(t => t === 'Hola F&V, vengo de la Línea Triangular y quiero saber qué me sirve.'), 'triangular: WhatsApp de portada y cierre con el mensaje del encargo');
-  ['/hexagonal', '/triangular/delta', '/triangular/delta/logistica', '/triangular/cobranza', '/triangular/paginas-web', '/triangular/cursos', '/triangular/cursos/finanzas-con-ia'].forEach(u =>
+  ok([...new Set(p.txt.match(/\$\d+/g) || [])].every(x => ['$10', '$30', '$100', '$5', '$15', '$300', '$35', '$70', '$700'].includes(x)), 'triangular: solo precios publicados en sus páginas (' + [...new Set(p.txt.match(/\$\d+/g) || [])].join(',') + ')');
+  ['/hexagonal', '/triangular/delta', '/triangular/delta/logistica', '/triangular/cobranza', '/triangular/cont-app', '/triangular/dist-app', '/triangular/paginas-web', '/triangular/cursos', '/triangular/cursos/finanzas-con-ia'].forEach(u =>
     ok(p.main.includes('href="' + u + '"'), 'triangular: enlace a ' + u));
-  // Delta: inclinación solo en las dos que se pueden pedir; «Próximamente» atenuadas y sin inclinación
-  const apps = (p.main.match(/<ul class="tr-apps">([\s\S]*?)<\/ul>/) || [])[1] || '';
-  const tarjetas = apps.split('<li>').slice(1);
-  ok(tarjetas.length === 4, 'triangular: 4 apps de Delta');
-  ok(tarjetas.slice(0, 2).every(t => /data-fx-inclina/.test(t) && /fx-luz/.test(t)) && tarjetas.slice(2).every(t => !/data-fx-inclina|fx-luz/.test(t) && /tr-app-pronto/.test(t)), 'triangular: Logística y Cobranza con inclinación; Cont App y Dist App atenuadas y sin inclinación');
-  ok(/\.tr-app-pronto \{ opacity/.test(bloque('triangular:base')), 'triangular: CSS de «Próximamente» atenuado');
-  // triángulo: el mismo del inicio, lado 1 abierto, al elegir baja a su sección
-  ok(/<!-- figura:inicio forma="tri"/.test(p.main) && /<article id="fig-tri"/.test(p.main), 'triangular: el triángulo del inicio (partials/figura-tri.html)');
-  // el triángulo compartido trae textos en «usted» (los dictó el encargo del inicio): aquí se pasan a «tú» con trato="tu" (scripts/build-html.js, TRATO_TU)
-  ok(/<!-- figura:inicio forma="tri" trato="tu"/.test(p.main), 'triangular: el triángulo con trato="tu"');
+  ok(/id="productos"/.test(p.main), 'triangular: se conserva el ancla #productos');
+  const wa = [...p.main.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(m => decodeURIComponent(m[1]));
+  ok(wa.every(t => /^Hola F&V/.test(t)) && wa.includes('Hola F&V, vengo de la Línea Triangular y quiero saber qué me sirve.'), 'triangular: WhatsApp con «Hola F&V» y el cierre de siempre');
+  // selector: 4 opciones, cada una con su pantalla, botón, destino y mensaje
+  ok((p.main.match(/data-kit-sel="/g) || []).length === 4 && (p.main.match(/data-kit-sel-panel="/g) || []).length === 4, 'triangular: selector de 4 opciones con una pantalla cada una');
+  ['/triangular/cobranza', '/triangular/delta/logistica', '/triangular/paginas-web', '/triangular/cursos/finanzas-con-ia'].forEach(u => ok(js.includes("url: '" + u + "'"), 'triangular: el botón principal puede llevar a ' + u));
+  ok(/data-kit-ir="url"/.test(p.main) && /data-kit-ir/.test(leer('assets/kit.js')), 'triangular: el botón principal cambia de destino con la opción');
+  // Delta: pestañas accesibles; Próximamente en gris y sin maqueta
+  ok(/role="tablist"/.test(p.main) && (p.main.match(/role="tab"/g) || []).length === 4 && (p.main.match(/role="tabpanel"/g) || []).length === 4, 'triangular: Delta con pestañas (tablist, tab, tabpanel)');
+  const cont = (p.main.match(/<div class="kit-pestana tr-app tr-app-pronto[\s\S]*?id="app-cont"[\s\S]*?<\/div>\s*<p class="tr-pronto">/) || [''])[0];
+  ok(cont && !/data-tr-mini/.test(cont), 'triangular: Cont App sin maqueta');
+  ok(/\.tr-app\[hidden\] \{ display: none; \}/.test(bloque('triangular:base')) && /\.trm-pant\[hidden\] \{ display: none; \}/.test(bloque('triangular:base')), 'triangular: paneles ocultos de verdad');
+  // maquetas rotuladas y comparador con input range
+  ok((p.main.match(/[Ee]jemplo ilustrativo/g) || []).length >= 3, 'triangular: maquetas con «Ejemplo ilustrativo»');
+  ok(/<input[^>]*type="range"[^>]*data-kit-antes-rango/.test(p.main) && /class="kit-dos/.test(p.main), 'triangular: comparador con input range y respaldo sin JS');
+  ['data-evento', 'data-cta', 'data-product'].forEach(a => ok((p.main.match(new RegExp(a + '="', 'g')) || []).length >= 3, 'triangular: botones con ' + a));
+  // triángulo: el mismo del inicio, en «tú»
+  ok(/<!-- figura:inicio forma="tri" trato="tu" eventos="triangular"/.test(p.main) && /<article id="fig-tri"/.test(p.main), 'triangular: el triángulo del inicio con trato="tu"');
   [/\bToque\b/, /\b[Ss]u negocio\b/, /\bSu página\b/].forEach(re => ok(!re.test(p.txt), 'triangular: el triángulo sin «usted» (' + re.source + ')'));
-  ['Toca un lado para ver cada opción', 'Apps para tu negocio:', 'Tu página lista para vender'].forEach(t => ok(p.txt.includes(t), 'triangular: triángulo en «tú»: «' + t + '»'));
   const inicioTri = plano(leer('index.html'));
   ok(inicioTri.includes('Apps para su negocio:') && inicioTri.includes('Su página lista para vender'), 'inicio: el triángulo sigue en «usted», como se dictó');
   ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
-  ok((p.main.match(/class="ini-lado-svg" role="button" tabindex="0"/g) || []).length === 3, 'triangular: los 3 lados se usan con el teclado');
-  ok(/FIG\.montar\(document\.getElementById\('fig-tri'\), \{[^]*abrir: 0/.test(js), 'triangular: el lado 1 abierto al cargar');
-  ok(/alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js) && /prefers-reduced-motion/.test(js), 'triangular: al tocar un lado baja con suavidad a su sección (inmediato con reduced-motion)');
+  ok(/abrir: 0/.test(js) && /alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js), 'triangular: lado 1 abierto; al tocar un lado baja a su sección');
   ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
-  ['fx', 'fx-constelacion', 'fx-inclinacion', 'fx-vuelo', 'figuras', 'triangular'].reduce((prev, k) => {
+  // scripts: solo los que usa
+  ['bcv', 'kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-pestanas', 'kit-antes', 'figuras', 'triangular', 'triangular-calc'].reduce((prev, k) => {
     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
     ok(i > prev, 'triangular: carga assets/' + k + '.js (con defer y en orden)');
     return i;
   }, 0);
-  ok(/class="fx-main fx-tri linea-tri"/.test(p.main.length ? p.html : ''), 'triangular: <main> con la variante verde y morado (fx-tri)');
-  ok(/data-fx-constelacion data-fx-colores="74,222,128\|168,85,247"/.test(p.main), 'triangular: constelación verde y morada');
+  ok(!/assets\/(fx[.-]|kit-tiempo|kit-volteo|kit-tablero)/.test(p.html), 'triangular: no carga efectos que no usa');
+  ok(/data-kit-constelacion data-kit-colores="74,222,128\|168,85,247"/.test(p.main) && (p.main.match(/data-kit-constelacion/g) || []).length === 1, 'triangular: una constelación verde y morada (solo en la portada)');
   ok(/stop-color="#4ade80"[\s\S]*stop-color="#a855f7"/.test(p.main.slice(0, p.main.indexOf('</svg>'))), 'triangular: estela de la luciérnaga verde → morado');
   ok(/#trail-cyan \{ background: #4ade80/.test(p.html) && /from-fv-triGreen via-white to-fv-triPurple/.test(p.html), 'triangular: rastro y volver arriba en verde y morado');
-  ok(/<canvas[^>]*aria-hidden="true"/.test(p.main) && /<svg class="fx-vuelo"[^>]*aria-hidden="true"/.test(p.main), 'triangular: decorativos con aria-hidden');
-  ok(/<title>Línea Triangular[^<]*<\/title>/.test(p.html), 'triangular: título nuevo');
-  let ld = null; try { ld = JSON.parse(p.ld); } catch (e) { }
-  ok(ld && ld['@type'] === 'WebPage' && ld.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Delta,Páginas web,Cursos', 'triangular: JSON-LD con los 3 lados');
-  ok(!/"price"|"offers"/.test(p.ld || ''), 'triangular: JSON-LD sin precios');
+  // título, metas y JSON-LD
+  ok(/<title>Triangular: [^<]*<\/title>/.test(p.html) && !/Línea Triangular/.test(p.metas), 'triangular: título nuevo (sin «Línea Triangular»)');
+  const lds = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => { try { return JSON.parse(m[1]); } catch (e) { return null; } });
+  const web = lds.find(x => x && x['@type'] === 'WebPage'), faq = lds.find(x => x && x['@type'] === 'FAQPage');
+  ok(web && web.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Delta,Páginas web,Cursos', 'triangular: JSON-LD con los 3 lados');
+  ok(faq && faq.mainEntity.length === 4 && faq.mainEntity.every(q => p.txt.includes(q.name)), 'triangular: FAQPage con las 4 preguntas visibles');
+  ok(!/"price"|"offers"/.test(p.html.match(/<head>[\s\S]*<\/head>/)[0]), 'triangular: JSON-LD sin precios');
+  // calculadora «¿Mensual o Página Propia?»: precios iguales a los de /triangular/paginas-web y casos del encargo
+  const c = require('../assets/triangular-calc.js');
+  const fuente = leer('assets/paginas-web.js');
+  ['basico', 'intermedio', 'avanzado'].forEach(n => {
+    const m = fuente.match(new RegExp(n + ': \\{ mes: (\\d+), primer: (\\d+)')), pr = fuente.match(new RegExp(n + ': \\{ unico: (\\d+), inicio: \\d+, entrega: \\d+, mant: (\\d+)'));
+    ok(m && pr && +m[1] === c.PRECIOS[n].mes && +m[2] === c.PRECIOS[n].primer && +pr[1] === c.PRECIOS[n].unico && +pr[2] === c.PRECIOS[n].mant, 'triangular: precios del plan ' + n + ' iguales a los de /triangular/paginas-web');
+  });
+  ok(c.mensualAl('basico', 9) === 100 && c.propiaAl('basico', 9, false) === 100 && c.calcular('basico', 9, false).mejor === 'igual', 'triangular: Básico sin mantenimiento, igual al mes 9 ($100)');
+  ok(c.mensualAl('basico', 18) === 190 && c.propiaAl('basico', 18, true) === 190 && c.cruce('basico', true) === 18, 'triangular: Básico con mantenimiento, igual al mes 18 ($190)');
+  ok(c.cruce('basico', false) === 9 && c.calcular('basico', 10, false).mejor === 'propia' && c.calcular('basico', 3, false).mejor === 'mensual', 'triangular: antes del mes 9 conviene el mensual; desde el 10, Página Propia');
+  ok(c.mensualAl('basico', 1) === 20 && c.calcular('basico', 999, false).meses === 60, 'triangular: primer pago con instalación y meses limitados');
+  ok(/data-calc="wa"/.test(p.main) && /KIT\.wa\(/.test(leer('assets/triangular-calc.js')), 'triangular: el resultado pasa al mensaje de WhatsApp');
 }
 
 // =========================================================== /hexagonal/consultoria (sección 7.1 del encargo)

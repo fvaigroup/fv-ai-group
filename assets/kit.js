@@ -25,6 +25,7 @@
    Selector: cfg = { opciones: { id: { k: {clave: texto}, listas: {clave: [textos]}, ej: {clave: texto}, wa: 'mensaje' } }, inicial, evento }
      [data-kit-sel="id"]           botones (aria-pressed); [data-k="clave"] texto; [data-kit-lista="clave"] cambia el texto de cada <li>;
      [data-kit-wa]                 enlaces de WhatsApp con el mensaje de la opción ([data-kit-wa="clave"] usa k[clave] como mensaje)
+     [data-kit-ir="clave"]         enlaces cuyo destino es k[clave] (el botón principal cambia con la opción)
    Marcado del núcleo: [data-kit-ve] (aparece), [data-kit-cuenta="6"] (cuenta; el HTML trae el valor final), .kit-mesh (se pausa
      fuera de pantalla), [data-paralaje="0.2"] (paralaje respecto al centro de su sección). */
 (function () {
@@ -152,6 +153,11 @@
       var clave = a.getAttribute('data-kit-wa');
       var msj = clave ? k[clave] : d.wa;
       if (msj) a.href = wa(msj);
+      a.setAttribute('data-sector', id);
+    });
+    [].forEach.call(raiz.querySelectorAll('[data-kit-ir]'), function (a) {
+      var u = k[a.getAttribute('data-kit-ir')];
+      if (u) a.href = u;
       a.setAttribute('data-sector', id);
     });
     [].forEach.call(raiz.querySelectorAll('[data-kit-sel]'), function (b) {

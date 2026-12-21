@@ -203,7 +203,7 @@ PAGINAS.filter(f => !SOLO_SOFTWARE.includes(f)).forEach(f => {
     if (/\/\s*mes|al mes|por mes|mensual/i.test(m[2]) || !esHex(num(m[1]))) continue;      // mensualidades de software y precios Triangulares
     if (html.lastIndexOf('application/ld+json', m.index) > html.lastIndexOf('</script>', m.index)) continue;   // JSON-LD: se revisa abajo
     // /triangular: «desde $100» es la Página Propia (precios de /triangular/paginas-web, excepción decidida por Ricardo el 23 nov 2026)
-    if (f === 'triangular.html' && /PÁGINA PROPIA/.test(contenedor(html, m.index))) continue;
+    if (f === 'triangular.html' && /página propia|páginas web/i.test(contenedor(html, m.index))) continue;
     desdeRevisados++;
     ok(contenedor(html, m.index).includes(FINAL_DIAG), f + ': «desde ' + m[1] + '» sin «' + FINAL_DIAG + '» en su tarjeta o párrafo');
   }
