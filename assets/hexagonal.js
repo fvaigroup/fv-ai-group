@@ -3,7 +3,7 @@
    Scroll pasivo + requestAnimationFrame. Sin JS o con reduced-motion la línea se ve encendida entera. CSS: bloques hexagonal:<clave>. */
 (function () {
   'use strict';
-  if (window.FIG) window.FIG.montar(document.getElementById('fig-hex'), { evento: 'hexagonal_lado_ver', abrir: 0, paso: .4 });
+  if (window.FIG) window.FIG.montar(document.getElementById('fig-hex'), { evento: 'hexagonal_lado_ver', nivel: 'h3', abrir: 0, paso: .4 });
 
   var lista = document.querySelector('[data-hx-pasos]');
   if (!lista) return;

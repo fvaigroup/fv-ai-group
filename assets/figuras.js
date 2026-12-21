@@ -7,6 +7,7 @@
      op.evento            nombre del evento de analítica (por defecto «inicio_lado_ver»)
      op.abrir             índice del lado abierto al cargar (por defecto ninguno)
      op.hover             false = pasar el mouse no elige (por defecto true)
+     op.nivel                    etiqueta del nombre en el panel (h4 por defecto; h3 en las figuras grandes, bajo su h2)
      op.alElegir(i, li, usuario)  después de elegir; usuario = true si fue un clic o el teclado
    FIG.preparar(art, paso, reducido)  prepara la entrada (lados que se dibujan uno por uno; «paso» en segundos). Con reducido, todo queda dibujado.
    FIG.encender(art)      arranca esa entrada. CSS: bloque inicio:lineas de src/tailwind.css (.ini-lin-espera / .ini-lin-on).
@@ -36,7 +37,7 @@
       tarjeta.textContent = '';
       var linea = document.createElement('p'); linea.className = 'ini-tarj-linea';
       linea.textContent = art.getAttribute('data-nombre-linea') + ' · ' + art.getAttribute('data-para');
-      var nombre = document.createElement('h4'); nombre.className = 'ini-tarj-nombre';
+      var nombre = document.createElement(op.nivel || 'h4'); nombre.className = 'ini-tarj-nombre';
       nombre.textContent = botones[i].textContent.replace(/^\d+/, '').trim();
       var frase = li.querySelector('.ini-lado-frase').cloneNode(true);
       // el botón es opcional: las 6 áreas del hexágono no llevan (los servicios van aparte); en el triángulo es un enlace a su página

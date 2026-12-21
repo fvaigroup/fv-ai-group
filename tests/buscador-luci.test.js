@@ -227,6 +227,12 @@ ok(!/Asesor financiero|Acompañamiento Continuo|Director de IA/.test(leer('conta
 L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/plata de tu negocio clara|taller de 3 horas|\$24,99/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin el taller de 3 horas'); });
 ok(!/[Tt]aller/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]), 'contacto: el formulario no ofrece el taller');
 
+// revisión del 21 dic 2026: las respuestas reescritas no llevan a páginas ocultas y el diagnóstico gratis es de 30 minutos en todas
+const OCULTA = /^\/(servicios|productos|club|condominio|gym|casos|calculadora|calculadora-roi|ejecutivos)([\/#?]|$)/;
+['¿Qué servicios tienen?', 'soy dueño de una empresa', '¿Dan capacitación?', '¿Por dónde empiezo?', '¿Qué es la consultoría?', '¿Dan soporte después?'].forEach(q => { const r = resp(L, q); ok(r && !OCULTA.test(r.c.h), 'Luci «' + q + '» no enlaza a una página oculta (' + (r && r.c.h) + ')'); });
+L.respuestas.forEach((r, i) => { const a = typeof r.a === 'function' ? r.a() : r.a; ok(!/(diagn[oó]stico|llamada|consulta)[^.]{0,40}\b20 minutos\b/i.test(a), 'Luci #' + i + ' (' + r.k[0] + '): el diagnóstico gratis no es de 20 minutos'); });
+ok(/PAGINA_HEX = \/\^\\\/\(hexagonal\|/.test(leer('assets/luci.js')), 'Luci: /hexagonal cuenta como página Hexagonal');
+
 // 10 preguntas típicas (y algunas más): la respuesta, el botón y los precios
 const P = [
   ['¿Cuánto cuesta el Diagnóstico?', '/hexagonal/consultoria', /diagnóstico gratis de 30 minutos.*Consultoría.*6 lados/],
@@ -251,7 +257,7 @@ const P = [
   ['¿Dan soporte después?', 'wa', /Revisión trimestral/],
   ['¿Qué hace un asesor?', '/hexagonal/consultoria', /Consultoría analiza los 6 lados de su empresa/],
   ['¿Cómo pago?', 'wa', /30 % de descuento/],
-  ['¿Qué servicios tienen?', '/servicios', /Diagnóstico.*Implementación.*Formación.*Revisión trimestral/],
+  ['¿Qué servicios tienen?', '/hexagonal', /Diagnóstico.*Implementación.*Formación.*Revisión trimestral/],
   ['¿Qué productos tienen?', '/productos', /Software.*Cursos.*Para empezar.*Páginas web.*Control.*Ventas/],
   ['quiero hablar con un asesor', 'wa', /WhatsApp/]
 ];
@@ -285,7 +291,7 @@ const mensajes = items.map(i => i.wa.mensaje);
 });
 // las páginas que cargan Luci y el buscador existen; los atajos por página son útiles
 ok(/QUICK_HEX/.test(leer('assets/luci.js')) && !/'\/(cursos)'/.test(leer('assets/luci.js')), 'los atajos por página usan las rutas nuevas');
-ok(!/PAGINA_HEX = .*(hexagonal|asesoria-estrategica|despliegue|masterclasses|acompanamiento-continuo)/.test(leer('assets/luci.js')), 'PAGINA_HEX sin rutas viejas');
+ok(!/PAGINA_HEX = .*(asesoria-estrategica|despliegue|masterclasses|acompanamiento-continuo)/.test(leer('assets/luci.js')), 'PAGINA_HEX sin rutas viejas');
 
 // ---------- Mapa del sitio de la lupa: líneas → Servicios / Productos → grupos que se abren y se cierran ----------
 B.buscar('');

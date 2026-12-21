@@ -85,11 +85,15 @@ const FORMAS = ['hex', 'tri'];
 // Lista corta con los nombres de los lados de una figura, sacados del mismo partial (aria-label de cada lado):
 //   <!-- lados:inicio forma="hex" clase="…" -->  ...  <!-- lados:fin -->     (la usa /hexagonal/consultoria)
 const RE_LADOS = /([ \t]*)<!-- lados:inicio([^>]*?)-->[\s\S]*?<!-- lados:fin -->/g;
-const TRATO_TU = [
-  ['Toque un lado para ver cada opción', 'Toca un lado para ver cada opción'],
-  ['Apps para su negocio:', 'Apps para tu negocio:'],
-  ['Su página lista para vender', 'Tu página lista para vender'],
-];
+const TRATO_TU = {
+  tri: [
+    ['Toque un lado para ver cada opción', 'Toca un lado para ver cada opción'],
+    ['Apps para su negocio:', 'Apps para tu negocio:'],
+    ['Su página lista para vender', 'Tu página lista para vender'],
+  ],
+};
+// eventos="<pagina>" en el marcador: la analítica de los botones de la figura lleva el nombre de esa página
+// (data-evento="inicio_lado_<forma>_…" → "<pagina>_lado_…" y data-cta="inicio_lineas" → "<pagina>_lados").
 
 function esc(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -261,9 +265,17 @@ function insertarFiguras(html, archivo) {
     const a = leerAtributos(attrs);
     if (!FORMAS.includes(a.forma)) throw new Error(`${archivo || '(página)'}: el marcador figura:inicio necesita forma="${FORMAS.join('" o "')}"`);
     let parcial = leerParcial('figura-' + a.forma + '.html');
-    if (a.trato === 'tu') for (const [usted, tu] of TRATO_TU) {
-      if (a.forma === 'tri' && !parcial.includes(usted)) throw new Error(`${archivo || '(página)'}: trato="tu": no está «${usted}» en partials/figura-${a.forma}.html`);
-      parcial = parcial.split(usted).join(tu);
+    const donde = archivo || '(página)';
+    if (a.trato !== undefined) {
+      if (a.trato !== 'tu' || !TRATO_TU[a.forma]) throw new Error(`${donde}: trato="${a.trato}" no se admite con forma="${a.forma}" (solo trato="tu" en: ${Object.keys(TRATO_TU).join(', ')})`);
+      for (const [usted, tu] of TRATO_TU[a.forma]) {
+        if (!parcial.includes(usted)) throw new Error(`${donde}: trato="tu": no está «${usted}» en partials/figura-${a.forma}.html (actualizar TRATO_TU)`);
+        parcial = parcial.split(usted).join(tu);
+      }
+    }
+    if (a.eventos !== undefined) {
+      if (!/^[a-z][a-z0-9_]*$/.test(a.eventos)) throw new Error(`${donde}: eventos="${a.eventos}" debe ser un nombre en minúsculas`);
+      parcial = parcial.split(`data-evento="inicio_lado_${a.forma}_`).join(`data-evento="${a.eventos}_lado_`).split('data-cta="inicio_lineas"').join(`data-cta="${a.eventos}_lados"`);
     }
     return `${sangria}<!-- figura:inicio${attrs.replace(/\s+$/, '')} -->\n${parcial}\n${sangria}<!-- figura:fin -->`;
   });

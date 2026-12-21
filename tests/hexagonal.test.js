@@ -186,4 +186,24 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok((p.html.match(/PROVISIONAL: revisar con Ricardo/g) || []).length >= 2, 'consultoría: textos de relleno marcados PROVISIONAL');
 }
 
+// =========================================================== revisión del 21 dic 2026 (hallazgos corregidos)
+{
+  const hx = pagina('hexagonal.html'), tr = pagina('triangular.html');
+  ok(!/hex-legible/.test(hx.html.match(/<main[^>]*>/)[0]), 'hexagonal: <main> sin hex-legible (agrandaba las etiquetas fx)');
+  const cierre = (hx.main.match(/<section id="cierre"[\s\S]*?<\/section>/) || [''])[0];
+  ok(cierre.indexOf('Agendar diagnóstico gratis') !== -1 && cierre.indexOf('Agendar diagnóstico gratis') < cierre.indexOf('Escribir por WhatsApp'), 'hexagonal: en el cierre va primero «Agendar diagnóstico gratis»');
+  ok(!/og-triangular\.png/.test(tr.html), 'triangular: imagen para compartir sin el precio viejo de og-triangular.png');
+  ok(!/"@type": "Product"/.test(tr.ld || ''), 'triangular: JSON-LD sin Product sin oferta');
+  ok(/forma="tri" trato="tu" eventos="triangular"/.test(tr.main) && !/inicio_lado_tri_|data-cta="inicio_lineas"/.test(tr.main), 'triangular: la analítica del triángulo con nombre de /triangular');
+  ok(!/#86efac/.test(bloque('triangular:base')), 'triangular: solo el verde exacto de la línea (#4ade80)');
+  const js = leer('assets/triangular.js');
+  ok(/behavior: reducido \? 'instant'/.test(js) && /destino\.focus\(\{ preventScroll: true \}\)/.test(js), 'triangular: con reduced-motion el salto es inmediato y el foco pasa a la sección');
+  ok(/nivel: 'h3'/.test(leer('assets/hexagonal.js')) && /nivel: 'h3'/.test(js) && /createElement\(op\.nivel \|\| 'h4'\)/.test(leer('assets/figuras.js')), 'figuras grandes: el nombre del lado es h3 bajo su h2 (el inicio sigue con h4)');
+  const b = require('../scripts/build-html.js');
+  let err = ''; try { b.insertarFiguras('<!-- figura:inicio forma="hex" trato="tu" --><!-- figura:fin -->', 'x'); } catch (e) { err = e.message; }
+  ok(/no se admite/.test(err), 'build: trato="tu" con una forma sin lista da error');
+  err = ''; try { b.insertarFiguras('<!-- figura:inicio forma="tri" trato="tú" --><!-- figura:fin -->', 'x'); } catch (e) { err = e.message; }
+  ok(/no se admite/.test(err), 'build: trato con otro valor da error');
+}
+
 if (!process.exitCode) console.log(`✓ hexagonal y triangular: ${n} comprobaciones`);
