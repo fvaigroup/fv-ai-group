@@ -219,10 +219,14 @@ L.respuestas.forEach(r => ok(!/[uú]nico descuento/i.test(typeof r.a === 'functi
 // el Asesor F&V desapareció: ninguna palabra clave viva lleva a su lógica
 ['sesion clara', 'pack enfoque', 'asesor mensual', 'asesor pro', 'asesor fv'].forEach(k => L.respuestas.forEach(r => ok(r.k.indexOf(k) === -1, 'sin la palabra clave «' + k + '»')));
 
+// 21 dic 2026 (encargo de Ricardo, 7.1): Luci ya no nombra el Asesor financiero con IA, el Acompañamiento Estándar/Prioritario ni el Director de IA
+L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/Asesor financiero|asesoría financiera|Acompañamiento (Continuo|Estándar|Prioritario)|Director de IA/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin los servicios retirados de la consultoría'); });
+ok(!/Asesor financiero|Acompañamiento Continuo|Director de IA/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]), 'contacto: el formulario no ofrece los servicios retirados');
+
 // 10 preguntas típicas (y algunas más): la respuesta, el botón y los precios
 const P = [
   ['¿Cuánto cuesta el Diagnóstico?', '/servicios/diagnostico|wa', /\$270/],
-  ['¿Qué es el Asesor financiero con IA?', 'wa', /\$120 al mes.*\$480 al mes/],
+  ['¿Qué es la revisión trimestral?', 'wa', /cada tres meses revisamos los avances del plan y ajustamos el rumbo/],
   ['¿Cuánto cuesta la formación ejecutiva?', 'wa', /\$960/],
   ['¿Cuánto cuesta el programa ejecutivo?', '/ejecutivos#programa-ejecutivo', /\$270 individual o \$180 por persona/],
   ['¿Cuánto cuesta Club?', '/club', /\$89,99.*\$190|\$190.*\$89,99/],
@@ -239,9 +243,10 @@ const P = [
   ['¿Qué es Página Propia?', '/triangular/paginas-web', /un solo pago.*tu página, tu código y tu dominio quedan a tu nombre para siempre/],
   ['¿Cuánto tarda?', '/hexagonal', /páginas web en 5, 10 o 20 días hábiles/],
   ['¿Qué hace el tablero gerencial?', '/servicios#implementacion', /\$600/],
-  ['¿Cuánto cuesta el soporte técnico?', '/servicios/acompanamiento', /\$200.*\$400.*\$600/],
+  ['¿Dan soporte después?', 'wa', /Revisión trimestral/],
+  ['¿Qué hace un asesor?', '/hexagonal/consultoria', /Consultoría analiza los 6 lados de su empresa/],
   ['¿Cómo pago?', 'wa', /30 % de descuento/],
-  ['¿Qué servicios tienen?', '/servicios', /Diagnóstico.*Implementación.*Formación.*Acompañamiento/],
+  ['¿Qué servicios tienen?', '/servicios', /Diagnóstico.*Implementación.*Formación.*Revisión trimestral/],
   ['¿Qué productos tienen?', '/productos', /Software.*Cursos.*Para empezar.*Páginas web.*Control.*Ventas/],
   ['quiero hablar con un asesor', 'wa', /WhatsApp/]
 ];
@@ -260,13 +265,13 @@ ok(urlLuci(resp(L, '¿Cuánto cuesta el Diagnóstico?').c) === null && /diagn/i.
 const tab = resp(L, 'tablero');
 ok(tab.a.indexOf('Tablero Gerencial') < tab.a.indexOf('Tablero Ejecutivo'), 'tablero: ⬡ antes que ▲');
 // registro: usted en lo Hexagonal, tú en lo Triangular
-['¿Qué es el Asesor financiero con IA?', '¿Cuánto cuesta la formación ejecutiva?', '¿Cuánto cuesta el Diagnóstico?'].forEach(q => ok(!/\b(tu|tus|tienes|puedes|quieres)\b/i.test(resp(L, q).a), 'registro «usted»: ' + q));
+['¿Qué es la revisión trimestral?', '¿Cuánto cuesta la formación ejecutiva?', '¿Cuánto cuesta el Diagnóstico?'].forEach(q => ok(!/\b(tu|tus|tienes|puedes|quieres)\b/i.test(resp(L, q).a), 'registro «usted»: ' + q));
 ['¿Qué incluye el Plan Arranque?', '¿Cuánto cuesta Caja Clara?', '¿Cuánto cuesta el tablero ejecutivo?'].forEach(q => ok(!/\b(usted|su empresa|le entregamos)\b/i.test(resp(L, q).a), 'registro «tú»: ' + q));
 // botón de la consulta gratis según la página
 ok(resp(L, 'quiero agendar una cita').c.l === 'Agendar diagnóstico gratis' && resp(LH, 'quiero agendar una cita').c.l === 'Agendar consulta gratis de 30 min', 'consulta gratis: nombre según la página');
 // mensajes de WhatsApp del catálogo: los de Luci coinciden con los del catálogo (misma forma y mismo precio)
 const mensajes = items.map(i => i.wa.mensaje);
-[['¿Cuánto cuesta la formación ejecutiva?'], ['¿Qué es el Asesor financiero con IA?'], ['¿Qué incluye el Plan Arranque?'], ['quiero Mis Finanzas Claras']].forEach(([q]) => {
+[['¿Cuánto cuesta la formación ejecutiva?'], ['¿Qué incluye el Plan Arranque?'], ['quiero Mis Finanzas Claras']].forEach(([q]) => {
   const r = resp(L, q), m = decodeURIComponent(r.c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
   ok(mensajes.some(x => x.replace(/ ¿Podemos conversar\?| ¿Cómo pago\?/, '') === m.replace(/ ¿Podemos conversar\?| ¿Cómo pago\?/, '')), 'el mensaje de Luci «' + q + '» es el del catálogo: ' + m);
 });
