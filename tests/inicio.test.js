@@ -85,7 +85,8 @@ const lineas = sec('lineas');
 const figs = [...lineas.matchAll(/<article id="fig-(hex|tri)"[\s\S]*?<\/article>/g)].map(m => ({ k: m[1], html: m[0] }));
 ok(figs.length === 2 && figs[0].k === 'hex' && figs[1].k === 'tri', 'dos figuras, la Hexagonal primero');
 ok(texto(lineas).includes('DOS LÍNEAS · UNA FORMA DE TRABAJAR') && /Elija el camino que le <span class="ini-h1-grad">corresponde<\/span>/.test(lineas) && texto(lineas).includes('Más de 20 personas, varias sedes o junta directiva: Línea Hexagonal. Si usted decide solo en su negocio: Línea Triangular.'), 'antetítulo, título y ayuda de la sección');
-const ESPERADOS = { hex: ['Diagnóstico financiero', 'Orden financiero', 'Asesor financiero con IA', 'Formación en su sede', 'Delta App', 'A la medida'], tri: ['Taller de 3 horas', 'Plan Arranque', 'Curso Finanzas con IA'] };
+// 21 dic 2026 (encargo de Ricardo): los lados del hexágono son las 6 áreas que analiza la consultoría; los servicios van debajo, cada uno con su WhatsApp
+const ESPERADOS = { hex: ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'], tri: ['Taller de 3 horas', 'Plan Arranque', 'Curso Finanzas con IA'] };
 figs.forEach(f => {
   const lados = [...f.html.matchAll(/<g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-\w+" aria-label="([^"]+)" data-lado="(\d)">/g)].map(m => m[1]);
   ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
@@ -93,12 +94,28 @@ figs.forEach(f => {
   ok(JSON.stringify(lista) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: la lista de respaldo (sin JS y lectores de pantalla) trae los mismos lados`);
   ok(/<linearGradient id="grad-\w+" gradientUnits="userSpaceOnUse" x1="\d+" y1="\d+" x2="\d+" y2="\d+">/.test(f.html), `${f.k}: el degradado es userSpaceOnUse con coordenadas absolutas (si no, los lados horizontales desaparecen)`);
   ok(/<svg[^>]*viewBox="0 0 400 3\d0" role="group" aria-label="[^"]+">/.test(f.html), `${f.k}: el SVG tiene role="group" y aria-label`);
-  ok(/data-aviso>Toque un lado para ver cada (servicio|producto)<\/p>/.test(f.html) && /data-tarjeta aria-live="polite" hidden>/.test(f.html), `${f.k}: al cargar no hay tarjeta abierta y se invita a tocar un lado`);
-  const was = [...f.html.matchAll(/<a class="ini-wa[^"]*" href="(https:\/\/wa\.me\/584244125386\?text=[^"]+)" target="_blank" rel="noopener" data-evento="(inicio_lado_\w+)"/g)];
-  ok(was.length === ESPERADOS[f.k].length, `${f.k}: un botón de WhatsApp por lado (${was.length})`);
+  const AVISO = { hex: 'Toque un lado para ver qué analizamos en su empresa', tri: 'Toque un lado para ver cada producto' };
+  ok(f.html.includes('data-aviso>' + AVISO[f.k] + '</p>') && /data-tarjeta aria-live="polite" hidden>/.test(f.html), `${f.k}: al cargar no hay tarjeta abierta y se invita a tocar un lado`);
+  const was = [...f.html.matchAll(/<a class="ini-wa[^"]*" href="(https:\/\/wa\.me\/584244125386\?text=[^"]+)" target="_blank" rel="noopener" data-evento="(inicio_(?:lado|servicio)_\w+)"/g)];
+  const WA_ESPERADOS = { hex: 3, tri: ESPERADOS.tri.length };
+  ok(was.length === WA_ESPERADOS[f.k], `${f.k}: botones de WhatsApp (${was.length})`);
   was.forEach(w => { const t = decodeURIComponent(w[1].split('text=')[1]); ok(/^Hola F&V, vi .+ en la web y quiero saber más\.$/.test(t), `${f.k}: mensaje de WhatsApp prellenado y codificado («${t}»)`); });
   ok(new Set(was.map(w => w[1])).size === was.length && new Set(was.map(w => w[2])).size === was.length, `${f.k}: cada botón con mensaje y data-evento distintos`);
 });
+// Hexagonal: las áreas no llevan botón; debajo, los 3 servicios con su mensaje exacto
+const hexLados = [...figs[0].html.matchAll(/<li class="ini-lado"[\s\S]*?<\/li>/g)].map(m => m[0]);
+ok(hexLados.length === 6 && hexLados.every(l => !/wa\.me/.test(l)), 'hex: las 6 áreas no llevan WhatsApp');
+const AREAS_FRASES = ['Cómo se mueve su sector, qué cambia en el país y qué riesgos conviene vigilar.', 'Qué hacen sus competidores, a qué precio y dónde hay espacio para diferenciarse.', 'Quién le compra, quién dejó de comprar y qué clientes y productos le dejan más.', 'Márgenes, gastos, flujo de caja y cuánto se pierde entre cobrar en bolívares y cambiar.', 'Qué tareas se pueden ordenar o automatizar con IA para ganar horas.', 'Un plan de acción con prioridades, responsables y metas medibles.'];
+ok(AREAS_FRASES.every((fr, i) => hexLados[i] && hexLados[i].includes('<p class="ini-lado-frase">' + fr + '</p>')), 'hex: la frase de cada área, en orden');
+const servHex = (figs[0].html.match(/<div class="ini-servicios"[\s\S]*?<\/ul>\s*<\/div>/) || [''])[0];
+[['Consultoría', 'El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.', 'Hola F&V, vi la Consultoría en la web y quiero saber más.'],
+ ['Revisión trimestral', 'Cada tres meses revisamos los avances del plan y ajustamos el rumbo.', 'Hola F&V, vi la Revisión trimestral en la web y quiero saber más.'],
+ ['Capacitación', 'Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.', 'Hola F&V, vi la Capacitación en la web y quiero saber más.']].forEach(([n, fr, m]) => {
+  const msgs = [...servHex.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(x => decodeURIComponent(x[1]));
+  ok(servHex.includes('<h5 class="ini-servicio-nombre">' + n + '</h5>') && servHex.includes(fr) && msgs.includes(m), `hex: servicio «${n}» con su frase y su WhatsApp`);
+});
+ok(servHex && figs[0].html.indexOf('ini-servicios') > figs[0].html.indexOf('<ul class="ini-lados"') && figs[0].html.indexOf('ini-servicios') < figs[0].html.indexOf('Ver la Línea Hexagonal'), 'hex: los servicios van debajo del hexágono y antes de «Ver la Línea Hexagonal»');
+ok(/var boton = li\.querySelector\('\.ini-wa'\);/.test(js) && /if \(boton\) tarjeta\.appendChild/.test(js), 'inicio.js: el panel del lado funciona sin botón (las áreas del hexágono no llevan)');
 ok(figs[0].html.includes('href="/hexagonal"') && figs[0].html.includes('Ver la Línea Hexagonal') && figs[1].html.includes('href="/triangular"') && figs[1].html.includes('Ver la Línea Triangular'), 'enlaces «Ver la Línea Hexagonal» → /hexagonal y «Ver la Línea Triangular» → /triangular');
 ok(/Plan Arranque pausado en la propuesta de catálogo/.test(html), 'Plan Arranque marcado con el comentario REVISAR');
 ok(/<div id="video-socios" class="ini-video" hidden><\/div>/.test(html) && html.indexOf('id="video-socios"') > html.indexOf('id="lineas"') && html.indexOf('id="video-socios"') < html.indexOf('id="diagnostico"') && /<!-- VIDEO: activar cuando exista el archivo/.test(html), 'espacio de video oculto entre las líneas y el diagnóstico');

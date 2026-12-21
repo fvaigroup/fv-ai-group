@@ -35,11 +35,13 @@
       var nombre = document.createElement('h4'); nombre.className = 'ini-tarj-nombre';
       nombre.textContent = botones[i].textContent.replace(/^\d+/, '').trim();
       var frase = li.querySelector('.ini-lado-frase').cloneNode(true);
-      var wa = li.querySelector('.ini-wa').cloneNode(true);
-      tarjeta.appendChild(linea); tarjeta.appendChild(nombre); tarjeta.appendChild(frase); tarjeta.appendChild(wa);
+      // el botón es opcional: las 6 áreas del hexágono no llevan (los servicios van debajo); en el triángulo es un enlace a su página
+      var boton = li.querySelector('.ini-wa');
+      tarjeta.appendChild(linea); tarjeta.appendChild(nombre); tarjeta.appendChild(frase);
+      if (boton) tarjeta.appendChild(boton.cloneNode(true));
       tarjeta.hidden = false;
       if (aviso) aviso.hidden = true;
-      evento('inicio_lado_ver', { linea: art.getAttribute('data-linea'), lado: li.querySelector('.ini-wa').getAttribute('data-product') });
+      evento('inicio_lado_ver', { linea: art.getAttribute('data-linea'), lado: li.getAttribute('data-area') || (boton && boton.getAttribute('data-product')) || String(i) });
     }
 
     lados.forEach(function (g, i) {

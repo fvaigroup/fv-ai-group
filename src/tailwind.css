@@ -4405,3 +4405,11 @@ h2.ini-h2 { color: #fff; }
 @keyframes nos-pulso { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .nos-vuelo.is-reposo .nos-luci-flota, .nos-vuelo.is-reposo .nos-luci-brillo { animation: none; } .nos-luci { transition: none; } }
 /* ===== /nosotros:vuelo ===== */
+
+/* ===== inicio:servicios-hex ===== */
+/* Servicios de la Línea Hexagonal debajo del hexágono (21 dic 2026): los lados ahora son las 6 áreas que analiza la consultoría */
+.ini-servicios { padding-top: 1.25rem; border-top: 1px solid rgba(255, 255, 255, .08); }
+.ini-servicios-titulo { margin: 0 0 1rem; font-family: 'Space Grotesk', sans-serif; font-size: .8125rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--acento-1); }
+.ini-servicios-lista { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.ini-servicio-nombre { margin: 0 0 .25rem; font-size: 1.125rem; font-weight: 600; line-height: 1.3; color: #fff; }
+/* ===== /inicio:servicios-hex ===== */

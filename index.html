@@ -622,87 +622,102 @@
             <p class="ini-fig-para">Empresas e instituciones</p>
           </div>
         </header>
-        <svg class="ini-svg ini-svg-hex" viewBox="0 0 400 360" role="group" aria-label="Hexágono con los seis servicios de la Línea Hexagonal">
+        <svg class="ini-svg ini-svg-hex" viewBox="0 0 400 360" role="group" aria-label="Hexágono con las seis áreas que analizamos en su empresa">
           <defs>
             <linearGradient id="grad-hex" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="350" y2="310"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient>
           </defs>
-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Diagnóstico financiero" data-lado="0">
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Mercado y sector" data-lado="0">
             <line class="hit" x1="275" y1="50" x2="350" y2="180"/>
             <line class="vis" x1="275" y1="50" x2="350" y2="180" stroke="url(#grad-hex)"/>
             <g class="num" aria-hidden="true"><circle cx="312.5" cy="115" r="15"/><text x="312.5" y="115">1</text></g>
           </g>
-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Orden financiero" data-lado="1">
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Competencia" data-lado="1">
             <line class="hit" x1="350" y1="180" x2="275" y2="310"/>
             <line class="vis" x1="350" y1="180" x2="275" y2="310" stroke="url(#grad-hex)"/>
             <g class="num" aria-hidden="true"><circle cx="312.5" cy="245" r="15"/><text x="312.5" y="245">2</text></g>
           </g>
-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Asesor financiero con IA" data-lado="2">
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Clientes y ventas" data-lado="2">
             <line class="hit" x1="275" y1="310" x2="125" y2="310"/>
             <line class="vis" x1="275" y1="310" x2="125" y2="310" stroke="url(#grad-hex)"/>
             <g class="num" aria-hidden="true"><circle cx="200" cy="310" r="15"/><text x="200" y="310">3</text></g>
           </g>
-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Formación en su sede" data-lado="3">
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Números y control" data-lado="3">
             <line class="hit" x1="125" y1="310" x2="50" y2="180"/>
             <line class="vis" x1="125" y1="310" x2="50" y2="180" stroke="url(#grad-hex)"/>
             <g class="num" aria-hidden="true"><circle cx="87.5" cy="245" r="15"/><text x="87.5" y="245">4</text></g>
           </g>
-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Delta App" data-lado="4">
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Procesos y tecnología" data-lado="4">
             <line class="hit" x1="50" y1="180" x2="125" y2="50"/>
             <line class="vis" x1="50" y1="180" x2="125" y2="50" stroke="url(#grad-hex)"/>
             <g class="num" aria-hidden="true"><circle cx="87.5" cy="115" r="15"/><text x="87.5" y="115">5</text></g>
           </g>
-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="A la medida" data-lado="5">
+          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Estrategia" data-lado="5">
             <line class="hit" x1="125" y1="50" x2="275" y2="50"/>
             <line class="vis" x1="125" y1="50" x2="275" y2="50" stroke="url(#grad-hex)"/>
             <g class="num" aria-hidden="true"><circle cx="200" cy="50" r="15"/><text x="200" y="50">6</text></g>
           </g>
         </svg>
-        <p class="ini-fig-aviso" data-aviso>Toque un lado para ver cada servicio</p>
+        <p class="ini-fig-aviso" data-aviso>Toque un lado para ver qué analizamos en su empresa</p>
         <div id="tarj-hex" class="ini-tarjeta" data-tarjeta aria-live="polite" hidden></div>
-        <ul class="ini-lados" aria-label="Servicios de la Línea Hexagonal">
-            <li class="ini-lado" data-lado="0">
-              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">1</span><span>Diagnóstico financiero</span></button>
+        <ul class="ini-lados" aria-label="Áreas que analizamos en su empresa">
+            <li class="ini-lado" data-lado="0" data-area="mercado">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">1</span><span>Mercado y sector</span></button>
               <div class="ini-lado-det">
-                <p class="ini-lado-frase">¿En qué se va la plata de su empresa? Un día en su empresa, informe y plan de 30 días.</p>
-                <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20el%20Diagn%C3%B3stico%20financiero%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_lado_hex_diagnostico" data-cta="inicio_lineas" data-product="diagnostico" data-linea="hex">Escribir por WhatsApp</a>
+                <p class="ini-lado-frase">Cómo se mueve su sector, qué cambia en el país y qué riesgos conviene vigilar.</p>
               </div>
             </li>
-            <li class="ini-lado" data-lado="1">
-              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">2</span><span>Orden financiero</span></button>
+            <li class="ini-lado" data-lado="1" data-area="competencia">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">2</span><span>Competencia</span></button>
               <div class="ini-lado-det">
-                <p class="ini-lado-frase">Tablero, conciliación y reportes por WhatsApp para ver sus números a tiempo.</p>
-                <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20Orden%20financiero%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_lado_hex_orden" data-cta="inicio_lineas" data-product="orden" data-linea="hex">Escribir por WhatsApp</a>
+                <p class="ini-lado-frase">Qué hacen sus competidores, a qué precio y dónde hay espacio para diferenciarse.</p>
               </div>
             </li>
-            <li class="ini-lado" data-lado="2">
-              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">3</span><span>Asesor financiero con IA</span></button>
+            <li class="ini-lado" data-lado="2" data-area="clientes">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">3</span><span>Clientes y ventas</span></button>
               <div class="ini-lado-det">
-                <p class="ini-lado-frase">Una reunión mensual o semanal para decidir con sus propios datos.</p>
-                <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20el%20Asesor%20financiero%20con%20IA%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_lado_hex_asesor" data-cta="inicio_lineas" data-product="asesor" data-linea="hex">Escribir por WhatsApp</a>
+                <p class="ini-lado-frase">Quién le compra, quién dejó de comprar y qué clientes y productos le dejan más.</p>
               </div>
             </li>
-            <li class="ini-lado" data-lado="3">
-              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">4</span><span>Formación en su sede</span></button>
+            <li class="ini-lado" data-lado="3" data-area="numeros">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">4</span><span>Números y control</span></button>
               <div class="ini-lado-det">
-                <p class="ini-lado-frase">Programa ejecutivo y talleres para su equipo, entre semana.</p>
-                <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20Formaci%C3%B3n%20en%20su%20sede%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_lado_hex_formacion" data-cta="inicio_lineas" data-product="formacion" data-linea="hex">Escribir por WhatsApp</a>
+                <p class="ini-lado-frase">Márgenes, gastos, flujo de caja y cuánto se pierde entre cobrar en bolívares y cambiar.</p>
               </div>
             </li>
-            <li class="ini-lado" data-lado="4">
-              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">5</span><span>Delta App</span></button>
+            <li class="ini-lado" data-lado="4" data-area="procesos">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">5</span><span>Procesos y tecnología</span></button>
               <div class="ini-lado-det">
-                <p class="ini-lado-frase">Club, condominio o gimnasio en una sola plataforma.</p>
-                <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20Delta%20App%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_lado_hex_delta" data-cta="inicio_lineas" data-product="delta" data-linea="hex">Escribir por WhatsApp</a>
+                <p class="ini-lado-frase">Qué tareas se pueden ordenar o automatizar con IA para ganar horas.</p>
               </div>
             </li>
-            <li class="ini-lado" data-lado="5">
-              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">6</span><span>A la medida</span></button>
+            <li class="ini-lado" data-lado="5" data-area="estrategia">
+              <button type="button" class="ini-lado-btn" aria-pressed="false" aria-controls="tarj-hex"><span class="ini-lado-n" aria-hidden="true">6</span><span>Estrategia</span></button>
               <div class="ini-lado-det">
-                <p class="ini-lado-frase">Agentes de IA, sistemas y automatizaciones para su operación.</p>
-                <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20los%20proyectos%20a%20la%20medida%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_lado_hex_medida" data-cta="inicio_lineas" data-product="medida" data-linea="hex">Escribir por WhatsApp</a>
+                <p class="ini-lado-frase">Un plan de acción con prioridades, responsables y metas medibles.</p>
               </div>
             </li>
         </ul>
+        <!-- Servicios de la Línea Hexagonal (fuera de los lados del hexágono): cada uno con su WhatsApp -->
+        <div class="ini-servicios" aria-labelledby="hex-serv-t">
+          <h4 id="hex-serv-t" class="ini-servicios-titulo">Servicios de la línea</h4>
+          <ul class="ini-servicios-lista">
+            <li class="ini-servicio">
+              <h5 class="ini-servicio-nombre">Consultoría</h5>
+              <p class="ini-lado-frase">El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.</p>
+              <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20Consultor%C3%ADa%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_servicio_hex_consultoria" data-cta="inicio_lineas" data-product="consultoria" data-linea="hex">Escribir por WhatsApp</a>
+            </li>
+            <li class="ini-servicio">
+              <h5 class="ini-servicio-nombre">Revisión trimestral</h5>
+              <p class="ini-lado-frase">Cada tres meses revisamos los avances del plan y ajustamos el rumbo.</p>
+              <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20Revisi%C3%B3n%20trimestral%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_servicio_hex_revision_trimestral" data-cta="inicio_lineas" data-product="revision-trimestral" data-linea="hex">Escribir por WhatsApp</a>
+            </li>
+            <li class="ini-servicio">
+              <h5 class="ini-servicio-nombre">Capacitación</h5>
+              <p class="ini-lado-frase">Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.</p>
+              <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20Capacitaci%C3%B3n%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_servicio_hex_capacitacion" data-cta="inicio_lineas" data-product="capacitacion" data-linea="hex">Escribir por WhatsApp</a>
+            </li>
+          </ul>
+        </div>
         <a href="/hexagonal" class="ini-ver ini-ver-hex" data-evento="inicio_ver_hexagonal">Ver la Línea Hexagonal</a>
       </article>
       <article id="fig-tri" class="ini-fig ini-vidrio ini-vidrio-tri linea-tri" data-ini-ve data-linea="tri" data-nombre-linea="LÍNEA TRIANGULAR" data-para="Negocios pequeños" aria-labelledby="fig-tri-t">
