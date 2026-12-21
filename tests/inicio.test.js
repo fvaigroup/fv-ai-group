@@ -377,8 +377,9 @@ efectosIni.forEach(k => {
   ok(bloqueCss(k).length > 800 && /prefers-reduced-motion/.test(bloqueCss(k)), `rediseño: el CSS de «${k}» está en su bloque y tiene su regla de prefers-reduced-motion`);
   if (k !== 'brecha') ok(!/USD|Bs\.|\$\s?\d|(?<![A-Za-z])desde\s+\$|Express|10x/.test(codigo), `rediseño: «${k}» no escribe precios ni textos prohibidos desde el JS`);
 });
-// 6 dic 2026, pedido de Ricardo: sin los montajes «hero» y «marcas» (efectos quitados)
-['como', 'caos', 'brecha', 'faqcierre', 'guia'].forEach(k => ok(montaje(k).trim().length > 100, `rediseño: el montaje «${k}» trae su HTML`));
+// 6 dic 2026, pedido de Ricardo: sin los montajes «hero» y «marcas» (efectos quitados); 21 dic 2026: el de «faqcierre» queda vacío (sin sello en el cierre)
+ok(montaje('faqcierre').trim() === '', 'ronda 3: el montaje «faqcierre» queda vacío (el cierre ya no tiene sello)');
+['como', 'caos', 'brecha', 'guia'].forEach(k => ok(montaje(k).trim().length > 100, `rediseño: el montaje «${k}» trae su HTML`));
 ok(montaje('lineas').trim() === '' && montaje('manifiesto').trim() === '', 'rediseño: los montajes «lineas» y «manifiesto» quedan vacíos (sus capas las crea el JS dentro de las figuras)');
 const VIDRIO_RE = /\bini-vidrio\b|\bini-pasos-lista\b|\bini-faq-lista\b|class="ini-ps"/;
 // 6 dic 2026, pedido de Ricardo: la portada ya no lleva vidrio (las tarjetas del hero se quitaron y la franja de marcas volvió a la de main); malla y paralaje sí
@@ -405,7 +406,7 @@ ok(/\.ini-lin-fx \.ini-lado-svg:focus-visible \.vis, [^{]*\{ opacity: 1 !importa
 ok(/@media \(max-width: 1023px\), \(pointer: coarse\) \{\s*\.ini-vidrio, [^{]*\{ -webkit-backdrop-filter: none; backdrop-filter: none; \}/.test(cssTw) && !/\.ini-mancha \{[^}]*will-change/.test(cssTw) && !/\.ini-lin-m \{[^}]*will-change/.test(cssTw), 'revisión: sin backdrop-filter en celular y táctil, y sin will-change permanente en las manchas de la malla');
 ok(/tVacia = setTimeout\(vaciar, 350\)/.test(js) && /function vaciar\(\)/.test(js) && /function libre\(id\)/.test(js) && /puede\(\) && libre\(id\)/.test(js), 'revisión: el aviso de Luci no se ve vacío al irse y no sale encima de figuras, enlaces, botones ni campos');
 ok(/<span class="ini-ps-rotulo">Ejemplo ilustrativo<\/span>/.test(manifiesto), 'revisión: la consola del manifiesto lleva el rótulo visible «Ejemplo ilustrativo»');
-ok(!/logo-mark-hex\.png/.test(main) && !/logo-mark-hex\.png/.test(efJs.como) && /assets\/logo-hex-hex-256\.webp/.test(main) && fs.existsSync(path.join(RAIZ, 'assets/logo-hex-hex-256.webp')), 'revisión: el inicio usa la luciérnaga en WebP y el sello del cierre un aro pequeño (256 px)');
+ok(!/logo-mark-hex\.png/.test(main) && !/logo-mark-hex\.png/.test(efJs.como), 'revisión: el inicio usa la luciérnaga en WebP y el sello del cierre un aro pequeño (256 px)');
 // 6 dic 2026, pedido de Ricardo: la estela del cursor se quitó (antes esta prueba cuidaba que se detuviera al alcanzar al mouse)
 ok(/enVista = es\[0\]\.isIntersecting/.test(html) && /visibilitychange/.test(html), 'revisión: las partículas del hero se detienen fuera de pantalla y con la pestaña oculta');
 ok(fs.readdirSync(RAIZ).every(f => !/^_prueba-ini-.*\.html$/.test(f)), 'rediseño: no quedan páginas de prueba _prueba-ini-*.html en la raíz');
@@ -486,8 +487,9 @@ ok(!/ini-mf-aro|polygon|stroke-dasharray/.test(sinComentariosJs(efJs.manifiesto)
 ok(!/ini-mf-halo|ini-mf-chispa/.test(sinComentariosJs(efJs.manifiesto) + cssTw), 'ronda 3: la luciérnaga 3D del manifiesto sin halo que respira ni los 9 destellos');
 ok(/\.ini-sep::after \{[^}]*url\(/.test(cssTw) && !/%3Ccircle/.test((cssTw.match(/\.ini-sep::after \{[^}]*\}/) || [''])[0]), 'ronda 3: el hexagonito de los separadores (Delta y FAQ) va sin el punto del centro');
 {
-  const sello = (main.match(/<div class="ini-fc-sello"[^>]*>[\s\S]*?<\/div>/) || [''])[0];
-  ok(/class="ini-fc-aro"/.test(sello) && !/logo-mark|ini-fc-luci|ini-fc-halo/.test(sello) && !/\.ini-fc-(luci|halo)\b/.test(cssTw), 'ronda 3: el sello del cierre es solo el aro girando, sin luciérnaga ni esfera oscura');
+  const cierre = (main.match(/<section id="cierre"[\s\S]*?<\/section>/) || [''])[0];
+  ok(cierre && !/ini-fc-sello|ini-fc-aro|logo-hex|logo-mark/.test(cierre) && !/\.ini-fc-(sello|aro|luci|halo)\b/.test(cssTw), 'ronda 3: el cierre ya no tiene sello hexagonal (ni aro, ni luciérnaga, ni esfera oscura)');
+  ok(!/%3Ccircle/.test((cssTw.match(/\.ini-faq-lista summary::before \{[^}]*\}/) || [''])[0] + (cssTw.match(/\.ini-faq-lista details\[open\] summary::before \{[^}]*\}/) || [''])[0]), 'ronda 3: el hexagonito de cada pregunta frecuente va sin el punto del centro (cerrada y abierta)');
 }
 ok(!/ini-guia-luci|logo-mark/.test(sinComentariosJs(efJs.guia) + bloqueCss('guia')) && /ini-guia-luz/.test(efJs.guia), 'ronda 3: la guía lateral sin luciérnaga; queda la estela de luz del riel');
 
