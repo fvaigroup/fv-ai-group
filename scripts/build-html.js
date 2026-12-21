@@ -269,7 +269,7 @@ function obsoletas(generadas) {
 function listarPaginas() {
   const excluidas = new Set([...LEGACY, ...SALTAR]);
   const lista = fs.readdirSync(RAIZ).filter(f => /\.html$/.test(f) && !excluidas.has(f)).sort();
-  for (const d of ['servicios', 'productos', 'hexagonal', 'triangular', 'triangular/cursos']) {
+  for (const d of ['servicios', 'productos', 'hexagonal', 'triangular', 'triangular/cursos', 'triangular/delta']) {
     const dir = path.join(RAIZ, d);
     if (fs.existsSync(dir) && fs.statSync(dir).isDirectory()) {
       fs.readdirSync(dir).filter(f => /\.html$/.test(f)).sort().forEach(f => lista.push(`${d}/${f}`));
