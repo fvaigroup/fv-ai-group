@@ -149,6 +149,7 @@
     var f = contactForm;
     return { nombre: f.nombre.value, negocio: f.negocio.value, interes: f.interes.value, mensaje: f.mensaje.value, trato: trato };
   }
+  function anunciarForm(txt) { var a = $('[data-ct-anuncio]'); if (!a) return; a.textContent = ''; setTimeout(function () { a.textContent = txt; }, 30); }
   function clearFieldError(field) {
     field.classList.remove('input-error'); field.removeAttribute('aria-invalid');
     var errEl = document.getElementById('err-' + field.name);
@@ -190,6 +191,9 @@
     try { pedido = new URLSearchParams(location.search).get('interes') || ''; } catch (e) {}
     if (pedido) contactForm.interes.value = convertirInteres(pedido);
 
+    // El botón llega deshabilitado en el HTML: así nadie envía el formulario «a pelo» (GET con el nombre y el mensaje en la URL)
+    // antes de que este archivo cargue. Con el botón deshabilitado, Enter en un campo tampoco envía.
+    var btnListo = contactForm.querySelector('button[type="submit"]'); if (btnListo) btnListo.disabled = false;
     contactForm.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = e.target;
@@ -205,6 +209,7 @@
         errEl.classList.remove('hidden');
         f.nombre.focus();
         formStatus.textContent = t('revise');
+        anunciarForm(t('revise'));
         formStatus.classList.remove('hidden');
         formStatus.classList.add('is-error');
         return;
@@ -217,6 +222,7 @@
         f.consent.setAttribute('aria-invalid', 'true');
         f.consent.focus();
         formStatus.textContent = 'Falta aceptar la Política de Privacidad y los Términos.';
+        anunciarForm(formStatus.textContent);
         formStatus.classList.remove('hidden');
         formStatus.classList.add('is-error');
         return;
@@ -232,6 +238,7 @@
       fallback.dataset.product = d.interes;          // así la medición no saca el «producto» del texto del visitante
       fallback.textContent = t('toque');
       formStatus.appendChild(fallback);
+      anunciarForm(formStatus.textContent);
       formStatus.classList.remove('hidden');
       formStatus.classList.add('is-success');
       var btnEnviar = f.querySelector('button[type="submit"]');
@@ -313,7 +320,7 @@
         var a = document.createElement('a');
         a.href = WA + encodeURIComponent('Hola F&V, quiero agendar el diagnóstico gratis de 30 minutos');
         a.target = '_blank'; a.rel = 'noopener'; a.className = 'kit-btn';
-        a.setAttribute('data-cta', 'agenda_respaldo'); a.setAttribute('data-evento', 'agenda_respaldo_whatsapp');
+        a.setAttribute('data-cta', 'agenda_respaldo'); a.setAttribute('data-evento', 'agenda_respaldo_whatsapp'); a.setAttribute('data-product', 'diagnostico');
         a.textContent = 'Agendar por WhatsApp';
         sk.appendChild(p); sk.appendChild(a);
       }, 8000);
@@ -328,7 +335,7 @@
     // no compite con la carga de la página: espera a que termine
     if (document.readyState === 'complete') cuandoCerca(); else window.addEventListener('load', cuandoCerca, { once: true });
   })();
-  window.addEventListener('hashchange', function () { if (location.hash === '#agenda') { calIniciar(); if (KIT && KIT.sel && (KIT.sel() === 'ninguna' || KIT.sel() === 'nose')) KIT.poner('gerencia'); } });
+  window.addEventListener('hashchange', function () { if (location.hash === '#agenda') { calIniciar(); if (KIT && KIT.sel && KIT.sel() === 'ninguna') KIT.poner('gerencia'); } });
 
   // ---------- selector «¿Quién decide en su organización?»: personaliza la página ----------
   var puertas = $('[data-ct-puertas]'), pEmp = $('#agenda'), pNeg = $('#negocios');
@@ -396,7 +403,7 @@
     var OPC = {
       ninguna: { trato: 'usted', linea: 'hex', primera: '', k: mezcla(PASOS_EMP, { b1: 'Agendar diagnóstico gratis', ir1: '#agenda', b2: 'Escribir por WhatsApp', ir2: W.general, cierreT: 'Su primer paso toma 30 minutos.', cierreB: 'Agendar diagnóstico gratis', irC: '#agenda' }), ej: ej('ninguna') },
       gerencia: { trato: 'usted', linea: 'hex', primera: 'empresas', k: mezcla(PASOS_EMP, { b1: 'Agendar diagnóstico gratis', ir1: '#agenda', b2: 'Prefiero escribir por WhatsApp', ir2: W.gerencia, cierreT: 'Su primer paso toma 30 minutos.', cierreB: 'Agendar diagnóstico gratis', irC: '#agenda' }), ej: ej('gerencia') },
-      negocio: { trato: 'tu', linea: 'tri', primera: 'negocios', k: mezcla(PASOS_NEG, { b1: 'Escribir por WhatsApp', ir1: W.negocio, b2: 'Prefiero agendar una llamada', ir2: '#agenda', cierreT: 'Tu primer paso es un mensaje.', cierreB: 'Ir a WhatsApp', irC: '#negocios' }), ej: ej('negocio') },
+      negocio: { trato: 'tu', linea: 'tri', primera: 'negocios', k: mezcla(PASOS_NEG, { b1: 'Escribir por WhatsApp', ir1: W.negocio, b2: 'Prefiero agendar una llamada', ir2: '#agenda', cierreT: 'Tu primer paso es un mensaje.', cierreB: 'Ir a WhatsApp', irC: W.negocio }), ej: ej('negocio') },
       nose: { trato: 'usted', linea: 'hex', primera: '', k: mezcla(PASOS_EMP, { b1: 'Agendar diagnóstico gratis', ir1: '#agenda', b2: 'Escribir por WhatsApp', ir2: W.general, cierreT: 'Su primer paso toma 30 minutos.', cierreB: 'Agendar diagnóstico gratis', irC: '#agenda' }), ej: ej('nose') }
     };
     KIT.alCambiar(function (id) {
@@ -408,11 +415,11 @@
       $$('[data-ct-ir]').forEach(function (a) {
         var esWa = /wa\.me/.test(a.href), esAgenda = /#agenda$/.test(a.getAttribute('href'));
         a.setAttribute('data-evento', esWa ? 'whatsapp_contacto' : esAgenda ? 'diagnostico_gratis' : 'contacto_ir_puerta');
-        a.setAttribute('data-product', esWa ? 'consulta_negocio' : esAgenda ? 'diagnostico' : 'negocios');
+        a.setAttribute('data-product', esWa ? (id === 'negocio' ? 'consulta_negocio' : id === 'gerencia' ? 'diagnostico' : 'consulta_general') : esAgenda ? 'diagnostico' : 'negocios');
       });
       var chat = $('[data-ct-chat]');
       if (chat && KIT.escena) KIT.escena(chat).reiniciar();
-      if (id === 'nose') reco();
+      if (id === 'nose') reco(true);
     });
     var inicial = 'ninguna';
     if (location.hash === '#agenda') inicial = 'gerencia';   // quien llega a /contacto#agenda cae en el calendario, puerta de empresas activa
@@ -434,7 +441,8 @@
   }
 
   // ---------- «No estoy seguro»: dos preguntas; un «sí» → Hexagonal, dos «no» → Triangular ----------
-  function reco() {
+  var ultimaReco = '';
+  function reco(sinEvento) {
     var caja = $('[data-ct-reco]'); if (!caja) return;
     var r1 = $('input[name="ct-p1"]:checked'), r2 = $('input[name="ct-p2"]:checked');
     var si = (r1 && r1.value === 'si') || (r2 && r2.value === 'si');
@@ -443,9 +451,11 @@
     if (hex) hex.hidden = !si;
     if (tri) tri.hidden = !(no && !si);
     if (espera) espera.hidden = si || no;
-    if (si || no) evento('contacto_recomendacion', { linea: si ? 'hexagonal' : 'triangular' });
+    var linea = si ? 'hexagonal' : no ? 'triangular' : '';
+    if (linea && linea !== ultimaReco && sinEvento !== true) evento('contacto_recomendacion', { linea: linea });
+    if (sinEvento !== true) ultimaReco = linea;
   }
-  $$('input[name="ct-p1"], input[name="ct-p2"]').forEach(function (i) { i.addEventListener('change', reco); });
+  $$('input[name="ct-p1"], input[name="ct-p2"]').forEach(function (i) { i.addEventListener('change', function () { reco(); }); });
 
   // ---------- botón de subir y barra de progreso (antes en línea) ----------
   var scrollTopBtn = document.getElementById('scroll-top');

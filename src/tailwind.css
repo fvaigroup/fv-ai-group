@@ -5009,7 +5009,9 @@ html:has(main.ct) { scroll-padding-bottom: 6rem; }
 .ct-horario-estado { color: #fff; font-weight: 700; }
 .ct-horario-estado:empty { display: none; }
 .ct-horario-fijo { color: #94a3b8; }
-.ct-horario-estado:not(:empty) + .ct-horario-fijo { display: none; } /* con JS el estado ya lo dice y el horario está en el texto de arriba */
+.kit-js .ct-horario-fijo { display: none; } /* con JS el estado ya lo dice (y el horario está en el texto de arriba); se oculta desde el primer pintado */
+.kit-js .ct-horario-estado { display: block; min-height: 1.45em; } /* alto reservado: el estado llega con contacto.js sin mover nada */
+@media (max-width: 639px) { .kit-js .ct-horario-estado { min-height: 2.9em; } } /* con JS el estado ya lo dice y el horario está en el texto de arriba */
 @media (min-width: 1024px) { .kit-hero.ct-hero { padding-top: 6.5rem; } }
 @media (max-width: 767px) { .kit-hero.ct-hero { padding-top: 7rem; } .ct-hero .kit-botones { padding-left: 5.75rem; } }
 /* El globo «¿Dudas?» de Luci sale abajo a la izquierda: en pantallas bajas los botones de la portada se corren para no quedar debajo */
@@ -5021,7 +5023,7 @@ html:has(main.ct) { scroll-padding-bottom: 6rem; }
 .ct-preg { margin: 0 0 .9rem; padding: 0; border: 0; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
 .ct-preg legend { float: left; width: 100%; margin-bottom: .4rem; color: #e2e8f0; font-weight: 600; line-height: 1.4; }
 .ct-radio { position: relative; display: inline-flex; }
-.ct-radio input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.ct-radio input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .ct-radio span { display: inline-flex; align-items: center; justify-content: center; min-width: 4.5rem; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.04); color: #e2e8f0; font: 600 .9375rem/1 'Space Grotesk', sans-serif; }
 .ct-radio input:checked + span { border-color: transparent; background: var(--k-btn); color: #05070B; }
 .ct-radio input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
@@ -5099,8 +5101,9 @@ textarea.ct-input { min-height: 7rem; resize: vertical; }
 .ct-consent input { flex: none; width: 1.35rem; height: 1.35rem; margin-top: .1rem; accent-color: rgb(var(--k1)); }
 .ct-consent a { color: rgb(var(--k1)); text-decoration: underline; text-underline-offset: 3px; }
 .ct-enviar { width: 100%; gap: .6rem; }
+.ct-enviar:disabled { opacity: .6; cursor: wait; }
 .ct-nada { margin: 0; color: #94a3b8; font-size: .875rem; text-align: center; }
-.ct-o { margin: 0; color: #64748b; font-size: .8125rem; text-align: center; text-transform: uppercase; letter-spacing: .12em; }
+.ct-o { margin: 0; color: #94a3b8; font-size: .8125rem; text-align: center; text-transform: uppercase; letter-spacing: .12em; }
 .ct-correo { width: 100%; }
 .ct-tel { width: min(100%, 22rem); justify-self: center; padding: .7rem; border-radius: 2.4rem; background: linear-gradient(160deg, #1e293b, #0b0f17); border: 1px solid rgba(255,255,255,.12); box-shadow: 0 30px 70px rgba(0,0,0,.5); }
 .ct-tel-pantalla { display: flex; flex-direction: column; min-height: 26rem; overflow: hidden; border-radius: 1.8rem; background: #0b141a; }

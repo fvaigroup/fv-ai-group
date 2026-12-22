@@ -621,7 +621,7 @@
     <p class="kit-etq">Mensaje listo</p>
     <h2 id="ct-form-t" class="kit-h2" data-ct-form-t>Déjenos sus datos y le armamos el mensaje.</h2>
     <p class="kit-intro" data-ct-form-i>Lo que escriba aparece en el teléfono tal como nos llegará.</p>
-    <form id="contact-form" class="ct-form" novalidate>
+    <form id="contact-form" class="ct-form" method="post" action="#formulario" novalidate data-clarity-mask="true">
       <div class="ct-campos kit-vidrio">
         <div class="ct-fila">
           <div>
@@ -677,7 +677,7 @@
           <p id="err-consent" class="fv-error hidden" role="alert"></p>
         </div>
         <div id="form-status" class="hidden text-sm rounded-lg px-4 py-3" role="status" aria-live="polite"></div>
-        <button type="submit" data-evento="whatsapp_formulario" class="kit-btn ct-enviar"><svg class="ct-ico" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 000-15.9z"/></svg><span>Abrir WhatsApp con este mensaje</span></button>
+        <button type="submit" data-evento="whatsapp_formulario" class="kit-btn ct-enviar" disabled><svg class="ct-ico" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 000-15.9z"/></svg><span>Abrir WhatsApp con este mensaje</span></button>
         <p class="ct-nada" data-ct-nada>Nada se envía hasta que usted toque Enviar en WhatsApp.</p>
         <p class="ct-o" aria-hidden="true">o</p>
         <a id="mailto-alt" href="mailto:contacto@fvaigroup.com?subject=Consulta%20desde%20fvaigroup.com" data-evento="correo_contacto" class="kit-btn-sec ct-correo">Prefiero enviar un correo</a>
