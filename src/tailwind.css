@@ -5017,7 +5017,8 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
 }
 
 /* Selector «¿Quién decide en su organización?» (las mayúsculas las pone .kit-pregunta) */
-.ini-lineas .ini-quien-t { margin: 1.75rem 0 .75rem; }
+.ini-lineas .ini-quien-t { margin: 1.25rem 0 .75rem; }
+@media (max-width: 639px) { .ini-lineas .ini-ayuda-lineas { font-size: 1rem; line-height: 1.55; } }
 .ini-lineas .ini-quien { margin: 0; }
 .ini-quien-nota { min-height: 1.5em; margin: .9rem 0 0; color: #e2e8f0; font-size: 1rem; line-height: 1.5; }
 
@@ -5100,19 +5101,22 @@ html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: min
 }
 /* Diagnóstico, «Del caos al tablero» y «Cómo trabajamos» con el kit (22 dic 2026, encargo de Ricardo). .ini-k: secciones del kit más compactas que en
    las páginas de cada línea (la home debe quedar más corta) y h2 del tamaño de los de #lineas (mayúsculas y degradado de .ini-h2, solo en la home). */
-.ini-k.kit-sec, .ini-k.kit-sec-libre { padding: 3.5rem 0; }
-@media (min-width: 640px) { .ini-k.kit-sec, .ini-k.kit-sec-libre { padding: 5rem 0; } }
+.ini-k.kit-sec, .ini-k.kit-sec-libre { padding: 2.75rem 0; } /* 22 dic 2026 (revisión, «la home más corta»): antes 3,5rem y 5rem */
+@media (min-width: 640px) { .ini-k.kit-sec, .ini-k.kit-sec-libre { padding: 3.75rem 0; } }
 .ini-k .kit-h2:first-child { margin-top: 0; }
 .ini-k h2.ini-h2.kit-h2 { font-size: clamp(1.75rem, 3.6vw, 2.25rem); text-wrap: balance; }
-.ini-k .kit-intro { margin-bottom: 1.75rem; }
-.ini-quiz .kit-h2 { margin-bottom: 1.75rem; }
+.ini-k .kit-h2 { margin-bottom: 1rem; }
+.ini-k .kit-intro { margin-bottom: 1.5rem; }
+@media (max-width: 639px) { .ini-k .kit-intro { font-size: 1rem; line-height: 1.55; } }
+.ini-quiz .kit-h2 { margin-bottom: 1.5rem; }
 
 /* Diagnóstico: caja de vidrio (fondo plano en el celular), una sola barra de progreso que avanza con transform y el resultado con la forma de la línea */
 .ini-quiz-cab { max-width: 48rem; }
 .ini-quiz .ini-quiz-caja { max-width: 48rem; margin-top: 0; background: none; border-color: rgba(255, 255, 255, .13); }
 .ini-quiz .ini-prog > i { width: 100%; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--k-curva); background: var(--k-btn); }
 .ini-quiz .ini-opcion { transition: border-color .2s, background-color .2s, transform .16s var(--k-curva); }
-@media (min-width: 640px) { .ini-quiz .ini-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ini-quiz .ini-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* también en el celular: dos filas en vez de cuatro (22 dic 2026) */
+@media (max-width: 639px) { .ini-quiz .ini-quiz-caja { padding: 1.25rem 1.1rem; } .ini-quiz .ini-opcion { min-height: 48px; padding: .7rem .8rem; font-size: .9375rem; line-height: 1.3; } }
 .ini-resultado-cab { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
 .ini-resultado-cab .ini-forma { font-size: 1.5rem; }
 .ini-resultado-cab h3 { margin: 0; }
@@ -5128,7 +5132,8 @@ html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: min
 .ini-caos-5 { right: 6%; bottom: 9%; }
 .kit-caos-nota small { display: block; margin-top: .2rem; font: 500 .75rem/1.3 'Geist', sans-serif; }
 @media (max-width: 639px) {
-  .ini-caos .kit-antes-marco { height: 30rem; }
+  .ini-caos .kit-antes-marco { height: 26rem; }
+  .ini-caos .kit-antes-capa { padding-top: 3.4rem; } .ini-caos .ini-tablero { gap: .45rem; } .ini-caos .ini-tab-fila { padding: .55rem .75rem; }
   .ini-caos-1 { left: 4%; top: 12%; } .ini-caos-2 { left: 16%; top: 31%; } .ini-caos-3 { left: 30%; top: 53%; }
   .ini-caos-4 { left: 4%; top: 72%; } .ini-caos-5 { right: 4%; top: 12%; bottom: auto; max-width: 9.5rem; }
   .ini-caos .kit-caos-pieza { max-width: 12rem; font-size: .75rem; }
@@ -5167,7 +5172,7 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .kit-js .ini-brecha-sinjs { display: none; }
 .ini-brecha-sinjs { max-width: 48rem; margin: 0; padding: 1.25rem 1.5rem; color: #e2e8f0; line-height: 1.6; }
 .ini-brecha .kit-calc { align-items: start; }
-.ini-brecha .kit-campo { margin-bottom: 1.1rem; }
+.ini-brecha .kit-campo { margin-bottom: .9rem; gap: .4rem; }
 .ini-brecha .kit-campo label { color: #fff; font: 600 .9375rem/1.35 'Space Grotesk', sans-serif; }
 .ini-brecha .kit-num[aria-invalid="true"] { border-color: #f87171; }
 .ini-brecha .ini-campo-ayuda, .ini-brecha .ini-err { margin: 0; }
@@ -5215,13 +5220,15 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 
 /* #faq: acordeón del kit; cada pregunta con el vidrio del kit pero sin desenfoque (más liviano) y sin efecto hover (pedido de Ricardo) */
 .ini-faq .kit-faq > details { border: 1px solid rgba(255, 255, 255, .13); border-radius: var(--k-radio); background: linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03)); }
-.ini-faq .kit-faq details p { padding: 0 1.4rem; }
+.ini-faq .kit-faq { gap: .6rem; }
+.ini-faq .kit-faq summary { min-height: 52px; padding: .85rem 1.25rem; }
+.ini-faq .kit-faq details p { padding: 0 1.25rem; }
 .ini-faq .kit-faq details p::after { content: ""; display: block; height: 1.25rem; } /* el aire de abajo va dentro de la respuesta: se pliega con ella */
 
 /* #cierre: con «gerencia» manda «Agendar diagnóstico gratis»; con «mi negocio», «Escribir por WhatsApp». El otro llamado queda como enlace.
    Espacio abajo para que Luci (abajo a la izquierda) no tape los botones. */
-.ini-cierre.kit-cierre { padding: 4.5rem 0 7rem; }
-@media (min-width: 640px) { .ini-cierre.kit-cierre { padding: 6rem 0 7rem; } }
+.ini-cierre.kit-cierre { padding: 3.5rem 0 7rem; }
+@media (min-width: 640px) { .ini-cierre.kit-cierre { padding: 4.5rem 0 7rem; } }
 /* 22 dic 2026: en el celular el globo «¿Dudas?» de Luci sube hasta ~140 px del borde; el último botón del cierre queda por encima */
 @media (max-width: 767px) { .ini-cierre.kit-cierre { padding-bottom: 9.5rem; } }
 .ini-cierre .kit-intro { margin-bottom: 2rem; }
