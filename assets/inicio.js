@@ -27,7 +27,7 @@
   /* ----- #lineas con el kit (22 dic 2026, encargo de Ricardo)
      Selector «¿Quién decide en su organización?» (KIT.selector; evento inicio_quien con { opcion }, sin datos personales; la elección no se guarda).
      La línea elegida se destaca y la otra queda visible, más tenue (#lineas[data-elegida]); sin elegir, las dos iguales. Siempre «usted».
-     «No estoy seguro» lleva al diagnóstico de 3 preguntas. Maquetas (kit-escena, en grupo: una sola en movimiento a la vez): primero la
+     «No estoy seguro» lleva al diagnóstico de 3 preguntas. Maquetas (kit-escena; en escritorio una sola en movimiento a la vez): primero la
      luciérnaga recorre el hexágono (assets/inicio-efectos.js avisa con «ini:vuelo-fin»), después el plan de acción y después el teléfono.
      Al elegir una línea, su maqueta vuelve a contar su historia y la otra queda quieta en su estado final.
      Datos de ejemplo (ficticios): solo los escribe este archivo, dentro de maquetas rotuladas «Ejemplo ilustrativo». */
@@ -80,23 +80,51 @@
     var maq = { hex: secLin.querySelector('[data-ini-maq="hex"]'), tri: secLin.querySelector('[data-ini-maq="tri"]') };
     var esc = function (k) { return maq[k] && KIT.escena ? KIT.escena(maq[k]) : null; };
     var vueloListo = !!KIT.reducir, elegida = '';
-    // el plan espera a que la luciérnaga termine su recorrido (el grupo ya lo encendió)
-    if (!vueloListo && esc('hex') && esc('hex').apagar) esc('hex').apagar();
-    function jugar(k) {
-      var a = esc(k), o = k === 'hex' ? 'tri' : 'hex', b = esc(o);
-      if (KIT.reducir || !a || !a.encender) return;
-      if (b && b.apagar) { b.apagar(); b.ir(parseInt(maq[o].getAttribute('data-pasos'), 10) || 1); }
-      if (k === 'hex' && !vueloListo) return; // arranca al terminar el vuelo
-      a.reiniciar(); a.encender();
+    /* Maquetas (22 dic 2026): escenas sueltas (el grupo las dejaba vacías en el celular). Esperan en su estado final, arrancan una vez al
+       verse a la mitad (el plan, tras el vuelo); en escritorio el teléfono espera al plan. Al elegir una línea, su maqueta se repite. */
+    var LIN = ['hex', 'tri'], anchoEsc = window.matchMedia('(min-width: 1024px)');
+    var pend = { hex: true, tri: true }, ve = { hex: false, tri: false }, corre = { hex: false, tri: false };
+    function pasosDe(k) { return parseInt(maq[k].getAttribute('data-pasos'), 10) || 1; }
+    function quieta(k) { var e = esc(k); corre[k] = false; if (e && e.apagar) { e.apagar(); e.ir(pasosDe(k)); } }
+    function puede(k) {
+      if (!pend[k] || !ve[k]) return false;
+      if (k === 'hex') return vueloListo && !corre.tri;
+      return !anchoEsc.matches || elegida === 'tri' || (!pend.hex && !corre.hex);
     }
-    if (figLin.hex) figLin.hex.addEventListener('ini:vuelo-fin', function () {
-      vueloListo = true;
-      if (elegida !== 'tri' && esc('hex') && esc('hex').encender) esc('hex').encender();
+    function probar() {
+      LIN.forEach(function (k) {
+        var e = esc(k);
+        if (!e || !e.encender || !puede(k)) return;
+        pend[k] = false; corre[k] = true;
+        e.reiniciar(); e.encender();
+      });
+    }
+    function jugar(k) {
+      var o = k === 'hex' ? 'tri' : 'hex';
+      if (KIT.reducir || !esc(k) || !esc(k).encender) return;
+      pend[o] = false; quieta(o);
+      pend[k] = true; quieta(k);
+      probar();
+    }
+    if (!KIT.reducir) LIN.forEach(function (k) {
+      if (!maq[k] || !esc(k) || !esc(k).apagar) return;
+      quieta(k);
+      maq[k].addEventListener('kit:paso', function (ev) {
+        if (corre[k] && ev.detail && ev.detail.paso >= pasosDe(k)) { corre[k] = false; probar(); }
+      });
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          var e = es[es.length - 1];
+          ve[k] = e.isIntersecting && e.intersectionRatio >= 0.5;
+          if (!ve[k] && corre[k]) { quieta(k); pend[k] = true; } // salió a medias: vuelve al final y se repite al volver
+          probar();
+        }, { threshold: [0, 0.5] }).observe(maq[k]);
+      } else { ve[k] = true; }
     });
+    if (figLin.hex) figLin.hex.addEventListener('ini:vuelo-fin', function () { vueloListo = true; probar(); });
 
     KIT.selector({ opciones: QUIEN, inicial: 'ninguna', evento: 'inicio_quien' });
-    // «No estoy seguro» lleva al diagnóstico de 3 preguntas en CADA clic (22 dic 2026). Antes vivía en KIT.alCambiar, que solo avisa si la
-    // opción cambia: con «nose» ya elegida, un segundo clic no hacía nada.
+    // «No estoy seguro» lleva al diagnóstico en CADA clic (KIT.alCambiar solo avisa si la opción cambia). 22 dic 2026
     var btnNose = secLin.querySelector('[data-kit-sel="nose"]');
     if (btnNose) btnNose.addEventListener('click', function () {
       var diag = document.getElementById('diagnostico');

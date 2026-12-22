@@ -604,7 +604,8 @@ ok(!/ini-guia-luci|logo-mark/.test(sinComentariosJs(efJs.guia) + bloqueCss('guia
   const opciones = [...lineas.matchAll(/<button type="button"[^>]*data-kit-sel="(\w+)"[^>]*>([^<]+)<\/button>/g)].map(m => m[1] + ':' + decodificar(m[2]));
   ok(texto(lineas).includes('¿Quién decide en su organización?') && JSON.stringify(opciones) === JSON.stringify(['gerencia:Una gerencia o junta directiva', 'negocio:Yo, es mi negocio', 'nose:No estoy seguro']), `kit: selector «¿Quién decide…?» con sus 3 opciones (${opciones.join(' | ')})`);
   ok(/KIT\.selector\(\{[^}]*evento: 'inicio_quien'/.test(js) && /#diagnostico/.test(js) && /data-elegida/.test(js), 'kit: el selector manda su evento, marca la línea elegida y «No estoy seguro» lleva al diagnóstico');
-  ok(/data-ini-maq="hex" data-kit-escena/.test(lineas) && /data-ini-maq="tri" data-kit-escena/.test(lineas) && /data-kit-escena-grupo/.test(lineas) && (lineas.match(/Ejemplo ilustrativo con datos ficticios\./g) || []).length === 2, 'kit: una maqueta por línea (escenas del kit en grupo: una sola se mueve a la vez), con su rótulo de datos ficticios');
+  // 22 dic 2026 (revisión): sin [data-kit-escena-grupo] (en el celular dejaba las maquetas vacías); el orden lo lleva assets/inicio.js
+  ok(/data-ini-maq="hex" data-kit-escena/.test(lineas) && /data-ini-maq="tri" data-kit-escena/.test(lineas) && !/data-kit-escena-grupo/.test(lineas) && /anchoEsc/.test(js) && (lineas.match(/Ejemplo ilustrativo con datos ficticios\./g) || []).length === 2, 'kit: una maqueta por línea (escenas sueltas; inicio.js: en escritorio una sola se mueve a la vez y esperan en su estado final), con su rótulo de datos ficticios');
   ok(!/\$|USD|Bs\./.test(texto(lineas)), 'kit: los montos de las maquetas los escribe el JS (el HTML de #lineas no trae cifras de dinero)');
 }
 // 22 dic 2026 (encargo de Ricardo) (2): diagnóstico, «Del caos al tablero» y «Cómo trabajamos»

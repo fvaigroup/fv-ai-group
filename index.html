@@ -514,7 +514,8 @@
 <!-- ============ 3. ELIJA SU CAMINO (corazón de la página). 22 dic 2026, encargo de Ricardo: selector del kit «¿Quién decide en su organización?»
      (KIT.selector en assets/inicio.js; no se guarda en el navegador). La línea elegida se destaca y la otra queda visible, más tenue
      (#lineas[data-elegida="hex|tri"]); sin elegir, las dos iguales. «No estoy seguro» lleva al diagnóstico de 3 preguntas.
-     Cada línea suma una maqueta pequeña (kit-escena, una sola en movimiento a la vez): el plan de acción de /hexagonal y el teléfono de /triangular. ============ -->
+     Cada línea suma una maqueta pequeña (kit-escena; assets/inicio.js las ordena: en escritorio una sola en movimiento a la vez y, mientras esperan,
+     en su estado final): el plan de acción de /hexagonal y el teléfono de /triangular. ============ -->
 <section id="lineas" class="ini-lineas ini-sec relative py-16 lg:py-24 border-t border-white/5 scroll-mt-28" aria-labelledby="lineas-titulo" data-elegida="">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
     <div class="max-w-3xl mb-10 lg:mb-12">
@@ -529,7 +530,7 @@
       </ul>
       <p class="ini-quien-nota kit-opciones-js" data-k="nota" aria-live="polite"></p>
     </div>
-    <div class="ini-figuras" data-kit-escena-grupo>
+    <div class="ini-figuras">
       <article id="fig-hex" class="ini-fig ini-vidrio linea-hex kit-linea-hex hex-legible scroll-mt-28" tabindex="-1" data-kit-ve data-linea="hex" data-nombre-linea="LÍNEA HEXAGONAL" data-para="Empresas e instituciones" aria-labelledby="fig-hex-t">
         <header class="ini-fig-cab">
           <span class="ini-forma nav-forma nav-hex" aria-hidden="true"></span>
