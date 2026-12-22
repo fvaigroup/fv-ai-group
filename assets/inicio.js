@@ -18,6 +18,83 @@
   // La lógica de las figuras es compartida con /hexagonal y /triangular: assets/figuras.js (window.FIG), cargado antes que este archivo.
   if (window.FIG) [].slice.call(document.querySelectorAll('.ini-fig')).forEach(function (art) { window.FIG.activar(art); });
 
+  /* ------------------------------------------------------------ #lineas con el kit (22 dic 2026, encargo de Ricardo)
+     Selector «¿Quién decide en su organización?» (KIT.selector; evento inicio_quien con { opcion }, sin datos personales; la elección no se guarda).
+     La línea elegida se destaca y la otra queda visible, más tenue (#lineas[data-elegida]); sin elegir, las dos iguales. Siempre «usted».
+     «No estoy seguro» lleva al diagnóstico de 3 preguntas. Maquetas (kit-escena, en grupo: una sola en movimiento a la vez): primero la
+     luciérnaga recorre el hexágono (assets/inicio-lineas.js avisa con «ini:vuelo-fin»), después el plan de acción y después el teléfono.
+     Al elegir una línea, su maqueta vuelve a contar su historia y la otra queda quieta en su estado final.
+     Datos de ejemplo (ficticios): solo los escribe este archivo, dentro de maquetas rotuladas «Ejemplo ilustrativo». */
+  var KIT = window.KIT, secLin = document.getElementById('lineas');
+  if (KIT && KIT.raiz && secLin) {
+    var WA_HEX = 'Hola F&V, vi la Línea Hexagonal en la web y quiero saber más.';
+    var QUIEN = {
+      ninguna: { linea: '', k: { nota: '', waHex: WA_HEX } },
+      gerencia: { linea: 'hex', k: { nota: 'Le corresponde la Línea Hexagonal. La Triangular sigue a la vista, por si le sirve.', waHex: 'Hola F&V, en mi organización decide una gerencia o junta directiva. Vi la Línea Hexagonal en la web y quiero saber más.' } },
+      negocio: { linea: 'tri', k: { nota: 'Le corresponde la Línea Triangular. La Hexagonal sigue a la vista, por si su negocio crece.', waHex: WA_HEX } },
+      nose: { linea: '', k: { nota: 'Responda 3 preguntas y le decimos qué línea le corresponde.', waHex: WA_HEX } }
+    };
+    var num = KIT.num;
+    KIT.ejemplos({
+      // plan de acción (Hexagonal): el mismo ejemplo de /hexagonal
+      ini: 'EE', org: 'Empresa Ejemplo',
+      p1: 'Un solo reporte de ventas para todas las áreas', r1: 'Responsable: Administración', m1: 'Listo cada lunes',
+      p2: 'Llamar a los clientes que dejaron de comprar', r2: 'Responsable: Gerencia comercial', m2: 'Cada mes',
+      p3: 'Cambiar los bolívares el mismo día del cobro', r3: 'Responsable: Finanzas', m3: 'Sin días de espera',
+      // teléfono (Triangular): un cobro y un viaje, como en /triangular
+      appCob: 'Cobranza', negCob: 'Gimnasio Ejemplo', cobTotal: num(1240),
+      cobI1: 'MP', cobN1: 'María P.', cobM1: 'Mensualidad · ' + num(30),
+      cobI2: 'JR', cobN2: 'José R.', cobM2: 'Vence hoy · ' + num(30),
+      cobI3: 'AL', cobN3: 'Ana L.', cobM3: 'Mensualidad · ' + num(30),
+      appLog: 'Delta Logística', negLog: 'Transporte Ejemplo', logRuta: 'Valencia → Maracay', logCamion: 'Camión NPR · Chofer: Luis M.',
+      logFlete: num(180), logGastos: '−' + num(62), logGana: num(118)
+    });
+
+    var figLin = { hex: document.getElementById('fig-hex'), tri: document.getElementById('fig-tri') };
+    var maq = { hex: secLin.querySelector('[data-ini-maq="hex"]'), tri: secLin.querySelector('[data-ini-maq="tri"]') };
+    var esc = function (k) { return maq[k] && KIT.escena ? KIT.escena(maq[k]) : null; };
+    var vueloListo = !!KIT.reducir, elegida = '';
+    // el plan espera a que la luciérnaga termine su recorrido (el grupo ya lo encendió)
+    if (!vueloListo && esc('hex') && esc('hex').apagar) esc('hex').apagar();
+    function jugar(k) {
+      var a = esc(k), o = k === 'hex' ? 'tri' : 'hex', b = esc(o);
+      if (KIT.reducir || !a || !a.encender) return;
+      if (b && b.apagar) { b.apagar(); b.ir(parseInt(maq[o].getAttribute('data-pasos'), 10) || 1); }
+      if (k === 'hex' && !vueloListo) return; // arranca al terminar el vuelo
+      a.reiniciar(); a.encender();
+    }
+    if (figLin.hex) figLin.hex.addEventListener('ini:vuelo-fin', function () {
+      vueloListo = true;
+      if (elegida !== 'tri' && esc('hex') && esc('hex').encender) esc('hex').encender();
+    });
+
+    KIT.selector({ opciones: QUIEN, inicial: 'ninguna', evento: 'inicio_quien' });
+    KIT.alCambiar(function (id) {
+      var o = QUIEN[id]; if (!o) return;
+      elegida = o.linea;
+      secLin.setAttribute('data-elegida', o.linea);
+      var reducir = KIT.reducido ? KIT.reducido() : KIT.reducir;
+      if (id === 'nose') { // al diagnóstico de 3 preguntas
+        var diag = document.getElementById('diagnostico');
+        if (diag) {
+          diag.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'start' });
+          var foco = document.getElementById('quiz-pregunta') || diag;
+          if (foco === diag && !diag.hasAttribute('tabindex')) diag.setAttribute('tabindex', '-1');
+          setTimeout(function () { try { foco.focus({ preventScroll: true }); } catch (e) {} }, reducir ? 0 : 450);
+        }
+        return;
+      }
+      if (!o.linea) return;
+      jugar(o.linea);
+      // si la tarjeta de la línea elegida no está a la vista (en el celular la Triangular queda debajo de la Hexagonal), se lleva a ella
+      var art = figLin[o.linea], r = art && art.getBoundingClientRect();
+      if (r && (r.top > window.innerHeight * 0.7 || r.bottom < 120)) {
+        art.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'start' });
+        try { art.focus({ preventScroll: true }); } catch (e) {}
+      }
+    });
+  }
+
   /* ------------------------------------------------------------ diagnóstico de 60 segundos */
   var caja = document.querySelector('[data-quiz]');
   if (caja) {

@@ -194,5 +194,7 @@
     pedir();
   }
   window.INI.paralaje = paralaje;
-  [].forEach.call(raiz.querySelectorAll('[data-paralaje]'), function (el) { paralaje(el); });
+  // 22 dic 2026 (encargo de Ricardo: la home pasa al kit): con <main data-kit> las [data-paralaje] del HTML las mueve assets/kit.js;
+  // si las registrara también este núcleo, dos scripts escribirían el mismo transform. INI.paralaje() queda para las capas que crean los efectos.
+  if (!(window.KIT && window.KIT.raiz)) [].forEach.call(raiz.querySelectorAll('[data-paralaje]'), function (el) { paralaje(el); });
 })();

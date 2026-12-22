@@ -60,9 +60,10 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok((p.main.match(/data-kit-sel="/g) || []).length === 5 && /aria-pressed="true"[^>]*data-kit-sel="empresa"|data-kit-sel="empresa"[^>]*aria-pressed="true"/.test(p.main), 'hexagonal: selector de 5 organizaciones, «Empresa» elegida');
   ok((p.main.match(/href="\/contacto#agenda"/g) || []).length >= 2, 'hexagonal: botones de diagnóstico a /contacto#agenda');
   ok(/href="\/hexagonal\/consultoria"/.test(p.main) && /href="\/hexagonal\/capacitacion"/.test(p.main) && /href="\/triangular"/.test(p.main) && /href="\/nosotros"/.test(p.main), 'hexagonal: enlaces a consultoría, capacitación, /triangular y /nosotros');
-  const waInicio = decodeURIComponent((leer('index.html').match(/wa\.me\/584244125386\?text=([^"]+)"[^>]*data-product="revision-trimestral"/) || [])[1] || 'x');
+  // 22 dic 2026 (encargo de Ricardo): el inicio ya no tiene un WhatsApp por servicio (la tarjeta Hexagonal lleva uno solo); se compara con el mensaje que tenía
+  const waInicio = 'Hola F&V, vi la Revisión trimestral en la web y quiero saber más.';
   const wa = [...p.main.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(m => decodeURIComponent(m[1]));
-  ok(wa.includes(waInicio), 'hexagonal: Revisión trimestral con el mismo WhatsApp del inicio');
+  ok(wa.includes(waInicio), 'hexagonal: Revisión trimestral con el mismo WhatsApp que tenía el inicio');
   ok(wa.every(t => /^Hola F&V/.test(t)), 'hexagonal: los WhatsApp empiezan con «Hola F&V»');
   // medición
   ['data-evento', 'data-cta', 'data-product'].forEach(a => ok((p.main.match(new RegExp(a + '="', 'g')) || []).length >= 3, 'hexagonal: botones con ' + a));
@@ -197,8 +198,9 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
     ok(!re.test(p.txt) && !re.test(p.metas), 'consultoría: sin ' + re.source));
   ok(p.txt.includes('Para que el plan se cumpla y su equipo sepa usarlo.'), 'consultoría: subtítulo de «Después, alguien a su lado»');
   ok(p.txt.includes('Revisión trimestral') && p.txt.includes('Cada tres meses revisamos los avances del plan y ajustamos el rumbo.'), 'consultoría: tarjeta Revisión trimestral');
-  const waInicio = (leer('index.html').match(/(https:\/\/wa\.me\/584244125386\?text=[^"]+)"[^>]*data-product="revision-trimestral"/) || [])[1] || 'x';
-  ok(p.main.includes('href="' + waInicio + '"'), 'consultoría: Revisión trimestral con el WhatsApp del inicio');
+  // 22 dic 2026 (encargo de Ricardo): el inicio ya no tiene ese botón; se compara con el mensaje que tenía
+  const waInicio = 'https://wa.me/584244125386?text=' + encodeURIComponent('Hola F&V, vi la Revisión trimestral en la web y quiero saber más.');
+  ok(p.main.includes('href="' + waInicio + '"'), 'consultoría: Revisión trimestral con el WhatsApp que tenía el inicio');
   ok(p.txt.includes('Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.') && /href="\/hexagonal\/capacitacion"[^>]*>Ver la capacitación/.test(p.main), 'consultoría: tarjeta Capacitación con «Ver la capacitación»');
 }
 

@@ -19,6 +19,7 @@
     addEventListener('load', function () { setTimeout(cargar, 8000); });
   })();
 </script>
+<script>document.documentElement.classList.add('kit-js')</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>F&amp;V AI Group | Estrategia con inteligencia artificial</title>
@@ -538,13 +539,13 @@
 <div id="scroll-progress"></div>
 
 
-<main id="main-content">
+<main id="main-content" class="kit" data-kit>
 
 <!-- ============ 1. PORTADA (marca madre: cian y naranja) ============ -->
 <section id="inicio" class="ini-portada ini-sec relative pb-14 lg:pb-20 overflow-hidden" aria-labelledby="hero-title" data-ini-pausa>
-  <!-- 6 dic 2026 (ronda 2), pedido de Ricardo: sin la mancha de luz del medio (.ini-mancha-3, blanco/cian centrada entre el texto y el hexágono); quedan la cian de arriba a la izquierda y la naranja de abajo a la derecha -->
-  <div class="ini-mesh ini-mesh-intensa" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.16"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.08"></span></div>
-  <canvas id="hex-canvas" class="opacity-70" aria-hidden="true"></canvas>
+  <!-- 6 dic 2026 (ronda 2), pedido de Ricardo: sin la mancha de luz del medio; quedan la cian de arriba a la izquierda y la naranja de abajo a la derecha.
+       22 dic 2026 (encargo de Ricardo): la malla es la del kit (.kit-mesh, versión liviana sin desenfoque) y se quitaron las partículas del hero (#hex-canvas). -->
+  <div class="kit-mesh kit-mesh-liviana" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.16"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.08"></span><span class="kit-velo"></span></div>
   <div class="ini-hero">
     <!-- Hexágono y luciérnaga: cada uno en su capa de paralaje (velocidades distintas = profundidad). En celular van arriba del texto. -->
     <div class="ini-hexescena" aria-hidden="true">
@@ -604,23 +605,58 @@
 </section>
 
 
-<!-- ============ 3. LAS DOS LÍNEAS ============ -->
-<section id="lineas" class="ini-lineas ini-sec relative py-16 lg:py-24 border-t border-white/5 scroll-mt-28" aria-labelledby="lineas-titulo">
-  <div class="ini-mesh" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.14"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.08"></span><span class="ini-mancha ini-mancha-3" data-paralaje="0.2"></span></div>
+<!-- ============ 2. LO ESENCIAL (kit: cifras que cuentan al verse; el HTML trae el valor final). 22 dic 2026, encargo de Ricardo ============ -->
+<section id="esencial" class="kit-sec kit-sec-alt ini-esencial" aria-labelledby="ini-esencial-t">
+  <div class="kit-caja">
+    <h2 id="ini-esencial-t" class="ini-h2 sr-only">Lo esencial de F&amp;V AI Group</h2>
+    <ul class="kit-grid kit-grid-4">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="2" aria-hidden="true">2</span><span class="kit-cifra-u" aria-hidden="true">líneas</span><span class="sr-only">2 líneas</span></p>
+        <h3>Hexagonal y Triangular</h3><p>Una para empresas e instituciones y otra para negocios pequeños.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="6" aria-hidden="true">6</span><span class="kit-cifra-u" aria-hidden="true">lados</span><span class="sr-only">6 lados</span></p>
+        <h3>De análisis</h3><p>Mercado, competencia, clientes, números, procesos y estrategia.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="30" aria-hidden="true">30</span><span class="kit-cifra-u" aria-hidden="true">minutos</span><span class="sr-only">30 minutos</span></p>
+        <h3>De diagnóstico gratis</h3><p>Para entender su caso y decirle por dónde empezar.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">solo equipo</span><span class="sr-only">1 solo equipo</span></p>
+        <h3>Detrás de las dos líneas</h3><p>Las mismas personas le atienden en la Línea Hexagonal y en la Triangular.</p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3. ELIJA SU CAMINO (corazón de la página). 22 dic 2026, encargo de Ricardo: selector del kit «¿Quién decide en su organización?»
+     (KIT.selector en assets/inicio.js; no se guarda en el navegador). La línea elegida se destaca y la otra queda visible, más tenue
+     (#lineas[data-elegida="hex|tri"]); sin elegir, las dos iguales. «No estoy seguro» lleva al diagnóstico de 3 preguntas.
+     Cada línea suma una maqueta pequeña (kit-escena, una sola en movimiento a la vez): el plan de acción de /hexagonal y el teléfono de /triangular. ============ -->
+<section id="lineas" class="ini-lineas ini-sec relative py-16 lg:py-24 border-t border-white/5 scroll-mt-28" aria-labelledby="lineas-titulo" data-elegida="">
   <div class="max-w-6xl mx-auto px-6 lg:px-8">
     <div class="max-w-3xl mb-10 lg:mb-12">
       <p class="ini-etq-naranja ini-etq-dos">DOS LÍNEAS · UNA FORMA DE TRABAJAR</p>
       <h2 id="lineas-titulo" class="ini-h2 font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance">Elija el camino que le <span class="ini-h1-grad">corresponde</span></h2>
       <p class="ini-ayuda-lineas">Más de 20 personas, varias sedes o junta directiva: Línea Hexagonal. Si usted decide solo en su negocio: Línea Triangular.</p>
+      <p class="kit-pregunta kit-opciones-js ini-quien-t" id="lineas-quien-t">¿Quién decide en su organización?</p>
+      <ul class="kit-opciones kit-opciones-js ini-quien" aria-labelledby="lineas-quien-t">
+        <li><button type="button" class="kit-opcion" data-kit-sel="gerencia" aria-pressed="false">Una gerencia o junta directiva</button></li>
+        <li><button type="button" class="kit-opcion" data-kit-sel="negocio" aria-pressed="false">Yo, es mi negocio</button></li>
+        <li><button type="button" class="kit-opcion" data-kit-sel="nose" aria-pressed="false">No estoy seguro</button></li>
+      </ul>
+      <p class="ini-quien-nota kit-opciones-js" data-k="nota" aria-live="polite"></p>
     </div>
-    <div class="ini-figuras">
-      <article id="fig-hex" class="ini-fig ini-vidrio linea-hex hex-legible" data-ini-ve data-linea="hex" data-nombre-linea="LÍNEA HEXAGONAL" data-para="Empresas e instituciones" aria-labelledby="fig-hex-t">
+    <div class="ini-figuras" data-kit-escena-grupo>
+      <article id="fig-hex" class="ini-fig ini-vidrio linea-hex kit-linea-hex hex-legible scroll-mt-28" tabindex="-1" data-kit-ve data-linea="hex" data-nombre-linea="LÍNEA HEXAGONAL" data-para="Empresas e instituciones" aria-labelledby="fig-hex-t">
         <header class="ini-fig-cab">
           <span class="ini-forma nav-forma nav-hex" aria-hidden="true"></span>
           <div>
             <h3 id="fig-hex-t" class="ini-fig-titulo">LÍNEA HEXAGONAL</h3>
             <p class="ini-fig-para">Empresas e instituciones</p>
           </div>
+          <span class="ini-fig-suya">Su línea</span>
         </header>
         <!-- figura:inicio forma="hex" (lados y textos: partials/figura-hex.html, compartido con /hexagonal) -->
         <svg class="ini-svg ini-svg-hex" viewBox="0 0 400 360" role="group" aria-label="Hexágono con las seis áreas que analizamos en su empresa">
@@ -699,36 +735,40 @@
             </li>
         </ul>
         <!-- figura:fin -->
-        <!-- Servicios de la Línea Hexagonal (fuera de los lados del hexágono): cada uno con su WhatsApp -->
+        <!-- Maqueta viva (la de la portada de /hexagonal, solo el plan): el plan de acción se va completando. Datos ficticios que escribe assets/inicio.js -->
+        <div class="ini-fig-maq">
+          <div class="kit-orden ini-plan kit-maqueta" aria-hidden="true" data-ini-maq="hex" data-kit-escena data-pasos="4" data-ms="900" data-fin="2600">
+            <div class="kit-orden-cab"><span class="kit-ini" data-ej="ini"></span><div><p class="kit-maq-t">Plan de acción</p><p class="kit-maq-s" data-ej="org"></p></div><span class="kit-maq-ej">Ejemplo</span></div>
+            <div class="kit-orden-fila" data-kit-n="1"><span class="kit-orden-p">1</span><span><b data-ej="p1"></b><small data-ej="r1"></small></span><span class="kit-pill" data-ej="m1"></span></div>
+            <div class="kit-orden-fila" data-kit-n="2"><span class="kit-orden-p">2</span><span><b data-ej="p2"></b><small data-ej="r2"></small></span><span class="kit-pill" data-ej="m2"></span></div>
+            <div class="kit-orden-fila" data-kit-n="3"><span class="kit-orden-p">3</span><span><b data-ej="p3"></b><small data-ej="r3"></small></span><span class="kit-pill" data-ej="m3"></span></div>
+            <div class="kit-orden-fila" data-kit-n="4"><span class="kit-orden-p">✓</span><span><b>Revisión trimestral</b><small>Avances medidos y rumbo ajustado</small></span><span class="kit-pill kit-pill-2">Cada 3 meses</span></div>
+          </div>
+          <p class="kit-aviso-ej kit-maqueta">Ejemplo ilustrativo con datos ficticios.</p>
+          <p class="sr-only">Ejemplo: después del análisis queda un plan de acción con tres prioridades, cada una con su responsable, y una revisión cada tres meses.</p>
+        </div>
+        <!-- Servicios de la Línea Hexagonal: una línea cada uno, con enlace a su página; un solo WhatsApp para la línea (22 dic 2026, encargo de Ricardo) -->
         <div class="ini-servicios" aria-labelledby="hex-serv-t">
           <h4 id="hex-serv-t" class="ini-servicios-titulo">Servicios de la línea</h4>
           <ul class="ini-servicios-lista">
-            <li class="ini-servicio">
-              <h5 class="ini-servicio-nombre">Consultoría</h5>
-              <p class="ini-lado-frase">El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.</p>
-              <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20Consultor%C3%ADa%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_servicio_hex_consultoria" data-cta="inicio_lineas" data-product="consultoria" data-linea="hex">Escribir por WhatsApp</a>
-            </li>
-            <li class="ini-servicio">
-              <h5 class="ini-servicio-nombre">Revisión trimestral</h5>
-              <p class="ini-lado-frase">Cada tres meses revisamos los avances del plan y ajustamos el rumbo.</p>
-              <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20Revisi%C3%B3n%20trimestral%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_servicio_hex_revision_trimestral" data-cta="inicio_lineas" data-product="revision-trimestral" data-linea="hex">Escribir por WhatsApp</a>
-            </li>
-            <li class="ini-servicio">
-              <h5 class="ini-servicio-nombre">Capacitación</h5>
-              <p class="ini-lado-frase">Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.</p>
-              <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20Capacitaci%C3%B3n%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="inicio_servicio_hex_capacitacion" data-cta="inicio_lineas" data-product="capacitacion" data-linea="hex">Escribir por WhatsApp</a>
-            </li>
+            <li><a class="ini-servicio" href="/hexagonal/consultoria" data-evento="inicio_servicio_hex_consultoria" data-cta="inicio_lineas" data-product="consultoria" data-linea="hex"><b class="ini-servicio-nombre">Consultoría</b><span class="ini-servicio-frase">Los 6 lados de su empresa y un plan de acción.</span></a></li>
+            <li><a class="ini-servicio" href="/hexagonal/consultoria" data-evento="inicio_servicio_hex_revision_trimestral" data-cta="inicio_lineas" data-product="revision-trimestral" data-linea="hex"><b class="ini-servicio-nombre">Revisión trimestral</b><span class="ini-servicio-frase">Cada tres meses medimos avances y ajustamos.</span></a></li>
+            <li><a class="ini-servicio" href="/hexagonal/capacitacion" data-evento="inicio_servicio_hex_capacitacion" data-cta="inicio_lineas" data-product="capacitacion" data-linea="hex"><b class="ini-servicio-nombre">Capacitación</b><span class="ini-servicio-frase">Talleres de IA para su equipo, en su sede.</span></a></li>
           </ul>
         </div>
-        <a href="/hexagonal" class="ini-ver ini-ver-hex" data-evento="inicio_ver_hexagonal">Ver la Línea Hexagonal</a>
+        <div class="ini-fig-pie">
+          <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20L%C3%ADnea%20Hexagonal%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-kit-wa="waHex" data-evento="inicio_hex_whatsapp" data-cta="inicio_lineas" data-product="hexagonal" data-linea="hex">Escribir por WhatsApp</a>
+          <a href="/hexagonal" class="ini-ver ini-ver-hex" data-evento="inicio_ver_hexagonal">Ver la Línea Hexagonal</a>
+        </div>
       </article>
-      <article id="fig-tri" class="ini-fig ini-vidrio ini-vidrio-tri linea-tri" data-ini-ve data-linea="tri" data-nombre-linea="LÍNEA TRIANGULAR" data-para="Negocios pequeños" aria-labelledby="fig-tri-t">
+      <article id="fig-tri" class="ini-fig ini-vidrio ini-vidrio-tri linea-tri kit-linea-tri scroll-mt-28" tabindex="-1" data-kit-ve data-linea="tri" data-nombre-linea="LÍNEA TRIANGULAR" data-para="Negocios pequeños" aria-labelledby="fig-tri-t">
         <header class="ini-fig-cab">
           <span class="ini-forma nav-forma nav-tri" aria-hidden="true"></span>
           <div>
             <h3 id="fig-tri-t" class="ini-fig-titulo">LÍNEA TRIANGULAR</h3>
             <p class="ini-fig-para">Negocios pequeños</p>
           </div>
+          <span class="ini-fig-suya">Su línea</span>
         </header>
         <!-- figura:inicio forma="tri" precio="no" (lados y textos: partials/figura-tri.html, compartido con /triangular) -->
         <svg class="ini-svg ini-svg-tri" viewBox="0 0 400 340" role="group" aria-label="Triángulo con las tres opciones de la Línea Triangular">
@@ -777,7 +817,38 @@
             </li>
         </ul>
         <!-- figura:fin -->
-        <a href="/triangular" class="ini-ver ini-ver-tri" data-evento="inicio_ver_triangular">Ver la Línea Triangular</a>
+        <!-- Maqueta viva (el teléfono de la portada de /triangular): un cobro y después un viaje, en 8 pasos (kit-escena; data-ini-n = pasos 5 a 8).
+             Nombres de las apps, negocios y montos ficticios: solo los escribe assets/inicio.js -->
+        <div class="ini-fig-maq">
+          <div class="trm ini-trm kit-maqueta" aria-hidden="true">
+            <div class="trm-tel" data-ini-maq="tri" data-kit-escena data-pasos="8" data-ms="900" data-fin="2600">
+              <div class="trm-isla"></div>
+              <div class="trm-pant ini-trm-cobro">
+                <p class="trm-cab"><span class="trm-app" data-ej="appCob"></span><span class="trm-neg" data-ej="negCob"></span></p>
+                <ul class="trm-lista">
+                  <li data-kit-n="1"><span class="trm-av" data-ej="cobI1"></span><span><b data-ej="cobN1"></b><small data-ej="cobM1"></small></span><em class="kit-pill">Pagó</em></li>
+                  <li data-kit-n="2"><span class="trm-av" data-ej="cobI2"></span><span><b data-ej="cobN2"></b><small data-ej="cobM2"></small></span><em class="kit-pill kit-pill-2">Recordatorio</em></li>
+                  <li data-kit-n="3"><span class="trm-av" data-ej="cobI3"></span><span><b data-ej="cobN3"></b><small data-ej="cobM3"></small></span><em class="kit-pill">Pagó</em></li>
+                </ul>
+                <p class="trm-total" data-kit-n="4"><span>Cobrado este mes</span><b data-ej="cobTotal"></b></p>
+              </div>
+              <div class="trm-pant ini-trm-viaje">
+                <p class="trm-cab"><span class="trm-app" data-ej="appLog"></span><span class="trm-neg" data-ej="negLog"></span></p>
+                <div class="trm-viaje" data-ini-n="5"><b data-ej="logRuta"></b><small data-ej="logCamion"></small></div>
+                <ul class="trm-cuentas">
+                  <li data-ini-n="6"><span>Flete</span><b data-ej="logFlete"></b></li>
+                  <li data-ini-n="7"><span>Gasoil, peajes y viáticos</span><b data-ej="logGastos"></b></li>
+                </ul>
+                <p class="trm-total" data-ini-n="8"><span>Le deja este viaje</span><b data-ej="logGana"></b></p>
+              </div>
+            </div>
+          </div>
+          <p class="kit-aviso-ej kit-maqueta">Ejemplo ilustrativo con datos ficticios.</p>
+          <p class="sr-only">Ejemplo: una app en el teléfono que muestra quién pagó este mes y cuánto le deja cada viaje de un camión.</p>
+        </div>
+        <div class="ini-fig-pie">
+          <a href="/triangular" class="ini-ver ini-ver-tri" data-evento="inicio_ver_triangular">Ver la Línea Triangular</a>
+        </div>
       </article>
     </div>
     <div class="ini-montaje" data-ini-montaje="lineas"><!-- ini:lineas:inicio --><!-- ini:lineas:fin --></div>
@@ -1394,6 +1465,8 @@
   })();
 
 </script>
+<script defer src="/assets/kit.js"></script>
+<script defer src="/assets/kit-escena.js"></script>
 <script defer src="/assets/figuras.js"></script>
 <script defer src="/assets/inicio.js"></script>
 <script defer src="/assets/inicio-efectos.js"></script>

@@ -39,7 +39,8 @@ ok(html.includes(`<meta property="og:title" content="${titulo.replace(/&/g, '&am
 ok(/<!-- header:inicio activo="inicio"/.test(html) && /<!-- footer:inicio/.test(html), 'conserva los marcadores de encabezado y pie');
 
 // ------------------------------------------------------------ orden de las secciones
-const ORDEN = ['inicio', 'lineas', 'diagnostico', 'como-trabajamos', 'manifiesto', 'caos-tablero', 'brecha', 'delta-app', 'faq', 'cierre'];
+// 22 dic 2026 (encargo de Ricardo): «Lo esencial» (#esencial, 4 cifras del kit) va entre la portada y las líneas
+const ORDEN = ['inicio', 'esencial', 'lineas', 'diagnostico', 'como-trabajamos', 'manifiesto', 'caos-tablero', 'brecha', 'delta-app', 'faq', 'cierre'];
 ok(JSON.stringify(secciones.map(s => s.id)) === JSON.stringify(ORDEN), `secciones en orden: ${ORDEN.join(' → ')} (hay: ${secciones.map(s => s.id).join(' → ')})`);
 ['camino', 'venezuela', 'conversacion', 'servicios-destacados', 'productos-destacados', 'duenos', 'diferencial', 'testimonios', 'proximas-fechas', 'cta-final'].forEach(id => ok(!new RegExp(`id="${id}"`).test(html), `no existe la sección vieja #${id}`));
 
@@ -73,7 +74,8 @@ ok(reglaHero.includes('min-height: calc(100svh - 4.75rem)') && portada.indexOf('
 // CTA del hero sin animaciones (17 nov 2026): ni entrada, ni anillo cian, ni pulso; sigue visible y con su hover; corrido a la derecha para que Luci no lo tape
 ok(!/ini-entra|ini-destello|ini-pulso|ini-shine|ini-borde|ini-orbita|cta-shine|cta-ff/.test(cssTw + html + js), 'botón del hero: sin ninguna animación de entrada ni efecto (ni el anillo cian ni el pulso)');
 ok(/class="ini-boton ini-boton-pill btn-primary btn-glow-on-hover">Cómo trabajamos<\/a>/.test(portada) && /href="#lineas"/.test(portada) && /data-evento="portada_como_trabajamos"/.test(portada), 'botón del hero: conserva texto, enlace y data-evento');
-ok(/@media \(min-width: 1024px\) \{ \.ini-portada \.ini-botones \{ margin-left: 84px; \} \}/.test(cssTw), 'botón del hero: en escritorio se corre 84 px a la derecha para que el icono de Luci no lo tape');
+// 22 dic 2026 (encargo de Ricardo): el botón queda alineado con el título (antes esta prueba EXIGÍA el corrimiento de 84 px); para que Luci no lo tape, el hero deja espacio abajo
+ok(!/\.ini-botones \{ margin-left: 84px; \}/.test(cssTw) && /\.ini-portada \.ini-hero \{ padding-bottom: 10rem; \}/.test(cssTw), 'botón del hero: alineado con el título; el hero deja espacio abajo para Luci');
 ok(!/luciPulse 3s/.test(html) && !/#luci-toggle[^\n]*hover:scale-105/.test(html) && !/id="luci-toggle"[^>]*hover:scale-105/.test(html), 'icono de Luci del inicio: sin pulso ni zoom');
 
 // ------------------------------------------------------------ 2. franja de logos
@@ -96,8 +98,9 @@ figs.forEach(f => {
   ok(/<svg[^>]*viewBox="0 0 400 3\d0" role="group" aria-label="[^"]+">/.test(f.html), `${f.k}: el SVG tiene role="group" y aria-label`);
   const AVISO = { hex: 'Toque un lado para ver qué analizamos en su empresa', tri: 'Toque un lado para ver cada opción' };
   ok(f.html.includes('data-aviso>' + AVISO[f.k] + '</p>') && /data-tarjeta aria-live="polite" hidden>/.test(f.html), `${f.k}: al cargar no hay tarjeta abierta y se invita a tocar un lado`);
-  const was = [...f.html.matchAll(/<a class="ini-wa[^"]*" href="(https:\/\/wa\.me\/584244125386\?text=[^"]+)" target="_blank" rel="noopener" data-evento="(inicio_(?:lado|servicio)_\w+)"/g)];
-  const WA_ESPERADOS = { hex: 3, tri: 0 };
+  const was = [...f.html.matchAll(/<a class="ini-wa[^"]*" href="(https:\/\/wa\.me\/584244125386\?text=[^"]+)" target="_blank" rel="noopener" (?:data-kit-wa="\w+" )?data-evento="(inicio_(?:lado|servicio|hex)_\w+)"/g)];
+  // 22 dic 2026 (encargo de Ricardo): la tarjeta Hexagonal se acorta a un solo WhatsApp (antes 3, uno por servicio)
+  const WA_ESPERADOS = { hex: 1, tri: 0 };
   ok(was.length === WA_ESPERADOS[f.k], `${f.k}: botones de WhatsApp (${was.length})`);
   was.forEach(w => { const t = decodeURIComponent(w[1].split('text=')[1]); ok(/^Hola F&V, vi .+ en la web y quiero saber más\.$/.test(t), `${f.k}: mensaje de WhatsApp prellenado y codificado («${t}»)`); });
   ok(new Set(was.map(w => w[1])).size === was.length && new Set(was.map(w => w[2])).size === was.length, `${f.k}: cada botón con mensaje y data-evento distintos`);
@@ -108,12 +111,13 @@ ok(hexLados.length === 6 && hexLados.every(l => !/wa\.me/.test(l)), 'hex: las 6 
 const AREAS_FRASES = ['Cómo se mueve su sector, qué cambia en el país y qué riesgos conviene vigilar.', 'Qué hacen sus competidores, a qué precio y dónde hay espacio para diferenciarse.', 'Quién le compra, quién dejó de comprar y qué clientes y productos le dejan más.', 'Márgenes, gastos, flujo de caja y cuánto se pierde entre cobrar en bolívares y cambiar.', 'Qué tareas se pueden ordenar o automatizar con IA para ganar horas.', 'Un plan de acción con prioridades, responsables y metas medibles.'];
 ok(AREAS_FRASES.every((fr, i) => hexLados[i] && hexLados[i].includes('<p class="ini-lado-frase">' + fr + '</p>')), 'hex: la frase de cada área, en orden');
 const servHex = (figs[0].html.match(/<div class="ini-servicios"[\s\S]*?<\/ul>\s*<\/div>/) || [''])[0];
-[['Consultoría', 'El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.', 'Hola F&V, vi la Consultoría en la web y quiero saber más.'],
- ['Revisión trimestral', 'Cada tres meses revisamos los avances del plan y ajustamos el rumbo.', 'Hola F&V, vi la Revisión trimestral en la web y quiero saber más.'],
- ['Capacitación', 'Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.', 'Hola F&V, vi la Capacitación en la web y quiero saber más.']].forEach(([n, fr, m]) => {
-  const msgs = [...servHex.matchAll(/wa\.me\/584244125386\?text=([^"]+)/g)].map(x => decodeURIComponent(x[1]));
-  ok(servHex.includes('<h5 class="ini-servicio-nombre">' + n + '</h5>') && servHex.includes(fr) && msgs.includes(m), `hex: servicio «${n}» con su frase y su WhatsApp`);
+// 22 dic 2026 (encargo de Ricardo): cada servicio en una línea, como enlace a su página (conserva su data-evento); un solo WhatsApp de la línea al pie
+[['Consultoría', 'Los 6 lados de su empresa y un plan de acción.', '/hexagonal/consultoria', 'inicio_servicio_hex_consultoria'],
+ ['Revisión trimestral', 'Cada tres meses medimos avances y ajustamos.', '/hexagonal/consultoria', 'inicio_servicio_hex_revision_trimestral'],
+ ['Capacitación', 'Talleres de IA para su equipo, en su sede.', '/hexagonal/capacitacion', 'inicio_servicio_hex_capacitacion']].forEach(([n, fr, href, ev]) => {
+  ok(servHex.includes(`<a class="ini-servicio" href="${href}" data-evento="${ev}"`) && servHex.includes('<b class="ini-servicio-nombre">' + n + '</b><span class="ini-servicio-frase">' + fr + '</span>') && !/wa\.me/.test(servHex), `hex: servicio «${n}» en una línea, con su frase y su enlace`);
 });
+ok(/<a class="ini-wa[^"]*" href="https:\/\/wa\.me\/584244125386\?text=Hola%20F%26V%2C%20vi%20la%20L%C3%ADnea%20Hexagonal%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s\." target="_blank" rel="noopener" data-kit-wa="waHex" data-evento="inicio_hex_whatsapp"/.test(figs[0].html), 'hex: un solo WhatsApp de la línea (el selector lo personaliza)');
 ok(servHex && figs[0].html.indexOf('ini-servicios') > figs[0].html.indexOf('<ul class="ini-lados"') && figs[0].html.indexOf('ini-servicios') < figs[0].html.indexOf('Ver la Línea Hexagonal'), 'hex: los servicios van debajo del hexágono y antes de «Ver la Línea Hexagonal»');
 const figJs = fs.readFileSync(path.join(RAIZ, 'assets/figuras.js'), 'utf8');
 ok(/var boton = li\.querySelector\('\.ini-wa'\);/.test(figJs) && /if \(boton\) tarjeta\.appendChild/.test(figJs), 'figuras.js: el panel del lado funciona sin botón (las áreas del hexágono no llevan)');
@@ -165,7 +169,9 @@ ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(n
 efectosIni.forEach(k => ok(fs.existsSync(path.join(RAIZ, 'assets/inicio-' + k + '.js')) && posIni('inicio-' + k) > posIni('inicio-efectos') && html.includes('<!-- ini:' + k + ':inicio -->') && html.includes('<!-- ini:' + k + ':fin -->') && html.includes('data-ini-montaje="' + k + '"') && cssTw.includes('/* ===== inicio:' + k + ' ===== */') && cssTw.includes('/* ===== /inicio:' + k + ' ===== */'), `inicio: el efecto «${k}» tiene su JS (defer, tras el núcleo), su punto de montaje y su bloque CSS`));
 // 6 dic 2026, pedido de Ricardo: la malla ya no lleva la rejilla hexagonal (antes esta prueba EXIGÍA .ini-hexgrid; ahora exige que no esté)
 ok(cssTw.includes('/* ===== inicio:base ===== */') && /\.ini-mesh \{[^}]*z-index: -1[^}]*overflow: clip/.test(cssTw) && !/\.ini-hexgrid\s*\{/.test(cssTw) && /\.ini-vidrio, [^{]*\{[^}]*backdrop-filter: blur\(16px\)/.test(cssTw), 'inicio: sistema visual compartido (malla sin rejilla hexagonal, vidrio) en el bloque inicio:base');
-ok(secciones.every(s => /class="[^"]*\bini-sec\b/.test(s.html) && /<div class="ini-mesh[^"]*" aria-hidden="true">/.test(s.html)), 'inicio: todas las secciones tienen su malla de degradados (ini-sec + ini-mesh)');
+// 22 dic 2026 (encargo de Ricardo): portada, «Lo esencial» y las líneas usan el kit (portada con .kit-mesh liviana; #esencial con .kit-sec; #lineas sin malla propia)
+const KIT_SECS = ['inicio', 'esencial', 'lineas'];
+ok(secciones.filter(s => !KIT_SECS.includes(s.id)).every(s => /class="[^"]*\bini-sec\b/.test(s.html) && /<div class="ini-mesh[^"]*" aria-hidden="true">/.test(s.html)) && /<div class="kit-mesh kit-mesh-liviana" aria-hidden="true">/.test(sec('inicio')) && /class="kit-sec\b/.test(sec('esencial')), 'inicio: las secciones con el sistema viejo tienen su malla (ini-sec + ini-mesh); la portada usa la malla del kit');
 // 6 dic 2026, pedido de Ricardo: el separador hexagonal solo queda arriba y abajo de la franja Delta (antes iba en todas las secciones después de la portada)
 ok(JSON.stringify(secciones.filter(s => /class="[^"]*\bini-sep\b/.test(s.html)).map(s => s.id)) === JSON.stringify(['delta-app', 'faq']) && ORDEN.indexOf('faq') === ORDEN.indexOf('delta-app') + 1, 'inicio: separador hexagonal solo en #delta-app y #faq (arriba y abajo de la franja Delta)');
 ok((main.match(/data-paralaje="/g) || []).length >= 25 && (main.match(/ini-vidrio/g) || []).length >= 8, 'inicio: paralaje y vidrio en el recorrido');
@@ -437,7 +443,7 @@ ok(montaje('faqcierre').trim() === '', 'ronda 3: el montaje «faqcierre» queda 
 ok(montaje('lineas').trim() === '' && montaje('manifiesto').trim() === '', 'rediseño: los montajes «lineas» y «manifiesto» quedan vacíos (sus capas las crea el JS dentro de las figuras)');
 const VIDRIO_RE = /\bini-vidrio\b|\bini-pasos-lista\b|\bini-faq-lista\b|class="ini-ps"/;
 // 6 dic 2026, pedido de Ricardo: la portada ya no lleva vidrio (las tarjetas del hero se quitaron y la franja de marcas volvió a la de main); malla y paralaje sí
-secciones.forEach(s => ok(/<div class="ini-mesh[^"]*" aria-hidden="true">/.test(s.html) && /data-paralaje="-?[\d.]+"/.test(s.html) && (s.id === 'inicio' || VIDRIO_RE.test(s.html)), `rediseño: #${s.id} tiene malla y paralaje${s.id === 'inicio' ? '' : ' y vidrio'}`));
+secciones.filter(s => !KIT_SECS.includes(s.id)).forEach(s => ok(/<div class="ini-mesh[^"]*" aria-hidden="true">/.test(s.html) && /data-paralaje="-?[\d.]+"/.test(s.html) && (s.id === 'inicio' || VIDRIO_RE.test(s.html)), `rediseño: #${s.id} tiene malla y paralaje${s.id === 'inicio' ? '' : ' y vidrio'}`));
 const efCss = efectosIni.map(bloqueCss).join('\n') + bloqueCss('base');
 const dosParadas = /(?:linear|radial|conic)-gradient\([^;{}]*?(?:#00FFFF|#0ff\b|rgba?\(0,\s*255,\s*255[^)]*\))\s*(?:\d+%\s*)?,\s*(?:#FF8C00|rgba?\(255,\s*140,\s*0[^)]*\))/i;
 ok(!dosParadas.test(efCss) && !efectosIni.some(k => dosParadas.test(efJs[k])), 'rediseño: ningún degradado cian→naranja directo en el CSS ni en el JS de los efectos (blanco en medio)');
@@ -445,7 +451,7 @@ const svgGrads = [...main.matchAll(/<(linear|radial)Gradient\b[^>]*>([\s\S]*?)<\
 ok(svgGrads.length >= 4 && svgGrads.every(c => !c.some((x, i) => x === '#00FFFF' && c[i + 1] === '#FF8C00')), 'rediseño: los degradados SVG del inicio no pasan de cian a naranja sin blanco');
 ok(/Ejemplo ilustrativo con datos ficticios\./.test(texto(caos)) && /role="slider"[^>]*tabindex="0"/.test(montaje('caos')) && /ArrowLeft|ArrowRight/.test(efJs.caos) && /data-caos-env hidden/.test(montaje('caos')), 'rediseño: comparador antes/después accesible por teclado, oculto sin JS y con el rótulo de datos ficticios');
 ok(/data-sin-precios-excepcion="brecha"/.test(sec('brecha')) && sec('brecha').includes('data-brecha-graf') && !/\$|Bs\.|%/.test(texto(montaje('brecha'))) && /FV_BRECHA/.test(efJs.brecha), 'rediseño: la mini gráfica de la brecha usa la fórmula de FV_BRECHA y su HTML no trae montos');
-ok(/href="#delta-app"[^>]*>[\s\S]*?<polygon points="12,3\.5 21,19\.5 3,19\.5"/.test(montaje('guia')) && (montaje('guia').match(/data-guia="/g) || []).length === secciones.length, 'rediseño: la guía tiene un paso por sección y la franja Delta va con el triángulo ▲');
+ok(/href="#delta-app"[^>]*>[\s\S]*?<polygon points="12,3\.5 21,19\.5 3,19\.5"/.test(montaje('guia')) && (montaje('guia').match(/data-guia="/g) || []).length === secciones.length - 1 && !/data-guia="esencial"/.test(montaje('guia')), 'rediseño: la guía tiene un paso por sección (salvo «Lo esencial», 22 dic 2026) y la franja Delta va con el triángulo ▲');
 ok(/href="\/triangular\/delta"/.test(delta) && !/href="\/delta-app"/.test(main), 'rediseño: Delta lleva a /triangular/delta y el inicio ya no enlaza a /delta-app');
 // 6 dic 2026 (ronda 2), pedido de Ricardo: «PowerShell» vuelve, pero solo en la consola del manifiesto (barra y aria-label de la figura); el azul de fondo de Windows sigue fuera.
 // Se revisa el HTML crudo (atributos, meta, JSON-LD, scripts y comentarios) y sin distinguir mayúsculas, con la misma fuerza que la prueba anterior.
@@ -503,14 +509,16 @@ ok(require('crypto').createHash('sha256').update(bloqueMarcas).digest('hex') ===
 ok(!fs.existsSync(path.join(RAIZ, 'assets/inicio-marcas.js')) && !/inicio-marcas|ini-marcas/.test(html) && !/ini-marcas|inicio:marcas/.test(cssTw), '6 dic: sin el efecto «marcas» (ni su JS, ni su montaje, ni su CSS)');
 ok(!/ini-marcas-pausa|Pausar el carrusel|Reanudar el carrusel/.test(html) && !/marquee[^{}]*:(hover|focus-within)[^{}]*\{[^}]*animation-play-state/.test(cssTw + html), '6 dic: el carrusel de marcas no tiene botón de pausa ni se pausa al pasar el mouse o con el teclado');
 // 8. la luciérnaga de #lineas recorre el perímetro y se despide en el último vértice (no termina en el centro ni se inclina hacia el lado elegido)
-ok(!/CENTRO|inclinar|ini-lin-luci-reposo|ini-lin-luci-quieta/.test(efJs.lineas) && /trazar\(n \+ 1\);[^\n]*\n\s*despedir\(\);/.test(efJs.lineas) && /ini-lin-luci-adios/.test(efJs.lineas) && /\[g, luz\]\.forEach\(function \(n\) \{ if \(n\.parentNode\) n\.parentNode\.removeChild\(n\); \}\)/.test(efJs.lineas),'6 dic: la luciérnaga de #lineas deja todos los lados dibujados y se despide en el último vértice (no va al centro ni se inclina)');
-ok(/if \(reducido\) return;[^\n]*\n\s*var luci = esHex \? luciernaga\(/.test(efJs.lineas) && /\.ini-lin-luci-destello \{[^}]*animation: ini-lin-destello \.85s/.test(bloqueCss('lineas')) && /@keyframes ini-lin-destello/.test(bloqueCss('lineas')) && /\.ini-lin-luci, \.ini-lin-luci-destello \{ display: none; \}/.test(bloqueCss('lineas')), '6 dic: la despedida es un destello cian → blanco de 850 ms; con reduced-motion la luciérnaga no aparece');
+ok(!/CENTRO|inclinar|ini-lin-luci-reposo|ini-lin-luci-quieta/.test(efJs.lineas) && /trazar\(n \+ 1\);[^\n]*\n\s*despedir\(\);/.test(efJs.lineas) && /ini-lin-luci-adios/.test(efJs.lineas) && /if \(g\.parentNode\) g\.parentNode\.removeChild\(g\);/.test(efJs.lineas),'6 dic: la luciérnaga de #lineas deja todos los lados dibujados y se despide en el último vértice (no va al centro ni se inclina)');
+// 22 dic 2026 (encargo de Ricardo): sin destello, halo ni brillo alrededor de la luciérnaga (antes esta prueba EXIGÍA el destello de 850 ms); al terminar avisa con «ini:vuelo-fin»
+ok(/if \(reducido\) return;[^\n]*\n\s*var luci = esHex \? luciernaga\(/.test(efJs.lineas) && !/destello|halo/i.test(efJs.lineas.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '')) && !/ini-lin-luci-destello|ini-lin-luci-halo/.test(cssTw) && /ini:vuelo-fin/.test(efJs.lineas) && /\.ini-lin-luci \{ display: none; \}/.test(bloqueCss('lineas')), '22 dic: la luciérnaga se despide sin destello ni halo; con reduced-motion no aparece');
 
 // ------------------------------------------------------------ ronda 2 del 6 dic 2026 (5 pedidos de Ricardo sobre la vista previa)
 // 1. sin la luz del medio del hero: la mancha 3 (blanco/cian, centrada entre el texto y el hexágono) ya no está en la portada; las otras dos sí
 {
-  const mallaPortada = (portada.match(/<div class="ini-mesh[^"]*" aria-hidden="true">[\s\S]*?<\/div>/) || [''])[0];
-  ok(/ini-mancha-1/.test(mallaPortada) && /ini-mancha-2/.test(mallaPortada) && !/ini-mancha-3/.test(mallaPortada) && secciones.filter(s => s.id !== 'inicio').every(s => /ini-mancha-3/.test(s.html)), 'ronda 2: el hero no tiene la mancha de luz del medio (.ini-mancha-3); las demás secciones la conservan');
+  // 22 dic 2026 (encargo de Ricardo): la malla de la portada es la del kit (.kit-mesh liviana, dos manchas, sin mancha central)
+  const mallaPortada = (portada.match(/<div class="kit-mesh[^"]*" aria-hidden="true">[\s\S]*?<\/div>/) || [''])[0];
+  ok(/kit-mancha-1/.test(mallaPortada) && /kit-mancha-2/.test(mallaPortada) && !/mancha-3/.test(mallaPortada) && secciones.filter(s => !KIT_SECS.includes(s.id)).every(s => /ini-mancha-3/.test(s.html)), 'ronda 2: el hero no tiene la mancha de luz del medio (.ini-mancha-3); las demás secciones la conservan');
 }
 // 2. Cómo trabajamos: íconos y nodos circulares; una luz azul (orbe) recorre el riel en lugar de la imagen de la luciérnaga
 {
@@ -546,5 +554,19 @@ ok(/\.ini-sep::after \{[^}]*url\(/.test(cssTw) && !/%3Ccircle/.test((cssTw.match
   ok(!/%3Ccircle/.test((cssTw.match(/\.ini-faq-lista summary::before \{[^}]*\}/) || [''])[0] + (cssTw.match(/\.ini-faq-lista details\[open\] summary::before \{[^}]*\}/) || [''])[0]), 'ronda 3: el hexagonito de cada pregunta frecuente va sin el punto del centro (cerrada y abierta)');
 }
 ok(!/ini-guia-luci|logo-mark/.test(sinComentariosJs(efJs.guia) + bloqueCss('guia')) && /ini-guia-luz/.test(efJs.guia), 'ronda 3: la guía lateral sin luciérnaga; queda la estela de luz del riel');
+
+// ------------------------------------------------------------ 22 dic 2026 (encargo de Ricardo): portada, «Lo esencial» y «Elija su camino» con el kit
+{
+  const ese = sec('esencial');
+  const cifras = [...ese.matchAll(/data-kit-cuenta="(\d+)"[^>]*>\d+<\/span><span class="kit-cifra-u" aria-hidden="true">([^<]+)<\/span>/g)].map(m => m[1] + ' ' + m[2]);
+  ok(JSON.stringify(cifras) === JSON.stringify(['2 líneas', '6 lados', '30 minutos', '1 solo equipo']), `kit: «Lo esencial» con sus 4 cifras (${cifras.join(' · ')})`);
+  ok(/<main id="main-content" class="kit" data-kit>/.test(html) && html.indexOf('/assets/kit.js') > 0 && html.indexOf('/assets/kit-escena.js') > 0 && html.indexOf('/assets/kit-escena.js') < html.indexOf('/assets/inicio.js'), 'kit: el inicio carga kit.js y kit-escena.js antes de inicio.js');
+  ok(!/kit-palabra|kit-vuelo|id="hex-canvas"/.test(portada), 'kit: la portada sin palabra gigante, sin vuelo del kit y sin el lienzo de partículas');
+  const opciones = [...lineas.matchAll(/<button type="button"[^>]*data-kit-sel="(\w+)"[^>]*>([^<]+)<\/button>/g)].map(m => m[1] + ':' + decodificar(m[2]));
+  ok(texto(lineas).includes('¿Quién decide en su organización?') && JSON.stringify(opciones) === JSON.stringify(['gerencia:Una gerencia o junta directiva', 'negocio:Yo, es mi negocio', 'nose:No estoy seguro']), `kit: selector «¿Quién decide…?» con sus 3 opciones (${opciones.join(' | ')})`);
+  ok(/KIT\.selector\(\{[^}]*evento: 'inicio_quien'/.test(js) && /#diagnostico/.test(js) && /data-elegida/.test(js), 'kit: el selector manda su evento, marca la línea elegida y «No estoy seguro» lleva al diagnóstico');
+  ok(/data-ini-maq="hex" data-kit-escena/.test(lineas) && /data-ini-maq="tri" data-kit-escena/.test(lineas) && /data-kit-escena-grupo/.test(lineas) && (lineas.match(/Ejemplo ilustrativo con datos ficticios\./g) || []).length === 2, 'kit: una maqueta por línea (escenas del kit en grupo: una sola se mueve a la vez), con su rótulo de datos ficticios');
+  ok(!/\$|USD|Bs\./.test(texto(lineas)), 'kit: los montos de las maquetas los escribe el JS (el HTML de #lineas no trae cifras de dinero)');
+}
 
 console.log(`inicio: ${n} comprobaciones${process.exitCode ? ' (CON FALLAS)' : ' correctas'}`);

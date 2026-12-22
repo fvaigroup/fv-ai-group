@@ -1084,8 +1084,9 @@ a.ini-aviso-link:focus-visible, .ini-aviso-x:focus-visible { outline: 2px solid 
 /* Barrita de los títulos de detalle en la línea Hexagonal: cian -> blanco -> naranja (sin verde en el medio) */
 .linea-hex .det-h2::before { background: linear-gradient(90deg, #00FFFF, #FFFFFF, #FF8C00); }
 
-/* CTA del hero sin animaciones (quitadas el 17 nov 2026: entrada, anillo cian y pulso). En escritorio se corre a la derecha para que el icono de Luci no lo tape. */
-@media (min-width: 1024px) { .ini-portada .ini-botones { margin-left: 84px; } }
+/* CTA del hero sin animaciones (quitadas el 17 nov 2026: entrada, anillo cian y pulso).
+   22 dic 2026 (encargo de Ricardo): ya no se corre 84 px a la derecha; va alineado con el título. Para que Luci y su globo no lo tapen, el hero
+   deja libre la franja de abajo de la pantalla (bloque inicio:kit, antes de finanzas-con-ia:base). */
 
 /* ---- /triangular: sección Productos (Delta App). Verde y morado de la línea Triangular; mismos patrones que /club (beneficio + check). ---- */
 .tri-chip { display: inline-flex; align-items: center; min-height: 44px; padding: .6rem 1rem; border-radius: 999px; border: 1px solid rgba(74, 222, 128, .35); background: rgba(74, 222, 128, .06); font-family: 'Space Grotesk', sans-serif; font-size: .9375rem; font-weight: 600; color: #e2e8f0; }
@@ -3840,27 +3841,14 @@ h2.ini-h2 { color: #fff; }
    y la tarjeta de detalle en vidrio con transición.
    Las clases ini-lin-* las pone el JS; sin JS nada de esto aplica y la lista de respaldo se lee completa. */
 
-/* La Hexagonal manda: columna más ancha en escritorio, más luz y un hexágono más grande. La Triangular, un escalón más abajo. */
+/* 22 dic 2026 (encargo de Ricardo): sin elegir, las dos tarjetas se ven iguales (mismo ancho, misma altura, misma luz); la elegida en el
+   selector se destaca (bloque inicio:kit). Antes la Hexagonal era más ancha y la Triangular bajaba un escalón. Sin malla propia por tarjeta. */
 @media (min-width: 1024px) {
-  .ini-lineas .ini-figuras { grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr); }
-  .ini-lineas .ini-fig.linea-tri { margin-top: 3rem; }
-  .ini-lineas .linea-hex .ini-svg { max-width: 480px; }
+  .ini-lineas .ini-figuras { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; }
 }
-.ini-lineas .ini-fig.linea-hex { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 24px 70px rgba(0, 0, 0, .42), 0 0 64px rgba(0, 255, 255, .1), 0 0 130px rgba(255, 140, 0, .07); }
-.ini-lineas .ini-fig.linea-hex::before { background: linear-gradient(135deg, rgba(0, 255, 255, .85), rgba(255, 255, 255, .3) 40%, rgba(255, 255, 255, .08) 62%, rgba(255, 140, 0, .8)); }
+.ini-lineas .ini-fig.linea-hex { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 50px rgba(0, 0, 0, .35), 0 0 50px rgba(0, 255, 255, .07); }
+.ini-lineas .ini-fig.linea-hex::before { background: linear-gradient(135deg, rgba(0, 255, 255, .6), rgba(255, 255, 255, .12) 40%, rgba(255, 255, 255, .05) 60%, rgba(255, 140, 0, .6)); }
 .ini-lineas .ini-fig.linea-tri { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 20px 50px rgba(0, 0, 0, .35), 0 0 50px rgba(168, 85, 247, .07); }
-
-/* Malla propia de cada tarjeta (dentro del vidrio, detrás del contenido) */
-.ini-lin-malla { position: absolute; inset: 0; z-index: -1; overflow: hidden; overflow: clip; border-radius: inherit; pointer-events: none; }
-.ini-lin-capa { position: absolute; inset: 0; }
-.ini-lin-m { position: absolute; border-radius: 50%; filter: blur(46px); }
-.ini-lin-m1 { width: 70%; aspect-ratio: 1; left: -18%; top: -12%; background: radial-gradient(circle, rgba(0, 255, 255, .34), rgba(0, 255, 255, 0) 68%); animation: ini-flota 18s ease-in-out infinite alternate; }
-.ini-lin-m2 { width: 64%; aspect-ratio: 1; right: -16%; bottom: -10%; background: radial-gradient(circle, rgba(255, 140, 0, .3), rgba(255, 140, 0, 0) 68%); animation: ini-flota 22s ease-in-out infinite alternate-reverse; }
-.ini-lin-m3 { width: 52%; aspect-ratio: 1; left: 24%; top: 20%; background: radial-gradient(circle, rgba(255, 255, 255, .1), rgba(0, 255, 255, .05) 45%, rgba(0, 255, 255, 0) 70%); animation: ini-flota 26s ease-in-out infinite alternate; }
-.linea-tri .ini-lin-m1 { background: radial-gradient(circle, rgba(74, 222, 128, .26), rgba(74, 222, 128, 0) 68%); }
-.linea-tri .ini-lin-m2 { background: radial-gradient(circle, rgba(168, 85, 247, .3), rgba(168, 85, 247, 0) 68%); }
-.linea-tri .ini-lin-m3 { background: radial-gradient(circle, rgba(196, 181, 253, .1), rgba(74, 222, 128, .04) 45%, rgba(168, 85, 247, 0) 70%); }
-@media (max-width: 767px) { .ini-lin-m { filter: blur(34px); } }
 
 /* Lados que se encienden uno por uno: cada trazo dura un «paso» (--paso, lo pone el JS) y empieza cuando termina el anterior (--i) */
 .ini-lin-espera .ini-lado-svg .vis, .ini-lin-espera .ini-lado-svg .num { opacity: 0; }
@@ -3884,19 +3872,12 @@ h2.ini-h2 { color: #fff; }
 .ini-lin-fx .ini-lado-svg:focus-visible .vis, .ini-lin-fx .ini-lado-svg:focus-visible .num, .ini-lin-fx .ini-lado-svg.is-activo .vis, .ini-lin-fx .ini-lado-svg.is-activo .num { opacity: 1 !important; }
 
 /* La luciérnaga del hexágono: vuela por el perímetro (posición y giro los escribe el JS) y en el último vértice se despide (.ini-lin-luci-adios):
-   sube un poco, se encoge y se apaga mientras un destello cian → blanco (círculo aparte, no se encoge con ella) crece y se desvanece;
-   al terminar el JS quita los dos del SVG. */
+   sube un poco, se encoge y se apaga; al terminar el JS la quita del SVG y avisa con el evento «ini:vuelo-fin». */
 .ini-lin-luci { opacity: 0; pointer-events: none; transition: opacity .5s ease; }
 .ini-lin-luci-vuela, .ini-lin-luci-adios { opacity: 1; }
-.ini-lin-luci-img { filter: drop-shadow(0 0 6px rgba(0, 255, 255, .55)); }
-.ini-lin-luci-halo, .ini-lin-luci-destello { transform-box: fill-box; transform-origin: center; }
-.ini-lin-luci-destello { opacity: 0; pointer-events: none; animation: ini-lin-destello .85s ease-out forwards; }
-.ini-lin-luci-vuela .ini-lin-luci-halo { animation: ini-lin-halo 2.4s ease-in-out infinite alternate; }
-.ini-lin-luci-adios .ini-lin-luci-img, .ini-lin-luci-adios .ini-lin-luci-halo { animation: ini-lin-apaga .85s ease-out forwards; }
-@keyframes ini-lin-halo { from { opacity: .55; transform: scale(.9); } to { opacity: 1; transform: scale(1.08); } }
-@keyframes ini-lin-apaga { 0%, 30% { opacity: 1; } 70%, 100% { opacity: 0; } } /* sube y se encoge visible; se apaga en el pico del destello */
-@keyframes ini-lin-destello { 0% { opacity: 0; transform: scale(.3); } 45% { opacity: .95; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
-.ini-lin-pausa .ini-lin-m, .ini-lin-pausa .ini-lin-luci-halo { animation-play-state: paused; }
+/* 22 dic 2026 (encargo de Ricardo): sin halo que la acompañe, sin brillo alrededor y sin destello al despedirse */
+.ini-lin-luci-adios .ini-lin-luci-img { animation: ini-lin-apaga .85s ease-out forwards; }
+@keyframes ini-lin-apaga { 0%, 30% { opacity: 1; } 70%, 100% { opacity: 0; } } /* sube y se encoge visible; después se apaga */
 
 /* Tarjeta de detalle en vidrio: entra suave, su contenido sube en cascada y un barrido de luz la recorre cada vez que cambia de lado */
 .ini-lineas .ini-tarjeta { position: relative; isolation: isolate; overflow: hidden; overflow: clip; border-color: rgba(var(--acento-1-rgb), .45); background: linear-gradient(145deg, rgba(var(--acento-1-rgb), .15), rgba(255, 255, 255, .04) 50%, rgba(var(--acento-2-rgb), .1)), rgba(9, 11, 16, .6); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 18px 40px rgba(0, 0, 0, .35), 0 0 32px rgba(var(--acento-1-rgb), .12); -webkit-backdrop-filter: blur(14px) saturate(140%); backdrop-filter: blur(14px) saturate(140%); }
@@ -3917,11 +3898,11 @@ h2.ini-h2 { color: #fff; }
 
 
 @media (prefers-reduced-motion: reduce) {
-  .ini-lin-m, .ini-lin-luci, .ini-lin-luci-halo, .ini-lin-on .ini-lado-svg .vis, .ini-lin-on .ini-lado-svg .num,
+  .ini-lin-luci, .ini-lin-on .ini-lado-svg .vis, .ini-lin-on .ini-lado-svg .num,
   .ini-fx .ini-lineas .ini-tarjeta:not([hidden]), .ini-fx .ini-lineas .ini-tarjeta > *, .ini-lineas .ini-tarjeta.ini-lin-brillo::after,
   .ini-lin-js .ini-lado-svg .num, .ini-lin-js .ini-lado-svg .vis { animation: none; }
   .ini-lin-espera .ini-lado-svg .vis, .ini-lin-espera .ini-lado-svg .num { opacity: 1; }
-  .ini-lin-luci, .ini-lin-luci-destello { display: none; } /* con reduced-motion la luciérnaga ni se crea; por si se activa a mitad de la visita */
+  .ini-lin-luci { display: none; } /* con reduced-motion la luciérnaga ni se crea; por si se activa a mitad de la visita */
 }
 /* ===== /inicio:lineas ===== */
 /* ===== /inicio:lineas ===== */
@@ -4633,6 +4614,12 @@ h2.ini-h2 { color: #fff; }
    Cian y naranja siempre con blanco en medio (mezclados dan verde). Sin JS se ve todo; con reduced-motion, sin malla animada ni apariciones. */
 .kit { --k1: var(--acento-1-rgb); --k2: var(--acento-2-rgb); --k-grad: linear-gradient(90deg, #00FFFF, #FFFFFF 50%, #FF8C00); --k-btn: linear-gradient(90deg, #00FFFF, #FFFFFF 50%, #FF8C00); --k-claro: #a5f3fc; --k-claro-2: #fed7aa; --k-fondo: #05070B; --k-radio: 1.25rem; --k-curva: cubic-bezier(.23, 1, .32, 1); position: relative; overflow-x: hidden; overflow-x: clip; background: var(--k-fondo); color: #cbd5e1; font-family: 'Geist', sans-serif; }
 .kit.linea-tri { --k-grad: linear-gradient(90deg, #4ade80, #c4b5fd 55%, #a855f7); --k-btn: linear-gradient(90deg, #4ade80, #a855f7); --k-claro: #bbf7d0; --k-claro-2: #e9d5ff; }
+/* Un bloque de la otra línea dentro de una página .kit (22 dic 2026, la home: tarjeta Triangular dentro de la página de la marca madre).
+   Las variables del kit se resuelven en el elemento .kit: una .linea-tri anidada no las cambia. Estas clases las redefinen en ese bloque.
+   Solo las usa quien las pone: las páginas que ya usan el kit no cambian. */
+.kit-linea-hex { --k1: 0, 255, 255; --k2: 255, 140, 0; --k-grad: linear-gradient(90deg, #00FFFF, #FFFFFF 50%, #FF8C00); --k-btn: linear-gradient(90deg, #00FFFF, #FFFFFF 50%, #FF8C00); --k-claro: #a5f3fc; --k-claro-2: #fed7aa; }
+.kit-linea-tri { --k1: 74, 222, 128; --k2: 168, 85, 247; --k-grad: linear-gradient(90deg, #4ade80, #c4b5fd 55%, #a855f7); --k-btn: linear-gradient(90deg, #4ade80, #a855f7); --k-claro: #bbf7d0; --k-claro-2: #e9d5ff; }
+.kit-linea-tri .kit-etq::before { width: 0; height: 0; background: none; clip-path: none; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 9px solid rgb(var(--k1)); }
 .kit > section { position: relative; z-index: 1; }
 .kit-sec { position: relative; overflow: hidden; padding: 5rem 0; border-bottom: 1px solid rgba(255, 255, 255, .05); }
 .kit-sec-libre { position: relative; padding: 5rem 0; border-bottom: 1px solid rgba(255, 255, 255, .05); } /* sin overflow: el sticky de dentro funciona */
@@ -4647,10 +4634,15 @@ h2.ini-h2 { color: #fff; }
 .kit-mancha-2 { width: 50vmax; height: 50vmax; right: -16%; top: -6%; background: radial-gradient(circle at 60% 40%, rgba(var(--k2), .5), rgba(var(--k2), 0) 65%); animation: kit-flota 22s ease-in-out infinite alternate-reverse; }
 .kit-mancha-3 { width: 34vmax; height: 34vmax; left: 30%; bottom: -18%; background: radial-gradient(circle, rgba(var(--k1), .26), rgba(var(--k2), .16) 45%, rgba(var(--k2), 0) 70%); animation: kit-flota 26s ease-in-out infinite alternate; }
 .kit-mesh-suave .kit-mancha { opacity: .28; }
+/* Malla liviana (22 dic 2026, la home): sin filter: blur. El radial-gradient ya difumina el borde; el desenfoque de 70 px sobre manchas
+   de 46–50vmax es lo que más cuesta pintar en el celular. Mismo aspecto, más suave el borde exterior. */
+.kit-mesh-liviana .kit-mancha { filter: none; will-change: auto; }
+.kit-mesh-liviana .kit-mancha-1 { background: radial-gradient(circle at 40% 40%, rgba(var(--k1), .42), rgba(var(--k1), .12) 38%, rgba(var(--k1), 0) 68%); }
+.kit-mesh-liviana .kit-mancha-2 { background: radial-gradient(circle at 60% 40%, rgba(var(--k2), .42), rgba(var(--k2), .12) 38%, rgba(var(--k2), 0) 68%); }
 .kit-mesh.is-pausa .kit-mancha { animation-play-state: paused; }
 @keyframes kit-flota { from { translate: 0 0; } to { translate: 4% 6%; } }
 .kit-velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(5, 7, 11, 0) 55%, #05070B 100%); }
-@media (max-width: 767px) { .kit-mancha { filter: blur(48px); } .kit-mancha-3 { display: none; } }
+@media (max-width: 767px) { .kit-mancha { filter: blur(48px); } .kit-mancha-3 { display: none; } .kit-mesh-liviana .kit-mancha { filter: none; } }
 .kit-vidrio { background: linear-gradient(145deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03)); border: 1px solid rgba(255, 255, 255, .13); border-radius: var(--k-radio); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), 0 20px 50px rgba(0, 0, 0, .35); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
 .kit-grad { background-image: var(--k-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .kit-etq { display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .4rem .85rem; border-radius: 999px; border: 1px solid rgba(var(--k1), .45); background: rgba(var(--k1), .08); color: var(--k-claro); font: 600 .75rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
@@ -5450,6 +5442,106 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
   .cu-caos .cu-fila, .cu-orden .cu-fila, .cu-radio span, .cu-res-sab li { transition: none; }
 }
 /* ===== /cursos:base ===== */
+
+/* ===== inicio:kit ===== */
+/* La home con el kit (22 dic 2026, encargo de Ricardo): portada alineada y libre de Luci, «Lo esencial», selector de #lineas, tarjeta elegida y
+   tenue, maquetas pequeñas (plan de acción y teléfono, kit-escena) y servicios de la Hexagonal en una línea cada uno. Marca madre: cian y naranja
+   con blanco en medio; verde y morado solo dentro de la tarjeta Triangular (.kit-linea-tri). Sin JS se lee todo (selector y maquetas no aparecen). */
+
+/* Portada: el botón va alineado con el título (ya no se corre 84 px). Luci (fija abajo a la izquierda, 80 px + su globo «¿Dudas?»: unos 150 px
+   desde el borde de abajo) no lo tapa porque el hero centra su contenido en la pantalla SIN esa franja de abajo; la escena del hexágono se
+   centra en el mismo espacio. En el celular el contenido va arriba; en pantallas bajas el hexágono se achica para que el botón quede más arriba. */
+@media (min-width: 1024px) {
+  .ini-portada .ini-hero { padding-bottom: 10rem; }
+  .ini-portada .ini-hexescena { bottom: 7.5rem; }
+}
+@media (max-width: 1023px) and (max-height: 760px) {
+  .ini-portada .ini-hexescena { height: clamp(110px, 30vw, 200px); }
+  .ini-portada .ini-hexgiro { width: clamp(110px, 30vw, 200px); height: clamp(110px, 30vw, 200px); }
+  .ini-portada .ini-hexmarca { width: clamp(50px, 14vw, 84px); }
+  .ini-portada .hero-copy { gap: 14px; }
+}
+@media (max-width: 1023px) and (max-height: 680px) { /* 360 x 640: el botón queda por encima del globo de Luci */
+  .ini-portada .ini-hero { padding-top: 0; }
+  .ini-portada .ini-hexescena { height: 92px; }
+  .ini-portada .ini-hexgiro { width: 92px; height: 92px; }
+  .ini-portada .ini-hexmarca { width: 44px; }
+  .ini-portada .hero-copy { gap: 12px; }
+}
+
+/* Lo esencial: cuatro cifras que cuentan al entrar (kit), más compacto que en las páginas de cada línea */
+.ini-esencial.kit-sec { padding: 3.5rem 0; }
+@media (min-width: 640px) { .ini-esencial.kit-sec { padding: 4.5rem 0; } }
+@media (max-width: 639px) { /* en el celular, 2 x 2: la sección no se alarga */
+  .ini-esencial .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+  .ini-esencial .kit-tarjeta { padding: 1.1rem 1rem; }
+  .ini-esencial .kit-cifra-n { font-size: 2.4rem; }
+  .ini-esencial .kit-cifra-u { font-size: .9rem; }
+  .ini-esencial .kit-tarjeta h3 { font-size: 1rem; }
+  .ini-esencial .kit-tarjeta p { font-size: .875rem; line-height: 1.45; }
+}
+
+/* Selector «¿Quién decide en su organización?» (las mayúsculas las pone .kit-pregunta) */
+.ini-lineas .ini-quien-t { margin: 1.75rem 0 .75rem; }
+.ini-lineas .ini-quien { margin: 0; }
+.ini-quien-nota { min-height: 1.5em; margin: .9rem 0 0; color: #e2e8f0; font-size: 1rem; line-height: 1.5; }
+
+/* La línea elegida se destaca (anillo de luz y «Su línea»); la otra queda a la vista, más tenue (sin color y un poco más oscura: el texto sigue en AA) */
+.ini-lineas .ini-fig { transition: filter .45s var(--k-curva), box-shadow .45s var(--k-curva); }
+.ini-fig-suya { display: none; flex: none; margin-left: auto; align-self: flex-start; padding: .3rem .7rem; border-radius: 999px; background: var(--k-btn); color: #05070B; font: 700 .75rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.ini-lineas[data-elegida="hex"] #fig-hex .ini-fig-suya, .ini-lineas[data-elegida="tri"] #fig-tri .ini-fig-suya { display: inline-flex; }
+.ini-lineas[data-elegida="hex"] #fig-tri, .ini-lineas[data-elegida="tri"] #fig-hex { filter: saturate(.3) brightness(.8); }
+.ini-lineas[data-elegida="hex"] #fig-hex { box-shadow: 0 0 0 2px rgba(0, 255, 255, .55), 0 24px 70px rgba(0, 0, 0, .42), 0 0 70px rgba(0, 255, 255, .16), 0 0 120px rgba(255, 140, 0, .1); }
+.ini-lineas[data-elegida="tri"] #fig-tri { box-shadow: 0 0 0 2px rgba(74, 222, 128, .55), 0 24px 70px rgba(0, 0, 0, .42), 0 0 70px rgba(168, 85, 247, .16); }
+
+/* Tarjetas equilibradas: misma altura en escritorio; la maqueta de la Triangular ocupa el espacio que sobra y el pie queda abajo */
+.ini-fig-maq { display: flex; flex-direction: column; align-items: center; }
+@media (min-width: 1024px) {
+  .ini-lineas .ini-fig.linea-tri .ini-fig-maq { flex: 1; justify-content: center; }
+  .ini-lineas .ini-fig.linea-tri .ini-trm { width: min(100%, 19rem); }
+  .ini-lineas .ini-fig.linea-tri .trm-tel { min-height: 27rem; }
+  .ini-lineas .linea-hex .ini-lados { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* los 6 lados en dos columnas: la tarjeta no se alarga */
+}
+.ini-fig-pie { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: auto; }
+
+/* Maqueta Hexagonal: el plan de acción que se va completando (filas de /hexagonal; fondo plano: no va vidrio dentro de vidrio) */
+.ini-plan { width: 100%; max-width: 30rem; margin: 0; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .035); }
+.ini-plan .kit-orden-cab .kit-maq-ej { margin-left: auto; }
+.ini-plan .kit-orden-fila { padding: .6rem .75rem; }
+/* textos de las maquetas iguales en las dos tarjetas (.hex-legible agranda los párrafos de la Hexagonal) */
+.ini-lineas .ini-fig-maq p.kit-aviso-ej { font-size: .75rem; line-height: 1.4; }
+.ini-lineas .ini-plan p.kit-maq-s { font-size: .8rem; line-height: 1.3; }
+.ini-lineas .ini-plan p.kit-maq-t { font-size: 1rem; }
+
+/* Maqueta Triangular: el teléfono de /triangular cuenta un cobro (pasos 1–4, data-kit-n) y después un viaje (pasos 5–8, data-ini-n) */
+.ini-trm { width: min(100%, 18rem); }
+.ini-trm .trm-tel { min-height: 24rem; }
+.ini-trm .trm-tel[data-paso] [data-ini-n] { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--k-curva), transform .5s var(--k-curva); }
+.ini-trm .trm-tel[data-paso="5"] [data-ini-n="5"],
+.ini-trm .trm-tel[data-paso="6"] :is([data-ini-n="5"], [data-ini-n="6"]),
+.ini-trm .trm-tel[data-paso="7"] :is([data-ini-n="5"], [data-ini-n="6"], [data-ini-n="7"]),
+.ini-trm .trm-tel[data-paso="8"] [data-ini-n] { opacity: 1; transform: none; }
+.ini-trm .trm-tel:is([data-paso="0"], [data-paso="1"], [data-paso="2"], [data-paso="3"], [data-paso="4"]) .ini-trm-viaje,
+.ini-trm .trm-tel:is([data-paso="5"], [data-paso="6"], [data-paso="7"], [data-paso="8"]) .ini-trm-cobro { display: none; }
+.ini-trm .trm-tel[data-paso="5"] .ini-trm-viaje { animation: kit-entra .45s var(--k-curva) both; }
+
+/* Servicios de la Hexagonal: una línea cada uno, con enlace a su página (el único WhatsApp de la línea va en el pie de la tarjeta) */
+.ini-lineas .ini-servicios-lista { gap: .5rem; }
+.ini-lineas .ini-servicio { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; min-height: 44px; padding: .65rem 2.2rem .65rem .9rem; position: relative; border-radius: .8rem; border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); color: #cbd5e1; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.ini-lineas .ini-servicio::after { content: "\2192"; position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); color: var(--acento-1); }
+.ini-lineas .ini-servicio .ini-servicio-nombre { margin: 0; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.35; }
+.ini-servicio-frase { color: #cbd5e1; font-size: .9375rem; line-height: 1.4; }
+@media (hover: hover) and (pointer: fine) { .ini-lineas .ini-servicio:hover { border-color: rgba(0, 255, 255, .45); background: rgba(0, 255, 255, .06); } }
+.ini-lineas .ini-servicio:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ini-lineas .ini-fig, .ini-trm .trm-tel[data-paso] [data-ini-n], .ini-lineas .ini-servicio { transition: none; }
+  .ini-trm .trm-tel[data-paso="5"] .ini-trm-viaje { animation: none; }
+  /* estado final sin animar: el teléfono muestra el cobro y el viaje, uno debajo del otro */
+  .ini-trm .trm-tel[data-paso] .ini-trm-cobro, .ini-trm .trm-tel[data-paso] .ini-trm-viaje { display: flex; }
+  .ini-trm .trm-tel[data-paso] .ini-trm-viaje { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid rgba(255, 255, 255, .08); }
+}
+/* ===== /inicio:kit ===== */
 
 /* ===== finanzas-con-ia:base ===== */
 /* /triangular/cursos/finanzas-con-ia (21 dic 2026): convencer y conseguir la inscripción. Página armada con el kit (bloques kit:<clave>, .linea-tri =

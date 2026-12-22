@@ -1,9 +1,11 @@
 /* Inicio (index.html) — efecto «lineas» del rediseño (24 nov 2026): las dos figuras de #lineas cobran vida.
-   - Cada tarjeta recibe su malla propia (Hexagonal cian/blanco/naranja, Triangular verde/morado) con paralaje suave.
+   - 22 dic 2026 (encargo de Ricardo, la home pasa al kit): las tarjetas ya no llevan malla propia (la malla del kit queda solo en la portada).
    - Al entrar en pantalla los lados se encienden uno por uno (trazo que se dibuja) y los números aparecen al paso.
    - En el hexágono la luciérnaga de la marca recorre el perímetro una vez, mirando hacia donde vuela, y enciende cada lado a su paso.
      6 dic 2026 (pedido de Ricardo): ya no termina en el centro ni se inclina hacia el lado elegido. En el último vértice se despide:
-     se eleva un poco, se encoge y se desvanece con un destello cian → blanco que se apaga (~850 ms, ease-out); después se quita del SVG.
+     se eleva un poco, se encoge y se desvanece (~850 ms, ease-out); después se quita del SVG.
+     22 dic 2026 (encargo de Ricardo: «sin halos, chispas ni destellos alrededor de la luciérnaga»): sin el halo que la acompañaba ni el destello de la despedida.
+     Al terminar avisa con el evento «ini:vuelo-fin» en la tarjeta: assets/inicio.js arranca entonces la maqueta del plan (una sola maqueta en movimiento a la vez).
    - La tarjeta de detalle (la llena assets/inicio.js) entra con una transición y un barrido de luz cada vez que cambia.
    No toca la lógica de assets/inicio.js (elegir lado, tarjeta, WhatsApp, analítica): solo observa el DOM.
    Sin JS no hace nada (la lista de respaldo trae todo). Con prefers-reduced-motion: sin trazo, sin vuelo y sin luciérnaga (los lados ya están dibujados).
@@ -26,23 +28,6 @@
   }
   function salida(t) { return 1 - Math.pow(1 - t, 3); }
 
-  /* ---------- malla propia de cada tarjeta (decorativa) ---------- */
-  function malla(art) {
-    var m = document.createElement('span');
-    m.className = 'ini-lin-malla';
-    m.setAttribute('aria-hidden', 'true');
-    var vel = [0.05, -0.04, 0.08];
-    for (var i = 1; i <= 3; i++) {
-      var capa = document.createElement('span'); capa.className = 'ini-lin-capa';
-      var mancha = document.createElement('span'); mancha.className = 'ini-lin-m ini-lin-m' + i;
-      capa.appendChild(mancha); m.appendChild(capa);
-      I.paralaje(capa, vel[i - 1]); // la capa es un envoltorio sin transform propio; la mancha flota con «translate»
-    }
-    art.insertBefore(m, art.firstChild);
-    // animaciones de la tarjeta en pausa fuera de pantalla
-    I.enPantalla(art, function (ve) { art.classList.toggle('ini-lin-pausa', !ve); });
-  }
-
   /* ---------- trazo de los lados, uno por uno: FIG.preparar / FIG.encender (assets/figuras.js, compartido con /hexagonal y /triangular) ---------- */
   var FIG = window.FIG;
   if (!FIG) return;
@@ -54,19 +39,8 @@
   var TAM = 92; // ancho de la luciérnaga en unidades del viewBox
   var ADIOS = 850; // ms de la despedida
   function luciernaga(art, svg, paso) {
-    var defs = svg.querySelector('defs') || el('defs', {}, svg);
-    var halo = el('radialGradient', { id: 'ini-lin-halo' }, defs);
-    el('stop', { offset: '0', 'stop-color': '#FF8C00', 'stop-opacity': '.55' }, halo);
-    el('stop', { offset: '.45', 'stop-color': '#FFFFFF', 'stop-opacity': '.12' }, halo);
-    el('stop', { offset: '1', 'stop-color': '#00FFFF', 'stop-opacity': '0' }, halo);
-    var grad = el('radialGradient', { id: 'ini-lin-destello' }, defs); // destello de la despedida: blanco al centro, cian alrededor
-    el('stop', { offset: '0', 'stop-color': '#FFFFFF', 'stop-opacity': '1' }, grad);
-    el('stop', { offset: '.35', 'stop-color': '#00FFFF', 'stop-opacity': '.55' }, grad);
-    el('stop', { offset: '1', 'stop-color': '#00FFFF', 'stop-opacity': '0' }, grad);
-
     var g = el('g', { 'class': 'ini-lin-luci', 'aria-hidden': 'true', focusable: 'false' }, svg);
     var mov = el('g', { 'class': 'ini-lin-luci-mov' }, g);
-    el('circle', { 'class': 'ini-lin-luci-halo', r: '58', cx: '0', cy: '0', fill: 'url(#ini-lin-halo)' }, mov);
     var img = el('image', { 'class': 'ini-lin-luci-img', width: String(TAM), height: String(TAM), x: String(-TAM / 2), y: String(-TAM * .54), preserveAspectRatio: 'xMidYMid meet' }, mov);
     img.setAttribute('href', '/assets/logo-mark-hex.webp');
 
@@ -77,20 +51,19 @@
     st.r = rumbo(VERT[1][0] - VERT[0][0], VERT[1][1] - VERT[0][1]);
     poner();
 
-    // despedida en el último vértice: sube un poco, se endereza, se encoge y se apaga con un destello (la opacidad y el destello son CSS)
+    // despedida en el último vértice: sube un poco, se endereza, se encoge y se apaga (la opacidad es CSS). Sin destello (22 dic 2026).
     function despedir() {
       var t0 = null, o = { x: st.x, y: st.y, s: st.s, r: st.r }, rf = giro(o.r, 0);
       g.classList.remove('ini-lin-luci-vuela');
       g.classList.add('ini-lin-luci-adios');
-      // el destello va aparte (no se encoge con la luciérnaga): nace sobre ella, crece y se apaga
-      var luz = el('circle', { 'class': 'ini-lin-luci-destello', 'aria-hidden': 'true', cx: st.x.toFixed(1), cy: (st.y - 12).toFixed(1), r: '26', fill: 'url(#ini-lin-destello)' }, svg);
       function cuadro(t) {
         if (t0 === null) t0 = t;
         var p = Math.min(1, (t - t0) / ADIOS), e = salida(p);
         st.y = o.y - 18 * e; st.r = o.r + (rf - o.r) * e; st.s = o.s + (.14 - o.s) * e;
         poner();
         if (p < 1) { I.raf(cuadro); return; }
-        [g, luz].forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); });
+        if (g.parentNode) g.parentNode.removeChild(g);
+        try { art.dispatchEvent(new CustomEvent('ini:vuelo-fin')); } catch (e) {}
       }
       I.raf(cuadro);
     }
@@ -153,7 +126,6 @@
     var svg = art.querySelector('.ini-svg');
     if (!svg) return;
     var paso = esHex ? .5 : .55;
-    malla(art);
     preparar(art, paso);
     tarjeta(art);
     if (reducido) return; // sin vuelo ni luciérnaga: los lados ya se ven completos
