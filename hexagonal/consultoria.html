@@ -262,6 +262,96 @@
   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
 </style>
+<!-- JSON-LD (22 dic 2026): el servicio, las migas Inicio → Hexagonal → Consultoría y las preguntas visibles de #preguntas (tests/consultoria.test.js las compara). Sin precios. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Service",
+      "name": "Consultoría",
+      "serviceType": "Consultoría estratégica con inteligencia artificial",
+      "url": "https://www.fvaigroup.com/hexagonal/consultoria",
+      "description": "El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.",
+      "provider": {
+        "@type": "Organization",
+        "name": "F&V AI Group",
+        "url": "https://www.fvaigroup.com/"
+      },
+      "areaServed": "VE",
+      "inLanguage": "es-VE"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.fvaigroup.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Hexagonal",
+          "item": "https://www.fvaigroup.com/hexagonal"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Consultoría",
+          "item": "https://www.fvaigroup.com/hexagonal/consultoria"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto cuesta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Quién hace el trabajo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Los dos socios de F&V, Ricardo Freitas y Cristhian Vargas, participan en cada proyecto. Sin subcontratistas. Conózcalos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si mis datos están incompletos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Trabajamos con lo que tenga y le decimos con claridad qué no se pudo analizar."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Reemplaza a mi contador?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Leemos y explicamos sus números para decidir mejor. Certificar estados financieros le corresponde a su contador público."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Ustedes también implementan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Sí. Hacemos el ciclo completo: diagnóstico, arquitectura, implementación y soporte continuo, todo resuelto por nosotros, sin subcontratistas. Y nos quedamos después de la implementación para que funcione."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-fv-black text-slate-300 font-sans antialiased">
 <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
