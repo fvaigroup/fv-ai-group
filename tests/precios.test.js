@@ -109,6 +109,9 @@ PAGINAS.forEach(f => {
   // 21 dic 2026 (encargo de Ricardo): el lado «Delta» del triángulo de #lineas y la respuesta de «¿Cuánto cuesta?» también nombran la familia de apps ▲.
   // Se quitan solo esas frases exactas (no las secciones enteras), así la regla sigue vigilando el resto del triángulo y de las preguntas frecuentes.
   if (f === 'index.html') ok(!DELTA_RE.test(visible(leer(f).replace(/<section id="delta-app"[\s\S]*?<\/section>/, '').split('<span>Delta</span>').join('').split('Apps para su negocio: Logística, Cobranza, Distribución y Contabilidad.').join('').split('>Conocer Delta</a>').join('></a>').split('las apps de Delta desde $30 al mes').join('').replace(/<a [^>]*href="#delta-app" data-guia="delta-app"[^>]*>[\s\S]*?<\/a>/, ''))), f + ' (fuera de #delta-app) contiene un texto viejo: ' + DELTA_RE);
+  // contacto.html (21 dic 2026, encargo de Ricardo): nombra «Delta Logística» (atajo, opción del formulario) y «apps de Delta desde $30 al mes» (pregunta de
+  // negocios pequeños). Se quitan solo esas dos formas; cualquier otra «Delta» suelta sigue prohibida.
+  else if (f === 'contacto.html') ok(!DELTA_RE.test(txt.split('Delta Logística').join('').split('apps de Delta').join('')), f + ' (fuera de «Delta Logística» y «apps de Delta») contiene un texto viejo: ' + DELTA_RE);
   else if (f !== 'triangular.html') ok(!DELTA_RE.test(txt), f + ' contiene un texto viejo: ' + DELTA_RE);
 });
 ['assets/luci.js', 'assets/search.js', 'assets/eventos.js'].forEach(f => {
@@ -238,7 +241,8 @@ ESTATICAS.forEach(f => {
 (function contactoSelector() {
   const html = leer('contacto.html');
   const sel = html.match(/<select[^>]*id="interes"[\s\S]*?<\/select>/)[0];
-  ok(sel.indexOf('⬡ Empresas e instituciones') > -1 && sel.indexOf('⬡ Empresas e instituciones') < sel.indexOf('▲ Negocios pequeños'), 'contacto.html: el selector lista primero ⬡ Empresas e instituciones y luego ▲ Negocios pequeños');
+  // 21 dic 2026: los grupos se llaman «Para empresas» y «Para negocios pequeños» (encargo de Ricardo); el selector de la portada puede reordenarlos con JS
+  ok(sel.indexOf('label="Para empresas"') > -1 && sel.indexOf('label="Para empresas"') < sel.indexOf('label="Para negocios pequeños"'), 'contacto.html: el selector lista primero Para empresas y luego Para negocios pequeños');
   ok(!/Asesor F/.test(sel), 'contacto.html: el selector ya no ofrece el Asesor F&V');
   ok(/value="Aún no estoy seguro" selected/.test(sel), 'contacto.html: «Aún no estoy seguro» sigue por defecto');
   ok(html.indexOf('id="puerta-empresa"') < html.indexOf('id="puerta-negocio"'), 'contacto.html: la puerta Hexagonal va antes que la Triangular');
