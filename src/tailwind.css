@@ -4996,16 +4996,24 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
   .ini-portada .hero-copy { gap: 12px; }
 }
 
-/* Lo esencial: cuatro cifras que cuentan al entrar (kit), más compacto que en las páginas de cada línea */
-.ini-esencial.kit-sec { padding: 3.5rem 0; }
-@media (min-width: 640px) { .ini-esencial.kit-sec { padding: 4.5rem 0; } }
+/* Lo esencial: cuatro cifras que cuentan al entrar (kit), más compacto que en las páginas de cada línea.
+   22 dic 2026 (revisión, «la home más corta»): una franja baja (una fila en escritorio, 2 x 2 compacto en el celular), con los mismos textos. */
+.ini-esencial.kit-sec { padding: 2.5rem 0; }
+@media (min-width: 640px) { .ini-esencial.kit-sec { padding: 3rem 0; } }
+.ini-esencial .kit-grid { gap: .75rem; }
+.ini-esencial .kit-tarjeta { padding: 1.1rem 1.2rem; }
+.ini-esencial .kit-cifra { margin-bottom: .35rem !important; }
+.ini-esencial .kit-cifra-n { font-size: clamp(2.1rem, 3.4vw, 2.75rem); }
+.ini-esencial .kit-tarjeta h3 { margin-bottom: .25rem; font-size: 1.0625rem; }
+.ini-esencial .kit-tarjeta p { font-size: .9375rem; line-height: 1.5; }
 @media (max-width: 639px) { /* en el celular, 2 x 2: la sección no se alarga */
-  .ini-esencial .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
-  .ini-esencial .kit-tarjeta { padding: 1.1rem 1rem; }
-  .ini-esencial .kit-cifra-n { font-size: 2.4rem; }
-  .ini-esencial .kit-cifra-u { font-size: .9rem; }
-  .ini-esencial .kit-tarjeta h3 { font-size: 1rem; }
-  .ini-esencial .kit-tarjeta p { font-size: .875rem; line-height: 1.45; }
+  .ini-esencial .kit-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+  .ini-esencial .kit-tarjeta { padding: .9rem .85rem; }
+  .ini-esencial .kit-cifra { column-gap: .4rem; }
+  .ini-esencial .kit-cifra-n { font-size: 2.1rem; }
+  .ini-esencial .kit-cifra-u { font-size: .875rem; }
+  .ini-esencial .kit-tarjeta h3 { font-size: .9375rem; line-height: 1.25; }
+  .ini-esencial .kit-tarjeta p { font-size: .8125rem; line-height: 1.4; }
 }
 
 /* Selector «¿Quién decide en su organización?» (las mayúsculas las pone .kit-pregunta) */
