@@ -5176,6 +5176,8 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
    Espacio abajo para que Luci (abajo a la izquierda) no tape los botones. */
 .ini-cierre.kit-cierre { padding: 4.5rem 0 7rem; }
 @media (min-width: 640px) { .ini-cierre.kit-cierre { padding: 6rem 0 7rem; } }
+/* 22 dic 2026: en el celular el globo «¿Dudas?» de Luci sube hasta ~140 px del borde; el último botón del cierre queda por encima */
+@media (max-width: 767px) { .ini-cierre.kit-cierre { padding-bottom: 9.5rem; } }
 .ini-cierre .kit-intro { margin-bottom: 2rem; }
 .ini-cierre-botones { flex-wrap: wrap; }
 @media (min-width: 640px) { .ini-cierre-botones { flex-direction: row; } }

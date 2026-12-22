@@ -126,7 +126,8 @@ ok(/<a class="ini-wa[^"]*" href="https:\/\/wa\.me\/584244125386\?text=Hola%20F%2
 ok(servHex && figs[0].html.indexOf('ini-servicios') > figs[0].html.indexOf('<ul class="ini-lados"') && figs[0].html.indexOf('ini-servicios') < figs[0].html.indexOf('Ver la Línea Hexagonal'), 'hex: los servicios van debajo del hexágono y antes de «Ver la Línea Hexagonal»');
 const figJs = fs.readFileSync(path.join(RAIZ, 'assets/figuras.js'), 'utf8');
 ok(/var boton = li\.querySelector\('\.ini-wa'\);/.test(figJs) && /if \(boton\) tarjeta\.appendChild/.test(figJs), 'figuras.js: el panel del lado funciona sin botón (las áreas del hexágono no llevan)');
-ok(/window\.FIG\.activar\(art\)/.test(js) && html.indexOf('<script defer src="/assets/figuras.js"></script>') > 0 && html.indexOf('/assets/figuras.js') < html.indexOf('/assets/inicio.js'), 'el inicio usa las figuras compartidas (assets/figuras.js antes de inicio.js)');
+// 22 dic 2026 (encargo de Ricardo, «nada sigue al mouse»): el inicio activa las figuras con { hover: false } (antes esta prueba pedía FIG.activar(art) sin opciones)
+ok(/window\.FIG\.activar\(art, \{ hover: false \}\)/.test(js) && html.indexOf('<script defer src="/assets/figuras.js"></script>') > 0 && html.indexOf('/assets/figuras.js') < html.indexOf('/assets/inicio.js'), 'el inicio usa las figuras compartidas (assets/figuras.js antes de inicio.js)');
 ok(/<!-- figura:inicio forma="hex"[^>]*-->/.test(html) && /<!-- figura:inicio forma="tri"[^>]*-->/.test(html), 'los lados del inicio salen de partials/figura-hex.html y figura-tri.html');
 ok(figs[0].html.includes('href="/hexagonal"') && figs[0].html.includes('Ver la Línea Hexagonal') && figs[1].html.includes('href="/triangular"') && figs[1].html.includes('Ver la Línea Triangular'), 'enlaces «Ver la Línea Hexagonal» → /hexagonal y «Ver la Línea Triangular» → /triangular');
 // Triangular (21 dic 2026): cada lado lleva a su página (sin WhatsApp); fuera Taller de 3 horas y Plan Arranque
@@ -616,6 +617,40 @@ ok(!/ini-guia-luci|logo-mark/.test(sinComentariosJs(efJs.guia) + bloqueCss('guia
   const ejTxt = opcion('EJ_GERENCIA') + opcion('EJ_NEGOCIO');
   ok(ejTxt && !/\$|USD|Bs\.|Pago Móvil|Zelle|USDT|transferencia/i.test(ejTxt) && !pal('tú|tu|tus|te|ti|contigo').test(ejTxt.replace(/'[A-Z][a-z]+_[^']*'/g, '')), 'kit: los ejemplos por elección no traen montos ni métodos de pago y van en «usted»');
   ok(!/localStorage|sessionStorage|document\.cookie/.test(js), 'kit: la elección (del selector o del diagnóstico) no se guarda en el navegador');
+}
+
+// 22 dic 2026 (encargo de Ricardo) (7): pruebas de cierre del rediseño (selector, sin precios, FAQ, cierre, Delta, anclas, limpieza)
+{
+  const kitJs = fs.readFileSync(path.join(RAIZ, 'assets/kit.js'), 'utf8');
+  const brJs = fs.readFileSync(path.join(RAIZ, 'assets/brecha.js'), 'utf8');
+  // un solo h1 exacto y la canónica (SEO del encargo)
+  ok((html.match(/<h1\b/g) || []).length === 1 && h1 === 'Estrategia con inteligencia artificial para empresas' && (html.match(/<link rel="canonical"/g) || []).length === 1, '(7) un solo h1, el del encargo, y una sola canónica');
+  // FAQ visible con los textos exactos del encargo (el FAQPage ya se compara con lo visible más arriba)
+  ok(preguntas[0] && preguntas[0][1] === 'Depende de la línea. En la Línea Triangular los precios están publicados en la página de cada producto. En la Línea Hexagonal el precio depende del alcance y se lo damos después del diagnóstico gratis de 30 minutos.' && preguntas[1] && preguntas[1][1] === 'En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp.', '(7) FAQ visible: «¿Cuánto cuesta?» y «¿En qué moneda se paga?» con el texto exacto del encargo');
+  // sin precios de F&V fuera de #brecha: tampoco en el texto que escribe inicio.js fuera de las maquetas (los montos de ejemplo usan KIT.num, dentro de maquetas rotuladas)
+  const jsSinCom = sinComentariosJs0(js);
+  ok(!/['"][^'"\n]*(\$\s?\d|USD|Bs\.|\bdesde\b)[^'"\n]*['"]/i.test(jsSinCom) && !/Desde \$10 al mes|pago único/.test(main), '(7) sin precios de F&V fuera de #brecha: ni en el HTML ni escritos a mano en inicio.js (los montos de las maquetas salen de KIT.num, rotulados «Ejemplo ilustrativo»)');
+  // /triangular conserva el precio de «Páginas web» (el inicio lo quita con precio="no" sin duplicar la figura)
+  const tri = unix(fs.readFileSync(path.join(RAIZ, 'triangular.html'), 'utf8'));
+  ok((tri.match(/Desde \$10 al mes, o pago único\./g) || []).length === 1 && /<!-- figura:inicio forma="tri" trato="tu" eventos="triangular"/.test(tri) && !/<!-- figura:inicio[^>]*precio="no"/.test(tri), '(7) /triangular conserva «Desde $10 al mes, o pago único.» (su marcador no lleva precio="no")');
+  // selector: evento con { opcion } y nada más; los eventos del inicio solo mandan claves sin datos personales; nada se guarda
+  ok(/if \(cambio && usuario && cfgSel\.evento\) evento\(cfgSel\.evento, \{ opcion: id \}\);/.test(kitJs), '(7) selector: KIT manda inicio_quien solo con { opcion } y solo si lo eligió el visitante');
+  const claves = [...(js + brJs).matchAll(/evento\('[a-z_]+'[^)]*?, \{ ([^}]*) \}\)/g)].map(m => m[1].split(',').map(x => x.split(':')[0].trim())).flat();
+  ok(claves.length >= 4 && claves.every(k => ['linea', 'seccion', 'opcion', 'perdio'].includes(k)), `(7) eventos del inicio sin datos personales ni montos (claves: ${[...new Set(claves)].join(', ')})`);
+  ok(![js, efJsTxt, brJs].some(t => /localStorage|sessionStorage|document\.cookie/.test(sinComentariosJs0(t))), '(7) inicio.js, inicio-efectos.js y brecha.js no guardan nada en el navegador');
+  // cierre según la elección: principal = agenda (gerencia) o WhatsApp (negocio); sin elegir, los dos; en el celular el globo de Luci no tapa el último botón
+  ok(/<a href="\/contacto#agenda" class="kit-btn-sec ini-cierre-agenda"[^>]*>Agendar diagnóstico gratis<\/a>/.test(cierre) && /class="kit-btn ini-cierre-wa"[^>]*>Escribir por WhatsApp<\/a>/.test(cierre) && /@media \(max-width: 767px\) \{ \.ini-cierre\.kit-cierre \{ padding-bottom: 9\.5rem; \} \}/.test(cssTw), '(7) cierre: «Agendar diagnóstico gratis» → /contacto#agenda y «Escribir por WhatsApp»; espacio abajo para el globo de Luci en el celular');
+  // Delta: Cont App y Dist App «Próximamente», un solo botón
+  ok(['Cont App', 'Dist App'].every(a => new RegExp('<b>' + a + '</b>[\\s\\S]{0,200}?>Próximamente<').test(delta)), '(7) Delta: Cont App y Dist App dicen «Próximamente»');
+  // limpieza: sin window.INI y sin JS en línea en el <body>
+  const cuerpo = html.slice(html.indexOf('<body'));
+  ok(!/window\.INI\b/.test(html + js + efJsTxt) && !/<script(?![^>]*\bsrc=)(?![^>]*application\/ld\+json)[^>]*>/.test(cuerpo) && !/\son(click|load|scroll|mouse\w+)=/i.test(cuerpo), '(7) sin window.INI y sin JS en línea en el <body> (ni <script> sin src ni atributos on*)');
+  // nada sigue al mouse: las figuras del inicio no se abren al pasar el mouse
+  ok(/if \(op\.hover !== false\) g\.addEventListener\('pointerenter'/.test(figJs), '(7) figuras.js respeta hover: false (el inicio no abre lados al pasar el mouse)');
+  // anclas: se conservan los id de las secciones y todo enlace interno #x apunta a un id que existe
+  ['inicio', 'lineas', 'video-socios', 'diagnostico', 'caos-tablero', 'como-trabajamos', 'manifiesto', 'brecha', 'delta-app', 'faq', 'cierre', 'main-content'].forEach(id => ok(new RegExp('\\sid="' + id + '"').test(html), `(7) se conserva el ancla #${id}`));
+  const internos = [...new Set([...html.matchAll(/href="#([\w-]+)"/g), ...js.matchAll(/href: '#([\w-]+)'/g)].map(m => m[1]))];
+  ok(internos.length >= 10 && internos.every(id => new RegExp('\\sid="' + id + '"').test(html)), `(7) los enlaces internos del inicio apuntan a anclas que existen (${internos.join(', ')})`);
 }
 
 console.log(`inicio: ${n} comprobaciones${process.exitCode ? ' (CON FALLAS)' : ' correctas'}`);

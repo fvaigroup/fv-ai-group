@@ -20,7 +20,9 @@
 
   /* ----- las dos líneas */
   // La lógica de las figuras es compartida con /hexagonal y /triangular: assets/figuras.js (window.FIG), cargado antes que este archivo.
-  if (window.FIG) [].slice.call(document.querySelectorAll('.ini-fig')).forEach(function (art) { window.FIG.activar(art); });
+  // 22 dic 2026 (encargo de Ricardo, «nada sigue al mouse»): en el inicio pasar el mouse sobre un lado no lo abre (hover: false); se abre con clic,
+  // toque o teclado. Así la tarjeta tampoco cambia de alto si el puntero queda encima al bajar por la página.
+  if (window.FIG) [].slice.call(document.querySelectorAll('.ini-fig')).forEach(function (art) { window.FIG.activar(art, { hover: false }); });
 
   /* ----- #lineas con el kit (22 dic 2026, encargo de Ricardo)
      Selector «¿Quién decide en su organización?» (KIT.selector; evento inicio_quien con { opcion }, sin datos personales; la elección no se guarda).
