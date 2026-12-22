@@ -24,6 +24,7 @@ const texto = frag => decodificar(frag.replace(/<script[\s\S]*?<\/script>/g, ' '
 const LETRA = '[A-Za-z0-9_áéíóúñÁÉÍÓÚÑ]';
 const pal = w => new RegExp('(?<!' + LETRA + ')(?:' + w + ')(?!' + LETRA + ')', 'i');
 
+const sinComentariosJs0 = t => t.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"])\/\/[^\n]*/g, '$1');
 const main = html.slice(html.indexOf('<main'), html.indexOf('</main>') + 7);
 const secciones = [...main.matchAll(/<section\b[^>]*\bid="([^"]+)"[^>]*>/g)].map(m => ({ id: m[1], ini: m.index }));
 secciones.forEach(s => { s.fin = main.indexOf('</section>', s.ini) + 10; s.html = main.slice(s.ini, s.fin); });
@@ -67,8 +68,11 @@ ok(/\.ini-portada \.ini-hero \{[^}]*min-height: 0/.test(hexCel) && /\.ini-portad
 ok(portada.indexOf('class="ini-hexescena"') > -1 && portada.indexOf('class="ini-hexescena"') < portada.indexOf('<h1') && (portada.match(/class="ini-hexcapa" data-paralaje="[\d.]+"/g) || []).length === 2, 'hexágono y luciérnaga en su escena, antes del texto, cada uno en su capa de paralaje');
 const reglaH1 = (cssTw.match(/\.ini-portada \.ini-h1 \{[^}]*\}/) || [''])[0];
 ok(reglaH1.includes("font-family: 'Plus Jakarta Sans'") && reglaH1.includes('text-transform: uppercase') && reglaH1.includes('font-weight: 800'), 'título en Plus Jakarta Sans y mayúsculas');
-ok(html.includes("font-family:'Anton'") && html.includes('https://fonts.gstatic.com/s/anton/v27/1Ptgg87LROyAm3Kz-C8.woff2'), 'la fuente Anton está declarada y precargada en el inicio');
-ok(/\.ini-h1-grad \{[^}]*linear-gradient\(90deg, #00FFFF, #FFFFFF, #FF8C00, #FFFFFF, #00FFFF\)[^}]*animation: ini-grad/.test(cssTw) && cssTw.includes('prefers-reduced-motion: reduce) { .ini-portada .ini-h1-grad, h2.ini-h2 .ini-h1-grad { animation: none'), 'degradado cian ↔ blanco ↔ naranja en movimiento, sin verde en el medio (quieto con prefers-reduced-motion)');
+// 22 dic 2026 (encargo de Ricardo, limpieza): antes esta prueba EXIGÍA declarar y precargar Anton; ningún CSS la usa y era una descarga más antes del primer pintado
+ok(!/'Anton'|fonts\.gstatic\.com\/s\/anton\//.test(html), 'la fuente Anton (sin uso) ya no se declara ni se precarga en el inicio');
+// 22 dic 2026 (encargo de Ricardo, limpieza): el degradado sigue cian ↔ blanco ↔ naranja; solo el del H1 se mueve (y se pausa fuera de pantalla). Los h2 lo llevan quieto
+// (antes los 8 se animaban con background-position y repintaban en cada cuadro)
+ok(/\.ini-portada \.ini-h1-grad, h2\.ini-h2 \.ini-h1-grad \{[^}]*linear-gradient\(90deg, #00FFFF, #FFFFFF, #FF8C00, #FFFFFF, #00FFFF\)[^}]*\}/.test(cssTw) && !/h2\.ini-h2 \.ini-h1-grad \{[^}]*animation: ini-grad/.test(cssTw) && /\.ini-portada \.ini-h1-grad \{ animation: ini-grad 5s linear 2; \}/.test(cssTw) && /<section id="inicio"[^>]*data-ini-pausa/.test(html) && cssTw.includes('prefers-reduced-motion: reduce) { .ini-portada .ini-h1-grad, h2.ini-h2 .ini-h1-grad { animation: none'), 'degradado cian ↔ blanco ↔ naranja, sin verde en el medio: solo el H1 se mueve, dos pasadas y quieto (nada infinito que repinte; quieto con prefers-reduced-motion)');
 const reglaHero = (cssTw.match(/\.ini-portada \.ini-hero \{[^}]*\}/) || [''])[0];
 ok(reglaHero.includes('min-height: calc(100svh - 4.75rem)') && portada.indexOf('class="ini-hero"') < portada.indexOf('ini-logos-titulo'), 'el hero ocupa la pantalla visible y la franja de logos queda debajo del primer pantallazo');
 
@@ -166,18 +170,39 @@ const posIni = k => html.indexOf('<script defer src="/assets/' + k + '.js"></scr
 // 22 dic 2026 (encargo de Ricardo): «como» y «caos» dejan de ser efectos propios: #como-trabajamos usa kit-tiempo y #caos-tablero kit-antes (sus archivos se borran en la limpieza)
 // 22 dic 2026 (encargo de Ricardo) (3): «brecha» y «faqcierre» tampoco: la calculadora usa .kit-calc (su parte de navegador vive en assets/brecha.js)
 //   y las preguntas y el cierre son del kit (sin barrido de luz); sus archivos se borran en la limpieza
+// 22 dic 2026 (encargo de Ricardo, limpieza): la home ya no tiene núcleo propio (window.INI) ni un archivo por efecto. Usa window.KIT y lo que es solo suyo vive en dos archivos:
+// assets/inicio.js (selector, diagnóstico, cierre según la elección, avisos de Luci) y assets/inicio-efectos.js (portada, vuelo de la luciérnaga
+// de #lineas, manifiesto y luciérnaga 3D, guía, Luci ante el pie). Se borraron inicio-lineas, -manifiesto, -guia, -cierre, -como, -caos, -brecha,
+// -faqcierre y linterna.js. efectosIni sigue nombrando los bloques CSS propios de la home; efJs, las partes de inicio-efectos.js.
 const efectosIni = ['lineas', 'manifiesto', 'guia'];
-const nucleoIni = fs.readFileSync(path.join(RAIZ, 'assets/inicio-efectos.js'), 'utf8');
-ok(posIni('inicio-efectos') > posIni('inicio') && posIni('inicio') > -1 && /window\.INI\s*=/.test(nucleoIni) && /prefers-reduced-motion: reduce/.test(nucleoIni) && /IntersectionObserver/.test(nucleoIni), 'inicio: el núcleo inicio-efectos.js se carga con defer después de inicio.js, expone window.INI y respeta reduced-motion');
-ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(nucleoIni), 'inicio: el núcleo de efectos no guarda datos ni llama a servidores');
-efectosIni.forEach(k => ok(fs.existsSync(path.join(RAIZ, 'assets/inicio-' + k + '.js')) && posIni('inicio-' + k) > posIni('inicio-efectos') && html.includes('<!-- ini:' + k + ':inicio -->') && html.includes('<!-- ini:' + k + ':fin -->') && html.includes('data-ini-montaje="' + k + '"') && cssTw.includes('/* ===== inicio:' + k + ' ===== */') && cssTw.includes('/* ===== /inicio:' + k + ' ===== */'), `inicio: el efecto «${k}» tiene su JS (defer, tras el núcleo), su punto de montaje y su bloque CSS`));
+const efJsTxt = fs.readFileSync(path.join(RAIZ, 'assets/inicio-efectos.js'), 'utf8');
+const parteEf = (a, b) => { const i = efJsTxt.indexOf(a), j = b ? efJsTxt.indexOf(b) : efJsTxt.length; return i > -1 && j > i ? efJsTxt.slice(i, j) : ''; };
+const efJs = { lineas: parteEf('2. #lineas', '3. #manifiesto'), manifiesto: parteEf('3. #manifiesto', '4. guía del recorrido'), guia: parteEf('4. guía del recorrido', '5. Luci') };
+ok(JSON.stringify(fs.readdirSync(path.join(RAIZ, 'assets')).filter(f => /^inicio(-[a-z]+)?\.js$/.test(f)).sort()) === JSON.stringify(['inicio-efectos.js', 'inicio.js']) && !fs.existsSync(path.join(RAIZ, 'assets/linterna.js')), 'limpieza: solo quedan assets/inicio.js y assets/inicio-efectos.js (los efectos viejos y linterna.js se borraron)');
+ok(!/window\.INI\b|\bINI\./.test(js + efJsTxt) && /window\.KIT/.test(efJsTxt) && posIni('kit') > -1 && posIni('kit') < posIni('figuras') && posIni('figuras') < posIni('inicio') && posIni('inicio') < posIni('inicio-efectos') && posIni('inicio-efectos') < posIni('bcv'), 'limpieza: sin window.INI; kit.js → figuras.js → inicio.js → inicio-efectos.js → bcv.js, todos con defer');
+ok(['lineas', 'manifiesto', 'guia', 'cierre', 'como', 'caos', 'brecha', 'faqcierre'].every(k => !fs.existsSync(path.join(RAIZ, 'assets/inicio-' + k + '.js')) && !html.includes('/assets/inicio-' + k + '.js')) && !/data-ini-montaje|<!-- ini:|ini-montaje/.test(html), 'limpieza: sin los archivos de efecto viejos ni sus puntos de montaje');
+ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon/.test(efJsTxt) && /prefers-reduced-motion: reduce/.test(efJsTxt) && /KIT\.reducido/.test(efJsTxt) && efJsTxt.length > 1500, 'limpieza: inicio-efectos.js respeta reduced-motion, no guarda datos ni llama a servidores');
+efectosIni.forEach(k => ok(efJs[k].length > 800 && cssTw.includes('/* ===== inicio:' + k + ' ===== */') && cssTw.includes('/* ===== /inicio:' + k + ' ===== */'), `inicio: «${k}» tiene su parte en inicio-efectos.js y su bloque CSS`));
+// 22 dic 2026 (encargo de Ricardo, limpieza): todo el JS en línea pasó a /assets. Solo quedan en el <head> los dos scripts que traen todas las páginas del kit
+// (el cargador diferido de Google Analytics y Clarity, y la clase kit-js); el botón de subir, la barra de progreso y la de carga son de kit-marco.js
+{
+  const enLinea = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
+  const cabeza = html.slice(0, html.indexOf('</head>'));
+  ok(enLinea.length === 2 && enLinea.every(t => cabeza.includes(t)) && /gtag\('config', 'G-KY3QKJPK3K'\)/.test(enLinea[0]) && enLinea[1] === "document.documentElement.classList.add('kit-js')", `limpieza: sin JS en línea en el cuerpo (quedan ${enLinea.length} en el <head>: analítica diferida y kit-js)`);
+  ok(posIni('kit-marco') > posIni('kit') && /#scroll-progress \{[^}]*width: 0%/.test(html) && /#page-load-bar \{[^}]*width: 0%/.test(html) && !/scaleX/.test(html), 'limpieza: subir, progreso y carga con kit-marco.js (las barras usan width, como en las demás páginas)');
+  ok(!/constellation-canvas|hex-canvas|createParticleField/.test(html + cssTw.slice(cssTw.indexOf('/* Inicio */'), cssTw.indexOf('/* ===== /inicio:guia ===== */'))), 'limpieza: sin los dos lienzos de partículas (constelación y hexágono)');
+  ok(!/data-fondo|TEMPORAL: quitar al elegir|ini-polvo|ini-deriva|feTurbulence/.test(cssTw + html + js + efJsTxt), 'limpieza: sin las texturas de prueba ?fondo=a|b|c|d');
+  ok(!/<script defer src="\/assets\/publicado\.js">/.test(html) && !/data-publicado/.test(html), 'limpieza: publicado.js no se carga (el inicio no tiene contenido por publicar)');
+}
 // 6 dic 2026, pedido de Ricardo: la malla ya no lleva la rejilla hexagonal (antes esta prueba EXIGÍA .ini-hexgrid; ahora exige que no esté)
-ok(cssTw.includes('/* ===== inicio:base ===== */') && /\.ini-mesh \{[^}]*z-index: -1[^}]*overflow: clip/.test(cssTw) && !/\.ini-hexgrid\s*\{/.test(cssTw) && /\.ini-vidrio, [^{]*\{[^}]*backdrop-filter: blur\(16px\)/.test(cssTw), 'inicio: sistema visual compartido (malla sin rejilla hexagonal, vidrio) en el bloque inicio:base');
+// 22 dic 2026 (encargo de Ricardo, limpieza): sin la malla propia (.ini-mesh con manchas de blur 64 px, malla fija y texturas); queda el vidrio
+ok(cssTw.includes('/* ===== inicio:base ===== */') && !/\.ini-mesh\b|\.ini-mancha\b/.test(cssTw) && !/ini-mesh|ini-mancha/.test(html) && !/\.ini-hexgrid\s*\{/.test(cssTw) && /\.ini-vidrio, [^{]*\{[^}]*backdrop-filter: blur\(16px\)/.test(cssTw), 'inicio: sin la malla vieja (ni rejilla hexagonal); el vidrio sigue en el bloque inicio:base');
 // 22 dic 2026 (encargo de Ricardo): portada, «Lo esencial» y las líneas usan el kit (portada con .kit-mesh liviana; #esencial con .kit-sec; #lineas sin malla propia)
 // 22 dic 2026 (encargo de Ricardo) (2): también el diagnóstico, «Del caos al tablero» y «Cómo trabajamos» (secciones .kit-sec / .kit-sec-libre)
 // 22 dic 2026 (encargo de Ricardo) (3): también la calculadora, Delta, las preguntas y el cierre
 const KIT_SECS = ['inicio', 'esencial', 'lineas', 'diagnostico', 'caos-tablero', 'como-trabajamos', 'brecha', 'delta-app', 'faq', 'cierre'];
-ok(secciones.filter(s => !KIT_SECS.includes(s.id)).every(s => /class="[^"]*\bini-sec\b/.test(s.html) && /<div class="ini-mesh[^"]*" aria-hidden="true">/.test(s.html)) && /<div class="kit-mesh kit-mesh-liviana" aria-hidden="true">/.test(sec('inicio')) && /class="kit-sec\b/.test(sec('esencial')), 'inicio: las secciones con el sistema viejo tienen su malla (ini-sec + ini-mesh); la portada usa la malla del kit');
+// 22 dic 2026 (encargo de Ricardo, limpieza): la única sección fuera del kit (#manifiesto) también usa la malla liviana del kit
+ok(secciones.filter(s => !KIT_SECS.includes(s.id)).every(s => /class="[^"]*\bini-sec\b/.test(s.html) && /<div class="kit-mesh kit-mesh-liviana[^"]*" aria-hidden="true">/.test(s.html)) && /<div class="kit-mesh kit-mesh-liviana" aria-hidden="true">/.test(sec('inicio')) && /class="kit-sec\b/.test(sec('esencial')), 'inicio: todas las mallas son la del kit en su versión liviana (portada, manifiesto, cierre)');
 // 6 dic 2026, pedido de Ricardo: el separador hexagonal solo queda arriba y abajo de la franja Delta (antes iba en todas las secciones después de la portada)
 ok(JSON.stringify(secciones.filter(s => /class="[^"]*\bini-sep\b/.test(s.html)).map(s => s.id)) === JSON.stringify(['delta-app', 'faq']) && ORDEN.indexOf('faq') === ORDEN.indexOf('delta-app') + 1, 'inicio: separador hexagonal solo en #delta-app y #faq (arriba y abajo de la franja Delta)');
 // 22 dic 2026 (encargo de Ricardo): las secciones del kit no llevan las manchas con paralaje de la malla vieja (menos capas que mover al bajar); el vidrio puede ser el del kit
@@ -188,7 +213,8 @@ ok((main.match(/data-paralaje="/g) || []).length >= 6 && (main.match(/ini-vidrio
 ok(/h2\.ini-h2 \{[^}]*text-transform: uppercase/.test(cssTw) && !/h2\.ini-h2 \{[^}]*text-transform: none/.test(cssTw) && !/<h2[^>]*class="[^"]*\buppercase\b/.test(main), 'inicio: los h2 van en mayúsculas por CSS (6 dic 2026, ronda 2), igual que el h1');
 // 6 dic 2026: la regla de reduced-motion ya no nombra .ini-hexgrid (quitada); detiene también las texturas de la malla (::before / ::after).
 // 6 dic 2026, pedido de Ricardo (revisión): entre la malla y las apariciones van las reglas TEMPORALES de las texturas C y D (ver prueba de especificidad más abajo)
-ok(/\.ini-fx \[data-ini-ve\] \{ opacity: 0/.test(cssTw) && /prefers-reduced-motion: reduce\) \{\s*\.ini-mancha, \.ini-mesh::before, \.ini-mesh::after \{ animation: none; \}[^{}]*(?:\{[^{}]*\}[^{}]*){0,3}\.ini-fx \[data-ini-ve\] \{ opacity: 1/.test(cssTw), 'inicio: apariciones solo con JS (html.ini-fx) y malla quieta (con sus texturas) y todo visible con prefers-reduced-motion');
+// 22 dic 2026 (encargo de Ricardo, limpieza): sin malla vieja ni texturas, la regla de reduced-motion del bloque base solo deja visibles las apariciones
+ok(/\.ini-fx \[data-ini-ve\] \{ opacity: 0/.test(cssTw) && /prefers-reduced-motion: reduce\) \{\s*\.ini-fx \[data-ini-ve\] \{ opacity: 1/.test(cssTw), 'inicio: apariciones solo con JS (html.ini-fx) y todo visible con prefers-reduced-motion');
 
 // ------------------------------------------------------------ 5 a 9. resto
 const como = sec('como-trabajamos');
@@ -215,9 +241,10 @@ ok(decodeURIComponent((cierre.match(/wa\.me\/584244125386\?text=([^"]+)/) || [, 
 ok(!/\bmin\b|minutos/i.test(texto(cierre)), 'el cierre no pone la duración de la consulta (TODO: unificar 20/15/30 minutos)');
 // 22 dic 2026 (encargo de Ricardo): el botón principal del cierre depende de la elección (gerencia → agenda; mi negocio → WhatsApp; sin elegir → los dos)
 {
-  const cierreJs = fs.readFileSync(path.join(RAIZ, 'assets/inicio-cierre.js'), 'utf8');
+  // 22 dic 2026 (encargo de Ricardo, limpieza): la lógica del cierre pasó de assets/inicio-cierre.js (borrado) a assets/inicio.js
+  const cierreJs = js.slice(js.indexOf('la parte final sigue la elección'), js.indexOf('Luci con personalidad'));
   ok(/data-elegida=""/.test(cierre) && /class="kit-btn ini-cierre-wa"/.test(cierre) && /class="kit-btn-sec ini-cierre-agenda"/.test(cierre) && /\.ini-cierre\[data-elegida="hex"\] \.ini-cierre-agenda \{ order: -1/.test(cssTw) && /\.ini-cierre\[data-elegida="hex"\] \.ini-cierre-agenda, \.ini-cierre\[data-elegida="tri"\] \.ini-cierre-wa \{[^}]*background: var\(--k-btn\)/.test(cssTw), 'cierre: sin elegir, los dos botones; con «gerencia» manda la agenda y con «mi negocio» el WhatsApp');
-  ok(/<script defer src="\/assets\/inicio-cierre\.js"><\/script>/.test(html) && /KIT\.alCambiar/.test(cierreJs) && /gerencia: 'hex', negocio: 'tri'/.test(cierreJs) && !/localStorage|sessionStorage|document\.cookie|fetch\(/.test(cierreJs) && !/\b(tú|tu|tus|te|ti)\b/i.test(cierreJs.replace(/\/\*[\s\S]*?\*\//g, '')), 'cierre: inicio-cierre.js sigue la elección sin guardarla y en «usted»');
+  ok(cierreJs.length > 300 && /KIT\.alCambiar/.test(cierreJs) && /gerencia: 'hex', negocio: 'tri'/.test(cierreJs) && !/localStorage|sessionStorage|document\.cookie|fetch\(/.test(cierreJs) && !/\b(tú|tu|tus|te|ti)\b/i.test(cierreJs.replace(/\/\*[\s\S]*?\*\//g, '')), 'cierre: inicio.js sigue la elección sin guardarla y en «usted»');
 }
 
 const manifiesto = sec('manifiesto');
@@ -229,15 +256,16 @@ const ps = (manifiesto.match(/<figure class="ini-ps"[\s\S]*?<\/figure>/) || ['']
 // 6 dic 2026 (ronda 2), pedido de Ricardo: la barra vuelve a decir «Windows PowerShell» con su logo (el vidrio, los colores y los comandos se quedan).
 // Antes esta prueba exigía que «PowerShell» NO estuviera; ahora exige el título exacto en la barra.
 ok(texto(ps).includes('La inteligencia artificial es el cómo. Su empresa es el qué.') && /<span class="ini-ps-tit">Windows PowerShell<\/span>/.test(ps) && /Get-Cobranza/.test(ps) && /Conciliar-Pagos/.test(ps) && /Update-Tablero/.test(ps) && !/Nos quedamos/.test(manifiesto), 'manifiesto: la consola lleva la barra «Windows PowerShell» con el mismo código de automatización y se quitó «Nos quedamos…»');
-ok(!/#012456/i.test(cssTw) && /\.ini-ps \{[^}]*border-radius/.test(cssTw) && cssTw.includes('.ini-faq-lista > details, .ini-ps {'), 'manifiesto: la consola ya no usa el azul de Windows y lleva el vidrio de la marca');
-ok(/\[data-ps\]/.test(js) && /createTreeWalker/.test(js) && /prefers-reduced-motion: reduce/.test(js.slice(js.indexOf('data-ps'), js.indexOf('data-ps') + 400)) && /\.ini-frase \{[^}]*Plus Jakarta Sans[^}]*font-weight: 800/.test(cssTw), 'manifiesto: el tecleo arranca al verse, respeta reduced-motion y la frase usa la tipografía del H1');
+ok(!/#012456/i.test(cssTw) && /\.ini-ps \{[^}]*border-radius/.test(cssTw) && cssTw.includes('.ini-vidrio, .ini-ps {'), 'manifiesto: la consola ya no usa el azul de Windows y lleva el vidrio de la marca');
+// 22 dic 2026 (encargo de Ricardo, limpieza): el tecleo de la consola y la carga de la luciérnaga 3D pasaron de inicio.js a inicio-efectos.js
+ok(/\[data-ps\]/.test(efJsTxt) && /createTreeWalker/.test(efJsTxt) && /prefers-reduced-motion: reduce/.test(efJsTxt.slice(efJsTxt.indexOf('data-ps'), efJsTxt.indexOf('data-ps') + 400)) && /\.ini-frase \{[^}]*Plus Jakarta Sans[^}]*font-weight: 800/.test(cssTw), 'manifiesto: el tecleo arranca al verse, respeta reduced-motion y la frase usa la tipografía del H1');
 ok(/\.ini-clave|\.ini-frase em \{[^}]*linear-gradient\(90deg, #00FFFF, #FFFFFF, #FF8C00\)/.test(cssTw) && cssTw.includes('.ini-frase { opacity: 1; transform: none; transition: none; } }') && /min-height: 78svh/.test(cssTw), 'manifiesto: tipografía de títulos, palabra clave en cian/naranja, una frase por pantalla en celular y sin animación con prefers-reduced-motion');
 
 // luciérnaga 3D del manifiesto: gira 360° con el scroll, se carga al acercarse y no estorba al texto
 const logo3d = fs.readFileSync(path.join(RAIZ, 'assets/fv-logo-3d/fv-logo-3d.js'), 'utf8');
 ok(['face.webp', 'edge.webp', 'halo.webp'].every(f => fs.existsSync(path.join(RAIZ, 'assets/fv-logo-3d', f))), 'luciérnaga 3D: están cara, canto y halo en assets/fv-logo-3d/');
 ok(/<div class="ini-manif-giro" aria-hidden="true">/.test(manifiesto) && /<fv-logo-3d data-giro-manifiesto base="\/assets\/fv-logo-3d\/" scroll="#manifiesto" aria-hidden="true"><img src="\/assets\/fv-logo-3d\/face\.webp" alt=""[^>]*loading="lazy"/.test(manifiesto), 'luciérnaga 3D: en el manifiesto, decorativa, sigue el scroll de #manifiesto y sin JS queda la imagen fija');
-ok(!/fv-logo-3d\.js/.test(html) && /rootMargin: '600px 0px'/.test(js) && /\/assets\/fv-logo-3d\/fv-logo-3d\.js/.test(js), 'luciérnaga 3D: el script no está en el HTML; inicio.js lo descarga al acercarse a la sección');
+ok(!/fv-logo-3d\.js/.test(html) && /rootMargin: '600px 0px'/.test(efJsTxt) && /\/assets\/fv-logo-3d\/fv-logo-3d\.js/.test(efJsTxt) && !/fv-logo-3d/.test(sinComentariosJs0(js)), 'luciérnaga 3D: el script no está en el HTML; inicio-efectos.js lo descarga al acercarse a la sección');
 ok(/_progreso\(\)/.test(logo3d) && /-2 \* Math\.PI \* self\._progreso\(\)/.test(logo3d) && /IntersectionObserver/.test(logo3d) && /prefers-reduced-motion: reduce/.test(logo3d), 'luciérnaga 3D: una vuelta (360°) según el avance por la sección, solo dibuja en pantalla y respeta reduced-motion');
 ok(/\.ini-manifiesto \{ padding: 1rem 0; overflow: clip; \}/.test(cssTw) && !/id="manifiesto" class="[^"]*overflow-hidden/.test(html) && /\.ini-manif-giro-pegado \{[^}]*position: sticky/.test(cssTw), 'luciérnaga 3D: pegada (sticky) a mitad de pantalla; la sección usa overflow: clip para no romper el sticky');
 ok(/\.ini-js \.ini-manif-giro\.is-in fv-logo-3d \{ opacity: 1; transform: none; \}/.test(cssTw) && /prefers-reduced-motion: reduce\) \{ \.ini-js \.ini-manif-giro fv-logo-3d \{ opacity: 1/.test(cssTw), 'luciérnaga 3D: aparece con un fundido al entrar (visible de una vez con reduced-motion)');
@@ -444,29 +472,19 @@ ok(fs.readdirSync(path.join(RAIZ, 'triangular')).every(f => !/^_prueba/.test(f))
 // su CSS en /* ===== inicio:<clave> ===== */. Estas pruebas cuidan el orden de carga, la marca (degradados con blanco en medio),
 // la regla de cero precios (también en lo que escribe el JS), reduced-motion y que no queden páginas de prueba.
 const sinComentariosJs = s => s.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:\'"])\/\/[^\n]*/g, '$1');
-const efJs = Object.fromEntries(efectosIni.map(k => [k, fs.readFileSync(path.join(RAIZ, 'assets/inicio-' + k + '.js'), 'utf8')]));
 const bloqueCss = k => { const a = cssTw.indexOf('/* ===== inicio:' + k + ' ===== */'), b = cssTw.indexOf('/* ===== /inicio:' + k + ' ===== */'); return a > -1 && b > a ? cssTw.slice(a, b) : ''; };
-const montaje = k => (html.match(new RegExp('<!-- ini:' + k + ':inicio -->([\\s\\S]*?)<!-- ini:' + k + ':fin -->')) || [, ''])[1];
-const ordenScripts = ['inicio', 'inicio-efectos', ...efectosIni.map(k => 'inicio-' + k), 'bcv'].map(posIni);
-ok(ordenScripts.every((p, i) => p > -1 && (i === 0 || p > ordenScripts[i - 1])), 'rediseño: scripts con defer en orden inicio.js → inicio-efectos.js → los efectos → bcv.js');
-efectosIni.forEach(k => {
-  const j = efJs[k], codigo = sinComentariosJs(j);
-  ok(j.length > 1500 && /window\.INI/.test(j) && /INI\.(reducido|reducir)\b|prefers-reduced-motion/.test(j), `rediseño: «${k}» es un efecto real (no un stub), usa window.INI y respeta reduced-motion`);
-  ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon/.test(j), `rediseño: «${k}» no guarda datos ni llama a servidores`);
-  ok(bloqueCss(k).length > 800 && /prefers-reduced-motion/.test(bloqueCss(k)), `rediseño: el CSS de «${k}» está en su bloque y tiene su regla de prefers-reduced-motion`);
-  if (k !== 'brecha') ok(!/USD|Bs\.|\$\s?\d|(?<![A-Za-z])desde\s+\$|Express|10x/.test(codigo), `rediseño: «${k}» no escribe precios ni textos prohibidos desde el JS`);
-});
-// 6 dic 2026, pedido de Ricardo: sin los montajes «hero» y «marcas» (efectos quitados); 21 dic 2026: el de «faqcierre» queda vacío (sin sello en el cierre)
-ok(montaje('faqcierre').trim() === '', 'ronda 3: el montaje «faqcierre» queda vacío (el cierre ya no tiene sello)');
-['guia'].forEach(k => ok(montaje(k).trim().length > 100, // 22 dic 2026 (encargo de Ricardo): sin montajes «como» y «caos» (kit-tiempo y kit-antes) ni «brecha» (kit-calc)
-  `rediseño: el montaje «${k}» trae su HTML`));
-ok(montaje('lineas').trim() === '' && montaje('manifiesto').trim() === '', 'rediseño: los montajes «lineas» y «manifiesto» quedan vacíos (sus capas las crea el JS dentro de las figuras)');
+// 22 dic 2026 (encargo de Ricardo, limpieza): sin puntos de montaje; la guía es un <nav> normal en el HTML
+const guiaHtml = (html.match(/<nav class="ini-guia"[\s\S]*?<\/nav>/) || [''])[0];
+// 22 dic 2026 (encargo de Ricardo, limpieza): el orden de carga y que los efectos no escriban precios se revisa ahora sobre los dos archivos que quedan (prueba de arriba)
+ok(!/USD|Bs\.|\$\s?\d|(?<![A-Za-z])desde\s+\$|Express|10x/.test(sinComentariosJs(efJsTxt)), 'rediseño: inicio-efectos.js no escribe precios ni textos prohibidos');
+efectosIni.forEach(k => ok(bloqueCss(k).length > 800 && /prefers-reduced-motion/.test(bloqueCss(k)), `rediseño: el CSS de «${k}» está en su bloque y tiene su regla de prefers-reduced-motion`));
 const VIDRIO_RE = /\bini-vidrio\b|\bini-pasos-lista\b|\bini-faq-lista\b|class="ini-ps"/;
 // 6 dic 2026, pedido de Ricardo: la portada ya no lleva vidrio (las tarjetas del hero se quitaron y la franja de marcas volvió a la de main); malla y paralaje sí
-secciones.filter(s => !KIT_SECS.includes(s.id)).forEach(s => ok(/<div class="ini-mesh[^"]*" aria-hidden="true">/.test(s.html) && /data-paralaje="-?[\d.]+"/.test(s.html) && (s.id === 'inicio' || VIDRIO_RE.test(s.html)), `rediseño: #${s.id} tiene malla y paralaje${s.id === 'inicio' ? '' : ' y vidrio'}`));
+// 22 dic 2026 (encargo de Ricardo, limpieza): la malla de #manifiesto es la del kit (liviana)
+secciones.filter(s => !KIT_SECS.includes(s.id)).forEach(s => ok(/<div class="kit-mesh[^"]*" aria-hidden="true">/.test(s.html) && /data-paralaje="-?[\d.]+"/.test(s.html) && (s.id === 'inicio' || VIDRIO_RE.test(s.html)), `rediseño: #${s.id} tiene malla y paralaje${s.id === 'inicio' ? '' : ' y vidrio'}`));
 const efCss = efectosIni.map(bloqueCss).join('\n') + bloqueCss('base');
 const dosParadas = /(?:linear|radial|conic)-gradient\([^;{}]*?(?:#00FFFF|#0ff\b|rgba?\(0,\s*255,\s*255[^)]*\))\s*(?:\d+%\s*)?,\s*(?:#FF8C00|rgba?\(255,\s*140,\s*0[^)]*\))/i;
-ok(!dosParadas.test(efCss) && !efectosIni.some(k => dosParadas.test(efJs[k])), 'rediseño: ningún degradado cian→naranja directo en el CSS ni en el JS de los efectos (blanco en medio)');
+ok(!dosParadas.test(efCss) && !dosParadas.test(efJsTxt), 'rediseño: ningún degradado cian→naranja directo en el CSS ni en el JS de los efectos (blanco en medio)');
 const svgGrads = [...main.matchAll(/<(linear|radial)Gradient\b[^>]*>([\s\S]*?)<\/\1Gradient>/g)].map(m => [...m[2].matchAll(/stop-color="([^"]+)"/g)].map(x => x[1].toUpperCase()));
 // 22 dic 2026 (encargo de Ricardo) (3): la gráfica SVG de la brecha pasó a barras del kit (3 degradados SVG menos): de 4 a 1
 ok(svgGrads.length >= 1 && svgGrads.every(c => !c.some((x, i) => x === '#00FFFF' && c[i + 1] === '#FF8C00')), 'rediseño: los degradados SVG del inicio no pasan de cian a naranja sin blanco');
@@ -481,7 +499,7 @@ ok(/Ejemplo ilustrativo con datos ficticios\./.test(texto(caos)) && /<input type
   ok(/data-brecha-wa-a[^>]*data-product="calculadora-brecha"[^>]*aria-describedby="brecha-wa-aviso"/.test(br) && texto(br).includes('El mensaje lleva su resultado.') && /KIT\.contar/.test(brJs), 'brecha: el botón de WhatsApp avisa que el mensaje lleva el resultado y la cifra cuenta (KIT.contar)');
   ok(!/inicio-brecha\.js|inicio-faqcierre\.js/.test(html), 'brecha y cierre: ya no se cargan inicio-brecha.js ni inicio-faqcierre.js');
 }
-ok(/href="#delta-app"[^>]*>[\s\S]*?<polygon points="12,3\.5 21,19\.5 3,19\.5"/.test(montaje('guia')) && (montaje('guia').match(/data-guia="/g) || []).length === secciones.length - 1 && !/data-guia="esencial"/.test(montaje('guia')), 'rediseño: la guía tiene un paso por sección (salvo «Lo esencial», 22 dic 2026) y la franja Delta va con el triángulo ▲');
+ok(/href="#delta-app"[^>]*>[\s\S]*?<polygon points="12,3\.5 21,19\.5 3,19\.5"/.test(guiaHtml) && (guiaHtml.match(/data-guia="/g) || []).length === secciones.length - 1 && !/data-guia="esencial"/.test(guiaHtml), 'rediseño: la guía tiene un paso por sección (salvo «Lo esencial», 22 dic 2026) y la franja Delta va con el triángulo ▲');
 ok(/href="\/triangular\/delta"/.test(delta) && !/href="\/delta-app"/.test(main), 'rediseño: Delta lleva a /triangular/delta y el inicio ya no enlaza a /delta-app');
 // 6 dic 2026 (ronda 2), pedido de Ricardo: «PowerShell» vuelve, pero solo en la consola del manifiesto (barra y aria-label de la figura); el azul de fondo de Windows sigue fuera.
 // Se revisa el HTML crudo (atributos, meta, JSON-LD, scripts y comentarios) y sin distinguir mayúsculas, con la misma fuerza que la prueba anterior.
@@ -491,7 +509,7 @@ ok((html.match(/<p class="ps-l ps-ok"><span class="ps-v">✔<\/span> /g) || []).
 ok(/\.ini-guia\.is-oculta \{[^}]*visibility: hidden/.test(cssTw) && /min-width: 1360px\) and \(min-height: 640px\) \{\s*html\.ini-fx \.ini-guia \{\s*display: block/.test(bloqueCss('guia')) && efJs.guia.includes("matchMedia('(min-width: 1360px) and (min-height: 640px)')"), 'rediseño: la guía solo se muestra con JS en escritorio ancho (>= 1360 px) y se esconde (portada y pie)');
 ok(!/getBoundingClientRect|offsetHeight|scrollHeight/.test(efJs.guia.slice(efJs.guia.indexOf('function actualizar'), efJs.guia.indexOf('function marcar'))), 'rediseño: la guía no mide el diseño en cada cuadro de scroll (usa las medidas en caché)');
 // 24 nov 2026 (revisión adversarial): arreglos de diseño, accesibilidad y rendimiento
-ok(/@media \(min-width: 1024px\) \{ \.ini-portada \.ini-h1, \.ini-portada \.ini-sub, \.ini-portada \.ini-desc \{ max-width: min\(760px, 58%\); \} \}/.test(cssTw) && /@media \(min-width: 1024px\) and \(max-width: 1279px\) \{ \.ini-portada \.ini-hexgiro \{ left: 84%; width: 560px/.test(cssTw), 'revisión: en escritorio el texto del hero no pasa del borde izquierdo del aro (58 %; entre 1024 y 1279 px el aro va al 84 % y mide 560 px)');
+ok(/@media \(min-width: 1024px\) \{ \.ini-portada \.ini-h1, \.ini-portada \.ini-sub(?:, \.ini-portada \.ini-desc)? \{ max-width: min\(760px, 58%\); \} \}/.test(cssTw) && /@media \(min-width: 1024px\) and \(max-width: 1279px\) \{ \.ini-portada \.ini-hexgiro \{ left: 84%; width: 560px/.test(cssTw), 'revisión: en escritorio el texto del hero no pasa del borde izquierdo del aro (58 %; entre 1024 y 1279 px el aro va al 84 % y mide 560 px)');
 ok(/\.ini-lin-fx \.ini-lado-svg:focus-visible \.vis, [^{]*\{ opacity: 1 !important; \}/.test(cssTw) && /addEventListener\('focusin'/.test(efJs.lineas), 'revisión: el lado de #lineas con foco de teclado siempre se ve y la entrada empieza al recibir el foco');
 ok(/@media \(max-width: 1023px\), \(pointer: coarse\) \{\s*\.ini-vidrio, [^{]*\{ -webkit-backdrop-filter: none; backdrop-filter: none; \}/.test(cssTw) && !/\.ini-mancha \{[^}]*will-change/.test(cssTw) && !/\.ini-lin-m \{[^}]*will-change/.test(cssTw), 'revisión: sin backdrop-filter en celular y táctil, y sin will-change permanente en las manchas de la malla');
 ok(/tVacia = setTimeout\(vaciar, 350\)/.test(js) && /function vaciar\(\)/.test(js) && /function libre\(id\)/.test(js) && /puede\(\) && libre\(id\)/.test(js), 'revisión: el aviso de Luci no se ve vacío al irse y no sale encima de figuras, enlaces, botones ni campos');
@@ -499,9 +517,11 @@ ok(/<span class="ini-ps-rotulo">Ejemplo ilustrativo<\/span>/.test(manifiesto), '
 ok(!/logo-mark-hex\.png/.test(main) && !/logo-mark-hex\.png/.test(js), // 22 dic 2026 (encargo de Ricardo): la figura del resultado del diagnóstico (antes en inicio-como.js) es la forma .nav-hex del sitio
    'revisión: el inicio usa la luciérnaga en WebP y el sello del cierre un aro pequeño (256 px)');
 // 6 dic 2026, pedido de Ricardo: la estela del cursor se quitó (antes esta prueba cuidaba que se detuviera al alcanzar al mouse)
-ok(/enVista = es\[0\]\.isIntersecting/.test(html) && /visibilitychange/.test(html), 'revisión: las partículas del hero se detienen fuera de pantalla y con la pestaña oculta');
+// 22 dic 2026 (encargo de Ricardo, limpieza): las partículas del hero y la constelación se quitaron (antes esta prueba cuidaba que se detuvieran fuera de pantalla)
+ok(!/<canvas\b/.test(main) && !/requestAnimationFrame/.test(html), 'revisión: sin lienzos de partículas ni bucles de animación en el HTML');
 ok(fs.readdirSync(RAIZ).every(f => !/^_prueba-ini-.*\.html$/.test(f)), 'rediseño: no quedan páginas de prueba _prueba-ini-*.html en la raíz');
-ok(Buffer.byteLength(js) < 25 * 1024 && efectosIni.every(k => Buffer.byteLength(efJs[k]) < 16 * 1024), 'rediseño: inicio.js < 25 KB y cada efecto < 16 KB');
+// 22 dic 2026 (encargo de Ricardo, limpieza): los tres efectos (antes un archivo de < 16 KB cada uno) viven en inicio-efectos.js: < 24 KB entre todos
+ok(Buffer.byteLength(js) < 25 * 1024 && Buffer.byteLength(efJsTxt) < 24 * 1024 && efectosIni.every(k => Buffer.byteLength(efJs[k]) < 16 * 1024), 'rediseño: inicio.js < 25 KB, inicio-efectos.js < 24 KB y cada parte < 16 KB');
 
 // ------------------------------------------------------------ ajustes del 6 dic 2026 (8 pedidos de Ricardo sobre la vista previa del rediseño)
 const archivosIni = fs.readdirSync(path.join(RAIZ, 'assets')).filter(f => /^inicio(-[a-z]+)?\.js$/.test(f));
@@ -509,20 +529,8 @@ const jsIni = Object.fromEntries(archivosIni.map(f => [f, fs.readFileSync(path.j
 const htmlSinComentarios = html.replace(/<!--[\s\S]*?-->/g, ' ').replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/(^|[^:'"])\/\/[^\n]*/g, '$1');
 // 1. sin rejilla de hexágonos; 4 texturas TEMPORALES para que elija (?fondo=a|b|c|d, sin parámetro = A), en pausa fuera de pantalla y quietas con reduced-motion
 ok(!/ini-hexgrid/.test(htmlSinComentarios) && !/\.ini-hexgrid\s*\{/.test(cssTw) && !archivosIni.some(f => /hexgrid/.test(sinComentariosJs(jsIni[f]))), '6 dic: sin la rejilla de hexágonos (.ini-hexgrid) en el HTML, el CSS ni el JS del inicio');
-ok(/TEMPORAL: quitar al elegir/.test(nucleoIni) && /fondo=\(\[abcd\]\)/.test(nucleoIni) && /setAttribute\('data-fondo', fondo \? fondo\[1\]\.toLowerCase\(\) : 'a'\)/.test(nucleoIni), '6 dic: ?fondo=a|b|c|d pone html[data-fondo] (sin parámetro = A), marcado «TEMPORAL: quitar al elegir»');
-ok(['b', 'c', 'd'].every(x => cssTw.includes('html[data-fondo="' + x + '"] .ini-mesh::')) && !cssTw.includes('html[data-fondo="a"]') && /TEMPORAL: quitar al elegir/.test(bloqueCss('base')) && /\.ini-mesh\.is-pausa::before, \.ini-mesh\.is-pausa::after \{ animation-play-state: paused; \}/.test(cssTw), '6 dic: texturas B (grano), C (polvo de luciérnaga) y D (hexágonos sueltos) en ::before/::after de la malla; A sin textura; en pausa fuera de pantalla');
-ok(/feTurbulence/.test(bloqueCss('base')) && /@keyframes ini-polvo \{ from \{ opacity: [\d.]+; \} to \{ opacity: [\d.]+; \} \}/.test(cssTw) && /@keyframes ini-deriva \{ from \{ transform: [^}]*\} to \{ transform: [^}]*\} \}/.test(cssTw), '6 dic: las texturas solo animan opacity (polvo) y transform (hexágonos a la deriva); el grano es estático');
-// las reglas que animan C y D (html[data-fondo="x"] .ini-mesh::…, especificidad 0,2,2) usan el atajo animation:, que repone play-state;
-// la pausa y el reduced-motion tienen que ganarles en la cascada, no solo existir (hallazgo de revisión, 6 dic 2026)
-{
-  const reglasTextura = [...cssTw.replace(/\/\*[\s\S]*?\*\//g, '').matchAll(/([^{}]*html\[data-fondo="[cd]"\][^{}]*)\{[^}]*\banimation:/g)].map(m => m[1].trim());
-  const rmBase = (cssTw.match(/@media \(prefers-reduced-motion: reduce\) \{\s*\.ini-mancha, \.ini-mesh::before[\s\S]*?\n\}/) || [''])[0];
-  ok(reglasTextura.length >= 4 && reglasTextura.every(s => s.split(',').every(sel => /^html\[data-fondo="[cd]"\] \.ini-mesh(-tri)?::(before|after)$/.test(sel.trim())))
-    && /html\[data-fondo\] \.ini-mesh\.is-pausa::before, html\[data-fondo\] \.ini-mesh\.is-pausa::after \{ animation-play-state: paused; \}/.test(cssTw)
-    && /html\[data-fondo\] \.ini-mesh\.ini-mesh::before, html\[data-fondo\] \.ini-mesh\.ini-mesh::after \{ animation: none; \}/.test(rmBase)
-    && /html\[data-fondo="c"\] \.ini-mesh\.ini-mesh::before, html\[data-fondo="c"\] \.ini-mesh\.ini-mesh::after \{ opacity: \.5; \}/.test(rmBase),
-    '6 dic: las texturas C y D se pausan fuera de pantalla y quedan quietas con reduced-motion (reglas de más especificidad que las que las animan; C fija a media luz)');
-}
+// 22 dic 2026 (encargo de Ricardo, limpieza): las texturas eran TEMPORALES («quitar al elegir»); Ricardo no eligió ninguna y la malla vieja se fue con ellas.
+// Antes estas pruebas exigían ?fondo=a|b|c|d, sus reglas en ::before/::after y su pausa; ahora (prueba de «limpieza», arriba) exigen que no estén.
 // 2. separador hexagonal: solo arriba y abajo de Delta (la prueba de arriba cuida que esté solo en #delta-app y #faq)
 ok(!/\.ini-manifiesto\.ini-sep/.test(cssTw) && /\.ini-sep::before \{[^}]*top: -\.5px/.test(cssTw) && /\.ini-sep::after \{[^}]*top: 0;[^}]*translate\(-50%, -50%\)/.test(cssTw), '6 dic: el separador se dibuja sobre el borde superior de la sección (#delta-app = arriba de Delta, #faq = abajo de Delta)');
 // 3 y 6. sin halo, sin barrido de luz y sin las 4 tarjetas de vidrio alrededor del hexágono (el efecto «hero» se quitó entero); las chispas quedan, solo CSS
@@ -535,7 +543,7 @@ ok(!/mousemove|pointermove|clientX|clientY|mouseAttract|mouse-spotlight|trail-cy
 archivosIni.filter(f => f !== 'inicio-caos.js').forEach(f => ok(!/mousemove|pointermove|clientX|clientY|\.translate\s*=|rotateX|rotateY/.test(sinComentariosJs(jsIni[f])), `6 dic: ${f} no mueve nada según la posición del cursor`));
 { const kitAntes = fs.readFileSync(path.join(RAIZ, 'assets/kit-antes.js'), 'utf8');
   ok(/marco\.addEventListener\('pointerdown'/.test(kitAntes) && /marco\.addEventListener\('pointermove', function \(e\) \{\s*if \(e\.pointerId !== idp\) return;/.test(kitAntes) && !/inicio-caos\.js/.test(html), '6 dic: el comparador de #caos-tablero se queda (22 dic: el de kit-antes): solo responde al arrastre que empezó sobre él (no sigue al cursor)'); }
-ok(!/ini-mf-tilt|ini-fc-brillo|ini-linterna\s*\{/.test(cssTw) && !/puntero\(\)/.test(nucleoIni), '6 dic: sin giro hacia el puntero en el manifiesto, sin brillo que sigue al puntero en el cierre y sin linterna');
+ok(!/ini-mf-tilt|ini-fc-brillo|ini-linterna\s*\{/.test(cssTw) && !/puntero\(\)/.test(efJsTxt), '6 dic: sin giro hacia el puntero en el manifiesto, sin brillo que sigue al puntero en el cierre y sin linterna');
 // 5 y 7. la franja de marcas es EXACTAMENTE la de main (huella sha256 del bloque); sin efecto «marcas», sin botón de pausa ni pausa al pasar el mouse o con el teclado
 const bloqueMarcas = (() => { const a = html.indexOf('<p class="ini-logos-titulo'); return a < 0 ? '' : html.slice(html.lastIndexOf('<div', a), html.indexOf('</section>', a)); })();
 ok(require('crypto').createHash('sha256').update(bloqueMarcas).digest('hex') === 'be75c2c090fbabe88c4e6549ef122a059736350a88f8b734a2d0d27924736e9a', '6 dic: la franja «Marcas con las que hemos trabajado» es idéntica a la de main');
@@ -544,14 +552,14 @@ ok(!/ini-marcas-pausa|Pausar el carrusel|Reanudar el carrusel/.test(html) && !/m
 // 8. la luciérnaga de #lineas recorre el perímetro y se despide en el último vértice (no termina en el centro ni se inclina hacia el lado elegido)
 ok(!/CENTRO|inclinar|ini-lin-luci-reposo|ini-lin-luci-quieta/.test(efJs.lineas) && /trazar\(n \+ 1\);[^\n]*\n\s*despedir\(\);/.test(efJs.lineas) && /ini-lin-luci-adios/.test(efJs.lineas) && /if \(g\.parentNode\) g\.parentNode\.removeChild\(g\);/.test(efJs.lineas),'6 dic: la luciérnaga de #lineas deja todos los lados dibujados y se despide en el último vértice (no va al centro ni se inclina)');
 // 22 dic 2026 (encargo de Ricardo): sin destello, halo ni brillo alrededor de la luciérnaga (antes esta prueba EXIGÍA el destello de 850 ms); al terminar avisa con «ini:vuelo-fin»
-ok(/if \(reducido\) return;[^\n]*\n\s*var luci = esHex \? luciernaga\(/.test(efJs.lineas) && !/destello|halo/i.test(efJs.lineas.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '')) && !/ini-lin-luci-destello|ini-lin-luci-halo/.test(cssTw) && /ini:vuelo-fin/.test(efJs.lineas) && /\.ini-lin-luci \{ display: none; \}/.test(bloqueCss('lineas')), '22 dic: la luciérnaga se despide sin destello ni halo; con reduced-motion no aparece');
+ok(/if \(red\) return;[^\n]*\n\s*var luci = esHex \? luciernaga\(/.test(efJs.lineas) && !/destello|halo/i.test(efJs.lineas.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\/\/[^\n]*/g, '')) && !/ini-lin-luci-destello|ini-lin-luci-halo/.test(cssTw) && /ini:vuelo-fin/.test(efJs.lineas) && /\.ini-lin-luci \{ display: none; \}/.test(bloqueCss('lineas')), '22 dic: la luciérnaga se despide sin destello ni halo; con reduced-motion no aparece');
 
 // ------------------------------------------------------------ ronda 2 del 6 dic 2026 (5 pedidos de Ricardo sobre la vista previa)
 // 1. sin la luz del medio del hero: la mancha 3 (blanco/cian, centrada entre el texto y el hexágono) ya no está en la portada; las otras dos sí
 {
   // 22 dic 2026 (encargo de Ricardo): la malla de la portada es la del kit (.kit-mesh liviana, dos manchas, sin mancha central)
   const mallaPortada = (portada.match(/<div class="kit-mesh[^"]*" aria-hidden="true">[\s\S]*?<\/div>/) || [''])[0];
-  ok(/kit-mancha-1/.test(mallaPortada) && /kit-mancha-2/.test(mallaPortada) && !/mancha-3/.test(mallaPortada) && secciones.filter(s => !KIT_SECS.includes(s.id)).every(s => /ini-mancha-3/.test(s.html)), 'ronda 2: el hero no tiene la mancha de luz del medio (.ini-mancha-3); las demás secciones la conservan');
+  ok(/kit-mancha-1/.test(mallaPortada) && /kit-mancha-2/.test(mallaPortada) && !/mancha-3/.test(mallaPortada) && !/mancha-3/.test(main), 'ronda 2: el hero no tiene la mancha de luz del medio (22 dic 2026, limpieza: ninguna malla del inicio la lleva)');
 }
 // 2. Cómo trabajamos: íconos y nodos circulares; una luz azul (orbe) recorre el riel en lugar de la imagen de la luciérnaga.
 // 22 dic 2026 (encargo de Ricardo): el riel con el orbe se reemplaza por kit-tiempo (pasos + un documento que cambia de pantalla en cada paso). Se cuida lo nuevo:

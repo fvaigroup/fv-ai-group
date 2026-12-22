@@ -1,4 +1,6 @@
-/* Inicio (index.html): figuras de las dos líneas con el selector del kit, diagnóstico de 3 preguntas (marca el selector) y manifiesto.
+/* Inicio (index.html): figuras de las dos líneas con el selector del kit, diagnóstico de 3 preguntas (marca el selector), la parte final
+   según la elección (Delta y cierre) y los avisos de Luci. Lo que es solo efecto visual (vuelo de la luciérnaga, manifiesto, guía) está en
+   assets/inicio-efectos.js (22 dic 2026: la home ya no tiene núcleo propio, usa window.KIT).
    «Del caos al tablero» y «Cómo trabajamos» usan el kit (kit-antes y kit-tiempo); sus ejemplos los pone este archivo (22 dic 2026).
    Mejora progresiva: sin este archivo el inicio se lee completo (las listas de cada línea traen todo el texto y el enlace a WhatsApp).
    No guarda nada en el navegador ni en un servidor. Los textos de los lados salen de las listas del HTML (#lineas): se editan allí. */
@@ -12,6 +14,7 @@
   /* La linterna del cursor (assets/linterna.js) ya no se carga: en el inicio nada sigue al mouse (6 dic 2026, pedido de Ricardo). */
 
   function evento(nombre, datos) {
+    if (window.KIT && window.KIT.evento) { window.KIT.evento(nombre, datos || {}); return; }
     if (typeof window.gtag === 'function') window.gtag('event', nombre, datos || {});
   }
 
@@ -23,7 +26,7 @@
      Selector «¿Quién decide en su organización?» (KIT.selector; evento inicio_quien con { opcion }, sin datos personales; la elección no se guarda).
      La línea elegida se destaca y la otra queda visible, más tenue (#lineas[data-elegida]); sin elegir, las dos iguales. Siempre «usted».
      «No estoy seguro» lleva al diagnóstico de 3 preguntas. Maquetas (kit-escena, en grupo: una sola en movimiento a la vez): primero la
-     luciérnaga recorre el hexágono (assets/inicio-lineas.js avisa con «ini:vuelo-fin»), después el plan de acción y después el teléfono.
+     luciérnaga recorre el hexágono (assets/inicio-efectos.js avisa con «ini:vuelo-fin»), después el plan de acción y después el teléfono.
      Al elegir una línea, su maqueta vuelve a contar su historia y la otra queda quieta en su estado final.
      Datos de ejemplo (ficticios): solo los escribe este archivo, dentro de maquetas rotuladas «Ejemplo ilustrativo». */
   var KIT = window.KIT, secLin = document.getElementById('lineas');
@@ -221,69 +224,24 @@
     pintarPregunta();
   }
 
-  /* ----- manifiesto: cada frase aparece suave al entrar en pantalla */
-  var frases = [].slice.call(document.querySelectorAll('[data-frase]'));
-  if (frases.length) {
-    if (reducido || !('IntersectionObserver' in window)) { frases.forEach(function (f) { f.classList.add('is-in'); }); }
-    else {
-      var ioF = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); ioF.unobserve(e.target); } }); }, { threshold: 0.35 });
-      frases.forEach(function (f) { ioF.observe(f); });
-    }
-  }
-
-  /* ----- manifiesto: ventana de PowerShell que se teclea sola
-     Sin JS, o con prefers-reduced-motion, queda todo el texto a la vista. */
-  var ps = document.querySelector('[data-ps]');
-  if (ps && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    var psLineas = [].slice.call(ps.querySelectorAll('.ps-l')).map(function (el) {
-      var nodos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
-      while ((n = w.nextNode())) nodos.push({ n: n, t: n.nodeValue });
-      return { el: el, nodos: nodos, cmd: el.classList.contains('ps-cmd') };
+  /* ----- la parte final sigue la elección de «¿Quién decide en su organización?» (antes assets/inicio-cierre.js; 22 dic 2026, encargo de Ricardo)
+     #delta-app[data-elegida="hex"] (gerencia o junta) se reduce: sin la ventana de las apps (CSS; el texto nombra las cuatro).
+     #cierre[data-elegida]: el botón principal es «Agendar diagnóstico gratis» (hex) o «Escribir por WhatsApp» (tri); sin elegir, los dos (CSS).
+     El WhatsApp del cierre lleva un mensaje según la elección (sin datos personales; la opción no se guarda). Siempre «usted». */
+  if (KIT && KIT.alCambiar) {
+    var LINEA = { gerencia: 'hex', negocio: 'tri' };
+    var WA_CIERRE = {
+      gerencia: 'Hola F&V, vengo de la página de inicio. En mi organización decide una gerencia o junta directiva y quiero conversar.',
+      negocio: 'Hola F&V, vengo de la página de inicio. Tengo un negocio y quiero conversar.'
+    };
+    var WA_CIERRE_BASE = 'Hola F&V, vengo de la página de inicio y quiero conversar.';
+    var secsFin = [document.getElementById('delta-app'), document.getElementById('cierre')];
+    var waCierre = document.querySelector('#cierre [data-cierre-wa]');
+    KIT.alCambiar(function (id) {
+      var l = LINEA[id] || '';
+      secsFin.forEach(function (s) { if (s) s.setAttribute('data-elegida', l); });
+      if (waCierre) waCierre.href = KIT.wa(WA_CIERRE[id] || WA_CIERRE_BASE);
     });
-    var psFin = ps.querySelector('.ps-fin'), psCur = ps.querySelector('.ps-cur');
-    psLineas.forEach(function (l) { l.el.style.visibility = 'hidden'; l.nodos.forEach(function (x) { if (!x.n.parentNode.classList.contains('ps-p')) x.n.nodeValue = ''; }); });
-    psFin.style.visibility = 'hidden';
-    var psTeclea = function (i) {
-      if (i >= psLineas.length) { psFin.style.visibility = 'visible'; return; }
-      var l = psLineas[i], tipo = l.nodos.filter(function (x) { return !x.n.parentNode.classList.contains('ps-p'); });
-      l.el.style.visibility = 'visible';
-      l.el.appendChild(psCur);
-      var total = tipo.reduce(function (a, x) { return a + x.t.length; }, 0), k = 0;
-      var paso = function () {
-        k = l.cmd ? k + 1 : total;
-        var resto = k;
-        tipo.forEach(function (x) { var c = Math.min(resto, x.t.length); x.n.nodeValue = x.t.slice(0, c); resto -= c; });
-        if (k < total) setTimeout(paso, 22 + Math.random() * 34);
-        else setTimeout(function () { psTeclea(i + 1); }, l.cmd ? 380 : 160);
-      };
-      setTimeout(paso, i === 0 ? 300 : 120);
-    };
-    var ioPs = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { ioPs.disconnect(); psFin.appendChild(psCur); psTeclea(0); }
-    }, { threshold: 0.4 });
-    ioPs.observe(ps);
-  }
-
-  /* ----- manifiesto: luciérnaga 3D que gira 360° con el scroll
-     El script (assets/fv-logo-3d/fv-logo-3d.js) solo se descarga cuando la sección está a ~600 px de entrar en pantalla.
-     La luciérnaga aparece (fundido) al entrar; el giro lo calcula el componente según el avance por #manifiesto. */
-  var logoGiro = document.querySelector('[data-giro-manifiesto]');
-  if (logoGiro) {
-    var giro = logoGiro.closest('.ini-manif-giro') || logoGiro;
-    var secM = document.getElementById('manifiesto');
-    var cargarGiro = function () {
-      if (window.customElements && !customElements.get('fv-logo-3d') && !document.querySelector('script[data-fv-logo-3d]')) {
-        var s3 = document.createElement('script'); s3.src = '/assets/fv-logo-3d/fv-logo-3d.js'; s3.defer = true; s3.setAttribute('data-fv-logo-3d', '');
-        document.head.appendChild(s3);
-      }
-    };
-    if (!('IntersectionObserver' in window)) { cargarGiro(); giro.classList.add('is-in'); }
-    else {
-      var ioCarga = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { cargarGiro(); ioCarga.disconnect(); } }, { rootMargin: '600px 0px' });
-      ioCarga.observe(secM);
-      var ioVer = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { giro.classList.add('is-in'); ioVer.disconnect(); } }, { threshold: 0.2 });
-      ioVer.observe(logoGiro);
-    }
   }
 
   /* ----- Luci con personalidad: un aviso según la sección que se está viendo
