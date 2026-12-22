@@ -38,6 +38,7 @@
 <meta name="twitter:title" content="Finanzas con IA: curso presencial en Valencia, Venezuela | F&V AI Group">
 <meta name="twitter:description" content="Curso presencial de 3 sábados en Valencia para automatizar tus finanzas con IA. Máximo 6 personas, $299,99 en 3 cuotas.">
 <meta name="twitter:image" content="https://www.fvaigroup.com/assets/og-curso-finanzas-ia.png">
+<!-- curso-jsonld:inicio curso="finanzas-con-ia" fecha="2026-12-21" -->
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -56,38 +57,11 @@
     "category": "Paid",
     "price": "299.99",
     "priceCurrency": "USD",
-    "url": "https://www.fvaigroup.com/triangular/cursos/finanzas-con-ia",
-    "availability": "https://schema.org/InStock"
-  },
-  "hasCourseInstance": [
-    {
-      "@type": "CourseInstance",
-      "courseMode": "Onsite",
-      "startDate": "2026-11-07",
-      "endDate": "2026-11-21",
-      "courseSchedule": {
-        "@type": "Schedule",
-        "repeatFrequency": "P1W",
-        "repeatCount": 3,
-        "byDay": "https://schema.org/Saturday",
-        "startTime": "14:00",
-        "endTime": "18:00",
-        "scheduleTimezone": "America/Caracas"
-      },
-      "location": {
-        "@type": "Place",
-        "name": "F&V AI Group, Valencia",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Valencia",
-          "addressRegion": "Carabobo",
-          "addressCountry": "VE"
-        }
-      }
-    }
-  ]
+    "url": "https://www.fvaigroup.com/triangular/cursos/finanzas-con-ia"
+  }
 }
 </script>
+<!-- curso-jsonld:fin -->
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
 <link rel="stylesheet" href="/assets/css/tailwind.css">
@@ -105,7 +79,7 @@
 <script src="/assets/eventos.js"></script>
 <script>
   // La próxima cohorte vigente sale de /assets/eventos.js (ahí se editan fechas, horas y cupos). El contador se oculta solo al pasar el inicio.
-  // Si no queda ninguna cohorte por empezar, las fechas dicen «Próximas fechas: escríbenos por WhatsApp» y no hay contador.
+  // Si no queda ninguna cohorte por empezar, las fechas dicen «Próxima fecha por anunciar», el horario «Por confirmar» y no hay contador.
   (function () {
     var c = window.FV_EVENTOS.cursoProximo();
     var f = c.vigente ? c.fechasTexto.charAt(0).toUpperCase() + c.fechasTexto.slice(1) : c.fechasTexto;
@@ -452,8 +426,8 @@
 <section class="relative py-24 border-b border-white/5">
   <div class="max-w-4xl mx-auto px-6 lg:px-8">
     <div class="reveal text-center mb-12">
-      <h2 class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight mb-4 uppercase tracking-tight">Próxima <span class="texto-linea">Cohorte Abierta</span></h2>
-      <p class="text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto">Nuestras aperturas son limitadas y por grupos reducidos. Este es el detalle de la fecha más próxima:</p>
+      <h2 class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight mb-4 uppercase tracking-tight">Próxima <span class="texto-linea">Cohorte</span></h2>
+      <p class="text-lg text-slate-400 leading-relaxed max-w-2xl mx-auto">Nuestras aperturas son limitadas y por grupos reducidos. Este es el detalle de la próxima cohorte:</p>
     </div>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 stagger-grid">
@@ -463,7 +437,7 @@
       </div>
       <div class="reveal p-6 rounded-lg bg-fv-surface box-glow-tri flex gap-4 items-start">
         <svg class="w-7 h-7 shrink-0 text-fv-triPurple" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" stroke-width="1.5"/><path stroke-linecap="round" stroke-width="1.5" d="M16 3v4M8 3v4M3 10h18"/></svg>
-        <p class="text-slate-300 leading-relaxed"><span class="text-white font-head font-semibold">Fechas:</span> <span id="cohorte-fechas">Sábados 7, 14 y 21 de noviembre.</span><br><span class="text-white font-head font-semibold">Horario:</span> <span id="cohorte-horario">2:00 a 6:00 pm</span></p>
+        <p class="text-slate-300 leading-relaxed"><span class="text-white font-head font-semibold">Fechas:</span> <span id="cohorte-fechas">Próxima fecha por anunciar.</span><br><span class="text-white font-head font-semibold">Horario:</span> <span id="cohorte-horario">Por confirmar</span></p>
       </div>
       <div class="reveal p-6 rounded-lg bg-fv-surface box-glow-tri flex gap-4 items-start">
         <svg class="w-7 h-7 shrink-0 text-fv-triGreen" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17 20v-1a4 4 0 00-4-4H7a4 4 0 00-4 4v1M21 20v-1a4 4 0 00-3-3.87M16 4.13a3.5 3.5 0 010 6.74"/><circle cx="10" cy="8" r="3.5" stroke-width="1.5"/></svg>
@@ -482,11 +456,6 @@
       <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20av%C3%ADsame%20cuando%20haya%20nueva%20fecha%20de%20Finanzas%20con%20IA%20(%E2%96%B2)" data-ev-wa="curso" target="_blank" rel="noopener" data-cta="curso_sin_fechas" data-evento="avisame_curso_finanzas" class="btn-linea mt-4 inline-flex justify-center items-center min-h-[48px] px-6 py-3 font-head font-semibold rounded-lg">Escríbenos por WhatsApp</a>
     </div>
 
-    <div data-ev-show="oct:vigente" class="hidden reveal mt-10 p-6 rounded-lg bg-fv-surface border border-fv-triPurple/40 text-center">
-      <p class="font-head text-xs font-semibold uppercase tracking-[0.2em] text-fv-triPurple mb-2">Siguiente cohorte</p>
-      <p class="text-slate-200 text-lg"><span data-ev="curso.nov.fechas">sábados 7, 14 y 21 de noviembre de 2026</span>, <span data-ev="curso.nov.hora">2:00 a 6:00 pm</span> · <span data-ev="curso.nov.cupos">Máximo 6 personas</span></p>
-      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20mi%20cupo%20en%20Finanzas%20con%20IA%20(%E2%96%B2%2C%207%2C%2014%20y%2021%20de%20nov).%20%C2%BFC%C3%B3mo%20pago%3A%20en%203%20cuotas%20o%20de%20contado%3F" data-ev-wa="curso-nov" target="_blank" rel="noopener" data-cta="curso_siguiente" data-evento="reservo_curso" class="btn-secondary mt-4 inline-flex justify-center items-center px-6 py-3 font-head font-semibold rounded-lg">Reservar la cohorte de noviembre</a>
-    </div>
 
     <!-- Contador regresivo: se muestra solo si window.PROXIMA_COHORTE.inicioISO está en el futuro -->
     <div id="countdown" class="reveal mt-12 text-center" hidden>

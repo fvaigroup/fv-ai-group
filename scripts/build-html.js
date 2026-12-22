@@ -14,7 +14,7 @@
 //   wa      = mensaje de WhatsApp de esa página, en texto plano (el build lo codifica). Sin él: «Hola F&V, tengo una consulta».
 //
 // Las categorías de los desplegables salen de data/catalogo.json (si existe) o de data/catalogo-base.json.
-// Determinista y con saltos de línea LF: sin fechas ni rutas de la máquina.
+// Determinista y con saltos de línea LF: sin rutas de la máquina; la única fecha es la de referencia del JSON-LD de cursos (ver 3a).
 // Funciones reutilizables para las fases que generan páginas: renderHeader, renderFooter, insertar, listarPaginas, procesarPagina.
 //
 // Orden de trabajo del build:
@@ -28,6 +28,11 @@
 //        <!-- figura:inicio forma="hex" -->  ...  <!-- figura:fin -->      (forma = hex | tri; el contenido sale de partials/figura-<forma>.html;
 //        con trato="tu" los textos en «usted» pasan a «tú», ver TRATO_TU)
 //      Así los lados y sus textos se editan en un solo lugar y el inicio, /hexagonal y /triangular no se desincronizan;
+//   3a) se rellena el JSON-LD de los cursos desde assets/eventos.js (scripts/eventos-jsonld.js):
+//        <!-- curso-jsonld:inicio curso="finanzas-con-ia" fecha="AAAA-MM-DD" -->  ...  <!-- curso-jsonld:fin -->   (Course)
+//        <!-- curso-jsonld:inicio lista="cursos" -->  ...  <!-- curso-jsonld:fin -->                               (ItemList)
+//      El Course depende de la fecha (solo anuncia cohortes por empezar): el build usa la fecha de hoy en Venezuela (FV_HOY=AAAA-MM-DD
+//      la simula) y la anota en fecha="…"; --check regenera con la fecha anotada, así no falla solo porque pasó un día;
 //   3b) se rellenan el encabezado y el pie compartidos;
 //   4) se genera sitemap.xml (scripts/catalogo/sitemap.js): catálogo + páginas estáticas vivas; con --check se compara.
 //   Las páginas generadas llevan un comentario «no editar a mano»: el build las reescribe.
@@ -36,6 +41,7 @@ const path = require('path');
 const { generarPaginas } = require('./catalogo/generar');
 const { reemplazarMarcadores } = require('./catalogo/tarjetas');
 const sitemap = require('./catalogo/sitemap');
+const { insertarCursosJsonLd } = require('./eventos-jsonld');
 
 const RAIZ = path.resolve(__dirname, '..');
 const PARCIALES = path.join(RAIZ, 'partials');
@@ -291,11 +297,12 @@ function insertarLados(html, archivo) {
   });
 }
 
-// Una página completa: tarjetas de los marcadores + figuras + encabezado y pie. opciones: { catalogo, archivo }
+// Una página completa: tarjetas de los marcadores + figuras + JSON-LD de cursos + encabezado y pie. opciones: { catalogo, archivo, check, hoy }
 function procesarPagina(html, opciones) {
   opciones = opciones || {};
   const cat = opciones.catalogo || cargarCatalogo();
-  const conTarjetas = insertarLados(insertarFiguras(reemplazarMarcadores(html.replace(/\r\n/g, '\n'), cat, opciones.archivo), opciones.archivo), opciones.archivo);
+  let conTarjetas = insertarLados(insertarFiguras(reemplazarMarcadores(html.replace(/\r\n/g, '\n'), cat, opciones.archivo), opciones.archivo), opciones.archivo);
+  conTarjetas = insertarCursosJsonLd(conTarjetas, { archivo: opciones.archivo, check: opciones.check, hoy: opciones.hoy });
   return insertar(conTarjetas, { catalogo: cat, archivo: opciones.archivo });
 }
 
@@ -397,7 +404,7 @@ function main(argv) {
     const esGenerada = Object.prototype.hasOwnProperty.call(generadas, archivo);
     let nuevo = esGenerada ? generadas[archivo] : actual.replace(/\r\n/g, '\n');
     if (migrar && !esGenerada) nuevo = migrarPagina(archivo, nuevo);
-    nuevo = procesarPagina(nuevo, { catalogo: cat, archivo });   // 2) tarjetas  3) encabezado y pie
+    nuevo = procesarPagina(nuevo, { catalogo: cat, archivo, check });   // 2) tarjetas  3) figuras, JSON-LD de cursos, encabezado y pie
     if (nuevo !== actual) {
       cambiadas.push(archivo);
       if (!check) { fs.mkdirSync(path.dirname(ruta), { recursive: true }); fs.writeFileSync(ruta, nuevo, 'utf8'); }

@@ -135,6 +135,7 @@ Después de publicar:
 | `software.test.js` | La tabla de precios de Club, Condominio y Gym (`assets/precios-software.js`), sus bordes de plan y que las tres páginas lean de la misma fuente. |
 | `club.test.js` | La calculadora de `/club`: la línea sale de la pregunta de la junta y el plan, del número de socios. |
 | `eventos.test.js` | `assets/eventos.js` con fechas simuladas: qué talleres y cohortes se ofrecen según el día en Venezuela y el aviso cuando no queda ninguna fecha. |
+| `cursos-datos.test.js` | Parte pura de `assets/eventos.js` (`calcular(hoy, eventos)`) y el JSON-LD del curso que genera el build (`scripts/eventos-jsonld.js`): con y sin cohorte futura, reserva hasta el primer día inclusive, 12 horas, y que `--check` no falle solo porque pasó un día (regenera con la fecha anotada en el marcador; `FV_HOY=AAAA-MM-DD` simula otro día). |
 | `catalogo.test.js` | El catálogo contra las reglas de `data/ESQUEMA.md` (las mismas de `validar-catalogo.js`). |
 | `listados.test.js` | `/servicios` y `/productos` al día respecto del catálogo; cada ítem una sola vez como tarjeta; tarjetas con un solo enlace y sin WhatsApp; precios; el marcador de tarjetas. |
 | `detalle.test.js` | Las 23 páginas de detalle al día y cada una revisada: secciones, precios, mensajes de WhatsApp, enlaces relacionados y nombres de línea. |

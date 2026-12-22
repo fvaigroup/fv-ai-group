@@ -1,9 +1,10 @@
 // Prueba de assets/eventos.js con un DOM mínimo simulado y fechas falsas (sin dependencias).
 //  - Las fechas se comparan con el día de hoy en Venezuela (America/Caracas).
 //  - El taller del sábado 17 de octubre de 2026 se ofrece hasta ese día y se oculta desde el 18.
-//  - Una cohorte se ofrece hasta el día de su primera clase; la de octubre (empezó el 10) ya no.
+//  - Una cohorte se ofrece hasta el día de su primera clase inclusive (la de noviembre, hasta el 7 de noviembre).
 //  - Sin ninguna fecha futura se muestra «Próximas fechas: escríbenos por WhatsApp».
-//  - El HTML por defecto de /triangular/cursos/finanzas-con-ia (y de /cursos mientras exista) no anuncia la cohorte de octubre.
+//  - El HTML por defecto de /triangular/cursos/finanzas-con-ia no anuncia fechas (sin JavaScript no se sabe si ya pasaron).
+//  - La cohorte de octubre se quitó de assets/eventos.js el 21 dic 2026 (ya no la usaba ninguna página). Más pruebas en tests/cursos-datos.test.js.
 // Uso: node tests/eventos.test.js
 const fs = require('fs');
 const path = require('path');
@@ -57,13 +58,11 @@ function dom() {
   return {
     taller: elemento({ 'data-ev-show': 'taller:vigente' }),
     tallerFecha: elemento({ 'data-ev': 'taller.fecha' }),
-    oct: elemento({ 'data-ev-show': 'oct:vigente' }, ['hidden']),
     nov: elemento({ 'data-ev-show': 'nov:vigente' }),
     sinFechas: elemento({ 'data-ev-show': 'eventos:sin-fechas' }, ['hidden']),
     cursoSinFechas: elemento({ 'data-ev-show': 'curso:sin-fechas' }, ['hidden']),
     proximas: elemento({ 'data-ev': 'eventos.proximas' }),
     cursoFechas: elemento({ 'data-ev': 'curso.fechas' }),
-    waOct: elemento({ 'data-ev-wa': 'curso-oct', href: '#' }),
     waNov: elemento({ 'data-ev-wa': 'curso-nov', href: '#' }),
     waProx: elemento({ 'data-ev-wa': 'proximas', href: '#' })
   };
@@ -76,11 +75,9 @@ const texto = el => decodeURIComponent(el.getAttribute('href').split('?text=')[1
   const d = dom(); const E = cargar('2026-10-17T12:00:00-04:00', Object.values(d));
   ok(E.hoy === '2026-10-17', 'hoy en Caracas: ' + E.hoy);
   ok(visible(d.taller), '17 oct: el taller del 17 se ve');
-  ok(!visible(d.oct), '17 oct: la cohorte de octubre (empezó el 10) no se ofrece');
   ok(visible(d.nov), '17 oct: la cohorte de noviembre se ofrece');
   ok(!visible(d.sinFechas) && !visible(d.cursoSinFechas), '17 oct: no se muestra «Próximas fechas»');
   ok(d.cursoFechas.textContent === 'sábados 7, 14 y 21 de noviembre de 2026', '17 oct: curso.fechas = noviembre (' + d.cursoFechas.textContent + ')');
-  ok(/avísame/.test(texto(d.waOct)), '17 oct: el WhatsApp de octubre pide aviso, no reserva');
   ok(/7, 14 y 21 de nov/.test(texto(d.waNov)), '17 oct: el WhatsApp de noviembre reserva noviembre');
   ok(/próximas fechas/.test(texto(d.waProx)), 'WhatsApp de «proximas»');
   const c = E.cursoProximo();
@@ -112,21 +109,24 @@ const texto = el => decodeURIComponent(el.getAttribute('href').split('?text=')[1
 })();
 (function () {
   const d = dom(); const E = cargar('2026-11-08T09:00:00-04:00', Object.values(d));
-  ok(!visible(d.nov) && !visible(d.oct) && !visible(d.taller), '8 nov: no se ofrece nada');
+  ok(!visible(d.nov) && !visible(d.taller), '8 nov: no se ofrece nada');
+  ok(/avísame/.test(texto(d.waNov)), '8 nov: el WhatsApp de noviembre pide aviso, no reserva');
   ok(visible(d.sinFechas) && visible(d.cursoSinFechas), '8 nov: se muestra «Próximas fechas: escríbenos por WhatsApp»');
   const c = E.cursoProximo();
-  ok(c.vigente === false && c.inicioISO === null && c.fechasTexto === 'Próximas fechas: escríbenos por WhatsApp', '8 nov: cursoProximo sin cohorte');
+  ok(c.vigente === false && c.inicioISO === null && c.fechasTexto === 'Próxima fecha por anunciar', '8 nov: cursoProximo sin cohorte');
   ok(E.datos['eventos.resumen'] === 'Próximas fechas: escríbenos por WhatsApp', '8 nov: resumen sin fechas');
   ok(E.estado['eventos:sin-fechas'] === true && E.estado['eventos:con-fechas'] === false, '8 nov: estados de «sin fechas»');
 })();
 
-// ---------- 5) HTML por defecto (sin JavaScript): no anuncia la cohorte de octubre ----------
+// ---------- 5) HTML por defecto (sin JavaScript): no anuncia fechas ----------
 ['triangular/cursos/finanzas-con-ia.html'].forEach(f => {
   const html = leer(f);
-  for (const m of html.matchAll(/<[^>]*data-ev-show="oct:vigente"[^>]*>/g)) ok(/class="[^"]*\bhidden\b/.test(m[0]), f + ': lo de la cohorte de octubre va oculto por defecto: ' + m[0].slice(0, 80));
+  ok(!/oct:vigente|curso-oct|curso\.oct\./.test(html), f + ': ya no hay nada de la cohorte de octubre');
+  ok(/<span id="cohorte-fechas">Próxima fecha por anunciar\.<\/span>/.test(html), f + ': sin JavaScript las fechas dicen «Próxima fecha por anunciar»');
   for (const m of html.matchAll(/<[^>]*data-ev-show="(?:eventos|curso):sin-fechas"[^>]*>/g)) ok(/class="[^"]*\bhidden\b/.test(m[0]), f + ': el aviso «Próximas fechas» va oculto por defecto');
   ok(/data-ev-show="(?:eventos|curso):sin-fechas"/.test(html), f + ': tiene el aviso «Próximas fechas: escríbenos por WhatsApp»');
   ok(!/"startDate": "2026-10-10"/.test(html), f + ': el JSON-LD ya no trae la cohorte de octubre');
+  ok(!/de (?:octubre|noviembre)/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), f + ': el texto por defecto no anuncia octubre ni noviembre');
   ok(!/Sábados 10, 17 y 24 de octubre/.test(html), f + ': el texto por defecto no anuncia octubre');
 });
 
