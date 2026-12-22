@@ -23,6 +23,7 @@
      KIT.ejemplos(dic)             datos de ejemplo de la página: llena cada [data-ej="clave"] (dentro de maquetas «Ejemplo ilustrativo»)
      KIT.selector(cfg)             selector que personaliza la página (ver abajo); KIT.sel(), KIT.datos(), KIT.alCambiar(fn)
      KIT.evento(nombre, datos)     gtag si está cargado
+     KIT.pestanas(caja)            (kit-pestanas) .elegir(x) / .actual(): elegir una pestaña desde el JS de la página
    Selector: cfg = { opciones: { id: { k: {clave: texto}, listas: {clave: [textos]}, ej: {clave: texto}, wa: 'mensaje' } }, inicial, evento }
      [data-kit-sel="id"]           botones (aria-pressed); [data-k="clave"] texto; [data-kit-lista="clave"] cambia el texto de cada <li>;
      [data-kit-wa]                 enlaces de WhatsApp con el mensaje de la opción ([data-kit-wa="clave"] usa k[clave] como mensaje)
