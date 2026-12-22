@@ -122,9 +122,11 @@ const texto = el => decodeURIComponent(el.getAttribute('href').split('?text=')[1
 ['triangular/cursos/finanzas-con-ia.html'].forEach(f => {
   const html = leer(f);
   ok(!/oct:vigente|curso-oct|curso\.oct\./.test(html), f + ': ya no hay nada de la cohorte de octubre');
-  ok(/<span id="cohorte-fechas">Próxima fecha por anunciar\.<\/span>/.test(html), f + ': sin JavaScript las fechas dicen «Próxima fecha por anunciar»');
-  for (const m of html.matchAll(/<[^>]*data-ev-show="(?:eventos|curso):sin-fechas"[^>]*>/g)) ok(/class="[^"]*\bhidden\b/.test(m[0]), f + ': el aviso «Próximas fechas» va oculto por defecto');
-  ok(/data-ev-show="(?:eventos|curso):sin-fechas"/.test(html), f + ': tiene el aviso «Próximas fechas: escríbenos por WhatsApp»');
+  ok(/<span id="cohorte-fechas"[^>]*>Próxima fecha por anunciar<\/span>/.test(html), f + ': sin JavaScript las fechas dicen «Próxima fecha por anunciar»');
+  // la página rehecha con el kit (assets/finanzas-con-ia.js): sin JavaScript se ve el estado «sin fecha» y lo de la cohorte va oculto
+  ok(/<div[^>]*data-fc-contador hidden>/.test(html), f + ': la cuenta regresiva va oculta por defecto (nunca se ve en cero)');
+  for (const m of html.matchAll(/<[^>]*data-fc-solo="con"[^>]*>/g)) ok(/\shidden[\s>]/.test(m[0]), f + ': lo que solo va con cohorte abierta está oculto por defecto');
+  ok(/data-fc-cta[^>]*>(?:<span[^>]*>)?Avísame de la próxima fecha</.test(html), f + ': sin JavaScript el botón dice «Avísame de la próxima fecha»');
   ok(!/"startDate": "2026-10-10"/.test(html), f + ': el JSON-LD ya no trae la cohorte de octubre');
   ok(!/de (?:octubre|noviembre)/.test(html.replace(/<script[\s\S]*?<\/script>/g, '')), f + ': el texto por defecto no anuncia octubre ni noviembre');
   ok(!/Sábados 10, 17 y 24 de octubre/.test(html), f + ': el texto por defecto no anuncia octubre');

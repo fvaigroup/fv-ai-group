@@ -5450,3 +5450,163 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
   .cu-caos .cu-fila, .cu-orden .cu-fila, .cu-radio span, .cu-res-sab li { transition: none; }
 }
 /* ===== /cursos:base ===== */
+
+/* ===== finanzas-con-ia:base ===== */
+/* /triangular/cursos/finanzas-con-ia (21 dic 2026): convencer y conseguir la inscripción. Página armada con el kit (bloques kit:<clave>, .linea-tri =
+   verde #4ade80 y morado #a855f7); aquí solo lo propio, con prefijo fc-. Lógica en assets/finanzas-con-ia.js. Sin cian ni naranja.
+   La maqueta de la portada tiene alto fijo (los datos de ejemplo los escribe el JS al elegir una opción: no mueven nada). Sin data-paso (o con
+   reduced-motion, ya terminada) la hoja se ve llena y con el total. Los dos estados de fecha cambian textos, no tamaños (salvo el contador). */
+.fc [hidden] { display: none !important; }
+html:has(main.fc) { scroll-padding-bottom: 6rem; }
+html:not(.kit-js) .fc-solo-js { display: none !important; }
+/* ---- Portada ---- */
+.fc-cuando { display: flex; align-items: center; gap: .6rem; min-height: 1.6em; margin: 1.25rem 0 0; color: #cbd5e1; font: 500 .9375rem/1.4 'Space Grotesk', sans-serif; }
+.fc-punto { flex: none; width: .55rem; height: .55rem; border-radius: 50%; background: #94a3b8; }
+.fc-con-fecha .fc-punto { background: rgb(var(--k1)); box-shadow: 0 0 10px rgb(var(--k1)); }
+@media (max-width: 639px) { .fc-opciones li:last-child { grid-column: 1 / -1; } }
+.fc-maq { container-type: inline-size; width: min(100%, 36rem); overflow: hidden; }
+.fc-maq-barra { display: flex; align-items: center; gap: .7rem; padding: .7rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.fc-maq-t { min-width: 0; overflow: hidden; color: #fff; font: 700 .8125rem/1.2 'Space Grotesk', sans-serif; white-space: nowrap; text-overflow: ellipsis; }
+.fc-maq-cuerpo { display: grid; }
+.fc-chat { display: flex; flex-direction: column; justify-content: flex-start; gap: .5rem; height: 12.5rem; padding: .8rem .85rem; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.fc-burbuja { flex: none; margin: 0; max-width: 92%; padding: .5rem .7rem; border-radius: 1rem; font-size: .78rem; line-height: 1.4; }
+.fc-quien { display: block; margin-bottom: .1rem; font: 700 .625rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.fc-yo { align-self: flex-end; min-height: 3.2rem; width: 92%; border-bottom-right-radius: .3rem; background: rgba(var(--k1), .18); border: 1px solid rgba(var(--k1), .35); color: #f0fdf4; }
+.fc-ia { align-self: flex-start; border-bottom-left-radius: .3rem; background: rgba(var(--k2), .16); border: 1px solid rgba(var(--k2), .35); color: #faf5ff; }
+.fc-hoja { padding: .75rem .85rem .9rem; min-width: 0; }
+.fc-hoja-t { display: flex; align-items: center; gap: .55rem; margin: 0 0 .5rem; color: #fff; font: 700 .8125rem/1.2 'Space Grotesk', sans-serif; white-space: nowrap; overflow: hidden; }
+.fc-hoja-t > span:last-child { overflow: hidden; text-overflow: ellipsis; }
+.fc-hoja-ico { flex: none; width: 1rem; height: 1rem; border-radius: .25rem; background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 50% 0 / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 0 50% / 100% 1px no-repeat, rgb(var(--k1)); }
+.fc-fila { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .75fr) minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: .4rem; min-height: 2.05rem; padding: 0 .35rem; border-bottom: 1px solid rgba(255, 255, 255, .07); color: #e2e8f0; font: 500 .75rem/1.2 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+.fc-fila > * { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.fc-fila > :nth-child(3), .fc-fila > :nth-child(4) { text-align: right; }
+.fc-fila > b { color: #fff; font-weight: 700; }
+.fc-fila > b.is-mal { color: #fca5a5; }
+.fc-fila-cab { min-height: 1.7rem; color: #94a3b8; font-size: .625rem; letter-spacing: .06em; text-transform: uppercase; }
+.fc-maq .fc-fila[data-kit-n] { transition-delay: calc(var(--i, 0) * 140ms); }
+.fc-total { display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; height: 2.8rem; gap: .5rem; margin: .6rem 0 0; padding: .55rem .8rem; border-radius: .9rem; background: linear-gradient(135deg, rgba(var(--k1), .16), rgba(var(--k2), .16)); border: 1px solid rgba(var(--k1), .35); color: #e2e8f0; font-size: .8rem; }
+.fc-total b { color: #fff; font: 800 1.2rem/1 'Plus Jakarta Sans', 'Geist', sans-serif; font-variant-numeric: tabular-nums; }
+@container (min-width: 31rem) {
+  .fc-maq-cuerpo { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); height: 17.5rem; }
+  .fc-chat { height: auto; border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, .08); }
+  .fc-hoja { align-self: center; }
+}
+@media (max-width: 400px) { .fc-chat { height: 14rem; } .fc-fila { gap: .3rem; padding: 0 .15rem; font-size: .6875rem; } .fc-hoja { padding: .7rem .6rem .85rem; } }
+/* ---- Lo esencial ---- */
+.fc-cert { width: 3.4rem; height: 3.4rem; }
+/* ---- El problema ---- */
+.fc-resuelve { display: flex; flex-wrap: wrap; align-items: center; gap: 0 .4rem; margin: 2rem 0 0; color: #e2e8f0; font-size: 1.0625rem; }
+/* ---- Calculadora ---- */
+.fc-calc-form { min-width: 0; }
+.fc-err { margin: 0; color: #fca5a5; font-size: .8125rem; line-height: 1.4; }
+.fc-err:empty { display: none; }
+.kit-num[aria-invalid="true"] { border-color: #f87171; }
+.fc-tasa-estado { display: block; min-height: 2.8em; }
+.fc-calc.is-sin-tasa .fc-tasa-estado { color: #fde68a; }
+.fc-calc-n { min-height: 1em; overflow-wrap: anywhere; }
+.fc-calc-bs { margin: 0; min-height: 1.5em; color: #fff; font: 700 1.25rem/1.3 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.fc-calc-aviso { margin: 0; min-height: 2.9em; color: var(--k-claro-2); font-size: .9375rem; line-height: 1.45; }
+.fc-calc-det { margin: 0; min-height: 1.4em; color: #94a3b8; font-size: .875rem; }
+html:not(.kit-js) .fc-calc-sinjs { padding: 1.25rem 1.4rem; color: #e2e8f0; line-height: 1.6; }
+/* ---- Los tres sábados ---- */
+.fc-al-terminar { margin: .9rem 0 0 !important; padding-top: .8rem; border-top: 1px solid rgba(255, 255, 255, .1); color: #e2e8f0 !important; font-size: .9375rem; }
+.fc-al-terminar b { color: var(--k-claro); }
+.fc-mini { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, .8fr); gap: .5rem; margin: 0; padding: .55rem .2rem; border-bottom: 1px solid rgba(255, 255, 255, .08); color: #cbd5e1; font: 500 .8125rem/1.3 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+.fc-mini > :not(:first-child) { text-align: right; }
+.fc-mini b { color: #fff; }
+.fc-mini-cab { padding-top: 0; color: #94a3b8; font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; }
+.fc-mini-tot { display: flex; justify-content: space-between; align-items: center; margin: .8rem 0 0; padding: .6rem .8rem; border-radius: .8rem; background: linear-gradient(135deg, rgba(var(--k1), .16), rgba(var(--k2), .16)); border: 1px solid rgba(var(--k1), .35); color: #e2e8f0; font-size: .8125rem; }
+.fc-mini-tot b { color: #fff; font: 800 1.15rem/1 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.fc-par { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto; align-items: center; gap: .5rem; margin: 0; padding: .55rem .2rem; border-bottom: 1px solid rgba(255, 255, 255, .08); font-size: .8125rem; }
+.fc-par > span { min-width: 0; }
+.fc-par b { display: block; overflow: hidden; color: #fff; font: 700 .8125rem/1.25 'Space Grotesk', sans-serif; white-space: nowrap; text-overflow: ellipsis; }
+.fc-par small { color: #94a3b8; font-size: .75rem; }
+.fc-par-cab { padding-top: 0; color: #94a3b8; font: 600 .625rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.fc-par-f { color: var(--k-claro); font-size: .95rem; }
+.fc-par .kit-pill { font-style: normal; }
+.fc-barras { display: grid; gap: .55rem; margin: 0; padding: 0; list-style: none; }
+.fc-barras li { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) 3.4rem; align-items: center; gap: .6rem; color: #cbd5e1; font: 500 .8125rem/1.2 'Space Grotesk', sans-serif; }
+.fc-barras i { display: block; width: var(--v, 50%); height: .65rem; border-radius: 999px; background: var(--k-btn); }
+.fc-barras b { color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+/* ---- Antes y después: piezas del caos ---- */
+.fc-caos-1 { left: 4%; top: 16%; transform: rotate(-3deg); }
+.fc-caos-2 { left: 36%; top: 40%; transform: rotate(2deg); }
+.fc-caos-3 { left: 62%; top: 14%; }
+.fc-caos-4 { left: 8%; top: 68%; }
+.fc-caos-5 { right: 8%; bottom: 10%; }
+@media (max-width: 639px) {
+  .fc-caos-1 { left: 3%; top: 12%; } .fc-caos-2 { left: 20%; top: 44%; } .fc-caos-3 { left: 30%; top: 64%; }
+  .fc-caos-4 { left: 4%; top: 82%; } .fc-caos-5 { right: 4%; top: 12%; bottom: auto; }
+}
+/* ---- Qué incluye ---- */
+.fc-destacado { margin: 0 0 1.5rem; padding: 1.25rem 1.5rem; max-width: 52rem; color: #e2e8f0; font-size: 1.0625rem; line-height: 1.6; }
+.fc-destacado b { display: block; margin-bottom: .25rem; color: #fff; font: 700 1.15rem/1.35 'Plus Jakarta Sans', 'Geist', sans-serif; }
+/* ---- Herramientas ---- */
+.fc-herr-etq { margin: 0 0 .9rem; color: #94a3b8; font: 600 .8125rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.fc-herr { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
+.fc-herr li { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 1.1rem; border-radius: 999px; border: 1px solid rgba(var(--k1), .4); background: rgba(var(--k1), .08); color: #fff; font: 600 .9375rem/1.2 'Space Grotesk', sans-serif; }
+.fc-herr li:nth-child(even) { border-color: rgba(var(--k2), .45); background: rgba(var(--k2), .1); }
+.fc-herr-p { max-width: 48rem; margin: 0 0 1.25rem; color: #cbd5e1; font-size: 1.0625rem; line-height: 1.6; }
+.fc-importante { max-width: 48rem; margin: 0; padding: 1.1rem 1.35rem; color: #e2e8f0; line-height: 1.6; }
+.fc-importante b { color: var(--k-claro-2); }
+/* ---- Próxima fecha ---- */
+.fc-fecha { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .fc-fecha { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 1.5rem; align-items: start; } }
+.fc-fecha-caja { display: grid; gap: 1.1rem; padding: 1.75rem 1.5rem; }
+@media (min-width: 640px) { .fc-fecha-caja { padding: 2.25rem 2.25rem; } }
+.fc-con-fecha .fc-fecha-caja { border-color: rgba(var(--k1), .45); }
+.fc-fecha-etq, .fc-contador-t { margin: 0; color: #94a3b8; font: 600 .75rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.fc-fecha-grande { margin: 0; color: #fff; font: 800 clamp(1.6rem, 3.6vw, 2.35rem)/1.15 'Plus Jakarta Sans', 'Geist', sans-serif; letter-spacing: -.02em; text-wrap: balance; }
+.fc-fecha-sub { margin: 0; color: #cbd5e1; font-size: 1.0625rem; line-height: 1.5; }
+.fc-contador { display: grid; gap: .6rem; }
+.fc-cd { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5rem; max-width: 24rem; }
+.fc-cd > div { display: grid; justify-items: center; gap: .2rem; padding: .7rem .3rem; border-radius: .9rem; border: 1px solid rgba(var(--k1), .3); background: rgba(255, 255, 255, .04); }
+.fc-cd b { color: #fff; font: 800 clamp(1.5rem, 5vw, 2rem)/1 'Plus Jakarta Sans', 'Geist', sans-serif; font-variant-numeric: tabular-nums; }
+.fc-cd > div:last-child b { color: var(--k-claro-2); }
+.fc-cd span { color: #94a3b8; font: 600 .6875rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.fc-cupos { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; color: #fff; font: 700 1rem/1.3 'Space Grotesk', sans-serif; }
+.fc-sillas { display: flex; gap: .4rem; align-items: center; min-height: 1.1rem; }
+.fc-sillas i { width: 1.1rem; height: 1.1rem; border-radius: .35rem .35rem .2rem .2rem; background: var(--k-btn); box-shadow: 0 0 10px rgba(var(--k1), .35); }
+.fc-sillas i.is-ocupada { background: rgba(255, 255, 255, .16); box-shadow: none; }
+.fc-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem; margin: 0; }
+@media (max-width: 479px) { .fc-datos { grid-template-columns: 1fr; } }
+.fc-datos > div { min-width: 0; padding: 1rem 1.1rem; }
+.fc-datos dt { margin: 0 0 .35rem; color: #94a3b8; font: 600 .6875rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.fc-datos dd { margin: 0; color: #fff; font: 600 .9375rem/1.45 'Space Grotesk', sans-serif; }
+/* ---- Empresas: una línea ---- */
+.fc-empresas { padding: 2.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, .05); }
+.fc-empresas-p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1rem; margin: 0; color: #e2e8f0; font-size: 1.0625rem; text-align: center; }
+.fc-empresas-p b { color: #fff; }
+/* ---- Inversión: las cuotas sobre los tres sábados ---- */
+.fc-pago { display: grid; gap: 1.75rem; max-width: 52rem; padding: 1.75rem 1.5rem; }
+@media (min-width: 640px) { .fc-pago { padding: 2.25rem 2.5rem; } }
+.fc-pago-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; }
+.fc-precio { margin: 0; font: 800 clamp(3rem, 9vw, 4.5rem)/1 'Plus Jakarta Sans', 'Geist', sans-serif; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.fc-precio small { color: #94a3b8; font: 700 1.1rem/1 'Space Grotesk', sans-serif; letter-spacing: 0; }
+.fc-linea { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto 3.4rem auto; column-gap: .5rem; row-gap: .5rem; }
+.fc-sab { color: #94a3b8; font: 600 .75rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.fc-seg, .fc-seg-una { display: flex; align-items: center; justify-content: center; border-radius: .9rem; font: 700 1rem/1.2 'Space Grotesk', sans-serif; color: #fff; transition: opacity .45s var(--k-curva), transform .45s var(--k-curva); }
+.fc-seg { grid-row: 2; border: 1px solid rgba(var(--k1), .45); background: rgba(var(--k1), .12); transition-delay: calc(var(--i, 0) * 80ms); }
+.fc-seg:nth-child(4) { grid-column: 1; } .fc-seg:nth-child(5) { grid-column: 2; } .fc-seg:nth-child(6) { grid-column: 3; }
+.fc-seg:nth-of-type(5) { border-color: rgba(var(--k2), .5); background: rgba(var(--k2), .14); }
+.fc-seg-una { grid-row: 2; grid-column: 1 / -1; gap: .4rem; background: var(--k-btn); color: #05070B; opacity: 0; transform: scaleX(.34); transform-origin: left center; pointer-events: none; }
+.fc-seg-una b { color: #05070B; }
+.fc-linea-nota { grid-column: 1 / -1; color: #cbd5e1; font-size: .9375rem; }
+.fc-si-contado { display: none; }
+.fc-pago[data-forma="contado"] .fc-seg { opacity: 0; transform: translateY(6px); }
+.fc-pago[data-forma="contado"] .fc-seg-una { opacity: 1; transform: none; }
+.fc-pago[data-forma="contado"] .fc-si-contado { display: inline; }
+.fc-pago[data-forma="contado"] .fc-si-cuotas { display: none; }
+@media (max-width: 479px) { .fc-seg { font-size: .875rem; } .fc-seg-una { font-size: .9375rem; } }
+.fc-pago-txt { margin: 0; color: #cbd5e1; line-height: 1.6; }
+/* ---- Cómo inscribirse ---- */
+.fc-pasos { counter-reset: none; }
+.fc-paso-n { display: grid; place-items: center; width: 2.4rem; height: 2.4rem; margin-bottom: 1rem; border-radius: .8rem; background: var(--k-btn); color: #05070B; font: 800 1.1rem/1 'Space Grotesk', sans-serif; }
+.fc-pasos-btn { margin-top: 2rem; }
+/* El globo «¿Dudas?» de Luci sale abajo a la izquierda: en pantallas anchas pero bajas, los botones de la portada se corren para no quedar debajo */
+@media (min-width: 768px) and (max-height: 860px) { .fc-hero .kit-botones, .fc-hero .fc-cuando { padding-left: 5.5rem; } }
+@media (max-width: 767px) { .fc-hero .kit-botones { padding-left: 5.75rem; } .fc-hero .fc-cuando { padding-left: 4.5rem; } .fc-cierre { padding-bottom: 7rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .fc-maq .fc-fila[data-kit-n], .fc-seg, .fc-seg-una { transition: none; }
+}
+/* ===== /finanzas-con-ia:base ===== */
