@@ -95,7 +95,7 @@ ok(EV.calcular('2027-01-10', conCohorte(Object.assign({}, FUTURA, { cuposLibres:
   ok(!sin.hasCourseInstance && !/InStock/.test(txt), 'sin cohorte: ni instancias ni InStock');
   ok(sin.offers && sin.offers.price === '299.99', 'sin cohorte: el precio sigue (es visible en la página)');
   ok(!J.cursoJsonLd('finanzas-con-ia', '2027-02-07', SIM).hasCourseInstance, 'JSON-LD: al día siguiente del inicio ya no hay instancia');
-  ok(J.listaCursosJsonLd().itemListElement[0].url === 'https://www.fvaigroup.com/triangular/cursos/finanzas-con-ia', 'ItemList de /triangular/cursos');
+  ok(J.listaCursosJsonLd().itemListElement[0].item.url === 'https://www.fvaigroup.com/triangular/cursos/finanzas-con-ia' && J.listaCursosJsonLd().itemListElement[0].item["@type"] === 'Course', 'ItemList de Course de /triangular/cursos');
 }
 
 // ---------- 7) Marcadores y fecha de referencia ----------

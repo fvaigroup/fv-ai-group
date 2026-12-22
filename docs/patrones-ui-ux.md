@@ -139,6 +139,7 @@ Regla de las dos: cada animación explica algo; todo dato de ejemplo vive dentro
 
 ## 5. Infraestructura
 
+- **Marco de la página (21 dic 2026):** `assets/kit-marco.js` reúne el botón de subir, la barra de progreso, la barra de carga entre páginas y la estela del cursor (el mismo código que traen `contacto.js` y `delta.js`, que no se tocaron). Lo usa /triangular/cursos; las páginas nuevas lo cargan con defer después de `kit.js` en vez de copiar ese código.
 - **Núcleo + un archivo por efecto:** `cobranza.js` / `logistica.js` crean `window.COB` / `window.LOG` (raíz, `reducir`, `alCambiar`, `alVer`, `teclear`, `contar`, `tasa`, formatos). Cada efecto es `assets/<pagina>-<clave>.js` con `defer` después del núcleo. Kit: `window.KIT` en `assets/kit.js` y `assets/kit-<efecto>.js`.
 - **Mejora progresiva:** sin JS se lee todo (las maquetas tienen respaldo de texto o quedan `hidden`); la clase `.cob-js` / `.log-js` (kit: `.kit-js`) activa las apariciones.
 - **Movimiento reducido:** `prefers-reduced-motion` muestra el estado final (sin paralaje, sin conteos, sin manchas que flotan).

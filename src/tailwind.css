@@ -5341,3 +5341,112 @@ html:not(.kit-js) .dl-arma-app input, html:not(.kit-js) .dl-solo-js { display: n
   [data-kit-escena] .dl-scan { animation: none !important; opacity: 0 !important; }
 }
 /* ===== /delta:base ===== */
+
+/* ===== cursos:base ===== */
+/* /triangular/cursos (21 dic 2026): lleva al curso en segundos. Página armada con el kit (bloques kit:<clave>, .linea-tri = verde #4ade80 y
+   morado #a855f7); aquí solo lo propio, con prefijo cu-. Lógica en assets/cursos.js. Sin cian ni naranja.
+   La maqueta de la portada tiene alto fijo (los datos de ejemplo los escribe el JS: no mueven nada al llegar). Sin data-paso (con reduced-motion
+   ya terminada) la hoja se ve ordenada y con el total. Las tarjetas de los cursos se pintan desde los datos sobre la del HTML (sin saltos). */
+.cu [hidden] { display: none !important; }
+html:has(main.cu) { scroll-padding-bottom: 6rem; }
+html:not(.kit-js) .cu-solo-js { display: none !important; }
+.kit-js .cu-sin-js { display: none !important; }
+/* ---- Portada: hoja de cálculo + chat con la IA ---- */
+.cu-hoja { width: min(100%, 30rem); overflow: hidden; }
+.cu-hoja-barra { display: flex; align-items: center; gap: .65rem; padding: .7rem 1rem; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.cu-hoja-ico { flex: none; width: 1.1rem; height: 1.1rem; border-radius: .25rem; background: linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 50% 0 / 1px 100% no-repeat, linear-gradient(rgba(255, 255, 255, .5), rgba(255, 255, 255, .5)) 0 50% / 100% 1px no-repeat, rgb(var(--k1)); }
+.cu-hoja-t { min-width: 0; overflow: hidden; color: #fff; font: 700 .875rem/1.2 'Space Grotesk', sans-serif; white-space: nowrap; text-overflow: ellipsis; }
+.cu-tabla { padding: .75rem .85rem .2rem; }
+.cu-fila { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr) 3.4rem 4.4rem; align-items: center; gap: .5rem; min-height: 2.1rem; padding: 0 .4rem; border-bottom: 1px solid rgba(255, 255, 255, .07); color: #e2e8f0; font: 500 .75rem/1.2 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+.cu-fila > span { min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cu-fila > span:last-child { text-align: right; }
+.cu-fila-cab { min-height: 1.8rem; color: #94a3b8; font-size: .6875rem; letter-spacing: .06em; text-transform: uppercase; }
+.cu-col-u { text-align: center; }
+.cu-col-u i { display: inline-block; padding: .12rem .4rem; border-radius: 999px; background: rgba(var(--k2), .16); color: var(--k-claro-2); font-style: normal; font-size: .625rem; font-weight: 700; }
+.cu-capas { display: grid; }
+.cu-capa { grid-area: 1 / 1; min-width: 0; }
+.cu-caos .cu-fila { color: #cbd5e1; }
+.cu-caos .cu-fila:nth-child(odd) { transform: translateX(.3rem) rotate(-.4deg); }
+.cu-mal { color: #fca5a5; }
+.cu-vacia { color: #fca5a5; }
+.cu-mas { color: var(--k-claro); font-weight: 700; }
+.cu-menos { color: #e2e8f0; }
+.cu-total { display: flex; justify-content: space-between; align-items: center; box-sizing: border-box; height: 2.9rem; gap: .5rem; margin: .6rem 0 0; padding: .6rem .8rem; border-radius: .9rem; background: linear-gradient(135deg, rgba(var(--k1), .16), rgba(var(--k2), .16)); border: 1px solid rgba(var(--k1), .35); color: #e2e8f0; font-size: .8rem; }
+.cu-total b { color: #fff; font: 800 1.2rem/1 'Plus Jakarta Sans', 'Geist', sans-serif; font-variant-numeric: tabular-nums; }
+.cu-chat { display: flex; flex-direction: column; justify-content: flex-start; gap: .5rem; height: 10.8rem; padding: .75rem .85rem 1rem; }
+.cu-burbuja { flex: none; margin: 0; max-width: 88%; padding: .55rem .75rem; border-radius: 1rem; font-size: .8125rem; line-height: 1.4; }
+.cu-quien { display: block; margin-bottom: .15rem; font: 700 .625rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; opacity: .75; }
+.cu-yo { align-self: flex-end; width: 88%; min-height: 3.4rem; border-bottom-right-radius: .3rem; background: rgba(var(--k1), .18); border: 1px solid rgba(var(--k1), .35); color: #f0fdf4; }
+.cu-ia { align-self: flex-start; border-bottom-left-radius: .3rem; background: rgba(var(--k2), .16); border: 1px solid rgba(var(--k2), .35); color: #faf5ff; }
+/* Estados de la escena (data-paso 0…4): 0–1 la hoja desordenada; 2 se ordena fila por fila; 3 responde la IA; 4 el total. Sin data-paso: ordenada. */
+.cu-caos .cu-fila, .cu-orden .cu-fila { transition: opacity .45s var(--k-curva), transform .45s var(--k-curva), filter .45s; transition-delay: calc(var(--i, 0) * 110ms); }
+.cu-caos { visibility: hidden; transition: visibility 0s .9s; }
+.cu-caos .cu-fila { opacity: 0; filter: blur(2px); }
+.cu-hoja:is([data-paso="0"], [data-paso="1"]) .cu-caos { visibility: visible; transition: none; }
+.cu-hoja:is([data-paso="0"], [data-paso="1"]) .cu-caos .cu-fila { opacity: 1; filter: none; }
+.cu-hoja:is([data-paso="0"], [data-paso="1"]) .cu-orden .cu-fila { opacity: 0; transform: translateY(6px); transition-delay: 0s; }
+/* ---- El curso: tarjeta a todo el ancho ---- */
+.cu-cursos { display: grid; gap: 1.5rem; }
+.cu-curso { display: grid; gap: 1.75rem; padding: 1.5rem; }
+@media (min-width: 640px) { .cu-curso { padding: 2rem; } }
+@media (min-width: 1024px) { .cu-curso { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 3rem; padding: 2.5rem 2.75rem; } .cu-curso-cab { grid-column: 1; } .cu-datos { grid-column: 1; } .cu-sabados { grid-column: 2; grid-row: 1 / span 3; align-self: center; } .cu-curso-botones { grid-column: 1; } }
+.cu-curso-mod { margin: 0 0 .5rem; color: var(--k-claro); font: 600 .75rem/1.3 'Space Grotesk', sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+.cu-curso-nombre { margin: 0 0 .6rem; color: #fff; font: 800 clamp(1.75rem, 4vw, 2.5rem)/1.1 'Plus Jakarta Sans', 'Geist', sans-serif; letter-spacing: -.02em; }
+.cu-curso-res { margin: 0; color: #e2e8f0; font-size: 1.0625rem; line-height: 1.55; }
+.cu-datos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+.cu-datos > div { min-width: 0; padding: .85rem 1rem; border-radius: .9rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04); }
+.cu-datos dt { margin: 0 0 .3rem; color: #94a3b8; font: 600 .6875rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.cu-datos dd { margin: 0; color: #fff; font: 700 1rem/1.35 'Space Grotesk', sans-serif; }
+.cu-datos small { color: #cbd5e1; font-weight: 500; font-size: .875rem; }
+.cu-datos small:empty { display: none; }
+.cu-dato-precio, .cu-dato-fecha { grid-column: 1 / -1; }
+.cu-dato-fecha { min-height: 4.6rem; }
+@media (max-width: 479px) { .cu-chat { height: 12.6rem; } }
+@media (max-width: 400px) { .cu-fila { grid-template-columns: 2.7rem minmax(0, 1fr) 2.6rem 4.1rem; gap: .4rem; padding: 0 .2rem; } .cu-tabla { padding: .65rem .6rem .2rem; } }
+.cu-curso.is-vigente .cu-dato-fecha { border-color: rgba(var(--k1), .45); background: rgba(var(--k1), .08); }
+.cu-sabados { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; counter-reset: none; }
+.cu-sabados li { display: grid; gap: .25rem; padding: 1rem 1.15rem 1.05rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .1); border-left: 3px solid rgb(var(--k1)); background: rgba(255, 255, 255, .04); }
+.cu-sabados li:nth-child(even) { border-left-color: rgb(var(--k2)); }
+.cu-sab-n { color: var(--k-claro); font: 600 .6875rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+.cu-sabados li:nth-child(even) .cu-sab-n { color: var(--k-claro-2); }
+.cu-sabados b { color: #fff; font: 700 1.1rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.cu-sabados li > span:last-child { color: #cbd5e1; font-size: .9375rem; line-height: 1.5; }
+.cu-volver { margin: 2rem 0 0; }
+/* ---- ¿Es para ti? ---- */
+.cu-parati { display: grid; gap: 1.25rem; }
+@media (min-width: 900px) { .cu-parati { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem; align-items: start; } }
+.cu-preguntas { display: grid; gap: 1.25rem; padding: 1.5rem; }
+.cu-preg { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+.cu-preg legend { float: left; width: 100%; margin-bottom: .5rem; color: #fff; font: 700 1.05rem/1.35 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.cu-radio { position: relative; display: inline-flex; }
+.cu-radio input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.cu-radio span { display: inline-flex; align-items: center; justify-content: center; min-width: 5rem; min-height: 44px; padding: .5rem 1rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .04); color: #e2e8f0; font: 600 .9375rem/1 'Space Grotesk', sans-serif; transition: border-color .2s, background-color .2s, color .2s; }
+@media (hover: hover) and (pointer: fine) { .cu-radio:hover span { border-color: rgba(var(--k2), .7); } }
+.cu-radio input:checked + span { border-color: transparent; background: var(--k-btn); color: #05070B; }
+.cu-radio input:focus-visible + span { outline: 2px solid #fff; outline-offset: 3px; }
+.cu-res { display: grid; gap: 1rem; padding: 1.5rem; }
+.cu-res-t { margin: 0; min-height: 3.2em; color: #fff; font: 700 1.1rem/1.45 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.cu-res-sab { display: grid; gap: .6rem; margin: 0; padding: 0; list-style: none; }
+.cu-res-sab li { display: grid; gap: .2rem; padding: .8rem 1rem; border-radius: .9rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .03); opacity: .6; transition: opacity .3s var(--k-curva), border-color .3s, background-color .3s; }
+.cu-res-sab li.is-si { opacity: 1; border-color: rgba(var(--k1), .55); background: rgba(var(--k1), .1); }
+.cu-res-sab b { color: #fff; font: 700 1rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.cu-porque { color: var(--k-claro); font-size: .875rem; line-height: 1.45; }
+.cu-mapa { display: grid; gap: .9rem; margin: 0; padding: 0; list-style: none; }
+.cu-mapa li { padding: 1.1rem 1.25rem; color: #e2e8f0; line-height: 1.5; }
+.cu-mapa b { display: block; margin-bottom: .2rem; color: #fff; }
+/* ---- Cómo es ---- */
+.cu-exp-ico { display: block; width: 2.25rem; height: 2.25rem; margin-bottom: 1rem; color: rgb(var(--k1)); }
+.cu-sillas { display: flex; gap: .4rem; height: 2.25rem; margin-bottom: 1rem; align-items: center; }
+.cu-sillas i { width: 1.1rem; height: 1.1rem; border-radius: .35rem .35rem .2rem .2rem; background: var(--k-btn); box-shadow: 0 0 10px rgba(var(--k1), .35); }
+/* ---- Empresas: una línea ---- */
+.cu-empresas { padding: 2.5rem 0; border-bottom: 1px solid rgba(255, 255, 255, .05); }
+.cu-empresas-p { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .25rem 1rem; margin: 0; color: #e2e8f0; font-size: 1.0625rem; text-align: center; }
+.cu-empresas-p b { color: #fff; }
+/* El globo «¿Dudas?» de Luci sale abajo a la izquierda: en pantallas anchas pero bajas, los botones de la portada se corren para no quedar debajo */
+@media (min-width: 768px) and (max-height: 860px) { .cu-hero .kit-botones { padding-left: 5.5rem; } }
+/* Luci (abajo a la izquierda) no tapa el botón del cierre en el celular */
+@media (max-width: 767px) { .cu-cierre { padding-bottom: 7rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .cu-caos .cu-fila, .cu-orden .cu-fila, .cu-radio span, .cu-res-sab li { transition: none; }
+}
+/* ===== /cursos:base ===== */

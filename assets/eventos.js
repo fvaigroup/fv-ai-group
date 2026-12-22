@@ -53,6 +53,13 @@
       cuposTotales: 6,
       clases: 3,                          // sábados por cohorte
       horasPorClase: 4,                   // horas de cada sábado (3 × 4 = 12 horas)
+      resumen: 'Ve tu dinero claro en varias tasas y pídele a la IA el trabajo pesado.',
+      // Qué se hace cada sábado: lo muestra /triangular/cursos (tests/cursos.test.js comprueba que coincida con la página del curso)
+      sabados: [
+        { titulo: 'Tu dinero claro', resumen: 'Ve tu dinero claro en varias tasas (bolívares, dólares y USDT) y aprende a pedirle cosas a la IA.' },
+        { titulo: 'Cuentas al día', resumen: 'Cuadra tus cuentas y arma reportes automáticos con IA y hojas de cálculo.' },
+        { titulo: 'Decidir con números', resumen: 'Proyecta tu caja y decide con números: cuánto puedes gastar sin quedarte corto.' }
+      ],
       cohortes: [                         // en orden de fecha; cada una con sus cupos. Las que ya empezaron no se anuncian.
         { id: 'nov', fechas: ['2026-11-07', '2026-11-14', '2026-11-21'], inicio: '14:00', cuposLibres: 6 }
       ]

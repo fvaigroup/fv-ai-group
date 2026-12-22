@@ -92,12 +92,26 @@ function cursoJsonLd(id, hoy, eventos) {
   return curso;
 }
 
-// ItemList de la página /triangular/cursos (no depende de la fecha)
-function listaCursosJsonLd() {
+// ItemList de Course de la página /triangular/cursos: lo mismo que muestra cada tarjeta (nombre, resumen, lugar, precio).
+// No depende de la fecha: las fechas de cada cohorte van en el Course de la página del curso (cursoJsonLd).
+function listaCursosJsonLd(eventos) {
+  const cur = (eventos || EV.EVENTOS).curso;
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    itemListElement: Object.keys(CURSOS).map((id, i) => ({ '@type': 'ListItem', position: i + 1, url: CURSOS[id].url })),
+    itemListElement: Object.keys(CURSOS).map((id, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: {
+        '@type': 'Course',
+        name: cur.nombre,
+        description: CURSOS[id].descripcion(cur),
+        url: CURSOS[id].url,
+        inLanguage: 'es',
+        provider: PROVEEDOR,
+        offers: { '@type': 'Offer', category: 'Paid', price: precio(cur.precio), priceCurrency: 'USD', url: CURSOS[id].url },
+      },
+    })),
   };
 }
 

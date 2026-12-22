@@ -206,8 +206,9 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
 {
   const p = pagina('triangular/cursos.html');
   ok(!/[Tt]aller|plata de tu negocio clara|3 horas presenciales|Reserva tu cupo/.test(p.txt) && !/[Tt]aller/.test(p.metas), 'cursos: sin el taller de 3 horas (página y metas)');
-  ok((p.main.match(/class="linea-tri x-card/g) || []).length === 1 && p.txt.includes('Finanzas con IA'), 'cursos: solo Finanzas con IA');
-  ok(/<div class="max-w-3xl mx-auto">\s*<a href="\/triangular\/cursos\/finanzas-con-ia"/.test(p.main), 'cursos: la tarjeta centrada y más ancha');
+  // 21 dic 2026: rehecha con el kit (tests/cursos.test.js); una tarjeta por curso, pintada desde assets/eventos.js
+  ok((p.main.match(/data-cu-curso="/g) || []).length === 1 && p.txt.includes('Finanzas con IA'), 'cursos: solo Finanzas con IA');
+  ok(/data-cu-curso="finanzas-con-ia"[\s\S]*?href="\/triangular\/cursos\/finanzas-con-ia"/.test(p.main), 'cursos: la tarjeta lleva al curso');
 }
 
 // =========================================================== /hexagonal/consultoria (sección 7.3 del encargo)
