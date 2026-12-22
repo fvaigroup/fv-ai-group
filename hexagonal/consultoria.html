@@ -21,6 +21,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('kit-js')</script>
 <title>Consultoría con inteligencia artificial para empresas | F&amp;V AI Group</title>
 <meta name="description" content="Diagnóstico gratis de 30 minutos, consultoría de los 6 lados, revisión trimestral y capacitación en inteligencia artificial para que el plan se cumpla. Para empresas e instituciones.">
 <link rel="canonical" href="https://www.fvaigroup.com/hexagonal/consultoria">
@@ -43,7 +44,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
-<style>/* Space Grotesk y Geist (Google Fonts), incluidas en la página y precargadas: sin pedir CSS aparte y sin saltos de diseño */
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9TR_V.woff2" crossorigin>
+<style>@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:block;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9Qx_VIKg.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:block;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9TR_V.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Space Grotesk y Geist (Google Fonts), incluidas en la página y precargadas: sin pedir CSS aparte y sin saltos de diseño */
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:block;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:block;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400 700;font-display:block;src:url(https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -266,9 +270,6 @@
 <div id="trail-cyan" class="firefly-trail-dot" style="opacity:0;"></div>
 <div id="trail-orange" class="firefly-trail-dot" style="opacity:0;"></div>
 
-<canvas id="constellation-canvas"></canvas>
-
-<div id="mouse-spotlight"></div>
 
 
 <!-- ============ HEADER ============ -->
@@ -320,62 +321,426 @@
 <div id="scroll-progress"></div>
 
 
-<main id="main-content" class="linea-hex hex-legible">
+<main id="main-content" class="kit linea-hex cs" data-kit data-kit-una-escena>
 
-<!-- ============ CONSULTORÍA ============ -->
-<section class="relative pt-40 pb-24 overflow-hidden border-b border-white/5">
-  <div class="absolute inset-0 grain opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_0%,transparent_65%)]"></div>
-  <div class="max-w-5xl mx-auto px-6 lg:px-8 relative z-10">
-    <p class="mb-5"><span class="ini-forma nav-forma nav-hex" aria-hidden="true"></span></p>
-    <h1 class="font-sans text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight mb-5 text-balance">Consultoría</h1>
-    <!-- PROVISIONAL: revisar con Ricardo (el subtítulo anterior hablaba de «en qué se va la plata de su empresa», el diagnóstico retirado) -->
-    <p class="text-xl sm:text-2xl text-slate-300 leading-relaxed max-w-2xl mb-12">Para ver su empresa desde 6 lados y decidir con datos.</p>
+<!-- /hexagonal/consultoria (22 dic 2026, encargo de Ricardo): responde «¿qué voy a recibir y qué tengo que poner yo?». Kit compartido:
+     assets/kit.js (window.KIT) + kit-vuelo, kit-escena, kit-pestanas, kit-mapa, kit-tiempo y kit-marco (CSS en los bloques kit:<clave>).
+     Propio: assets/consultoria.js (selector «¿Qué le preocupa más hoy?», datos de ejemplo, mapa información → lados, mensaje de WhatsApp)
+     y el bloque consultoria:base de src/tailwind.css (prefijo cs-). Trato de «usted», cian y naranja, sin precios ni plazos.
+     Datos de ejemplo (hallazgos, archivos, nombres): solo los escribe el JS, dentro de maquetas rotuladas «Ejemplo ilustrativo».
+     Sin JS se lee todo: las fichas de ejemplo y las casillas quedan ocultas y se muestran su explicación y la tabla en texto.
+     <main data-kit-una-escena>: solo corre la maqueta que más se ve. No repite las piezas de /hexagonal (enlaza a ellas). -->
 
-    <!-- PROVISIONAL: revisar con Ricardo (título de los dos pasos; el encargo no lo trae) -->
-    <h2 class="font-sans text-xl sm:text-2xl font-semibold text-white mb-6 tracking-tight">Cómo empezamos</h2>
-    <ol class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-      <li class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <p class="font-head text-sm font-semibold text-fv-cyan mb-2">Paso 1</p>
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Diagnóstico gratis de 30 minutos</h3>
-        <p class="text-slate-300 leading-relaxed mb-4">Conversamos sobre su empresa y le decimos si podemos ayudarle y cómo.</p>
-        <a href="/contacto#agenda" data-evento="hexagonal_consultoria_agenda" data-cta="hexagonal_hexagonal_consultoria" class="mt-auto inline-flex items-center min-h-[44px] font-head font-semibold text-fv-cyan">Agende su diagnóstico gratis →</a>
-      </li>
-      <li class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <p class="font-head text-sm font-semibold text-fv-orange mb-2">Paso 2</p>
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Consultoría</h3>
-        <p class="text-slate-300 leading-relaxed mb-4">El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.</p>
-        <!-- lados:inicio forma="hex" clase="grid grid-cols-2 gap-x-4 gap-y-1.5 text-slate-200 text-sm list-disc pl-5 marker:text-fv-cyan" (nombres de los lados: partials/figura-hex.html, los mismos del inicio) -->
-        <ul class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-slate-200 text-sm list-disc pl-5 marker:text-fv-cyan">
-          <li>Mercado y sector</li>
-          <li>Competencia</li>
-          <li>Clientes y ventas</li>
-          <li>Números y control</li>
-          <li>Procesos y tecnología</li>
-          <li>Estrategia</li>
-        </ul>
-        <!-- lados:fin -->
-      </li>
-    </ol>
+<!-- Vuelo de la luciérnaga (assets/kit-vuelo.js): capa detrás del contenido, con los puntos de cada sección (data-kit-puntos). -->
+<svg class="kit-vuelo" data-kit-vuelo aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kit-estela-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="4000" data-kit-grad>
+      <stop offset="0" stop-color="#00FFFF"/>
+      <stop offset="0.45" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FF8C00"/>
+    </linearGradient>
+    <filter id="kit-estela-blur" x="-20%" y="-5%" width="140%" height="110%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="difuso"/>
+      <feMerge><feMergeNode in="difuso"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="kit-luci-halo">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#00FFFF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#00FFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="kit-vuelo-mundo" data-kit-mundo>
+    <path id="firefly-path" class="kit-estela" d="M 0 0" fill="none" stroke="url(#kit-estela-grad)" stroke-width="2" stroke-linecap="round" filter="url(#kit-estela-blur)"/>
+    <g class="kit-luci" data-kit-luci transform="translate(-200 -200)">
+      <g class="kit-luci-flota">
+        <circle class="kit-luci-brillo" r="34" fill="url(#kit-luci-halo)"/>
+        <image href="/assets/logo-mark-hex.webp" x="-26" y="-26" width="52" height="52"/>
+      </g>
+    </g>
+  </g>
+</svg>
 
-    <h2 class="font-sans text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">Después, alguien a su lado</h2>
-    <p class="text-lg text-slate-300 leading-relaxed mb-6 max-w-2xl">Para que el plan se cumpla y su equipo sepa usarlo.</p>
-    <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-      <li class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Revisión trimestral</h3>
-        <p class="text-slate-300 leading-relaxed mb-4">Cada tres meses revisamos los avances del plan y ajustamos el rumbo.</p>
-        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20Revisi%C3%B3n%20trimestral%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" data-evento="hexagonal_consultoria_revision_trimestral" data-cta="hexagonal_hexagonal_consultoria" data-product="revision-trimestral" class="mt-auto inline-flex items-center min-h-[44px] font-head font-semibold text-fv-cyan">Escribir por WhatsApp →</a>
+<!-- ============ 1. PORTADA: selector «¿Qué le preocupa más hoy?» + documentos sueltos que se ordenan en un informe y de él sale un hallazgo con su acción ============ -->
+<section id="portada" class="kit-hero cs-hero" aria-labelledby="cs-h1" data-kit-ancla data-kit-puntos="0.9,0.2" data-kit-puntos-movil="0.88,0.12">
+  <div class="kit-mesh kit-mesh-liviana" aria-hidden="true">
+    <span class="kit-mancha kit-mancha-1" data-paralaje="0.18"></span>
+    <span class="kit-mancha kit-mancha-2" data-paralaje="0.1"></span>
+    <span class="kit-velo"></span>
+  </div>
+  <div class="kit-caja kit-hero-grid">
+    <div>
+      <p class="kit-etq">Consultoría para empresas e instituciones</p>
+      <h1 id="cs-h1" class="kit-h1"><span class="kit-marca kit-grad cs-marca" style="--kit-letras:11">Consultoría</span><span class="kit-titular">Su empresa desde 6 lados, para decidir con datos.</span></h1>
+      <p class="kit-lead">El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.</p>
+      <p class="kit-pregunta kit-opciones-js" id="cs-pregunta">¿Qué le preocupa más hoy?</p>
+      <ul class="kit-opciones kit-opciones-js cs-opciones" aria-labelledby="cs-pregunta">
+        <li><button type="button" class="kit-opcion" data-kit-sel="ganancia" aria-pressed="false">Vendo, pero no veo la ganancia</button></li>
+        <li><button type="button" class="kit-opcion" data-kit-sel="ventas" aria-pressed="false">No sé por qué bajan las ventas</button></li>
+        <li><button type="button" class="kit-opcion" data-kit-sel="depende" aria-pressed="false">Todo depende de mí</button></li>
+        <li><button type="button" class="kit-opcion" data-kit-sel="crecer" aria-pressed="false">Quiero crecer con orden</button></li>
+      </ul>
+      <div class="kit-botones">
+        <a href="/contacto#agenda" class="kit-btn" data-evento="hexagonal_consultoria_agenda" data-cta="consultoria_portada" data-product="diagnostico">Agende su diagnóstico gratis de 30 min</a>
+        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20conversar%20sobre%20consultor%C3%ADa%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-link" data-kit-wa data-evento="hexagonal_consultoria_whatsapp" data-cta="consultoria_portada">Escribir por WhatsApp</a>
+      </div>
+      <p class="kit-nota">Respondemos el mismo día, de lunes a viernes de 9:00 a 17:00.</p>
+    </div>
+
+    <div class="kit-escena-col">
+      <div class="kit-maq kit-vidrio cs-maq kit-maqueta" aria-hidden="true" data-cs-maq data-kit-escena data-pasos="4" data-ms="1300" data-fin="5200" data-bucle>
+        <div class="kit-maq-cab">
+          <span class="kit-ini" data-ej="ini"></span>
+          <div><p class="kit-maq-t">Informe de consultoría</p><p class="kit-maq-s" data-ej="org"></p></div>
+          <span class="kit-maq-ej">Ejemplo</span>
+        </div>
+        <div class="cs-docs">
+          <p class="cs-doc cs-doc-hoja" style="--x:10%;--y:38%;--r:-7deg;--i:0"><span class="cs-doc-ico"></span><span data-ej="doc1"></span></p>
+          <p class="cs-doc cs-doc-chat" style="--x:-12%;--y:-6%;--r:6deg;--i:1"><span class="cs-doc-ico"></span><span data-ej="doc2"></span></p>
+          <p class="cs-doc cs-doc-nota" style="--x:18%;--y:-30%;--r:4deg;--i:2"><span class="cs-doc-ico"></span><span data-ej="doc3"></span></p>
+          <p class="cs-doc cs-doc-hoja" style="--x:-8%;--y:-64%;--r:-5deg;--i:3"><span class="cs-doc-ico"></span><span data-ej="doc4"></span></p>
+        </div>
+        <div class="cs-seis" data-kit-n="2"><span class="cs-seg"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i></span><span>6 de 6 lados analizados</span></div>
+        <div class="cs-hall" data-kit-n="3">
+          <p class="cs-hall-t">Hallazgo · <span data-ej="hLado"></span></p>
+          <p class="cs-hall-q" data-ej="hQue"></p>
+        </div>
+        <div class="cs-acc" data-kit-n="4">
+          <span class="kit-orden-p">→</span>
+          <p><b data-ej="hAcc"></b><small data-ej="hQuien"></small></p>
+        </div>
+      </div>
+      <p class="kit-aviso-ej kit-maqueta">Ejemplo ilustrativo con datos ficticios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final) ============ -->
+<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="cs-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
+  <div class="kit-caja">
+    <h2 id="cs-esencial-t" class="sr-only">Lo esencial de la consultoría</h2>
+    <ul class="kit-grid kit-grid-4">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="6" aria-hidden="true">6</span><span class="kit-cifra-u" aria-hidden="true">lados</span><span class="sr-only">6 lados</span></p>
+        <h3>Analizados en su empresa</h3><p>Mercado, competencia, clientes, números, procesos y estrategia.</p>
       </li>
-      <li class="flex flex-col rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Capacitación</h3>
-        <p class="text-slate-300 leading-relaxed mb-4">Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.</p>
-        <a href="/hexagonal/capacitacion" data-evento="hexagonal_consultoria_capacitacion" data-cta="hexagonal_hexagonal_consultoria" class="mt-auto inline-flex items-center min-h-[44px] font-head font-semibold text-fv-cyan">Ver la capacitación →</a>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">plan de acción</span><span class="sr-only">1 plan de acción</span></p>
+        <!-- PROVISIONAL: revisar con Ricardo (texto de apoyo de las cifras 2 y 3, redactado para esta página) -->
+        <h3>Con responsables</h3><p>Qué hacer primero, quién responde y para cuándo.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">sesión de trabajo</span><span class="sr-only">1 sesión de trabajo</span></p>
+        <h3>Con la gerencia</h3><p>Para presentar el plan y acordar las prioridades con su equipo directivo.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="30" aria-hidden="true">30</span><span class="kit-cifra-u" aria-hidden="true">minutos</span><span class="sr-only">30 minutos</span></p>
+        <h3>Diagnóstico gratis</h3><p>Para entender su empresa y decirle si podemos ayudarle.</p>
       </li>
     </ul>
+  </div>
+</section>
 
-    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20conversar%20sobre%20consultor%C3%ADa%20para%20mi%20empresa." target="_blank" rel="noopener" data-evento="hexagonal_consultoria_whatsapp" data-cta="hexagonal_hexagonal_consultoria" class="btn-linea estado-interactivo inline-flex justify-center items-center min-h-[52px] px-7 py-3.5 font-head font-semibold rounded-xl">Conversemos por WhatsApp</a>
-      <a href="/hexagonal" data-evento="hexagonal_consultoria_volver" class="inline-flex items-center min-h-[44px] font-head font-semibold text-fv-cyan">Volver a Hexagonal</a>
+<!-- ============ 3. ASÍ SE VE UN HALLAZGO (sección principal): ficha de 5 partes, una pestaña por lado (assets/kit-pestanas.js).
+     La preocupación elegida en la portada abre primero su lado (KIT.pestanas(caja).elegir, sin evento). Las fichas las llena el JS (ejemplo
+     ilustrativo); sin JS se lee qué trae cada parte de una ficha (.cs-sin-js). ============ -->
+<section id="hallazgo" class="kit-sec scroll-mt-28" aria-labelledby="cs-hallazgo-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.4">
+  <div class="kit-caja">
+    <p class="kit-etq">Lo que usted recibe</p>
+    <h2 id="cs-hallazgo-t" class="kit-h2">Así se ve <span class="kit-grad">un hallazgo.</span></h2>
+    <p class="kit-intro">El plan de acción se arma con hallazgos como este, uno por cada cosa importante que encontramos en los 6 lados. Cada ficha responde cinco preguntas.</p>
+
+    <ol class="cs-cinco" aria-label="Las cinco partes de cada hallazgo">
+      <li><span aria-hidden="true">1</span>Qué pasa</li>
+      <li><span aria-hidden="true">2</span>Qué está en juego</li>
+      <li><span aria-hidden="true">3</span>Qué hacer</li>
+      <li><span aria-hidden="true">4</span>Quién responde</li>
+      <li><span aria-hidden="true">5</span>Para cuándo</li>
+    </ol>
+
+    <div class="cs-sin-js kit-vidrio">
+      <dl class="cs-ficha-dl">
+        <div class="cs-parte cs-parte-que"><dt>Qué pasa</dt><dd>El hecho que encontramos, con los números o los casos que lo muestran.</dd></div>
+        <div class="cs-parte"><dt>Qué está en juego</dt><dd>Lo que su empresa gana o pierde si sigue igual.</dd></div>
+        <div class="cs-parte"><dt>Qué hacer</dt><dd>La acción concreta que recomendamos.</dd></div>
+        <div class="cs-parte"><dt>Quién responde</dt><dd>El área o la persona de su equipo que la lleva adelante.</dd></div>
+        <div class="cs-parte"><dt>Para cuándo</dt><dd>El momento en que debe estar hecha, acordado con la gerencia.</dd></div>
+      </dl>
     </div>
+
+    <p class="cs-hall-nota kit-maqueta" data-k="nota">Elija arriba qué le preocupa y abrimos primero el lado que más le corresponde.</p>
+    <div class="cs-fichas kit-maqueta" data-cs-fichas data-kit-pestanas data-evento="consultoria_hallazgo">
+      <div class="kit-tabs" role="tablist" aria-label="Un hallazgo de ejemplo por cada lado">
+        <button type="button" class="kit-tab-btn" role="tab" id="cs-t-mercado" aria-controls="cs-p-mercado" aria-selected="false" data-pestana="mercado">Mercado y sector</button>
+        <button type="button" class="kit-tab-btn" role="tab" id="cs-t-competencia" aria-controls="cs-p-competencia" aria-selected="false" data-pestana="competencia">Competencia</button>
+        <button type="button" class="kit-tab-btn" role="tab" id="cs-t-clientes" aria-controls="cs-p-clientes" aria-selected="false" data-pestana="clientes">Clientes y ventas</button>
+        <button type="button" class="kit-tab-btn" role="tab" id="cs-t-numeros" aria-controls="cs-p-numeros" aria-selected="true" data-pestana="numeros">Números y control</button>
+        <button type="button" class="kit-tab-btn" role="tab" id="cs-t-procesos" aria-controls="cs-p-procesos" aria-selected="false" data-pestana="procesos">Procesos y tecnología</button>
+        <button type="button" class="kit-tab-btn" role="tab" id="cs-t-estrategia" aria-controls="cs-p-estrategia" aria-selected="false" data-pestana="estrategia">Estrategia</button>
+      </div>
+      <div class="kit-pestana" role="tabpanel" id="cs-p-mercado" aria-labelledby="cs-t-mercado" tabindex="0" data-cs-ficha="mercado"></div>
+      <div class="kit-pestana" role="tabpanel" id="cs-p-competencia" aria-labelledby="cs-t-competencia" tabindex="0" data-cs-ficha="competencia"></div>
+      <div class="kit-pestana" role="tabpanel" id="cs-p-clientes" aria-labelledby="cs-t-clientes" tabindex="0" data-cs-ficha="clientes"></div>
+      <div class="kit-pestana" role="tabpanel" id="cs-p-numeros" aria-labelledby="cs-t-numeros" tabindex="0" data-cs-ficha="numeros"></div>
+      <div class="kit-pestana" role="tabpanel" id="cs-p-procesos" aria-labelledby="cs-t-procesos" tabindex="0" data-cs-ficha="procesos"></div>
+      <div class="kit-pestana" role="tabpanel" id="cs-p-estrategia" aria-labelledby="cs-t-estrategia" tabindex="0" data-cs-ficha="estrategia"></div>
+    </div>
+    <p class="kit-aviso-ej kit-maqueta">Ejemplo ilustrativo con datos ficticios: no corresponde a ningún cliente.</p>
+    <p class="cs-mas"><a href="/hexagonal#lados" class="kit-link" data-evento="consultoria_ver_lados" data-cta="consultoria_hallazgo">Qué estudiamos en cada lado</a></p>
+  </div>
+</section>
+
+<!-- ============ 4. ¿QUÉ TIENE A LA MANO? casillas → el hexágono enciende los lados que se pueden estudiar (assets/kit-mapa.js).
+     La tabla información → lados está aquí (data-kit-enciende) y en assets/consultoria.js (MAPA); tests/consultoria.test.js las compara.
+     No se guarda nada, no se piden archivos y la selección NO va a analítica: solo al mensaje de WhatsApp (enlace sin data-kit-wa), avisado junto al botón. ============ -->
+<section id="a-la-mano" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="cs-mano-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.08,0.2">
+  <div class="kit-caja">
+    <p class="kit-etq">Lo que usted pone</p>
+    <h2 id="cs-mano-t" class="kit-h2">¿Qué tiene <span class="kit-grad">a la mano?</span></h2>
+    <p class="kit-intro">Marque la información con la que cuenta y vea qué lados de su empresa se pueden estudiar con ella. Aquí no se envía ni se guarda nada.</p>
+
+    <div class="kit-mapa cs-mapa" data-kit-mapa data-cs-mapa data-clarity-mask="true">
+      <div class="cs-mapa-fig kit-opciones-js">
+        <svg class="cs-hex" viewBox="0 0 200 180" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="cs-hex-grad" gradientUnits="userSpaceOnUse" x1="25" y1="25" x2="175" y2="155"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient></defs>
+          <polygon class="cs-cuna" data-kit-objetivo="mercado" data-nombre="Mercado y sector" points="100,90 137.5,25 175,90"/>
+          <polygon class="cs-cuna" data-kit-objetivo="competencia" data-nombre="Competencia" points="100,90 175,90 137.5,155"/>
+          <polygon class="cs-cuna" data-kit-objetivo="clientes" data-nombre="Clientes y ventas" points="100,90 137.5,155 62.5,155"/>
+          <polygon class="cs-cuna" data-kit-objetivo="numeros" data-nombre="Números y control" points="100,90 62.5,155 25,90"/>
+          <polygon class="cs-cuna" data-kit-objetivo="procesos" data-nombre="Procesos y tecnología" points="100,90 25,90 62.5,25"/>
+          <polygon class="cs-cuna" data-kit-objetivo="estrategia" data-nombre="Estrategia" points="100,90 62.5,25 137.5,25"/>
+          <line class="cs-lado" data-kit-objetivo="mercado" x1="137.5" y1="25" x2="175" y2="90"/>
+          <line class="cs-lado" data-kit-objetivo="competencia" x1="175" y1="90" x2="137.5" y2="155"/>
+          <line class="cs-lado" data-kit-objetivo="clientes" x1="137.5" y1="155" x2="62.5" y2="155"/>
+          <line class="cs-lado" data-kit-objetivo="numeros" x1="62.5" y1="155" x2="25" y2="90"/>
+          <line class="cs-lado" data-kit-objetivo="procesos" x1="25" y1="90" x2="62.5" y2="25"/>
+          <line class="cs-lado" data-kit-objetivo="estrategia" x1="62.5" y1="25" x2="137.5" y2="25"/>
+        </svg>
+        <ul class="cs-leyenda" aria-hidden="true">
+          <li data-kit-objetivo="mercado">Mercado y sector</li>
+          <li data-kit-objetivo="competencia">Competencia</li>
+          <li data-kit-objetivo="clientes">Clientes y ventas</li>
+          <li data-kit-objetivo="numeros">Números y control</li>
+          <li data-kit-objetivo="procesos">Procesos y tecnología</li>
+          <li data-kit-objetivo="estrategia">Estrategia</li>
+        </ul>
+      </div>
+      <fieldset class="kit-mapa-casillas kit-opciones-js cs-casillas">
+        <legend>Marque lo que tiene</legend>
+        <label class="kit-check"><input type="checkbox" value="ventas" data-kit-enciende="numeros clientes"> Ventas por producto y cliente</label>
+        <label class="kit-check"><input type="checkbox" value="precios" data-kit-enciende="numeros competencia"> Lista de precios y costos</label>
+        <label class="kit-check"><input type="checkbox" value="compras" data-kit-enciende="numeros mercado"> Compras y proveedores</label>
+        <label class="kit-check"><input type="checkbox" value="banco" data-kit-enciende="numeros"> Estados de cuenta del banco</label>
+        <label class="kit-check"><input type="checkbox" value="cobrar" data-kit-enciende="numeros clientes"> Cuentas por cobrar</label>
+        <label class="kit-check"><input type="checkbox" value="redes" data-kit-enciende="clientes competencia"> Redes y anuncios</label>
+        <label class="kit-check"><input type="checkbox" value="organigrama" data-kit-enciende="procesos"> Organigrama y sistemas que usan</label>
+        <label class="kit-check"><input type="checkbox" value="metas" data-kit-enciende="estrategia"> Metas o presupuesto</label>
+      </fieldset>
+
+      <div class="cs-mapa-sinjs cs-sin-js kit-vidrio">
+        <p class="cs-mapa-sinjs-t">Con qué información se estudia cada lado</p>
+        <ul>
+          <li><b>Ventas por producto y cliente:</b> Números y control, Clientes y ventas.</li>
+          <li><b>Lista de precios y costos:</b> Números y control, Competencia.</li>
+          <li><b>Compras y proveedores:</b> Números y control, Mercado y sector.</li>
+          <li><b>Estados de cuenta del banco:</b> Números y control.</li>
+          <li><b>Cuentas por cobrar:</b> Números y control, Clientes y ventas.</li>
+          <li><b>Redes y anuncios:</b> Clientes y ventas, Competencia.</li>
+          <li><b>Organigrama y sistemas que usan:</b> Procesos y tecnología.</li>
+          <li><b>Metas o presupuesto:</b> Estrategia.</li>
+        </ul>
+      </div>
+
+      <div class="cs-mapa-pie">
+        <p class="cs-mapa-nota">Nada es obligatorio. Empezamos con lo que tenga.</p>
+        <p class="kit-mapa-res cs-mapa-res kit-opciones-js" data-kit-mapa-res aria-live="polite" data-vacio="Marque lo que tenga a la mano y aquí verá qué lados se pueden estudiar con eso." data-uno="Con eso ya se puede estudiar {n} de los {total} lados: {lista}." data-varios="Con eso ya se pueden estudiar {n} de los {total} lados: {lista}.">Marque lo que tenga a la mano y aquí verá qué lados se pueden estudiar con eso.</p>
+        <div class="cs-mapa-wa">
+          <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20conversar%20sobre%20consultor%C3%ADa%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-btn" data-cs-mapa-wa data-evento="consultoria_mapa_whatsapp" data-cta="consultoria_a_la_mano">Escribir por WhatsApp</a>
+          <p class="cs-mapa-aviso kit-opciones-js">Si marcó algo, la lista va escrita en el mensaje y usted la revisa antes de enviarlo. No le pedimos archivos ni datos.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. CÓMO SE HACE: línea de tiempo con un portátil fijo que cambia en cada paso (assets/kit-tiempo.js). Sin días, plazos ni
+     cantidad de reuniones. Sin overflow: kit-sec-libre. Los nombres de los 6 lados salen del partial (marcador lados:inicio, scripts/build-html.js). ============ -->
+<section id="como-se-hace" class="kit-sec-libre scroll-mt-28" aria-labelledby="cs-como-t" data-kit-ancla data-kit-puntos="0.06,0.2;0.08,0.85" data-kit-puntos-movil="0.08,0.5">
+  <div class="kit-caja">
+    <p class="kit-etq">Cómo se hace</p>
+    <h2 id="cs-como-t" class="kit-h2">De una conversación <span class="kit-grad">a un plan de acción.</span></h2>
+    <!-- PROVISIONAL: revisar con Ricardo (textos de apoyo de los 4 pasos, redactados para esta página con lo que ya dice el sitio) -->
+    <p class="kit-intro">Cuatro pasos. Usted pone la información que tenga; nosotros, el análisis.</p>
+    <div class="kit-tiempo" data-kit-tiempo>
+      <ol class="kit-tiempo-pasos">
+        <li class="kit-tiempo-paso">
+          <div class="kit-tiempo-txt kit-vidrio" data-kit-ve>
+            <span class="kit-tiempo-n" aria-hidden="true">1</span>
+            <p class="kit-tiempo-quien">Diagnóstico gratis de 30 minutos</p>
+            <h3>Conversamos</h3>
+            <p>Conversamos sobre su empresa y le decimos si podemos ayudarle y cómo.</p>
+          </div>
+          <div class="kit-tiempo-pant" aria-hidden="true">
+            <div class="kit-tiempo-app">
+              <p class="kit-tiempo-app-cab"><span>Diagnóstico gratis</span><em>Ejemplo ilustrativo</em></p>
+              <p class="kit-fila" data-kit-in style="--i:0"><span>Empresa</span><b data-ej="org"></b></p>
+              <p class="kit-fila" data-kit-in style="--i:1"><span>Le preocupa</span><b data-ej="t1b"></b></p>
+              <p class="kit-fila" data-kit-in style="--i:2"><span>Información a la mano</span><b data-ej="t1c"></b></p>
+              <p class="cs-pant-nota" data-kit-in style="--i:3"><span data-ej="t1d"></span></p>
+            </div>
+          </div>
+        </li>
+        <li class="kit-tiempo-paso">
+          <div class="kit-tiempo-txt kit-vidrio" data-kit-ve>
+            <span class="kit-tiempo-n" aria-hidden="true">2</span>
+            <p class="kit-tiempo-quien">Usted decide qué comparte</p>
+            <h3>Reunimos la información</h3>
+            <p>Juntamos lo que tenga a la mano, en el formato en que lo tenga, y lo ordenamos. Si algo falta, se lo decimos.</p>
+          </div>
+          <div class="kit-tiempo-pant" aria-hidden="true">
+            <div class="kit-tiempo-app">
+              <p class="kit-tiempo-app-cab"><span>Información recibida</span><em>Ejemplo ilustrativo</em></p>
+              <p class="cs-archivo" data-kit-in style="--i:0"><span class="cs-doc-ico"></span><span data-ej="doc1"></span><em class="kit-pill">Ordenado</em></p>
+              <p class="cs-archivo" data-kit-in style="--i:1"><span class="cs-doc-ico"></span><span data-ej="doc3"></span><em class="kit-pill">Ordenado</em></p>
+              <p class="cs-archivo" data-kit-in style="--i:2"><span class="cs-doc-ico"></span><span data-ej="doc4"></span><em class="kit-pill">Ordenado</em></p>
+              <p class="cs-archivo" data-kit-in style="--i:3"><span class="cs-doc-ico"></span><span data-ej="doc5"></span><em class="kit-pill kit-pill-2">Falta</em></p>
+            </div>
+          </div>
+        </li>
+        <li class="kit-tiempo-paso">
+          <div class="kit-tiempo-txt kit-vidrio" data-kit-ve>
+            <span class="kit-tiempo-n" aria-hidden="true">3</span>
+            <p class="kit-tiempo-quien">Con inteligencia artificial y criterio humano</p>
+            <h3>Analizamos los 6 lados</h3>
+            <p>La IA lee, ordena y compara; nosotros validamos cada hallazgo antes de llevarlo al plan.</p>
+            <!-- lados:inicio forma="hex" clase="cs-lados-lista" (nombres de los lados: partials/figura-hex.html, los mismos del inicio) -->
+            <ul class="cs-lados-lista">
+              <li>Mercado y sector</li>
+              <li>Competencia</li>
+              <li>Clientes y ventas</li>
+              <li>Números y control</li>
+              <li>Procesos y tecnología</li>
+              <li>Estrategia</li>
+            </ul>
+            <!-- lados:fin -->
+          </div>
+          <div class="kit-tiempo-pant" aria-hidden="true">
+            <div class="kit-tiempo-app">
+              <p class="kit-tiempo-app-cab"><span>Análisis por lado</span><em>Ejemplo ilustrativo</em></p>
+              <p class="kit-fila" data-kit-in style="--i:0"><span>Mercado y sector</span><b class="kit-pill" data-ej="t3a"></b></p>
+              <p class="kit-fila" data-kit-in style="--i:1"><span>Competencia</span><b class="kit-pill" data-ej="t3b"></b></p>
+              <p class="kit-fila" data-kit-in style="--i:2"><span>Clientes y ventas</span><b class="kit-pill" data-ej="t3c"></b></p>
+              <p class="kit-fila" data-kit-in style="--i:3"><span>Números y control</span><b class="kit-pill" data-ej="t3d"></b></p>
+              <p class="kit-fila" data-kit-in style="--i:4"><span>Procesos y tecnología</span><b class="kit-pill" data-ej="t3e"></b></p>
+              <p class="kit-fila" data-kit-in style="--i:5"><span>Estrategia</span><b class="kit-pill" data-ej="t3f"></b></p>
+            </div>
+          </div>
+        </li>
+        <li class="kit-tiempo-paso">
+          <div class="kit-tiempo-txt kit-vidrio" data-kit-ve>
+            <span class="kit-tiempo-n" aria-hidden="true">4</span>
+            <p class="kit-tiempo-quien">Sesión de trabajo con la gerencia</p>
+            <h3>Le presentamos el plan</h3>
+            <p>Le presentamos el plan de acción en una sesión con la gerencia: qué hacer primero, quién responde y para cuándo.</p>
+          </div>
+          <div class="kit-tiempo-pant" aria-hidden="true">
+            <div class="kit-tiempo-app">
+              <p class="kit-tiempo-app-cab"><span>Plan de acción</span><em>Ejemplo ilustrativo</em></p>
+              <p class="cs-plan-f" data-kit-in style="--i:0"><span class="kit-orden-p">1</span><span><b data-ej="t4a"></b><small data-ej="t4aq"></small></span></p>
+              <p class="cs-plan-f" data-kit-in style="--i:1"><span class="kit-orden-p">2</span><span><b data-ej="t4b"></b><small data-ej="t4bq"></small></span></p>
+              <p class="cs-plan-f" data-kit-in style="--i:2"><span class="kit-orden-p">3</span><span><b data-ej="t4c"></b><small data-ej="t4cq"></small></span></p>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <div class="kit-tiempo-lado" aria-hidden="true">
+        <div class="kit-tiempo-aparato kit-tiempo-portatil kit-vidrio">
+          <div class="kit-tiempo-aparato-cab"><span class="kit-tiempo-puntos"><i></i><i></i><i></i></span><span class="kit-maq-s">Consultoría · <span data-ej="org"></span></span></div>
+          <div class="kit-tiempo-capas" data-kit-tiempo-capas></div>
+          <ol class="kit-tiempo-prog" data-kit-tiempo-prog><li></li><li></li><li></li><li></li></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. LA IA Y NOSOTROS: dos columnas que se complementan (coherente con «Supervisión humana, siempre» de /nosotros) ============ -->
+<section id="ia-y-nosotros" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="cs-ia-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.3">
+  <div class="kit-caja">
+    <p class="kit-etq">La IA y nosotros</p>
+    <h2 id="cs-ia-t" class="kit-h2">La IA lee y compara. <span class="kit-grad">Las personas deciden.</span></h2>
+    <p class="kit-intro">Supervisión humana, siempre: la IA potencia la velocidad, pero el criterio es humano.</p>
+    <div class="kit-dos cs-dos">
+      <div class="kit-vidrio" data-kit-ve>
+        <h3 class="kit-caja-t"><span class="cs-dos-ico" aria-hidden="true">IA</span>Lo que hace la inteligencia artificial</h3>
+        <ul class="kit-bien">
+          <li>Lee sus reportes, hojas de cálculo y estados de cuenta.</li>
+          <li>Ordena la información por cada uno de los 6 lados.</li>
+          <li>Compara periodos, productos y clientes para encontrar lo que se repite y lo que cambió.</li>
+        </ul>
+      </div>
+      <div class="kit-vidrio" data-kit-ve>
+        <h3 class="kit-caja-t"><span class="cs-dos-ico cs-dos-ico-2" aria-hidden="true">F&amp;V</span>Lo que hacemos las personas</h3>
+        <ul class="kit-bien cs-bien-2">
+          <li>Validamos cada hallazgo y cada número antes de entregarlo.</li>
+          <li>Conversamos con usted y con su equipo para entender el porqué.</li>
+          <li>Decidimos con la gerencia las prioridades del plan.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="cs-mas"><a href="/nosotros" class="kit-link" data-evento="consultoria_a_nosotros" data-cta="consultoria_ia">Conozca quiénes hacen el trabajo</a></p>
+  </div>
+</section>
+
+<!-- ============ 7. DESPUÉS DEL PLAN: Revisión trimestral y Capacitación, con sus textos y enlaces de siempre ============ -->
+<section id="despues" class="kit-sec scroll-mt-28" aria-labelledby="cs-despues-t" data-kit-ancla data-kit-puntos="0.06,0.4" data-kit-puntos-movil="0.08,0.4">
+  <div class="kit-caja">
+    <p class="kit-etq">Después del plan</p>
+    <h2 id="cs-despues-t" class="kit-h2">Después, alguien <span class="kit-grad">a su lado.</span></h2>
+    <p class="kit-intro">Para que el plan se cumpla y su equipo sepa usarlo.</p>
+    <ul class="kit-grid kit-grid-2">
+      <li class="kit-tarjeta kit-vidrio cs-despues" data-kit-ve>
+        <span class="cs-despues-n" aria-hidden="true">1</span>
+        <h3>Revisión trimestral</h3>
+        <p>Cada tres meses revisamos los avances del plan y ajustamos el rumbo.</p>
+        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vi%20la%20Revisi%C3%B3n%20trimestral%20en%20la%20web%20y%20quiero%20saber%20m%C3%A1s." target="_blank" rel="noopener" class="kit-link" data-evento="hexagonal_consultoria_revision_trimestral" data-cta="hexagonal_hexagonal_consultoria" data-product="revision-trimestral">Escribir por WhatsApp →</a>
+      </li>
+      <li class="kit-tarjeta kit-vidrio cs-despues" data-kit-ve>
+        <span class="cs-despues-n" aria-hidden="true">2</span>
+        <h3>Capacitación</h3>
+        <p>Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.</p>
+        <a href="/hexagonal/capacitacion" class="kit-link" data-evento="hexagonal_consultoria_capacitacion" data-cta="hexagonal_hexagonal_consultoria">Ver la capacitación →</a>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 8. PREGUNTAS (las mismas del JSON-LD FAQPage del <head>). «¿Cuánto cuesta?» y «¿Quién hace el trabajo?»: el texto de /hexagonal.
+     «¿Ustedes también implementan?»: solo con lo que ya dice el sitio (inicio #como-trabajamos y /nosotros). ============ -->
+<section id="preguntas" class="kit-sec kit-sec-alt" aria-labelledby="cs-faq-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.3">
+  <div class="kit-caja">
+    <p class="kit-etq">Preguntas</p>
+    <h2 id="cs-faq-t" class="kit-h2">Lo que suelen preguntar.</h2>
+    <div class="kit-faq">
+      <details class="kit-vidrio"><summary>¿Cuánto cuesta?</summary><p>Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.</p></details>
+      <details class="kit-vidrio"><summary>¿Quién hace el trabajo?</summary><p>Los dos socios de F&amp;V, Ricardo Freitas y Cristhian Vargas, participan en cada proyecto. Sin subcontratistas. <a href="/nosotros" data-evento="consultoria_a_nosotros" data-cta="consultoria_preguntas">Conózcalos</a>.</p></details>
+      <details class="kit-vidrio"><summary>¿Qué pasa si mis datos están incompletos?</summary><p>Trabajamos con lo que tenga y le decimos con claridad qué no se pudo analizar.</p></details>
+      <details class="kit-vidrio"><summary>¿Reemplaza a mi contador?</summary><p>No. Leemos y explicamos sus números para decidir mejor. Certificar estados financieros le corresponde a su contador público.</p></details>
+      <details class="kit-vidrio"><summary>¿Ustedes también implementan?</summary><p>Sí. Hacemos el ciclo completo: diagnóstico, arquitectura, implementación y soporte continuo, todo resuelto por nosotros, sin subcontratistas. Y nos quedamos después de la implementación para que funcione.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 9. CIERRE: un solo botón principal (el diagnóstico va primero) ============ -->
+<section id="cierre" class="kit-cierre" aria-labelledby="cs-cierre-t" data-kit-ancla data-kit-puntos="0.5,0.4" data-kit-puntos-movil="0.5,0.3">
+  <div class="kit-mesh kit-mesh-liviana" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.14"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.22"></span></div>
+  <div class="kit-caja">
+    <h2 id="cs-cierre-t" class="kit-h2">Empecemos por <span class="kit-grad">una conversación.</span></h2>
+    <p class="kit-intro">30 minutos para entender su empresa y decirle si podemos ayudarle y cómo.</p>
+    <div class="kit-botones kit-botones-centro">
+      <a href="/contacto#agenda" class="kit-btn" data-evento="hexagonal_consultoria_agenda" data-cta="consultoria_cierre" data-product="diagnostico">Agende su diagnóstico gratis de 30 min</a>
+      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20conversar%20sobre%20consultor%C3%ADa%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-link" data-kit-wa data-evento="hexagonal_consultoria_whatsapp" data-cta="hexagonal_hexagonal_consultoria">Escribir por WhatsApp</a>
+    </div>
+    <p class="cs-cierre-links"><a href="/hexagonal" class="kit-link" data-evento="hexagonal_consultoria_volver">Volver a Hexagonal</a></p>
   </div>
 </section>
 
@@ -474,227 +839,16 @@
 </button>
 
 
-<script>
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
-
-  const scrollTopBtn = document.getElementById('scroll-top');
-  if (scrollTopBtn) {
-    window.addEventListener('scroll', () => {
-      const show = window.scrollY > 500;
-      scrollTopBtn.classList.toggle('opacity-0', !show);
-      scrollTopBtn.classList.toggle('pointer-events-none', !show);
-      scrollTopBtn.classList.toggle('translate-y-3', !show);
-    });
-    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
-
-  // ---- Barra de progreso de scroll ----
-  (function () {
-    const bar = document.getElementById('scroll-progress');
-    if (!bar) return;
-    function updateProgress() {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      bar.style.width = pct + '%';
-    }
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
-    updateProgress();
-  })();
-
-  // ---- Spotlight que sigue el mouse ----
-  (function () {
-    const spotlight = document.getElementById('mouse-spotlight');
-    if (!spotlight || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    window.addEventListener('mousemove', (e) => {
-      spotlight.style.setProperty('--x', e.clientX + 'px');
-      spotlight.style.setProperty('--y', e.clientY + 'px');
-    }, { passive: true });
-  })();
-
-  // ---- Fondo de constelación interactivo (canvas, requestAnimationFrame) ----
-  (function () {
-    const canvas = document.getElementById('constellation-canvas');
-    if (!canvas || window.matchMedia('(max-width: 1023px)').matches) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return; // se deja el canvas vacío/transparente, no penaliza nada
-
-    const ctx = canvas.getContext('2d');
-    let w, h, particles, mouse = { x: null, y: null };
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-
-    function makeParticles() {
-      const count = Math.min(70, Math.floor((w * h) / 22000));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-      }));
-    }
-
-    function tick() {
-      ctx.clearRect(0, 0, w, h);
-      const linkDist = 130;
-
-      particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-
-        // atracción muy sutil hacia el mouse
-        if (mouse.x !== null) {
-          const dx = mouse.x - p.x, dy = mouse.y - p.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 160) {
-            p.x += dx * 0.0018;
-            p.y += dy * 0.0018;
-          }
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0,255,255,0.55)';
-        ctx.fill();
-      });
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i], b = particles[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < linkDist) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(255,140,0,${0.12 * (1 - dist / linkDist)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-    window.addEventListener('resize', () => { resize(); makeParticles(); });
-
-    resize();
-    makeParticles();
-    tick();
-  })();
-
-  // ---- Rastro de partículas del cursor (estela luciérnaga, lerp) ----
-  (function () {
-    const cyanDot = document.getElementById('trail-cyan');
-    const orangeDot = document.getElementById('trail-orange');
-    if (!cyanDot || !orangeDot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return; // sin cursor real (touch), no aplica
-
-    let mouseX = -100, mouseY = -100;
-    let cyanX = -100, cyanY = -100;
-    let orangeX = -100, orangeY = -100;
-    let active = false;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      if (!active) { active = true; cyanDot.style.opacity = '0.9'; orangeDot.style.opacity = '0.6'; }
-    }, { passive: true });
-
-    function lerp(a, b, n) { return a + (b - a) * n; }
-
-    function animateTrail() {
-      cyanX = lerp(cyanX, mouseX, 0.35);
-      cyanY = lerp(cyanY, mouseY, 0.35);
-      orangeX = lerp(orangeX, mouseX, 0.15);
-      orangeY = lerp(orangeY, mouseY, 0.15);
-      cyanDot.style.transform = `translate(${cyanX - 3.5}px, ${cyanY - 3.5}px)`;
-      orangeDot.style.transform = `translate(${orangeX - 2.5}px, ${orangeY - 2.5}px)`;
-      requestAnimationFrame(animateTrail);
-    }
-    requestAnimationFrame(animateTrail);
-  })();
-
-  // ---- Parallax en blobs de fondo (usa la propiedad CSS 'translate', independiente de 'transform',
-  // para no pisar las clases de posicionamiento -translate-x/y-* que ya tienen estos elementos) ----
-  (function () {
-    const blobs = document.querySelectorAll('.parallax-blob');
-    if (!blobs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let ticking = false;
-    function updateParallax() {
-      const scrollY = window.scrollY;
-      blobs.forEach(blob => {
-        const speed = parseFloat(blob.dataset.speed || '0.1');
-        blob.style.translate = `0 ${scrollY * speed}px`;
-      });
-      ticking = false;
-    }
-    window.addEventListener('scroll', () => {
-      if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
-    }, { passive: true });
-    updateParallax();
-  })();
-
-  // ---- Barra de carga entre páginas (se anima al hacer clic en un link interno) ----
-  (function () {
-    const bar = document.getElementById('page-load-bar');
-    if (!bar) return;
-    const isInternalLink = (a) => {
-      if (!a.href || a.target === '_blank') return false;
-      try {
-        const url = new URL(a.href, window.location.href);
-        return url.origin === window.location.origin && !a.href.startsWith('mailto:') && !a.href.startsWith('tel:') && !a.hash;
-      } catch (e) { return false; }
-    };
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a');
-      if (!a || !isInternalLink(a)) return;
-      bar.style.opacity = '1';
-      requestAnimationFrame(() => { bar.style.width = '75%'; });
-      setTimeout(() => { bar.style.width = '92%'; }, 300);
-    });
-    window.addEventListener('pageshow', () => {
-      bar.style.transition = 'none';
-      bar.style.width = '0%';
-      bar.style.opacity = '1';
-      requestAnimationFrame(() => { bar.style.transition = ''; });
-    });
-  })();
-
-</script>
-<script>
-  // ---- Mapa: el iframe se crea al acercarse a la sección (así la URL del mapa no queda como texto en la página) ----
-  (function () {
-    var box = document.getElementById('mapa-embed');
-    if (!box) return;
-    function load() {
-      if (box.querySelector('iframe')) return;
-      var f = document.createElement('iframe');
-      f.title = box.dataset.title; f.src = box.dataset.src; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.className = 'w-full h-full border-0';
-      box.textContent = ''; box.classList.remove('flex', 'items-center', 'justify-center'); box.classList.add('relative'); box.appendChild(f);
-      var sk = document.createElement('div'); sk.className = 'skeleton absolute inset-0 transition-opacity duration-300'; sk.setAttribute('aria-hidden', 'true'); box.appendChild(sk); box.setAttribute('aria-busy', 'true');
-      f.addEventListener('load', function () { sk.style.opacity = '0'; box.removeAttribute('aria-busy'); setTimeout(function () { sk.remove(); }, 320); });
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '400px' }).observe(box);
-    } else { load(); }
-  })();
-</script>
 <script defer src="/assets/eventos.js"></script>
 <script defer src="/assets/estados.js"></script>
+<script defer src="/assets/kit.js"></script>
+<script defer src="/assets/kit-vuelo.js"></script>
+<script defer src="/assets/kit-escena.js"></script>
+<script defer src="/assets/kit-pestanas.js"></script>
+<script defer src="/assets/kit-mapa.js"></script>
+<script defer src="/assets/kit-tiempo.js"></script>
+<script defer src="/assets/kit-marco.js"></script>
+<script defer src="/assets/consultoria.js"></script>
 <script defer src="/assets/luci.js"></script>
 <script defer src="/assets/medicion.js"></script>
 <script defer src="/assets/search.js"></script>

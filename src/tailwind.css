@@ -5374,6 +5374,122 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .ini-k .kit-vidrio, .ini-esencial .kit-vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* ===== /inicio:kit ===== */
 
+/* ===== consultoria:base ===== */
+/* /hexagonal/consultoria (22 dic 2026, encargo de Ricardo): «¿qué voy a recibir y qué tengo que poner yo?». Página armada con el kit (bloques
+   kit:<clave>; .linea-hex = cian y naranja, siempre con blanco en medio); aquí solo lo propio, con prefijo cs-. Lógica en assets/consultoria.js.
+   Sin verde ni morado. Vidrio sin backdrop-filter fuera de la portada (fondo liso: el desenfoque no se ve y cuesta en el celular). */
+.cs .kit-sec .kit-vidrio, .cs .kit-sec-libre .kit-vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.kit-js .cs-sin-js { display: none; } /* respaldo que solo se lee sin JS */
+.cs-mas { margin: 1.5rem 0 0; }
+/* ---- Portada: la palabra gigante cabe a 320 px (CONSULTORÍA, 11 letras); el mínimo del kit (2.2rem) desbordaría la columna de 272 px ---- */
+.cs-marca { font-size: clamp(1.9rem, calc(128cqi / var(--kit-letras, 8)), 6.5rem); }
+@media (max-width: 639px) { .cs-opciones { grid-template-columns: 1fr; } .cs-opciones .kit-opcion { text-align: left; } }
+@media (max-width: 767px) { .cs-hero .kit-botones { padding-left: 5.5rem; } } /* el kit deja 4–4.5rem y Luci (68 px desde 24 px) roza el botón */
+/* Maqueta: documentos sueltos (paso 0) que se ordenan en el informe (1), los 6 lados (2), el hallazgo (3) y su acción (4).
+   Sin data-paso (sin JS) o con reduced-motion (paso final): todo en orden. Alto fijo: el texto de cada opción no mueve la página. */
+.cs-maq { width: min(100%, 27rem); }
+.cs-docs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; margin: 0 0 .85rem; }
+.cs-doc { display: flex; align-items: center; gap: .5rem; min-width: 0; margin: 0; padding: .55rem .65rem; border-radius: .7rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); color: #e2e8f0; font: 600 .75rem/1.25 'Space Grotesk', sans-serif; transition: transform .8s var(--k-curva), background-color .6s, color .6s, border-color .6s; transition-delay: calc(var(--i, 0) * 90ms); }
+.cs-doc span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-doc::after { content: "\2713"; margin-left: auto; padding-left: .25rem; color: var(--k-claro); font-size: .7rem; transition: opacity .4s; }
+.cs-doc-ico { flex: none; width: .8rem; height: 1rem; border-radius: .15rem; background: linear-gradient(180deg, rgba(var(--k1), .7), rgba(255, 255, 255, .7) 50%, rgba(var(--k2), .7)); }
+.cs-maq[data-paso="0"] .cs-doc { transform: translate(var(--x), var(--y)) rotate(var(--r)); box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
+.cs-maq[data-paso="0"] .cs-doc::after { opacity: 0; }
+.cs-maq[data-paso="0"] .cs-doc-hoja { background: #e2e8f0; border-color: #e2e8f0; color: #0f172a; }
+.cs-maq[data-paso="0"] .cs-doc-chat { background: #111827; border-color: rgba(255, 255, 255, .2); color: #e2e8f0; }
+.cs-maq[data-paso="0"] .cs-doc-nota { background: #fde68a; border-color: #fde68a; color: #422006; }
+.cs-seis { display: flex; align-items: center; gap: .6rem; margin: 0 0 .85rem; color: #cbd5e1; font: 600 .75rem/1.2 'Space Grotesk', sans-serif; }
+.cs-seg { display: flex; flex: none; gap: .2rem; }
+.cs-seg i { width: .9rem; height: .4rem; border-radius: 999px; background: var(--k-btn); transition: background-color .3s; transition-delay: calc(var(--i, 0) * 110ms + 150ms); }
+.cs-maq:is([data-paso="0"], [data-paso="1"]) .cs-seg i { background: rgba(255, 255, 255, .14); transition-delay: 0s; }
+.cs-hall { margin: 0 0 .6rem; padding: .8rem .9rem; border-radius: .9rem; border: 1px solid rgba(var(--k2), .45); background: rgba(var(--k2), .1); }
+.cs-hall-t { margin: 0 0 .3rem; color: var(--k-claro-2); font: 700 .6875rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.cs-hall-q { min-height: 2.7em; margin: 0; color: #fff; font: 600 .875rem/1.35 'Geist', sans-serif; }
+.cs-acc { display: flex; align-items: center; gap: .7rem; padding: .7rem .85rem; border-radius: .9rem; border: 1px solid rgba(var(--k1), .4); background: rgba(var(--k1), .08); }
+.cs-acc .kit-orden-p { flex: none; }
+.cs-acc p { display: grid; gap: .15rem; min-width: 0; min-height: 2.6em; margin: 0; align-content: center; }
+.cs-acc b { color: #fff; font: 700 .8125rem/1.3 'Space Grotesk', sans-serif; }
+.cs-acc small { color: #cbd5e1; font-size: .75rem; line-height: 1.3; }
+/* ---- Así se ve un hallazgo: las cinco partes y la ficha de ejemplo por lado ---- */
+.cs-cinco { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1.75rem; padding: 0; list-style: none; }
+.cs-cinco li { display: inline-flex; align-items: center; gap: .5rem; padding: .4rem .8rem .4rem .45rem; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .03); color: #e2e8f0; font: 600 .875rem/1.2 'Space Grotesk', sans-serif; }
+.cs-cinco span, .cs-parte-n { display: inline-grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--k-btn); color: #05070B; font: 800 .75rem/1 'Space Grotesk', sans-serif; }
+.cs-hall-nota { margin: 0 0 1rem; color: var(--k-claro); font: 600 .9375rem/1.4 'Space Grotesk', sans-serif; }
+.cs-ficha, .cs-sin-js { padding: 1.4rem; }
+@media (min-width: 640px) { .cs-ficha, .cs-sin-js { padding: 1.75rem 2rem; } }
+.cs-ficha-cab { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem .75rem; margin: 0 0 1.25rem; }
+.cs-ficha-lado { color: #fff; font: 700 1rem/1.25 'Space Grotesk', sans-serif; }
+.cs-ficha-cab em { padding: .25rem .6rem; border-radius: 999px; border: 1px solid rgba(var(--k2), .4); background: rgba(var(--k2), .12); color: var(--k-claro-2); font: 600 .6875rem/1.2 'Space Grotesk', sans-serif; font-style: normal; white-space: nowrap; }
+.cs-ficha-dl { display: grid; gap: .75rem; margin: 0; }
+@media (min-width: 768px) { .cs-ficha-dl { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cs-parte-que { grid-column: 1 / -1; } }
+.cs-parte { min-width: 0; padding: 1rem 1.1rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .04); }
+.cs-parte dt { display: flex; align-items: center; gap: .55rem; margin: 0 0 .45rem; color: var(--k-claro); font: 700 .75rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.cs-parte dd { margin: 0; color: #e2e8f0; line-height: 1.55; }
+.cs-parte-que { border-color: rgba(var(--k2), .45); background: rgba(var(--k2), .08); }
+.cs-parte-que dd { color: #fff; font: 700 clamp(1.1rem, 2.4vw, 1.35rem)/1.35 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.cs-fichas .kit-pestana { min-height: 22rem; }
+@media (min-width: 768px) { .cs-fichas .kit-pestana { min-height: 0; } .cs-ficha { min-height: 21rem; } }
+/* ---- ¿Qué tiene a la mano? casillas + hexágono que enciende lados (kit-mapa) ---- */
+/* Celular: el hexágono arriba (se ve encenderse al marcar las primeras casillas), luego las casillas y al final el resumen y el botón.
+   Escritorio: casillas a la izquierda; hexágono, resumen y botón a la derecha. Sin JS: la tabla en texto ocupa el lugar de las casillas. */
+.cs-mapa { display: grid; gap: 1.5rem; align-items: start; grid-template-areas: "fig" "cas" "pie"; }
+.cs-mapa-fig { grid-area: fig; }
+.cs-casillas, .cs-mapa-sinjs { grid-area: cas; }
+.cs-mapa-pie { grid-area: pie; display: grid; gap: 1rem; min-width: 0; }
+@media (min-width: 1024px) { .cs-mapa { grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); grid-template-areas: "cas fig" "cas pie"; gap: 1.75rem 3rem; } }
+.cs-casillas { grid-template-columns: 1fr; }
+@media (min-width: 640px) and (max-width: 1023px), (min-width: 1200px) { .cs-casillas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.cs-mapa-sinjs { padding: 1.4rem; }
+.cs-mapa-sinjs-t { margin: 0 0 .75rem; color: #fff; font: 700 1.05rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.cs-mapa-sinjs ul { display: grid; gap: .5rem; margin: 0; padding: 0; list-style: none; color: #cbd5e1; line-height: 1.5; }
+.cs-mapa-sinjs b { color: #fff; font-weight: 600; }
+.cs-mapa-fig { display: grid; grid-template-columns: minmax(0, 8rem) minmax(0, 1fr); gap: 1rem; align-items: center; }
+@media (min-width: 640px) { .cs-mapa-fig { grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 1.5rem; } }
+.cs-hex { display: block; width: 100%; height: auto; overflow: visible; }
+.cs-cuna { fill: rgba(255, 255, 255, .03); stroke: rgba(255, 255, 255, .06); stroke-width: 1; }
+.cs-cuna.is-on { fill: url(#cs-hex-grad); fill-opacity: .2; }
+.cs-lado { stroke: rgba(255, 255, 255, .28); stroke-width: 4; stroke-linecap: round; }
+.cs-lado.is-on { stroke: url(#cs-hex-grad); stroke-width: 6; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .5)); }
+.cs-leyenda { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+.cs-leyenda li { display: flex; align-items: center; gap: .55rem; color: #cbd5e1; font: 600 .8125rem/1.3 'Space Grotesk', sans-serif; }
+.cs-leyenda li::before { content: ""; flex: none; width: .7rem; height: .7rem; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .3); transition: background-color .35s, border-color .35s, box-shadow .35s; }
+.cs-leyenda li.is-on { color: #fff; }
+.cs-leyenda li.is-on::before { border-color: transparent; background: var(--k-btn); box-shadow: 0 0 8px rgba(0, 255, 255, .45); }
+.cs-mapa-nota { margin: 0; color: #fff; font: 700 1.125rem/1.4 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.cs-mapa-res { min-height: 5.2em; }
+.cs-mapa-wa { display: grid; gap: .75rem; justify-items: start; }
+.cs-mapa-aviso { margin: 0; color: #cbd5e1; font-size: .875rem; line-height: 1.5; }
+@media (max-width: 1023px) { .cs-mapa-wa { padding-left: 5.5rem; } } /* Luci (abajo a la izquierda, 68–80 px de ancho) no tapa el botón */
+/* ---- Cómo se hace: pantallas del portátil ---- */
+.kit-tiempo-txt .cs-lados-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .9rem; }
+.kit-tiempo-txt .cs-lados-lista li { display: flex; align-items: center; gap: .45rem; font-size: .875rem; }
+.cs-lados-lista li::before { content: ""; flex: none; width: .5rem; height: .5rem; background: rgb(var(--k1)); clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+.cs-pant-nota { margin: .9rem 0 0; padding: .65rem .8rem; border-radius: .8rem; background: rgba(var(--k1), .08); color: var(--k-claro); font-size: .8125rem; }
+.cs-archivo { display: flex; align-items: center; gap: .6rem; margin: 0; padding: .6rem .2rem; border-bottom: 1px solid rgba(255, 255, 255, .08); color: #e2e8f0; font: 600 .8125rem/1.25 'Space Grotesk', sans-serif; }
+.cs-archivo span:nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-archivo .kit-pill { margin-left: auto; }
+.cs-plan-f { display: flex; align-items: center; gap: .7rem; margin: 0 0 .55rem; padding: .65rem .75rem; border-radius: .8rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); }
+.cs-plan-f .kit-orden-p { flex: none; }
+.cs-plan-f > span:last-child { display: grid; gap: .1rem; min-width: 0; }
+.cs-plan-f b { color: #fff; font: 700 .8125rem/1.3 'Space Grotesk', sans-serif; }
+.cs-plan-f small { color: #cbd5e1; font-size: .75rem; }
+/* ---- La IA y nosotros ---- */
+.cs-dos .kit-caja-t { display: flex; align-items: center; gap: .7rem; }
+.cs-dos-ico { display: grid; place-items: center; flex: none; min-width: 2.4rem; height: 2.4rem; padding: 0 .4rem; border-radius: .8rem; background: rgba(var(--k1), .14); border: 1px solid rgba(var(--k1), .45); color: var(--k-claro); font: 800 .8rem/1 'Space Grotesk', sans-serif; }
+.cs-dos-ico-2 { background: rgba(var(--k2), .14); border-color: rgba(var(--k2), .45); color: var(--k-claro-2); }
+.cs-bien-2 li::before { background: rgba(var(--k2), .18); color: var(--k-claro-2); }
+/* ---- Después del plan ---- */
+.cs-despues { display: flex; flex-direction: column; gap: .5rem; }
+.cs-despues .kit-link { margin-top: auto; }
+.cs-despues-n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: .5rem; border-radius: .7rem; background: var(--k-btn); color: #05070B; font: 800 .95rem/1 'Space Grotesk', sans-serif; }
+/* ---- Cierre ---- */
+.cs-cierre-links { margin: 1.5rem 0 0; }
+@media (max-width: 767px) { .cs .kit-cierre { padding-bottom: 7rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .cs-doc, .cs-doc::after, .cs-seg i, .cs-leyenda li::before { transition: none; }
+}
+/* ===== /consultoria:base ===== */
+
 /* ===== finanzas-con-ia:base ===== */
 /* /triangular/cursos/finanzas-con-ia (21 dic 2026): convencer y conseguir la inscripción. Página armada con el kit (bloques kit:<clave>, .linea-tri =
    verde #4ade80 y morado #a855f7); aquí solo lo propio, con prefijo fc-. Lógica en assets/finanzas-con-ia.js. Sin cian ni naranja.
