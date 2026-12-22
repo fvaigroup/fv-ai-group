@@ -3633,6 +3633,68 @@ h2.ini-h2 { color: #fff; }
 @media (prefers-reduced-motion: reduce) {
   .ini-fx [data-ini-ve] { opacity: 1; transform: none; transition: none; }
 }
+/* Lo que era el <style> en línea de index.html (22 dic 2026, revisión de rendimiento). Solo aplica con html.ini-pagina (la home) y el prefijo
+   :where() no suma especificidad, así que cada regla pesa lo mismo que en línea. Se quitaron, por no usarse o estar repetidas: la copia vieja del
+   buscador (#search-overlay, #search-panel, .search-result, .sr-*: assets/search.js trae las suyas), el menú móvil y .skip-link (ya están arriba
+   en este archivo), luciPulse (sin uso) y la transición de #luci-toggle (la pisa html :is(#luci-toggle, #scroll-top)). @view-transition sigue en
+   línea porque no se puede limitar a una página. Para volver atrás: git revert del commit «refactor: inicio, CSS en línea…». */
+:where(.ini-pagina) {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1); /* reservado al rebote del CTA principal */
+  --transition-base: color .3s var(--ease-out), background-color .3s var(--ease-out), border-color .3s var(--ease-out);
+}
+html:where(.ini-pagina), :where(.ini-pagina) body { background: #000; }
+:where(.ini-pagina) ::selection { background: #FF8C00; color: #000; }
+/* Luci y «volver arriba» se apartan mientras se ve el pie (la clase la pone assets/inicio-efectos.js) */
+:where(.ini-pagina) #luci-widget { transition: opacity .3s var(--ease-out), transform .3s var(--ease-out), bottom .3s var(--ease-out); }
+:where(.ini-pagina) #luci-widget.avoid-footer, :where(.ini-pagina) #scroll-top.avoid-footer { bottom: 96px; }
+@media (max-width: 767px) { :where(.ini-pagina) #luci-widget.avoid-footer, :where(.ini-pagina) #scroll-top.avoid-footer { bottom: 150px; } }
+:where(.ini-pagina) #luci-widget.avoid-footer { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(1rem); }
+@media (prefers-reduced-motion: reduce) {
+  :where(.ini-pagina) * { animation: none !important; }
+  :where(.ini-pagina) #luci-widget { opacity: 1 !important; pointer-events: auto !important; transform: none !important; }
+  :where(.ini-pagina) :is(#search-overlay, #search-panel, #mobile-menu, #luci-panel) { transition: none !important; }
+}
+:where(.ini-pagina) .link-underline { white-space: nowrap; text-decoration: none !important; background-image: linear-gradient(to right, #00FFFF, #FFFFFF, #FF8C00); background-size: 0% 1.5px; background-position: left bottom; background-repeat: no-repeat; transition: background-size .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { :where(.ini-pagina) .link-underline:hover { text-decoration: none !important; background-size: 100% 1.5px; } }
+:where(.ini-pagina) .btn-primary { background-color: #FF8C00; color: #000; box-shadow: 0 0 10px #FF8C00, 0 0 26px #FF4500, 0 0 50px rgba(255,69,0,0.3); transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), filter .2s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { :where(.ini-pagina) .btn-primary:hover { filter: brightness(1.1); box-shadow: 0 0 14px #FF8C00, 0 0 36px #FF4500, 0 0 70px rgba(255,69,0,0.45); } }
+:where(.ini-pagina) .btn-primary:active { transform: scale(0.96); transition: transform .1s var(--ease-out); }
+:where(.ini-pagina) .btn-glow-on-hover { box-shadow: none; transition: transform .35s var(--ease-bounce), box-shadow .25s var(--ease-out), filter .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { :where(.ini-pagina) .btn-glow-on-hover:hover { transform: scale(1.06); filter: brightness(1.1); box-shadow: 0 0 14px #FF8C00, 0 0 36px #FF4500, 0 0 70px rgba(255,69,0,0.45); } }
+:where(.ini-pagina) .btn-glow-on-hover:active { transform: scale(0.93); transition: transform .1s var(--ease-out); }
+/* Franja de marcas: el marcado lo protege una prueba (hash); aquí solo su CSS */
+:where(.ini-pagina) .marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); mask-image: linear-gradient(90deg, transparent, black 8%, black 92%, transparent); }
+:where(.ini-pagina) .marquee-track { display: flex; width: max-content; gap: 2.5rem; animation: marqueeScroll 57s linear infinite; }
+@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { :where(.ini-pagina) .marquee-track { animation: none; } }
+/* Luci (las piezas las crea assets/luci.js) */
+:where(.ini-pagina) .luci-bubble-bot { background: #121319; border: 1px solid #1F232B; color: #cbd5e1; border-radius: 12px 12px 12px 4px; padding: 8px 12px; max-width: 85%; }
+:where(.ini-pagina) .luci-typing { display: inline-flex; gap: 4px; background: #121319; border: 1px solid #1F232B; border-radius: 12px 12px 12px 4px; padding: 10px 14px; }
+:where(.ini-pagina) .luci-typing span { width: 6px; height: 6px; border-radius: 50%; background: #64748b; animation: luciTypingBounce 1.2s infinite ease-in-out; }
+:where(.ini-pagina) .luci-typing span:nth-child(2) { animation-delay: 0.15s; }
+:where(.ini-pagina) .luci-typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes luciTypingBounce { 0%, 60%, 100% { transform: translateY(0); opacity: 0.5; } 30% { transform: translateY(-4px); opacity: 1; } }
+:where(.ini-pagina) .luci-bubble-user { background: #FF8C00; color: #000; border-radius: 12px 12px 4px 12px; padding: 8px 12px; max-width: 85%; margin-left: auto; }
+:where(.ini-pagina) .luci-quick-btn { font-size: 12px; padding: 6px 10px; border-radius: 999px; border: 1px solid #1F232B; color: #94a3b8; transition: border-color .2s var(--ease-out), color .2s var(--ease-out), transform .1s var(--ease-out); background: transparent; }
+@media (hover: hover) and (pointer: fine) { :where(.ini-pagina) .luci-quick-btn:hover { border-color: rgba(0,204,255,0.5); color: #fff; } }
+:where(.ini-pagina) .luci-quick-btn:active { transform: scale(0.96); }
+:where(.ini-pagina) #luci-panel { opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(12px) scale(0.98); transition: opacity .2s var(--ease-out), transform .2s var(--ease-out), visibility 0s linear .2s; }
+:where(.ini-pagina) #luci-panel.is-open { opacity: 1; visibility: visible; pointer-events: auto; transform: translateY(0) scale(1); transition: opacity .2s var(--ease-out), transform .2s var(--ease-out); }
+/* Barras de progreso (la mueve assets/kit-marco.js con width) y de carga entre páginas */
+:where(.ini-pagina) #scroll-progress { position: fixed; top: 76px; left: 0; height: 2px; width: 0%; background: linear-gradient(90deg, #00FFFF, #FFFFFF, #FF8C00); z-index: 60; transition: width .08s linear; box-shadow: 0 0 8px rgba(0,255,255,0.5); }
+:where(.ini-pagina) #page-load-bar { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, #00FFFF, #FFFFFF, #FF8C00); z-index: 100; box-shadow: 0 0 8px rgba(0,255,255,0.6); transition: width .4s ease-out, opacity .2s ease .3s; }
+/* Logo compartido entre páginas (View Transitions API) */
+:where(.ini-pagina) #site-header a.site-logo-link { view-transition-name: site-logo; }
+@media (prefers-reduced-motion: reduce) { :where(.ini-pagina) #site-header a.site-logo-link { view-transition-name: none; } }
+/* Botón de la lupa y del menú en la barra */
+:where(.ini-pagina) #search-trigger { display: flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: #94a3b8; padding: 6px 10px; border-radius: 8px; font-size: 12px; transition: border-color .2s ease, color .2s ease, transform .1s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { :where(.ini-pagina) #search-trigger:hover { border-color: rgba(0,255,255,0.4); color: #cbd5e1; } }
+:where(.ini-pagina) #menu-btn { transition: transform .1s var(--ease-out); }
+:where(.ini-pagina) :is(#search-trigger, #menu-btn):active { transform: scale(0.94); }
+:where(.ini-pagina) #search-panel { overflow-x: hidden; } /* lo único de la copia vieja del buscador que assets/search.js no redefine */
+:where(.ini-pagina) #search-trigger kbd { font-family: 'Space Grotesk', sans-serif; font-size: 10px; background: rgba(255,255,255,0.08); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.1); }
 /* ===== /inicio:base ===== */
 
 /* ===== inicio:lineas ===== */

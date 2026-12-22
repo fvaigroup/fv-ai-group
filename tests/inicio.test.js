@@ -190,7 +190,8 @@ efectosIni.forEach(k => ok(efJs[k].length > 800 && cssTw.includes('/* ===== inic
   const enLinea = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   const cabeza = html.slice(0, html.indexOf('</head>'));
   ok(enLinea.length === 2 && enLinea.every(t => cabeza.includes(t)) && /gtag\('config', 'G-KY3QKJPK3K'\)/.test(enLinea[0]) && enLinea[1] === "document.documentElement.classList.add('kit-js')", `limpieza: sin JS en línea en el cuerpo (quedan ${enLinea.length} en el <head>: analítica diferida y kit-js)`);
-  ok(posIni('kit-marco') > posIni('kit') && /#scroll-progress \{[^}]*width: 0%/.test(html) && /#page-load-bar \{[^}]*width: 0%/.test(html) && !/scaleX/.test(html), 'limpieza: subir, progreso y carga con kit-marco.js (las barras usan width, como en las demás páginas)');
+  // 22 dic 2026 (revisión): el CSS de las barras pasó del <style> en línea al bloque inicio:base de src/tailwind.css (con html.ini-pagina)
+  ok(posIni('kit-marco') > posIni('kit') && /:where\(\.ini-pagina\) #scroll-progress \{[^}]*width: 0%/.test(cssTw) && /:where\(\.ini-pagina\) #page-load-bar \{[^}]*width: 0%/.test(cssTw) && /<html [^>]*class="[^"]*\bini-pagina\b/.test(html) && !/scaleX/.test(html), 'limpieza: subir, progreso y carga con kit-marco.js (las barras usan width, como en las demás páginas)');
   ok(!/constellation-canvas|hex-canvas|createParticleField/.test(html + cssTw.slice(cssTw.indexOf('/* Inicio */'), cssTw.indexOf('/* ===== /inicio:guia ===== */'))), 'limpieza: sin los dos lienzos de partículas (constelación y hexágono)');
   ok(!/data-fondo|TEMPORAL: quitar al elegir|ini-polvo|ini-deriva|feTurbulence/.test(cssTw + html + js + efJsTxt), 'limpieza: sin las texturas de prueba ?fondo=a|b|c|d');
   ok(!/<script defer src="\/assets\/publicado\.js">/.test(html) && !/data-publicado/.test(html), 'limpieza: publicado.js no se carga (el inicio no tiene contenido por publicar)');
