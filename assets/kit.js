@@ -6,6 +6,7 @@
      kit-vuelo (luciérnaga) · kit-constelacion (portada) · kit-antes (comparador) · kit-tiempo (línea de tiempo con pantalla fija)
      kit-escena (maquetas por pasos) · kit-pestanas (pestañas) · kit-volteo (tarjetas que se voltean) · kit-tablero (kanban)
      kit-marco (botón de subir, barra de progreso, barra de carga y estela del cursor)
+     kit-mapa (casillas que encienden objetivos)
    Sin JS se lee todo. Con prefers-reduced-motion: estado final, sin animar. Nada corre fuera de pantalla ni con la pestaña oculta.
 
    API (window.KIT):
@@ -24,6 +25,7 @@
      KIT.selector(cfg)             selector que personaliza la página (ver abajo); KIT.sel(), KIT.datos(), KIT.alCambiar(fn)
      KIT.evento(nombre, datos)     gtag si está cargado
      KIT.pestanas(caja)            (kit-pestanas) .elegir(x) / .actual(): elegir una pestaña desde el JS de la página
+     KIT.mapa(caja)                (kit-mapa) casillas que encienden objetivos: .marcadas() / .objetivos() / .limpiar(); evento DOM «kit:mapa»
    Selector: cfg = { opciones: { id: { k: {clave: texto}, listas: {clave: [textos]}, ej: {clave: texto}, wa: 'mensaje' } }, inicial, evento }
      [data-kit-sel="id"]           botones (aria-pressed); [data-k="clave"] texto; [data-kit-lista="clave"] cambia el texto de cada <li>;
      [data-kit-wa]                 enlaces de WhatsApp con el mensaje de la opción ([data-kit-wa="clave"] usa k[clave] como mensaje)

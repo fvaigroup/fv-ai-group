@@ -4471,6 +4471,22 @@ html:not(.kit-js) .kit-antes-ayuda { display: none; }
 @media (prefers-reduced-motion: reduce) { .kit-tab-btn { transition: none; } }
 /* ===== /kit:pestanas ===== */
 
+/* ===== kit:mapa ===== */
+/* Casillas que encienden objetivos (assets/kit-mapa.js, 22 dic 2026). Solo actúa dentro de [data-kit-mapa]: las páginas que no lo usan no cambian.
+   Casillas en pastillas de 44 px (dos columnas desde 640 px); el objetivo encendido lleva .is-on (y data-veces) y cada página decide cómo se ve
+   (relleno del lado del hexágono, borde de la columna…). El resumen reserva su alto para no mover la página al cambiar de una a dos líneas. */
+.kit-mapa-casillas { display: grid; gap: .55rem; margin: 0; padding: 0; border: 0; min-width: 0; }
+@media (min-width: 640px) { .kit-mapa-casillas { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.kit-mapa-casillas legend { margin: 0 0 .75rem; padding: 0; color: #fff; font: 600 .9375rem/1.3 'Space Grotesk', sans-serif; }
+.kit-mapa .kit-check { padding: .55rem .9rem; border-radius: .9rem; border: 1px solid rgba(255, 255, 255, .12); background: rgba(255, 255, 255, .03); line-height: 1.35; transition: border-color .2s, background-color .2s; }
+.kit-mapa .kit-check:has(input:checked) { border-color: rgba(var(--k1), .55); background: rgba(var(--k1), .08); color: #fff; }
+.kit-mapa .kit-check input { flex: none; }
+.kit-mapa .kit-check input:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.kit-mapa-res { min-height: 4.6em; margin: 0; padding: .9rem 1rem; border-radius: .9rem; border: 1px solid rgba(var(--k1), .3); background: rgba(var(--k1), .06); color: #e2e8f0; line-height: 1.5; }
+.kit-mapa [data-kit-objetivo] { transition: opacity .35s var(--k-curva), fill .35s var(--k-curva), stroke .35s var(--k-curva), border-color .35s, background-color .35s; }
+@media (prefers-reduced-motion: reduce) { .kit-mapa .kit-check, .kit-mapa [data-kit-objetivo] { transition: none; } }
+/* ===== /kit:mapa ===== */
+
 /* ===== kit:volteo ===== */
 /* Tarjetas que se voltean (assets/kit-volteo.js). Sin JS: frente y reverso uno debajo del otro. Con JS: giro 3D de .6 s
    (con reduced-motion, cambio inmediato). El botón cubre la tarjeta (44 px de sobra) y lleva el foco visible. */

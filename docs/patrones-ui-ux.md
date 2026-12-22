@@ -125,6 +125,25 @@ El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js`
 - **Marcado:** el mismo de siempre (`[data-kit-pestanas][data-evento]`, `[role=tablist]`, `button[role=tab][aria-controls][data-pestana]`, `[role=tabpanel]`).
 - **Cuándo NO:** para cambiar la pestaña mientras el visitante la está leyendo (solo al cambiar una opción de más arriba), ni para rotarlas solas.
 
+### 3.11 Casillas que encienden objetivos (`kit-mapa`, 22 dic 2026)
+- **Qué es:** el visitante marca lo que tiene (casillas nativas) y se encienden las piezas que eso permite (lados de un hexágono, columnas, tarjetas), con un resumen en texto que se anuncia. Ejemplo: «¿Qué tiene a la mano?» de /hexagonal/consultoria (información → lados que se pueden estudiar).
+- **Problema:** el visitante ve que puede empezar con lo que ya tiene; nada le pide subir archivos ni datos.
+- **Cómo:** `assets/kit-mapa.js` (defer, después de `kit.js`) y CSS `kit:mapa`. Funciones puras exportadas en node (`encendidos`, `veces`, `unir`, `frase`; prueba en `tests/kit.test.js`); la tabla propia de cada página (qué enciende cada casilla) va en el HTML y se prueba en la prueba de la página.
+- **Marcado mínimo:**
+  ```html
+  <div class="kit-mapa" data-kit-mapa>
+    <fieldset class="kit-mapa-casillas kit-opciones-js"><legend>Marque lo que tiene</legend>
+      <label class="kit-check"><input type="checkbox" value="ventas" data-kit-enciende="numeros clientes"> Ventas por producto y cliente</label> …
+    </fieldset>
+    <svg aria-hidden="true"> <path data-kit-objetivo="numeros" data-nombre="Números y control" …/> … </svg>
+    <p class="kit-mapa-res" data-kit-mapa-res aria-live="polite" data-vacio="Nada es obligatorio. Empezamos con lo que tenga."
+       data-uno="Con eso se puede estudiar {n} de {total} lados: {lista}." data-varios="Con eso se pueden estudiar {n} de {total} lados: {lista}.">Nada es obligatorio. Empezamos con lo que tenga.</p>
+  </div>
+  ```
+  Objetivo encendido: `.is-on` y `data-veces="2"` (cada página decide cómo se ve). Contenedor: `.kit-mapa-js` con JS e `.is-vacio` sin casillas marcadas. Sin JS: la página oculta las casillas (`.kit-opciones-js`) y muestra la tabla en texto.
+- **Eventos:** ninguno de medición: la pieza **nunca** manda la selección a analítica ni la guarda. Emite el evento DOM `kit:mapa` (`detail = { marcadas, objetivos, nombres }`) para que la página arme, si quiere, su mensaje de WhatsApp (en un enlace sin `data-kit-wa`, avisando junto al botón que la lista va en el mensaje). `KIT.mapa(caja)` → `{ marcadas(), objetivos(), limpiar() }`.
+- **Cuándo NO:** si marcar no cambia nada visible, o si la selección es un dato sensible que el visitante no esperaría ver en un mensaje.
+
 ---
 
 ## 4. Creatividad: maquetas vivas y qué comunica cada una
