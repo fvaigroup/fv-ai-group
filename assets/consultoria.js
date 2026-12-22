@@ -156,7 +156,7 @@
       'Tres indicadores comunes, revisados cada mes por la gerencia', 'Gerencia general · Próxima reunión de gerencia',
       BASE_WA + ' Quiero crecer con orden.')
   };
-  // t4b del plan de ejemplo repite la acción de «ganancia»: si esa es la primera fila, la segunda muestra la del efectivo
+  // t4b del plan de ejemplo repite la acción de «ganancia»: si esa es la primera fila, la segunda muestra la de los bolívares
   O.ganancia.ej.t4b = 'Usar o cambiar los bolívares el mismo día del cobro';
   O.ganancia.ej.t4bq = 'Administración · Desde este mes';
 
