@@ -59,9 +59,9 @@
     KIT.ejemplos({
       // plan de acción (Hexagonal): el mismo ejemplo de /hexagonal
       ini: 'EE', org: 'Empresa Ejemplo',
-      p1: 'Un solo reporte de ventas para todas las áreas', r1: 'Responsable: Administración', m1: 'Listo cada lunes',
-      p2: 'Llamar a los clientes que dejaron de comprar', r2: 'Responsable: Gerencia comercial', m2: 'Cada mes',
-      p3: 'Cambiar los bolívares el mismo día del cobro', r3: 'Responsable: Finanzas', m3: 'Sin días de espera',
+      p1: 'Un solo reporte de ventas', r1: 'Administración', m1: 'Cada lunes', // textos cortos: la maqueta es pequeña (22 dic 2026)
+      p2: 'Llamar a clientes inactivos', r2: 'Gerencia comercial', m2: 'Cada mes',
+      p3: 'Cambiar el día del cobro', r3: 'Finanzas', m3: 'Sin espera',
       // teléfono (Triangular): un cobro y un viaje, como en /triangular
       appCob: 'Cobranza', negCob: 'Gimnasio Ejemplo', cobTotal: num(1240),
       cobI1: 'MP', cobN1: 'María P.', cobM1: 'Mensualidad · ' + num(30),

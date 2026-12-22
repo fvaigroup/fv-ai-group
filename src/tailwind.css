@@ -5021,28 +5021,42 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
 .ini-lineas[data-elegida="hex"] #fig-hex { box-shadow: 0 0 0 2px rgba(0, 255, 255, .55), 0 24px 70px rgba(0, 0, 0, .42), 0 0 70px rgba(0, 255, 255, .16), 0 0 120px rgba(255, 140, 0, .1); }
 .ini-lineas[data-elegida="tri"] #fig-tri { box-shadow: 0 0 0 2px rgba(74, 222, 128, .55), 0 24px 70px rgba(0, 0, 0, .42), 0 0 70px rgba(168, 85, 247, .16); }
 
-/* Tarjetas equilibradas: misma altura en escritorio; la maqueta de la Triangular ocupa el espacio que sobra y el pie queda abajo */
+/* 22 dic 2026 (revisión, «la home más corta que antes»): tarjetas compactas. Cada una mide lo que pide su contenido (la Triangular ya no se
+   estira a la altura de la Hexagonal con espacio vacío), figura más chica, los 6 lados en dos columnas y maquetas de verdad pequeñas (≤300 px). */
 .ini-fig-maq { display: flex; flex-direction: column; align-items: center; }
-@media (min-width: 1024px) {
-  .ini-lineas .ini-fig.linea-tri .ini-fig-maq { flex: 1; justify-content: center; }
-  .ini-lineas .ini-fig.linea-tri .ini-trm { width: min(100%, 19rem); }
-  .ini-lineas .ini-fig.linea-tri .trm-tel { min-height: 27rem; }
-  .ini-lineas .linea-hex .ini-lados { grid-template-columns: repeat(2, minmax(0, 1fr)); } /* los 6 lados en dos columnas: la tarjeta no se alarga */
-}
+@media (min-width: 1024px) { .ini-lineas .ini-figuras { align-items: start; } }
+.ini-lineas .ini-fig { gap: .875rem; }
+@media (max-width: 639px) { .ini-lineas .ini-fig { padding: 1.25rem 1.1rem; } .ini-lineas .ini-fig-aviso { font-size: .9375rem; } }
+.ini-lineas .ini-svg { max-width: 16rem; }
+@media (min-width: 1024px) { .ini-lineas .ini-svg { max-width: 18rem; } }
+.ini-lineas .linea-hex .ini-lados { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; } /* con JS los detalles se abren en la tarjeta */
+html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: minmax(0, 1fr); } /* sin JS cada lado trae su frase: una columna */
+.ini-lineas .ini-lado-btn { gap: .6rem; padding: .45rem .75rem; font-size: .9375rem; line-height: 1.25; }
 .ini-fig-pie { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: auto; }
 
 /* Maqueta Hexagonal: el plan de acción que se va completando (filas de /hexagonal; fondo plano: no va vidrio dentro de vidrio) */
-.ini-plan { width: 100%; max-width: 30rem; margin: 0; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .035); }
+.ini-plan { width: 100%; max-width: 24rem; margin: 0; padding: .75rem; gap: .45rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .035); }
+.ini-plan .kit-orden-cab { margin-bottom: .1rem; }
+.ini-plan .kit-orden-cab .kit-ini { width: 2rem; height: 2rem; font-size: .75rem; }
 .ini-plan .kit-orden-cab .kit-maq-ej { margin-left: auto; }
-.ini-plan .kit-orden-fila { padding: .6rem .75rem; }
+.ini-plan .kit-orden-fila { grid-template-columns: auto minmax(0, 1fr) auto; gap: .6rem; padding: .45rem .6rem; }
+.ini-plan .kit-orden-fila .kit-pill { grid-column: auto; justify-self: end; }
+.ini-plan .kit-orden-p { width: 1.6rem; height: 1.6rem; border-radius: .5rem; font-size: .75rem; }
+.ini-plan .kit-orden-fila b { font-size: .8125rem; }
+.ini-plan .kit-orden-fila small { font-size: .6875rem; }
 /* textos de las maquetas iguales en las dos tarjetas (.hex-legible agranda los párrafos de la Hexagonal) */
 .ini-lineas .ini-fig-maq p.kit-aviso-ej { font-size: .75rem; line-height: 1.4; }
 .ini-lineas .ini-plan p.kit-maq-s { font-size: .8rem; line-height: 1.3; }
 .ini-lineas .ini-plan p.kit-maq-t { font-size: 1rem; }
 
 /* Maqueta Triangular: el teléfono de /triangular cuenta un cobro (pasos 1–4, data-kit-n) y después un viaje (pasos 5–8, data-ini-n) */
-.ini-trm { width: min(100%, 18rem); }
-.ini-trm .trm-tel { min-height: 24rem; }
+.ini-trm { width: min(100%, 15.5rem); }
+.ini-trm .trm-tel { min-height: 17.5rem; padding: 2.2rem .75rem .85rem; border-radius: 2.2rem; }
+.ini-trm .trm-isla { top: .65rem; width: 4.5rem; height: 1.1rem; margin-left: -2.25rem; }
+.ini-trm .trm-pant { gap: .45rem; }
+.ini-trm .trm-lista li { padding: .4rem .5rem; }
+.ini-trm .trm-av { width: 1.6rem; height: 1.6rem; }
+.ini-trm .trm-total { padding: .55rem .7rem; }
 .ini-trm .trm-tel[data-paso] [data-ini-n] { opacity: 0; transform: translateY(8px); transition: opacity .5s var(--k-curva), transform .5s var(--k-curva); }
 .ini-trm .trm-tel[data-paso="5"] [data-ini-n="5"],
 .ini-trm .trm-tel[data-paso="6"] :is([data-ini-n="5"], [data-ini-n="6"]),
@@ -5053,11 +5067,13 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
 .ini-trm .trm-tel[data-paso="5"] .ini-trm-viaje { animation: kit-entra .45s var(--k-curva) both; }
 
 /* Servicios de la Hexagonal: una línea cada uno, con enlace a su página (el único WhatsApp de la línea va en el pie de la tarjeta) */
-.ini-lineas .ini-servicios-lista { gap: .5rem; }
-.ini-lineas .ini-servicio { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .6rem; min-height: 44px; padding: .65rem 2.2rem .65rem .9rem; position: relative; border-radius: .8rem; border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); color: #cbd5e1; text-decoration: none; transition: border-color .2s, background-color .2s; }
+.ini-lineas .ini-servicios { padding-top: 1rem; }
+.ini-lineas .ini-servicios-titulo { margin-bottom: .6rem; }
+.ini-lineas .ini-servicios-lista { gap: .4rem; }
+.ini-lineas .ini-servicio { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .6rem; min-height: 44px; padding: .5rem 2.2rem .5rem .85rem; position: relative; border-radius: .8rem; border: 1px solid rgba(255, 255, 255, .08); background: rgba(255, 255, 255, .03); color: #cbd5e1; text-decoration: none; transition: border-color .2s, background-color .2s; }
 .ini-lineas .ini-servicio::after { content: "\2192"; position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); color: var(--acento-1); }
 .ini-lineas .ini-servicio .ini-servicio-nombre { margin: 0; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.35; }
-.ini-servicio-frase { color: #cbd5e1; font-size: .9375rem; line-height: 1.4; }
+.ini-servicio-frase { color: #cbd5e1; font-size: .875rem; line-height: 1.4; }
 @media (hover: hover) and (pointer: fine) { .ini-lineas .ini-servicio:hover { border-color: rgba(0, 255, 255, .45); background: rgba(0, 255, 255, .06); } }
 .ini-lineas .ini-servicio:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
