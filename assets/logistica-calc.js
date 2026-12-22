@@ -31,6 +31,9 @@
   var API = { PLANES: PLANES, MIN: MIN, MAX: MAX, costo: costo, calcular: calcular };
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
   if (typeof document === 'undefined') return;
+  // Los precios quedan a la vista de otras páginas (p. ej. /triangular/delta, «Arma tu Delta») sin tocar nada más:
+  // en una página sin window.LOG, iniciar() no hace nada.
+  window.LOG_PLANES = API;
 
   /* ---------- página ---------- */
   function iniciar() {
