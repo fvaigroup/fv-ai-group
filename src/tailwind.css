@@ -5021,6 +5021,7 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
 @media (max-width: 639px) { .ini-lineas .ini-ayuda-lineas { font-size: 1rem; line-height: 1.55; } }
 .ini-lineas .ini-quien { margin: 0; }
 .ini-quien-nota { min-height: 1.5em; margin: .9rem 0 0; color: #e2e8f0; font-size: 1rem; line-height: 1.5; }
+@media (max-width: 639px) { .ini-quien-nota { font-size: .9375rem; line-height: 1.45; } }
 
 /* La línea elegida se destaca (anillo de luz y «Su línea»); la otra queda a la vista, más tenue (sin color y un poco más oscura: el texto sigue en AA) */
 .ini-lineas .ini-fig { transition: filter .45s var(--k-curva), box-shadow .45s var(--k-curva); }
@@ -5036,7 +5037,7 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
 @media (min-width: 1024px) { .ini-lineas .ini-figuras { align-items: start; } }
 .ini-lineas .ini-fig { gap: .875rem; }
 @media (max-width: 639px) { .ini-lineas .ini-fig { padding: 1.25rem 1.1rem; } .ini-lineas .ini-fig-aviso { font-size: .9375rem; } }
-.ini-lineas .ini-svg { max-width: 16rem; }
+.ini-lineas .ini-svg { max-width: 14.5rem; }
 @media (min-width: 1024px) { .ini-lineas .ini-svg { max-width: 18rem; } }
 .ini-lineas .linea-hex .ini-lados { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .4rem; } /* con JS los detalles se abren en la tarjeta */
 html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: minmax(0, 1fr); } /* sin JS cada lado trae su frase: una columna */
@@ -5065,8 +5066,8 @@ html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: min
 .ini-lineas .ini-plan p.kit-maq-t { font-size: 1rem; }
 
 /* Maqueta Triangular: el teléfono de /triangular cuenta un cobro (pasos 1–4, data-kit-n) y después un viaje (pasos 5–8, data-ini-n) */
-.ini-trm { width: min(100%, 15.5rem); }
-.ini-trm .trm-tel { min-height: 17.5rem; padding: 2.2rem .75rem .85rem; border-radius: 2.2rem; }
+.ini-trm { width: min(100%, 15rem); }
+.ini-trm .trm-tel { min-height: 16.5rem; padding: 2.2rem .75rem .85rem; border-radius: 2.2rem; }
 .ini-trm .trm-isla { top: .65rem; width: 4.5rem; height: 1.1rem; margin-left: -2.25rem; }
 .ini-trm .trm-pant { gap: .45rem; }
 .ini-trm .trm-lista li { padding: .4rem .5rem; }
@@ -5089,6 +5090,7 @@ html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: min
 .ini-lineas .ini-servicio::after { content: "\2192"; position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); color: var(--acento-1); }
 .ini-lineas .ini-servicio .ini-servicio-nombre { margin: 0; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.35; }
 .ini-servicio-frase { color: #cbd5e1; font-size: .875rem; line-height: 1.4; }
+@media (max-width: 639px) { .ini-lineas .ini-servicio { padding-top: .45rem; padding-bottom: .45rem; } .ini-lineas .ini-servicio-frase { font-size: .8125rem; line-height: 1.35; } }
 @media (hover: hover) and (pointer: fine) { .ini-lineas .ini-servicio:hover { border-color: rgba(0, 255, 255, .45); background: rgba(0, 255, 255, .06); } }
 .ini-lineas .ini-servicio:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 
@@ -5139,6 +5141,7 @@ html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: min
   .ini-caos .kit-caos-pieza { max-width: 12rem; font-size: .75rem; }
 }
 .ini-tablero { max-width: 30rem; }
+@media (min-width: 640px) { .ini-caos .kit-antes-marco { height: 27rem; } .ini-caos .kit-antes-capa { padding-top: 3.6rem; } } /* antes 30rem */
 .ini-tablero .kit-orden-cab .kit-pill { margin-left: auto; }
 .ini-tab-fila { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: .9rem; margin: 0; padding: .7rem .85rem; border-radius: .8rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); color: #e2e8f0; font-size: .875rem; }
 .ini-tab-fila i { display: block; height: .55rem; border-radius: 999px; background: rgba(255, 255, 255, .1) linear-gradient(90deg, rgb(var(--k1)), #fff, rgb(var(--k2))) no-repeat 0 0 / calc(var(--w) * 100%) 100%; }
@@ -5150,8 +5153,8 @@ html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: min
 .ini-doc-nota { margin: .9rem 0 0; padding: .65rem .8rem; border-radius: .8rem; background: rgba(var(--k1), .08); color: var(--k-claro); font-size: .8125rem; }
 @media (max-width: 1023px) {
   .ini-como .kit-tiempo-pant { display: none; }
-  .ini-como .kit-tiempo-pasos { gap: .75rem; }
-  .ini-como .kit-tiempo-txt { padding: 1rem 1rem 1.05rem 3.6rem; } .ini-como .kit-tiempo-n { left: .9rem; top: 1rem; }
+  .ini-como .kit-tiempo-pasos { gap: .6rem; }
+  .ini-como .kit-tiempo-txt { padding: .85rem 1rem .9rem 3.6rem; } .ini-como .kit-tiempo-n { left: .9rem; top: 1rem; }
 }
 @media (min-width: 640px) and (max-width: 1023px) {
   .ini-como .kit-tiempo-pasos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -5162,8 +5165,8 @@ html:not(.ini-js) .ini-lineas .linea-hex .ini-lados { grid-template-columns: min
 html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay ejemplos que mostrar: quedan los tres pasos */
 @media (min-width: 1024px) {
   .ini-como .kit-tiempo.is-fijo { gap: 3rem; }
-  .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso, .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso:first-child { min-height: 10rem; align-content: center; }
-  .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso:last-child { min-height: 11rem; }
+  .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso, .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso:first-child { min-height: 9rem; align-content: center; }
+  .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso:last-child { min-height: 10rem; }
   .ini-como .kit-tiempo-capas { min-height: 13rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ini-quiz .ini-prog > i, .ini-quiz .ini-opcion { transition: none; } }
@@ -5172,6 +5175,7 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .kit-js .ini-brecha-sinjs { display: none; }
 .ini-brecha-sinjs { max-width: 48rem; margin: 0; padding: 1.25rem 1.5rem; color: #e2e8f0; line-height: 1.6; }
 .ini-brecha .kit-calc { align-items: start; }
+@media (max-width: 639px) { .ini-brecha .kit-calc { padding: 1.25rem 1.1rem; gap: 1.25rem; } }
 .ini-brecha .kit-campo { margin-bottom: .9rem; gap: .4rem; }
 .ini-brecha .kit-campo label { color: #fff; font: 600 .9375rem/1.35 'Space Grotesk', sans-serif; }
 .ini-brecha .kit-num[aria-invalid="true"] { border-color: #f87171; }
