@@ -1,4 +1,5 @@
-/* Inicio (index.html): figuras de las dos líneas, diagnóstico de 60 segundos y entrada del bloque «Del caos al tablero».
+/* Inicio (index.html): figuras de las dos líneas con el selector del kit, diagnóstico de 3 preguntas (marca el selector) y manifiesto.
+   «Del caos al tablero» y «Cómo trabajamos» usan el kit (kit-antes y kit-tiempo); sus ejemplos los pone este archivo (22 dic 2026).
    Mejora progresiva: sin este archivo el inicio se lee completo (las listas de cada línea traen todo el texto y el enlace a WhatsApp).
    No guarda nada en el navegador ni en un servidor. Los textos de los lados salen de las listas del HTML (#lineas): se editan allí. */
 (function () {
@@ -14,11 +15,11 @@
     if (typeof window.gtag === 'function') window.gtag('event', nombre, datos || {});
   }
 
-  /* ------------------------------------------------------------ las dos líneas */
+  /* ----- las dos líneas */
   // La lógica de las figuras es compartida con /hexagonal y /triangular: assets/figuras.js (window.FIG), cargado antes que este archivo.
   if (window.FIG) [].slice.call(document.querySelectorAll('.ini-fig')).forEach(function (art) { window.FIG.activar(art); });
 
-  /* ------------------------------------------------------------ #lineas con el kit (22 dic 2026, encargo de Ricardo)
+  /* ----- #lineas con el kit (22 dic 2026, encargo de Ricardo)
      Selector «¿Quién decide en su organización?» (KIT.selector; evento inicio_quien con { opcion }, sin datos personales; la elección no se guarda).
      La línea elegida se destaca y la otra queda visible, más tenue (#lineas[data-elegida]); sin elegir, las dos iguales. Siempre «usted».
      «No estoy seguro» lleva al diagnóstico de 3 preguntas. Maquetas (kit-escena, en grupo: una sola en movimiento a la vez): primero la
@@ -26,12 +27,27 @@
      Al elegir una línea, su maqueta vuelve a contar su historia y la otra queda quieta en su estado final.
      Datos de ejemplo (ficticios): solo los escribe este archivo, dentro de maquetas rotuladas «Ejemplo ilustrativo». */
   var KIT = window.KIT, secLin = document.getElementById('lineas');
+  var marcarQuien = null; // la define el selector de #lineas (si el kit cargó); la usa el diagnóstico
   if (KIT && KIT.raiz && secLin) {
     var WA_HEX = 'Hola F&V, vi la Línea Hexagonal en la web y quiero saber más.';
+    /* Ejemplos de «Del caos al tablero» (c*) y «Cómo trabajamos» (t*) según la elección (22 dic 2026): nombres ficticios, solo en maquetas
+       rotuladas «Ejemplo ilustrativo». Sin elegir (o «No estoy seguro») se ven los de EJ_BASE. Siempre «usted». */
+    var EJ_GERENCIA = {
+      cIni: 'EE', cOrg: 'Empresa Ejemplo · Gerencia', cB1: 'Ventas por sede', cNota: 'Un solo reporte para la junta directiva.',
+      cCuad: 'Pendientes de cada área', cHoja: 'Ventas_sedes_final_v3.xlsx', cChatDe: 'Gerencia comercial', cChat: '¿Cuál de los dos números es el bueno?', cRepDe: 'Administración',
+      tOrg: 'Empresa Ejemplo', tTema: 'Cifras distintas en cada área', tI1: 'Un solo reporte de ventas para todas las áreas', tI2: 'Tablero para la junta directiva',
+      tI3: 'Cierre del mes automatizado', tS1: 'Ajuste del tablero de la junta', tS2: 'Nuevo indicador por sede', tDoc: 'Proyecto · Empresa Ejemplo'
+    };
+    var EJ_NEGOCIO = {
+      cIni: 'GE', cOrg: 'Gimnasio Ejemplo', cB1: 'Mensualidades', cNota: 'Sabe quién pagó y quién debe, sin revisar chats.',
+      cCuad: 'Quién pagó este mes', cHoja: 'Mensualidades_v3.xlsx', cChatDe: 'María P.', cChat: 'Ya le pagué, ¿le llegó?', cRepDe: 'Contador',
+      tOrg: 'Gimnasio Ejemplo', tTema: 'Cobrar y conciliar pagos', tI1: 'Cobranza con recordatorios por WhatsApp', tI2: 'Página web del gimnasio',
+      tI3: 'Conciliación con la tasa BCV', tS1: 'Ajuste de los recordatorios', tS2: 'Nuevo plan de membresía', tDoc: 'Proyecto · Gimnasio Ejemplo'
+    };
     var QUIEN = {
       ninguna: { linea: '', k: { nota: '', waHex: WA_HEX } },
-      gerencia: { linea: 'hex', k: { nota: 'Le corresponde la Línea Hexagonal. La Triangular sigue a la vista, por si le sirve.', waHex: 'Hola F&V, en mi organización decide una gerencia o junta directiva. Vi la Línea Hexagonal en la web y quiero saber más.' } },
-      negocio: { linea: 'tri', k: { nota: 'Le corresponde la Línea Triangular. La Hexagonal sigue a la vista, por si su negocio crece.', waHex: WA_HEX } },
+      gerencia: { linea: 'hex', ej: EJ_GERENCIA, k: { nota: 'Le corresponde la Línea Hexagonal. La Triangular sigue a la vista, por si le sirve.', waHex: 'Hola F&V, en mi organización decide una gerencia o junta directiva. Vi la Línea Hexagonal en la web y quiero saber más.' } },
+      negocio: { linea: 'tri', ej: EJ_NEGOCIO, k: { nota: 'Le corresponde la Línea Triangular. La Hexagonal sigue a la vista, por si su negocio crece.', waHex: WA_HEX } },
       nose: { linea: '', k: { nota: 'Responda 3 preguntas y le decimos qué línea le corresponde.', waHex: WA_HEX } }
     };
     var num = KIT.num;
@@ -47,7 +63,12 @@
       cobI2: 'JR', cobN2: 'José R.', cobM2: 'Vence hoy · ' + num(30),
       cobI3: 'AL', cobN3: 'Ana L.', cobM3: 'Mensualidad · ' + num(30),
       appLog: 'Delta Logística', negLog: 'Transporte Ejemplo', logRuta: 'Valencia → Maracay', logCamion: 'Camión NPR · Chofer: Luis M.',
-      logFlete: num(180), logGastos: '−' + num(62), logGana: num(118)
+      logFlete: num(180), logGastos: '−' + num(62), logGana: num(118),
+      // «Del caos al tablero» y «Cómo trabajamos» sin elegir
+      cIni: 'EE', cOrg: 'Empresa Ejemplo', cB1: 'Ventas', cNota: 'Las mismas cifras para todos, con la tasa del día.',
+      cCuad: 'Cuentas por cobrar a mano', cHoja: 'Ventas_final_v3.xlsx', cChatDe: 'Socio', cChat: '¿Cuál de los dos números es el bueno?', cRepDe: 'Administración',
+      tOrg: 'Empresa Ejemplo', tTema: 'Reportes que llegan tarde', tI1: 'Tablero de ventas', tI2: 'Recordatorios de cobro por WhatsApp',
+      tI3: 'Conciliación con la tasa BCV', tS1: 'Ajuste del tablero', tS2: 'Nuevo reporte mensual', tDoc: 'Proyecto · Empresa Ejemplo'
     });
 
     var figLin = { hex: document.getElementById('fig-hex'), tri: document.getElementById('fig-tri') };
@@ -69,6 +90,9 @@
     });
 
     KIT.selector({ opciones: QUIEN, inicial: 'ninguna', evento: 'inicio_quien' });
+    // el diagnóstico marca la opción con desdeQuiz = true: la página se personaliza sin mover al visitante
+    var desdeQuiz = false;
+    marcarQuien = function (id) { desdeQuiz = true; try { KIT.poner(id); } finally { desdeQuiz = false; } };
     KIT.alCambiar(function (id) {
       var o = QUIEN[id]; if (!o) return;
       elegida = o.linea;
@@ -86,6 +110,7 @@
       }
       if (!o.linea) return;
       jugar(o.linea);
+      if (desdeQuiz) return;
       // si la tarjeta de la línea elegida no está a la vista (en el celular la Triangular queda debajo de la Hexagonal), se lleva a ella
       var art = figLin[o.linea], r = art && art.getBoundingClientRect();
       if (r && (r.top > window.innerHeight * 0.7 || r.bottom < 120)) {
@@ -95,7 +120,7 @@
     });
   }
 
-  /* ------------------------------------------------------------ diagnóstico de 60 segundos */
+  /* ----- diagnóstico de 3 preguntas */
   var caja = document.querySelector('[data-quiz]');
   if (caja) {
     var ui = caja.querySelector('[data-quiz-ui]');
@@ -119,16 +144,25 @@
     }
     var paso = 0, resp = [], empezo = false;
 
-    function limpiar() { while (ui.firstChild) ui.removeChild(ui.firstChild); }
     function el(tag, clase, texto) { var n = document.createElement(tag); if (clase) n.className = clase; if (texto) n.textContent = texto; return n; }
+    // una sola barra de progreso, que avanza con transform (22 dic 2026); qCuerpo: no confundir con el cuerpo del aviso de Luci
+    var progTxt = el('p', 'ini-prog-txt');
+    var barra = el('div', 'ini-prog'); barra.setAttribute('role', 'progressbar');
+    barra.setAttribute('aria-label', 'Progreso del diagnóstico'); barra.setAttribute('aria-valuemin', '0'); barra.setAttribute('aria-valuemax', String(PREGUNTAS.length));
+    var relleno = el('i'); barra.appendChild(relleno);
+    var qCuerpo = el('div', 'ini-quiz-qCuerpo');
+    ui.appendChild(progTxt); ui.appendChild(barra); ui.appendChild(qCuerpo);
+    function avance(n) {
+      barra.setAttribute('aria-valuenow', String(n));
+      relleno.style.transform = 'scaleX(' + (n / PREGUNTAS.length) + ')';
+    }
+    function limpiar() { while (qCuerpo.firstChild) qCuerpo.removeChild(qCuerpo.firstChild); }
 
     function pintarPregunta() {
       var p = PREGUNTAS[paso];
       limpiar();
-      var texto = el('p', 'ini-prog-txt', 'Pregunta ' + (paso + 1) + ' de ' + PREGUNTAS.length);
-      var barra = el('div', 'ini-prog'); barra.setAttribute('role', 'progressbar');
-      barra.setAttribute('aria-label', 'Progreso del diagnóstico'); barra.setAttribute('aria-valuemin', '0'); barra.setAttribute('aria-valuemax', String(PREGUNTAS.length)); barra.setAttribute('aria-valuenow', String(paso));
-      var relleno = el('i'); relleno.style.width = Math.round(paso / PREGUNTAS.length * 100) + '%'; barra.appendChild(relleno);
+      progTxt.textContent = 'Pregunta ' + (paso + 1) + ' de ' + PREGUNTAS.length;
+      avance(paso);
       var titulo = el('h3', 'ini-pregunta', p.q); titulo.tabIndex = -1; titulo.id = 'quiz-pregunta';
       var lista = el('div', 'ini-opciones'); lista.setAttribute('role', 'group'); lista.setAttribute('aria-labelledby', 'quiz-pregunta');
       p.o.forEach(function (op) {
@@ -136,7 +170,7 @@
         b.addEventListener('click', function () { responder(op); });
         lista.appendChild(b);
       });
-      ui.appendChild(texto); ui.appendChild(barra); ui.appendChild(titulo); ui.appendChild(lista);
+      qCuerpo.appendChild(titulo); qCuerpo.appendChild(lista);
       if (paso > 0 || empezo) titulo.focus({ preventScroll: true });
     }
 
@@ -151,19 +185,33 @@
       var k = resp[0].linea, r = RECOMIENDA[k];
       var msg = 'Hola F&V, hice el diagnóstico en la web. Línea: ' + r.linea + '. Equipo: ' + resp[0].t + '. Lo que más me cuesta: ' + resp[1].t + '. Quiero: ' + resp[2].t + '.';
       limpiar();
+      progTxt.textContent = 'Listo: 3 de 3';
+      avance(PREGUNTAS.length);
+      // 22 dic 2026 (encargo de Ricardo): el resultado marca el selector de #lineas (y los ejemplos de la página)
+      var y0 = caja.getBoundingClientRect().top; // lo de arriba (#lineas) puede cambiar de alto: el visitante no debe moverse
+      if (marcarQuien) marcarQuien(k === 'hex' ? 'gerencia' : 'negocio');
       var caja2 = el('div', 'ini-resultado ' + r.clase);
+      var cab = el('div', 'ini-resultado-cab');
+      var forma = el('span', 'ini-forma nav-forma ' + (k === 'hex' ? 'nav-hex' : 'nav-tri')); forma.setAttribute('aria-hidden', 'true');
       var h = el('h3', null, 'Su línea: ' + r.linea); h.tabIndex = -1; h.id = 'quiz-resultado';
+      cab.appendChild(forma); cab.appendChild(h);
       var p = el('p', null, 'Le recomendamos empezar por: ' + empezarPor(k));
+      var p2 = el('p', 'ini-resultado-nota', marcarQuien ? 'Marcamos su línea en «Elija el camino que le corresponde» y los ejemplos de la página ahora son de un caso como el suyo.' : '');
       var botones = el('div', 'ini-resultado-botones');
       var a = el('a', 'ini-wa btn-linea estado-interactivo', 'Hablar por WhatsApp');
       a.href = WA + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
       a.setAttribute('data-evento', 'inicio_quiz_whatsapp'); a.setAttribute('data-cta', 'inicio_quiz'); a.setAttribute('data-linea', k);
       a.addEventListener('click', function () { evento('inicio_quiz_whatsapp', { linea: k }); });
+      var ver = el('a', 'kit-link ini-resultado-ver', 'Ver la Línea ' + r.linea);
+      ver.href = k === 'hex' ? '/hexagonal' : '/triangular';
+      ver.setAttribute('data-evento', 'inicio_quiz_ver_linea'); ver.setAttribute('data-cta', 'inicio_quiz'); ver.setAttribute('data-linea', k);
       var rep = el('button', 'ini-repetir', 'Repetir'); rep.type = 'button';
       rep.addEventListener('click', function () { paso = 0; resp = []; pintarPregunta(); });
-      botones.appendChild(a); botones.appendChild(rep);
-      caja2.appendChild(h); caja2.appendChild(p); caja2.appendChild(botones);
-      ui.appendChild(caja2);
+      botones.appendChild(a); botones.appendChild(ver); botones.appendChild(rep);
+      caja2.appendChild(cab); caja2.appendChild(p); if (p2.textContent) caja2.appendChild(p2); caja2.appendChild(botones);
+      qCuerpo.appendChild(caja2);
+      var dy = caja.getBoundingClientRect().top - y0;
+      if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: 'instant' });
       h.focus({ preventScroll: true });
       evento('inicio_quiz_completo_' + k);
     }
@@ -173,17 +221,7 @@
     pintarPregunta();
   }
 
-  /* ------------------------------------------------------------ «Del caos al tablero»: entra al verse */
-  var caos = document.querySelector('[data-caos]');
-  if (caos) {
-    if (reducido || !('IntersectionObserver' in window)) { caos.classList.add('is-in'); }
-    else {
-      var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { caos.classList.add('is-in'); io.disconnect(); } }); }, { threshold: 0.25 });
-      io.observe(caos);
-    }
-  }
-
-  /* ------------------------------------------------------------ manifiesto: cada frase aparece suave al entrar en pantalla */
+  /* ----- manifiesto: cada frase aparece suave al entrar en pantalla */
   var frases = [].slice.call(document.querySelectorAll('[data-frase]'));
   if (frases.length) {
     if (reducido || !('IntersectionObserver' in window)) { frases.forEach(function (f) { f.classList.add('is-in'); }); }
@@ -193,7 +231,7 @@
     }
   }
 
-  /* ------------------------------------------------------------ manifiesto: ventana de PowerShell que se teclea sola
+  /* ----- manifiesto: ventana de PowerShell que se teclea sola
      Sin JS, o con prefers-reduced-motion, queda todo el texto a la vista. */
   var ps = document.querySelector('[data-ps]');
   if (ps && 'IntersectionObserver' in window && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
@@ -226,7 +264,7 @@
     ioPs.observe(ps);
   }
 
-  /* ------------------------------------------------------------ manifiesto: luciérnaga 3D que gira 360° con el scroll
+  /* ----- manifiesto: luciérnaga 3D que gira 360° con el scroll
      El script (assets/fv-logo-3d/fv-logo-3d.js) solo se descarga cuando la sección está a ~600 px de entrar en pantalla.
      La luciérnaga aparece (fundido) al entrar; el giro lo calcula el componente según el avance por #manifiesto. */
   var logoGiro = document.querySelector('[data-giro-manifiesto]');
@@ -248,7 +286,7 @@
     }
   }
 
-  /* ------------------------------------------------------------ Luci con personalidad: un aviso según la sección que se está viendo
+  /* ----- Luci con personalidad: un aviso según la sección que se está viendo
      El globo «¿Dudas?» del primer pantallazo sigue siendo el de assets/luci.js (5 s después de cargar, se va a los 15 s).
      Aquí solo se añaden los avisos por sección. Reglas: cada mensaje sale una sola vez por visita (memoria en variables, no en el navegador),
      ~2 s después de llegar a la sección, dura ~6 s, máximo 3 en total, no roba el foco, se cierra con la X y, si se cierra, no vuelve. */

@@ -5541,6 +5541,63 @@ html:not(.kit-js) .cu-solo-js { display: none !important; }
   .ini-trm .trm-tel[data-paso] .ini-trm-cobro, .ini-trm .trm-tel[data-paso] .ini-trm-viaje { display: flex; }
   .ini-trm .trm-tel[data-paso] .ini-trm-viaje { margin-top: .9rem; padding-top: .9rem; border-top: 1px solid rgba(255, 255, 255, .08); }
 }
+/* Diagnóstico, «Del caos al tablero» y «Cómo trabajamos» con el kit (22 dic 2026, encargo de Ricardo). .ini-k: secciones del kit más compactas que en
+   las páginas de cada línea (la home debe quedar más corta) y h2 del tamaño de los de #lineas (mayúsculas y degradado de .ini-h2, solo en la home). */
+.ini-k.kit-sec, .ini-k.kit-sec-libre { padding: 3.5rem 0; }
+@media (min-width: 640px) { .ini-k.kit-sec, .ini-k.kit-sec-libre { padding: 5rem 0; } }
+.ini-k .kit-h2:first-child { margin-top: 0; }
+.ini-k h2.ini-h2.kit-h2 { font-size: clamp(1.75rem, 3.6vw, 2.25rem); text-wrap: balance; }
+.ini-k .kit-intro { margin-bottom: 1.75rem; }
+.ini-quiz .kit-h2 { margin-bottom: 1.75rem; }
+
+/* Diagnóstico: caja de vidrio (fondo plano en el celular), una sola barra de progreso que avanza con transform y el resultado con la forma de la línea */
+.ini-quiz-cab { max-width: 48rem; }
+.ini-quiz .ini-quiz-caja { max-width: 48rem; margin-top: 0; background: none; border-color: rgba(255, 255, 255, .13); }
+.ini-quiz .ini-prog > i { width: 100%; transform: scaleX(0); transform-origin: 0 50%; transition: transform .5s var(--k-curva); background: var(--k-btn); }
+.ini-quiz .ini-opcion { transition: border-color .2s, background-color .2s, transform .16s var(--k-curva); }
+@media (min-width: 640px) { .ini-quiz .ini-opciones { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ini-resultado-cab { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+.ini-resultado-cab .ini-forma { font-size: 1.5rem; }
+.ini-resultado-cab h3 { margin: 0; }
+.ini-resultado p.ini-resultado-nota { color: #cbd5e1; font-size: 1rem; }
+.ini-resultado-botones { align-items: center; }
+.ini-resultado.linea-tri .kit-link { color: #4ade80; text-decoration-color: rgba(74, 222, 128, .5); }
+
+/* Del caos al tablero (kit-antes): piezas sueltas del «antes» y un tablero sin cifras (solo barras) en el «después» */
+.ini-caos-1 { left: 5%; top: 20%; transform: rotate(-4deg); }
+.ini-caos-2 { left: 34%; top: 40%; transform: rotate(3deg); }
+.ini-caos-3 { left: 62%; top: 15%; }
+.ini-caos-4 { left: 6%; top: 64%; transform: rotate(-2deg); }
+.ini-caos-5 { right: 6%; bottom: 9%; }
+.kit-caos-nota small { display: block; margin-top: .2rem; font: 500 .75rem/1.3 'Geist', sans-serif; }
+@media (max-width: 639px) {
+  .ini-caos .kit-antes-marco { height: 30rem; }
+  .ini-caos-1 { left: 4%; top: 12%; } .ini-caos-2 { left: 16%; top: 31%; } .ini-caos-3 { left: 30%; top: 53%; }
+  .ini-caos-4 { left: 4%; top: 72%; } .ini-caos-5 { right: 4%; top: 12%; bottom: auto; max-width: 9.5rem; }
+  .ini-caos .kit-caos-pieza { max-width: 12rem; font-size: .75rem; }
+}
+.ini-tablero { max-width: 30rem; }
+.ini-tablero .kit-orden-cab .kit-pill { margin-left: auto; }
+.ini-tab-fila { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); align-items: center; gap: .9rem; margin: 0; padding: .7rem .85rem; border-radius: .8rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); color: #e2e8f0; font-size: .875rem; }
+.ini-tab-fila i { display: block; height: .55rem; border-radius: 999px; background: rgba(255, 255, 255, .1) linear-gradient(90deg, rgb(var(--k1)), #fff, rgb(var(--k2))) no-repeat 0 0 / calc(var(--w) * 100%) 100%; }
+.ini-tab-nota { margin: .3rem 0 0; color: var(--k-claro); font-size: .8125rem; }
+
+/* Cómo trabajamos (kit-tiempo con el documento fijo): pasos más bajos que en las páginas de cada línea para que la home no se alargue */
+.ini-doc-nota { margin: .9rem 0 0; padding: .65rem .8rem; border-radius: .8rem; background: rgba(var(--k1), .08); color: var(--k-claro); font-size: .8125rem; }
+@media (max-width: 1023px) {
+  .ini-como .kit-tiempo-pasos { gap: 1.5rem; } .ini-como .kit-tiempo-paso { gap: .75rem; }
+  .ini-como .kit-tiempo-txt { padding: 1rem 1rem 1.05rem 3.6rem; } .ini-como .kit-tiempo-n { left: .9rem; top: 1rem; }
+  .ini-como .kit-tiempo-pant { padding: .85rem 1rem; } .ini-como .kit-tiempo-pant .kit-fila { padding: .45rem .2rem; } .ini-como .ini-doc-nota { margin-top: .6rem; }
+}
+.ini-como .kit-fila { align-items: center; } .ini-como .kit-fila .kit-pill { flex: none; }
+html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay ejemplos que mostrar: quedan los tres pasos */
+@media (min-width: 1024px) {
+  .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso { min-height: 34vh; }
+  .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso:first-child { min-height: 34vh; }
+  .ini-como .kit-tiempo.is-fijo .kit-tiempo-paso:last-child { min-height: 40vh; }
+  .ini-como .kit-tiempo-capas { min-height: 14rem; }
+}
+@media (prefers-reduced-motion: reduce) { .ini-quiz .ini-prog > i, .ini-quiz .ini-opcion { transition: none; } }
 /* ===== /inicio:kit ===== */
 
 /* ===== finanzas-con-ia:base ===== */

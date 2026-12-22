@@ -858,12 +858,14 @@
 <!-- VIDEO: activar cuando exista el archivo (video vertical de 20–30 s de los socios explicando las dos líneas). Quitar el atributo hidden y poner el <video>. -->
 <div id="video-socios" class="ini-video" hidden></div>
 
-<!-- ============ 4. DIAGNÓSTICO DE 60 SEGUNDOS ============ -->
-<section id="diagnostico" class="ini-quiz ini-sec relative py-16 lg:py-24 border-t border-white/5 bg-fv-surface2/40 scroll-mt-28" aria-labelledby="quiz-titulo">
-  <div class="ini-mesh ini-mesh-suave" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.12"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.2"></span><span class="ini-mancha ini-mancha-3" data-paralaje="0.08"></span></div>
-  <div class="max-w-3xl mx-auto px-6 lg:px-8">
-    <h2 id="quiz-titulo" class="ini-h2 font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance">¿No sabe por dónde empezar? <span class="ini-h1-grad">Responda 3 preguntas.</span></h2>
-    <div class="ini-quiz-caja ini-vidrio" data-quiz data-ini-ve>
+<!-- ============ 4. DIAGNÓSTICO DE 3 PREGUNTAS (assets/inicio.js). Al terminar marca la opción del selector de #lineas y personaliza los ejemplos del resto de la página. Sin JS: enlace a WhatsApp ============ -->
+<section id="diagnostico" class="ini-quiz ini-k kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="quiz-titulo">
+  <div class="kit-caja">
+    <div class="ini-quiz-cab">
+      <p class="kit-etq">Diagnóstico de 3 preguntas</p>
+      <h2 id="quiz-titulo" class="ini-h2 kit-h2">¿No sabe por dónde empezar? <span class="ini-h1-grad">Responda 3 preguntas.</span></h2>
+    </div>
+    <div class="ini-quiz-caja kit-vidrio" data-quiz data-kit-ve>
       <p class="ini-quiz-sinjs" data-quiz-sinjs>Escríbanos por WhatsApp y le decimos qué línea le corresponde y por dónde empezar.
         <a class="ini-wa btn-linea estado-interactivo" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20saber%20por%20d%C3%B3nde%20empezar." target="_blank" rel="noopener" data-evento="inicio_quiz_whatsapp_general" data-cta="inicio_quiz">Escribir por WhatsApp</a></p>
       <div class="ini-quiz-ui" data-quiz-ui hidden></div>
@@ -871,17 +873,116 @@
   </div>
 </section>
 
-<!-- ============ 5. CÓMO TRABAJAMOS ============ -->
-<section id="como-trabajamos" class="ini-como ini-sec relative py-16 lg:py-24 border-t border-white/5 scroll-mt-28" aria-labelledby="como-titulo">
-  <div class="ini-mesh" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.1"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.18"></span><span class="ini-mancha ini-mancha-3" data-paralaje="0.26"></span></div>
-  <div class="max-w-6xl mx-auto px-6 lg:px-8">
-    <h2 id="como-titulo" class="ini-h2 font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance">Cómo <span class="ini-h1-grad">trabajamos</span></h2>
-    <ol class="ini-pasos-lista">
-      <li><span class="ini-paso-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><h3>1. Diagnosticar</h3><p>Entendemos su negocio y sus números.</p></li>
-      <li><span class="ini-paso-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 20V10M12 20V4M18 20v-7"/></svg></span><h3>2. Implementar</h3><p>Construimos el tablero, la automatización o el sistema que hace falta.</p></li>
-      <li><span class="ini-paso-ico"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></span><h3>3. Acompañar</h3><p>Nos quedamos después de la implementación para que funcione.</p></li>
-    </ol>
-    <div class="ini-montaje" data-ini-montaje="como"><!-- ini:como:inicio --><div class="ini-como-via" aria-hidden="true"><span class="ini-como-riel"></span><span class="ini-como-luz"></span><span class="ini-como-nodo"><svg viewBox="0 0 28 28" width="28" height="28" focusable="false"><circle class="ini-como-nodo-aro" cx="14" cy="14" r="12.25"/><circle class="ini-como-nodo-punto" cx="14" cy="14" r="3.4"/></svg></span><span class="ini-como-nodo"><svg viewBox="0 0 28 28" width="28" height="28" focusable="false"><circle class="ini-como-nodo-aro" cx="14" cy="14" r="12.25"/><circle class="ini-como-nodo-punto" cx="14" cy="14" r="3.4"/></svg></span><span class="ini-como-nodo"><svg viewBox="0 0 28 28" width="28" height="28" focusable="false"><circle class="ini-como-nodo-aro" cx="14" cy="14" r="12.25"/><circle class="ini-como-nodo-punto" cx="14" cy="14" r="3.4"/></svg></span><span class="ini-como-orbe"></span></div><!-- ini:como:fin --></div>
+<!-- ============ 5. DEL CAOS AL TABLERO: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos.
+     Los nombres de ejemplo de las dos capas los escribe assets/inicio.js y cambian con la elección de #lineas ============ -->
+<section id="caos-tablero" class="ini-caos ini-k kit-sec scroll-mt-28" aria-labelledby="caos-titulo">
+  <div class="kit-caja">
+    <p class="kit-etq">Antes y después</p>
+    <h2 id="caos-titulo" class="ini-h2 kit-h2">Del caos <span class="ini-h1-grad">al tablero</span></h2>
+    <p class="kit-intro">Cuadernos, hojas de cálculo y chats que no cuadran, frente a un tablero al día.</p>
+    <div data-kit-antes-env data-kit-ve>
+      <div class="kit-dos">
+        <div class="kit-vidrio"><h3 class="kit-caja-t">Antes</h3><ul class="kit-mal"><li>Cuaderno</li><li>Excel con varias versiones</li><li>Chats de WhatsApp</li><li>Bolívares y dólares mezclados</li><li>Reportes que llegan tarde</li></ul></div>
+        <div class="kit-vidrio"><h3 class="kit-caja-t">Después</h3><ul class="kit-bien"><li>Un tablero al día con ventas, gastos, por cobrar y margen.</li><li>Las mismas cifras para todos.</li><li>Cada moneda en su lugar, con la tasa del día.</li></ul></div>
+      </div>
+      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="antes" data-despues="después" hidden>
+        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y después" data-kit-antes-rango>
+        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
+          <p class="kit-antes-etq kit-antes-etq-d">Después</p>
+          <div class="kit-orden ini-tablero">
+            <div class="kit-orden-cab"><span class="kit-ini" data-ej="cIni"></span><div><p class="kit-maq-t">Tablero</p><p class="kit-maq-s" data-ej="cOrg"></p></div><span class="kit-pill">Al día</span></div>
+            <p class="ini-tab-fila"><span data-ej="cB1"></span><i style="--w:.78"></i></p>
+            <p class="ini-tab-fila"><span>Gastos</span><i style="--w:.46"></i></p>
+            <p class="ini-tab-fila"><span>Por cobrar</span><i style="--w:.31"></i></p>
+            <p class="ini-tab-fila"><span>Margen</span><i style="--w:.62"></i></p>
+            <p class="ini-tab-nota" data-ej="cNota"></p>
+          </div>
+        </div>
+        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
+          <p class="kit-antes-etq kit-antes-etq-a">Antes</p>
+          <div class="kit-caos-pieza kit-caos-nota ini-caos-1">Cuaderno<small data-ej="cCuad"></small></div>
+          <div class="kit-caos-pieza kit-caos-hoja ini-caos-2"><b data-ej="cHoja"></b><span>Total del mes <i>¿?</i></span><span>Versión <i>v1 · v2 · v3</i></span></div>
+          <div class="kit-caos-pieza kit-caos-chat ini-caos-3"><b data-ej="cChatDe"></b><span data-ej="cChat"></span></div>
+          <div class="kit-caos-pieza kit-caos-hoja ini-caos-4"><b>Bolívares y dólares mezclados</b><span>¿A qué tasa? <i>¿?</i></span></div>
+          <div class="kit-caos-pieza kit-caos-chat ini-caos-5"><b data-ej="cRepDe"></b>El reporte del mes llega el 18.</div>
+        </div>
+        <div class="kit-antes-mango" aria-hidden="true">
+          <span class="kit-antes-linea"></span>
+          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+      </div>
+      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
+    </div>
+    <p class="kit-aviso-ej">Ejemplo ilustrativo con datos ficticios.</p>
+  </div>
+</section>
+
+<!-- ============ 6. CÓMO TRABAJAMOS: línea de tiempo con un documento fijo que cambia de pantalla en cada paso (assets/kit-tiempo.js).
+     Sin overflow (kit-sec-libre): el documento es sticky en escritorio. Los ejemplos de cada pantalla los escribe assets/inicio.js ============ -->
+<section id="como-trabajamos" class="ini-como ini-k kit-sec-libre kit-sec-alt scroll-mt-28" aria-labelledby="como-titulo">
+  <div class="kit-caja">
+    <h2 id="como-titulo" class="ini-h2 kit-h2">Cómo <span class="ini-h1-grad">trabajamos</span></h2>
+    <p class="kit-intro">Tres pasos, con el mismo equipo de principio a fin.</p>
+    <div class="kit-tiempo" data-kit-tiempo>
+      <ol class="kit-tiempo-pasos">
+        <li class="kit-tiempo-paso">
+          <div class="kit-tiempo-txt kit-vidrio" data-kit-ve>
+            <span class="kit-tiempo-n" aria-hidden="true">1</span>
+            <p class="kit-tiempo-quien">Gratis · 30 minutos</p>
+            <h3>Diagnosticar</h3>
+            <p>Entendemos su negocio y sus números.</p>
+          </div>
+          <div class="kit-tiempo-pant" aria-hidden="true">
+            <div class="kit-tiempo-app">
+              <p class="kit-tiempo-app-cab"><span>Diagnóstico gratis</span><em>Ejemplo ilustrativo</em></p>
+              <p class="kit-fila" data-kit-in style="--i:0"><span>Organización</span><b data-ej="tOrg"></b></p>
+              <p class="kit-fila" data-kit-in style="--i:1"><span>Duración</span><b>30 minutos</b></p>
+              <p class="kit-fila" data-kit-in style="--i:2"><span>Lo que más cuesta</span><b data-ej="tTema"></b></p>
+              <p class="ini-doc-nota" data-kit-in style="--i:3">Al final le decimos por dónde empezar.</p>
+            </div>
+          </div>
+        </li>
+        <li class="kit-tiempo-paso">
+          <div class="kit-tiempo-txt kit-vidrio" data-kit-ve>
+            <span class="kit-tiempo-n" aria-hidden="true">2</span>
+            <p class="kit-tiempo-quien">Construir</p>
+            <h3>Implementar</h3>
+            <p>Construimos el tablero, la automatización o el sistema que hace falta.</p>
+          </div>
+          <div class="kit-tiempo-pant" aria-hidden="true">
+            <div class="kit-tiempo-app">
+              <p class="kit-tiempo-app-cab"><span>Implementación</span><em>Ejemplo ilustrativo</em></p>
+              <p class="kit-fila" data-kit-in style="--i:0"><span data-ej="tI1"></span><b class="kit-pill">Listo</b></p>
+              <p class="kit-fila" data-kit-in style="--i:1"><span data-ej="tI2"></span><b class="kit-pill">Listo</b></p>
+              <p class="kit-fila" data-kit-in style="--i:2"><span data-ej="tI3"></span><b class="kit-pill kit-pill-2">En prueba</b></p>
+            </div>
+          </div>
+        </li>
+        <li class="kit-tiempo-paso">
+          <div class="kit-tiempo-txt kit-vidrio" data-kit-ve>
+            <span class="kit-tiempo-n" aria-hidden="true">3</span>
+            <p class="kit-tiempo-quien">Después de entregar</p>
+            <h3>Acompañar</h3>
+            <p>Nos quedamos después de la implementación para que funcione.</p>
+          </div>
+          <div class="kit-tiempo-pant" aria-hidden="true">
+            <div class="kit-tiempo-app">
+              <p class="kit-tiempo-app-cab"><span>Acompañamiento</span><em>Ejemplo ilustrativo</em></p>
+              <p class="kit-fila" data-kit-in style="--i:0"><span data-ej="tS1"></span><b class="kit-pill">Resuelto</b></p>
+              <p class="kit-fila" data-kit-in style="--i:1"><span data-ej="tS2"></span><b class="kit-pill kit-pill-2">En curso</b></p>
+              <p class="kit-fila" data-kit-in style="--i:2"><span>Próxima revisión</span><b>Agendada</b></p>
+            </div>
+          </div>
+        </li>
+      </ol>
+      <div class="kit-tiempo-lado" aria-hidden="true">
+        <div class="kit-tiempo-aparato kit-tiempo-doc kit-vidrio">
+          <div class="kit-tiempo-aparato-cab"><span class="kit-tiempo-puntos"><i></i><i></i><i></i></span><span class="kit-maq-s" data-ej="tDoc"></span></div>
+          <div class="kit-tiempo-capas" data-kit-tiempo-capas></div>
+          <ol class="kit-tiempo-prog" data-kit-tiempo-prog><li></li><li></li><li></li></ol>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -913,61 +1014,6 @@
       </div>
     </figure>
     <div class="ini-montaje" data-ini-montaje="manifiesto"><!-- ini:manifiesto:inicio --><!-- ini:manifiesto:fin --></div>
-  </div>
-</section>
-
-<!-- ============ 6. DEL CAOS AL TABLERO ============ -->
-<section id="caos-tablero" class="ini-caos ini-sec relative py-16 lg:py-24 border-t border-white/5 bg-fv-surface2/40 scroll-mt-28" aria-labelledby="caos-titulo">
-  <div class="ini-mesh ini-mesh-suave" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.14"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.08"></span><span class="ini-mancha ini-mancha-3" data-paralaje="0.2"></span></div>
-  <div class="max-w-6xl mx-auto px-6 lg:px-8">
-    <h2 id="caos-titulo" class="ini-h2 font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance">Del caos <span class="ini-h1-grad">al tablero</span></h2>
-    <div class="ini-caos-grid" data-caos>
-      <div class="ini-panel ini-antes ini-vidrio ini-vidrio-gris">
-        <p class="ini-panel-etq">Antes</p>
-        <ul class="ini-caos-lista">
-          <li>Cuaderno</li><li>Excel con varias versiones</li><li>Chats de WhatsApp</li><li>Bolívares y dólares mezclados</li><li>Reportes que llegan tarde</li>
-        </ul>
-      </div>
-      <div class="ini-panel ini-despues ini-vidrio">
-        <p class="ini-panel-etq">Después</p>
-        <ul class="ini-barras">
-          <li><span>Ventas</span><span class="ini-barra"><i style="--w:78%"></i></span></li>
-          <li><span>Gastos</span><span class="ini-barra"><i style="--w:46%"></i></span></li>
-          <li><span>Por cobrar</span><span class="ini-barra"><i style="--w:31%"></i></span></li>
-          <li><span>Margen</span><span class="ini-barra"><i style="--w:62%"></i></span></li>
-        </ul>
-      </div>
-    </div>
-    <div class="ini-montaje" data-ini-montaje="caos"><!-- ini:caos:inicio --><div class="ini-caos-env" data-caos-env hidden>
-      <div class="ini-caos-marco ini-vidrio" data-caos-marco>
-        <!-- Capa de abajo: después (tablero de vidrio). Sin cifras: solo barras. Efecto: assets/inicio-caos.js -->
-        <div class="ini-caos-capa ini-caos-d" aria-hidden="true">
-          <p class="ini-caos-etq ini-caos-etq-d">Después</p>
-          <div class="ini-caos-tab">
-            <div class="ini-caos-tab-cab"><span class="ini-caos-hexico"></span><b>Tablero</b><span class="ini-caos-aldia">Al día</span></div>
-            <ul class="ini-caos-barras">
-              <li><span>Ventas</span><span class="ini-caos-barra"><i style="--w:.78"></i></span></li>
-              <li><span>Gastos</span><span class="ini-caos-barra"><i style="--w:.46"></i></span></li>
-              <li><span>Por cobrar</span><span class="ini-caos-barra"><i style="--w:.31"></i></span></li>
-              <li><span>Margen</span><span class="ini-caos-barra"><i style="--w:.62"></i></span></li>
-            </ul>
-            <svg class="ini-caos-curva" viewBox="0 0 300 70" preserveAspectRatio="none" focusable="false"><defs><linearGradient id="ini-caos-g" x1="0" y1="0" x2="300" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient></defs><path class="ini-caos-area" d="M0 58 C30 54 50 44 80 46 S130 30 160 32 S220 14 250 18 S285 8 300 6 V70 H0 Z"/><path class="ini-caos-trazo" pathLength="1" d="M0 58 C30 54 50 44 80 46 S130 30 160 32 S220 14 250 18 S285 8 300 6"/></svg>
-          </div>
-        </div>
-        <!-- Capa de arriba: antes (el caos). Se recorta con clip-path según --caos-x -->
-        <div class="ini-caos-capa ini-caos-a" aria-hidden="true">
-          <p class="ini-caos-etq ini-caos-etq-a">Antes</p>
-          <div class="ini-caos-n ini-caos-cuaderno"><b>Cuaderno</b><s></s><i></i><i></i><s></s></div>
-          <div class="ini-caos-n ini-caos-chat"><b>Chats de WhatsApp</b><span class="ini-caos-punto"></span><i></i><i class="ini-caos-sale"></i><i></i></div>
-          <div class="ini-caos-n ini-caos-excel"><b>Excel con varias versiones</b><span class="ini-caos-celdas"></span><span class="ini-caos-pest"><em>v1</em><em>v2</em><em>v3</em></span></div>
-          <div class="ini-caos-n ini-caos-mezcla"><span class="ini-caos-monedas"><u></u><u></u></span><b>Bolívares y dólares mezclados</b></div>
-          <div class="ini-caos-n ini-caos-tarde"><span class="ini-caos-reloj"></span><b>Reportes que llegan tarde</b></div>
-        </div>
-        <div class="ini-caos-mango"><span class="ini-caos-linea" aria-hidden="true"></span><div class="ini-caos-perilla" role="slider" tabindex="0" aria-label="Comparar antes y después" aria-orientation="horizontal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="Se ve 50 de 100 del antes y 50 de 100 del después" data-caos-perilla><svg viewBox="0 0 52 52" aria-hidden="true" focusable="false"><defs><linearGradient id="ini-caos-gp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient></defs><path class="ini-caos-perilla-hex" d="M26 3 46 14.5v23L26 49 6 37.5v-23Z"/><path d="M20 19l-7 7 7 7M32 19l7 7-7 7" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ini-caos-luz" aria-hidden="true"></span></div></div>
-      </div>
-      <p class="ini-caos-ayuda">Arrastre la barra o use las flechas del teclado para comparar.</p>
-    </div><!-- ini:caos:fin --></div>
-    <p class="ini-ficticio">Ejemplo ilustrativo con datos ficticios.</p>
   </div>
 </section>
 
@@ -1101,9 +1147,9 @@
     <li><a class="ini-guia-paso" href="#inicio" data-guia="inicio"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">Inicio</span></a></li>
     <li><a class="ini-guia-paso" href="#lineas" data-guia="lineas"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">Elija el camino que le corresponde</span></a></li>
     <li><a class="ini-guia-paso" href="#diagnostico" data-guia="diagnostico"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">¿No sabe por dónde empezar? Responda 3 preguntas.</span></a></li>
+    <li><a class="ini-guia-paso" href="#caos-tablero" data-guia="caos-tablero"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">Del caos al tablero</span></a></li>
     <li><a class="ini-guia-paso" href="#como-trabajamos" data-guia="como-trabajamos"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">Cómo trabajamos</span></a></li>
     <li><a class="ini-guia-paso" href="#manifiesto" data-guia="manifiesto"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">Manifiesto</span></a></li>
-    <li><a class="ini-guia-paso" href="#caos-tablero" data-guia="caos-tablero"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">Del caos al tablero</span></a></li>
     <li><a class="ini-guia-paso" href="#brecha" data-guia="brecha"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">¿Cuánto se le va entre que cobra y cambia?</span></a></li>
     <li><a class="ini-guia-paso ini-guia-tri" href="#delta-app" data-guia="delta-app"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3.5 21,19.5 3,19.5"/></svg><span class="ini-guia-nombre">Delta</span></a></li>
     <li><a class="ini-guia-paso" href="#faq" data-guia="faq"><svg class="ini-guia-forma" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><polygon points="12,3 19.8,7.5 19.8,16.5 12,21 4.2,16.5 4.2,7.5"/></svg><span class="ini-guia-nombre">Preguntas frecuentes</span></a></li>
@@ -1467,13 +1513,13 @@
 </script>
 <script defer src="/assets/kit.js"></script>
 <script defer src="/assets/kit-escena.js"></script>
+<script defer src="/assets/kit-antes.js"></script>
+<script defer src="/assets/kit-tiempo.js"></script>
 <script defer src="/assets/figuras.js"></script>
 <script defer src="/assets/inicio.js"></script>
 <script defer src="/assets/inicio-efectos.js"></script>
 <script defer src="/assets/inicio-lineas.js"></script>
-<script defer src="/assets/inicio-como.js"></script>
 <script defer src="/assets/inicio-manifiesto.js"></script>
-<script defer src="/assets/inicio-caos.js"></script>
 <script defer src="/assets/inicio-brecha.js"></script>
 <script defer src="/assets/inicio-faqcierre.js"></script>
 <script defer src="/assets/inicio-guia.js"></script>

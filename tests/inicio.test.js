@@ -40,7 +40,8 @@ ok(/<!-- header:inicio activo="inicio"/.test(html) && /<!-- footer:inicio/.test(
 
 // ------------------------------------------------------------ orden de las secciones
 // 22 dic 2026 (encargo de Ricardo): «Lo esencial» (#esencial, 4 cifras del kit) va entre la portada y las líneas
-const ORDEN = ['inicio', 'esencial', 'lineas', 'diagnostico', 'como-trabajamos', 'manifiesto', 'caos-tablero', 'brecha', 'delta-app', 'faq', 'cierre'];
+// 22 dic 2026 (encargo de Ricardo): el orden sigue la estructura del encargo (diagnóstico → antes y después → cómo trabajamos → manifiesto → calculadora)
+const ORDEN = ['inicio', 'esencial', 'lineas', 'diagnostico', 'caos-tablero', 'como-trabajamos', 'manifiesto', 'brecha', 'delta-app', 'faq', 'cierre'];
 ok(JSON.stringify(secciones.map(s => s.id)) === JSON.stringify(ORDEN), `secciones en orden: ${ORDEN.join(' → ')} (hay: ${secciones.map(s => s.id).join(' → ')})`);
 ['camino', 'venezuela', 'conversacion', 'servicios-destacados', 'productos-destacados', 'duenos', 'diferencial', 'testimonios', 'proximas-fechas', 'cta-final'].forEach(id => ok(!new RegExp(`id="${id}"`).test(html), `no existe la sección vieja #${id}`));
 
@@ -162,7 +163,8 @@ ok(/<script defer src="\/assets\/inicio\.js"><\/script>/.test(html), 'inicio.js 
 const posIni = k => html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
 // 6 dic 2026, pedido de Ricardo: se quitan los efectos «hero» (halo, barrido de luz y tarjetas de vidrio alrededor del hexágono; las chispas
 // quedan como CSS de la portada) y «marcas» (la franja de logos vuelve a ser la de main, sin botón de pausa). Sus archivos se borraron.
-const efectosIni = ['lineas', 'como', 'manifiesto', 'caos', 'brecha', 'faqcierre', 'guia'];
+// 22 dic 2026 (encargo de Ricardo): «como» y «caos» dejan de ser efectos propios: #como-trabajamos usa kit-tiempo y #caos-tablero kit-antes (sus archivos se borran en la limpieza)
+const efectosIni = ['lineas', 'manifiesto', 'brecha', 'faqcierre', 'guia'];
 const nucleoIni = fs.readFileSync(path.join(RAIZ, 'assets/inicio-efectos.js'), 'utf8');
 ok(posIni('inicio-efectos') > posIni('inicio') && posIni('inicio') > -1 && /window\.INI\s*=/.test(nucleoIni) && /prefers-reduced-motion: reduce/.test(nucleoIni) && /IntersectionObserver/.test(nucleoIni), 'inicio: el núcleo inicio-efectos.js se carga con defer después de inicio.js, expone window.INI y respeta reduced-motion');
 ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(nucleoIni), 'inicio: el núcleo de efectos no guarda datos ni llama a servidores');
@@ -170,11 +172,13 @@ efectosIni.forEach(k => ok(fs.existsSync(path.join(RAIZ, 'assets/inicio-' + k + 
 // 6 dic 2026, pedido de Ricardo: la malla ya no lleva la rejilla hexagonal (antes esta prueba EXIGÍA .ini-hexgrid; ahora exige que no esté)
 ok(cssTw.includes('/* ===== inicio:base ===== */') && /\.ini-mesh \{[^}]*z-index: -1[^}]*overflow: clip/.test(cssTw) && !/\.ini-hexgrid\s*\{/.test(cssTw) && /\.ini-vidrio, [^{]*\{[^}]*backdrop-filter: blur\(16px\)/.test(cssTw), 'inicio: sistema visual compartido (malla sin rejilla hexagonal, vidrio) en el bloque inicio:base');
 // 22 dic 2026 (encargo de Ricardo): portada, «Lo esencial» y las líneas usan el kit (portada con .kit-mesh liviana; #esencial con .kit-sec; #lineas sin malla propia)
-const KIT_SECS = ['inicio', 'esencial', 'lineas'];
+// 22 dic 2026 (encargo de Ricardo) (2): también el diagnóstico, «Del caos al tablero» y «Cómo trabajamos» (secciones .kit-sec / .kit-sec-libre)
+const KIT_SECS = ['inicio', 'esencial', 'lineas', 'diagnostico', 'caos-tablero', 'como-trabajamos'];
 ok(secciones.filter(s => !KIT_SECS.includes(s.id)).every(s => /class="[^"]*\bini-sec\b/.test(s.html) && /<div class="ini-mesh[^"]*" aria-hidden="true">/.test(s.html)) && /<div class="kit-mesh kit-mesh-liviana" aria-hidden="true">/.test(sec('inicio')) && /class="kit-sec\b/.test(sec('esencial')), 'inicio: las secciones con el sistema viejo tienen su malla (ini-sec + ini-mesh); la portada usa la malla del kit');
 // 6 dic 2026, pedido de Ricardo: el separador hexagonal solo queda arriba y abajo de la franja Delta (antes iba en todas las secciones después de la portada)
 ok(JSON.stringify(secciones.filter(s => /class="[^"]*\bini-sep\b/.test(s.html)).map(s => s.id)) === JSON.stringify(['delta-app', 'faq']) && ORDEN.indexOf('faq') === ORDEN.indexOf('delta-app') + 1, 'inicio: separador hexagonal solo en #delta-app y #faq (arriba y abajo de la franja Delta)');
-ok((main.match(/data-paralaje="/g) || []).length >= 25 && (main.match(/ini-vidrio/g) || []).length >= 8, 'inicio: paralaje y vidrio en el recorrido');
+// 22 dic 2026 (encargo de Ricardo): las secciones del kit no llevan las manchas con paralaje de la malla vieja (menos capas que mover al bajar); el vidrio puede ser el del kit
+ok((main.match(/data-paralaje="/g) || []).length >= 15 && (main.match(/ini-vidrio|kit-vidrio/g) || []).length >= 8, 'inicio: paralaje y vidrio en el recorrido');
 // 6 dic 2026 (ronda 2), pedido de Ricardo: los h2 pasan a MAYÚSCULAS (antes esta prueba exigía text-transform: none, decisión del 24 nov 2026).
 // Las mayúsculas las pone el CSS: el HTML sigue con el texto normal (sin la clase uppercase ni el texto escrito en mayúsculas).
 ok(/h2\.ini-h2 \{[^}]*text-transform: uppercase/.test(cssTw) && !/h2\.ini-h2 \{[^}]*text-transform: none/.test(cssTw) && !/<h2[^>]*class="[^"]*\buppercase\b/.test(main), 'inicio: los h2 van en mayúsculas por CSS (6 dic 2026, ronda 2), igual que el h1');
@@ -184,7 +188,8 @@ ok(/\.ini-fx \[data-ini-ve\] \{ opacity: 0/.test(cssTw) && /prefers-reduced-moti
 
 // ------------------------------------------------------------ 5 a 9. resto
 const como = sec('como-trabajamos');
-ok(/Diagnosticar/.test(como) && /Implementar/.test(como) && /Acompañar/.test(como) && (como.match(/<li>/g) || []).length === 3, 'cómo trabajamos: tres pasos');
+// 22 dic 2026 (encargo de Ricardo): los tres pasos son ahora los de kit-tiempo (antes eran <li> sueltos)
+ok(/Diagnosticar/.test(como) && /Implementar/.test(como) && /Acompañar/.test(como) && (como.match(/<li class="kit-tiempo-paso">/g) || []).length === 3, 'cómo trabajamos: tres pasos');
 const caos = sec('caos-tablero');
 ok(/Ejemplo ilustrativo con datos ficticios\./.test(caos) && /Antes/.test(caos) && /Después/.test(caos), 'del caos al tablero: antes, después y el rótulo de datos ficticios');
 const delta = sec('delta-app');
@@ -439,7 +444,8 @@ efectosIni.forEach(k => {
 });
 // 6 dic 2026, pedido de Ricardo: sin los montajes «hero» y «marcas» (efectos quitados); 21 dic 2026: el de «faqcierre» queda vacío (sin sello en el cierre)
 ok(montaje('faqcierre').trim() === '', 'ronda 3: el montaje «faqcierre» queda vacío (el cierre ya no tiene sello)');
-['como', 'caos', 'brecha', 'guia'].forEach(k => ok(montaje(k).trim().length > 100, `rediseño: el montaje «${k}» trae su HTML`));
+['brecha', 'guia'].forEach(k => ok(montaje(k).trim().length > 100, // 22 dic 2026 (encargo de Ricardo): sin montajes «como» y «caos» (kit-tiempo y kit-antes)
+  `rediseño: el montaje «${k}» trae su HTML`));
 ok(montaje('lineas').trim() === '' && montaje('manifiesto').trim() === '', 'rediseño: los montajes «lineas» y «manifiesto» quedan vacíos (sus capas las crea el JS dentro de las figuras)');
 const VIDRIO_RE = /\bini-vidrio\b|\bini-pasos-lista\b|\bini-faq-lista\b|class="ini-ps"/;
 // 6 dic 2026, pedido de Ricardo: la portada ya no lleva vidrio (las tarjetas del hero se quitaron y la franja de marcas volvió a la de main); malla y paralaje sí
@@ -449,7 +455,8 @@ const dosParadas = /(?:linear|radial|conic)-gradient\([^;{}]*?(?:#00FFFF|#0ff\b|
 ok(!dosParadas.test(efCss) && !efectosIni.some(k => dosParadas.test(efJs[k])), 'rediseño: ningún degradado cian→naranja directo en el CSS ni en el JS de los efectos (blanco en medio)');
 const svgGrads = [...main.matchAll(/<(linear|radial)Gradient\b[^>]*>([\s\S]*?)<\/\1Gradient>/g)].map(m => [...m[2].matchAll(/stop-color="([^"]+)"/g)].map(x => x[1].toUpperCase()));
 ok(svgGrads.length >= 4 && svgGrads.every(c => !c.some((x, i) => x === '#00FFFF' && c[i + 1] === '#FF8C00')), 'rediseño: los degradados SVG del inicio no pasan de cian a naranja sin blanco');
-ok(/Ejemplo ilustrativo con datos ficticios\./.test(texto(caos)) && /role="slider"[^>]*tabindex="0"/.test(montaje('caos')) && /ArrowLeft|ArrowRight/.test(efJs.caos) && /data-caos-env hidden/.test(montaje('caos')), 'rediseño: comparador antes/después accesible por teclado, oculto sin JS y con el rótulo de datos ficticios');
+// 22 dic 2026 (encargo de Ricardo): el comparador es el del kit (kit-antes: <input type="range"> para teclado y lectores, marco oculto sin JS)
+ok(/Ejemplo ilustrativo con datos ficticios\./.test(texto(caos)) && /<input type="range" class="kit-antes-rango"[^>]*aria-label="Comparar antes y después"/.test(caos) && /data-kit-antes data-antes="antes" data-despues="después" hidden>/.test(caos) && /ArrowLeft/.test(fs.readFileSync(path.join(RAIZ, 'assets/kit-antes.js'), 'utf8')) && posIni('kit-antes') > -1 && posIni('kit-antes') < posIni('inicio'), 'rediseño: comparador antes/después accesible por teclado, oculto sin JS y con el rótulo de datos ficticios');
 ok(/data-sin-precios-excepcion="brecha"/.test(sec('brecha')) && sec('brecha').includes('data-brecha-graf') && !/\$|Bs\.|%/.test(texto(montaje('brecha'))) && /FV_BRECHA/.test(efJs.brecha), 'rediseño: la mini gráfica de la brecha usa la fórmula de FV_BRECHA y su HTML no trae montos');
 ok(/href="#delta-app"[^>]*>[\s\S]*?<polygon points="12,3\.5 21,19\.5 3,19\.5"/.test(montaje('guia')) && (montaje('guia').match(/data-guia="/g) || []).length === secciones.length - 1 && !/data-guia="esencial"/.test(montaje('guia')), 'rediseño: la guía tiene un paso por sección (salvo «Lo esencial», 22 dic 2026) y la franja Delta va con el triángulo ▲');
 ok(/href="\/triangular\/delta"/.test(delta) && !/href="\/delta-app"/.test(main), 'rediseño: Delta lleva a /triangular/delta y el inicio ya no enlaza a /delta-app');
@@ -466,7 +473,8 @@ ok(/\.ini-lin-fx \.ini-lado-svg:focus-visible \.vis, [^{]*\{ opacity: 1 !importa
 ok(/@media \(max-width: 1023px\), \(pointer: coarse\) \{\s*\.ini-vidrio, [^{]*\{ -webkit-backdrop-filter: none; backdrop-filter: none; \}/.test(cssTw) && !/\.ini-mancha \{[^}]*will-change/.test(cssTw) && !/\.ini-lin-m \{[^}]*will-change/.test(cssTw), 'revisión: sin backdrop-filter en celular y táctil, y sin will-change permanente en las manchas de la malla');
 ok(/tVacia = setTimeout\(vaciar, 350\)/.test(js) && /function vaciar\(\)/.test(js) && /function libre\(id\)/.test(js) && /puede\(\) && libre\(id\)/.test(js), 'revisión: el aviso de Luci no se ve vacío al irse y no sale encima de figuras, enlaces, botones ni campos');
 ok(/<span class="ini-ps-rotulo">Ejemplo ilustrativo<\/span>/.test(manifiesto), 'revisión: la consola del manifiesto lleva el rótulo visible «Ejemplo ilustrativo»');
-ok(!/logo-mark-hex\.png/.test(main) && !/logo-mark-hex\.png/.test(efJs.como), 'revisión: el inicio usa la luciérnaga en WebP y el sello del cierre un aro pequeño (256 px)');
+ok(!/logo-mark-hex\.png/.test(main) && !/logo-mark-hex\.png/.test(js), // 22 dic 2026 (encargo de Ricardo): la figura del resultado del diagnóstico (antes en inicio-como.js) es la forma .nav-hex del sitio
+   'revisión: el inicio usa la luciérnaga en WebP y el sello del cierre un aro pequeño (256 px)');
 // 6 dic 2026, pedido de Ricardo: la estela del cursor se quitó (antes esta prueba cuidaba que se detuviera al alcanzar al mouse)
 ok(/enVista = es\[0\]\.isIntersecting/.test(html) && /visibilitychange/.test(html), 'revisión: las partículas del hero se detienen fuera de pantalla y con la pestaña oculta');
 ok(fs.readdirSync(RAIZ).every(f => !/^_prueba-ini-.*\.html$/.test(f)), 'rediseño: no quedan páginas de prueba _prueba-ini-*.html en la raíz');
@@ -500,8 +508,10 @@ ok(!/ini-hr[-"\s]/.test(htmlSinComentarios) && !/\.ini-hr[-\s{]/.test(cssTw) && 
 ok(/<div class="ini-hexcapa" data-paralaje="[\d.]+"><img [^>]*class="ini-hexmarca"><\/div>/.test(portada) && !/ini-chispa/.test(html + cssTw) && !/Ejemplo ilustrativo|BCV|WhatsApp/.test(texto(portada.slice(0, portada.indexOf('hero-copy')))), '21 dic: la luciérnaga de la portada ya no suelta chispas y no quedan tarjetas');
 // 4. nada sigue al mouse: sin mousemove/pointermove ni coordenadas del cursor, salvo el arrastre del comparador de #caos-tablero
 ok(!/mousemove|pointermove|clientX|clientY|mouseAttract|mouse-spotlight|trail-cyan|trail-orange|firefly-trail/.test(htmlSinComentarios), '6 dic: el HTML del inicio no tiene spotlight, estela del cursor ni partículas atraídas por el mouse');
+// 22 dic 2026 (encargo de Ricardo): el comparador ahora es assets/kit-antes.js (la excepción de inicio-caos.js queda mientras el archivo exista; no se carga)
 archivosIni.filter(f => f !== 'inicio-caos.js').forEach(f => ok(!/mousemove|pointermove|clientX|clientY|\.translate\s*=|rotateX|rotateY/.test(sinComentariosJs(jsIni[f])), `6 dic: ${f} no mueve nada según la posición del cursor`));
-ok(/marco\.addEventListener\('pointerdown'/.test(efJs.caos) && /marco\.addEventListener\('pointermove', function \(e\) \{\s*if \(e\.pointerId !== idp\) return;/.test(efJs.caos), '6 dic: el comparador de #caos-tablero se queda: solo responde al arrastre que empezó sobre él (no sigue al cursor)');
+{ const kitAntes = fs.readFileSync(path.join(RAIZ, 'assets/kit-antes.js'), 'utf8');
+  ok(/marco\.addEventListener\('pointerdown'/.test(kitAntes) && /marco\.addEventListener\('pointermove', function \(e\) \{\s*if \(e\.pointerId !== idp\) return;/.test(kitAntes) && !/inicio-caos\.js/.test(html), '6 dic: el comparador de #caos-tablero se queda (22 dic: el de kit-antes): solo responde al arrastre que empezó sobre él (no sigue al cursor)'); }
 ok(!/ini-mf-tilt|ini-fc-brillo|ini-linterna\s*\{/.test(cssTw) && !/puntero\(\)/.test(nucleoIni), '6 dic: sin giro hacia el puntero en el manifiesto, sin brillo que sigue al puntero en el cierre y sin linterna');
 // 5 y 7. la franja de marcas es EXACTAMENTE la de main (huella sha256 del bloque); sin efecto «marcas», sin botón de pausa ni pausa al pasar el mouse o con el teclado
 const bloqueMarcas = (() => { const a = html.indexOf('<p class="ini-logos-titulo'); return a < 0 ? '' : html.slice(html.lastIndexOf('<div', a), html.indexOf('</section>', a)); })();
@@ -520,14 +530,11 @@ ok(/if \(reducido\) return;[^\n]*\n\s*var luci = esHex \? luciernaga\(/.test(efJ
   const mallaPortada = (portada.match(/<div class="kit-mesh[^"]*" aria-hidden="true">[\s\S]*?<\/div>/) || [''])[0];
   ok(/kit-mancha-1/.test(mallaPortada) && /kit-mancha-2/.test(mallaPortada) && !/mancha-3/.test(mallaPortada) && secciones.filter(s => !KIT_SECS.includes(s.id)).every(s => /ini-mancha-3/.test(s.html)), 'ronda 2: el hero no tiene la mancha de luz del medio (.ini-mancha-3); las demás secciones la conservan');
 }
-// 2. Cómo trabajamos: íconos y nodos circulares; una luz azul (orbe) recorre el riel en lugar de la imagen de la luciérnaga
+// 2. Cómo trabajamos: íconos y nodos circulares; una luz azul (orbe) recorre el riel en lugar de la imagen de la luciérnaga.
+// 22 dic 2026 (encargo de Ricardo): el riel con el orbe se reemplaza por kit-tiempo (pasos + un documento que cambia de pantalla en cada paso). Se cuida lo nuevo:
 {
-  const mc = montaje('como'), bc = bloqueCss('como');
-  const nodosC = mc.match(/<span class="ini-como-nodo">[\s\S]*?<\/span>/g) || [];
-  ok(nodosC.length === 3 && nodosC.every(nd => /<circle class="ini-como-nodo-aro"/.test(nd) && !/<path\b|<polygon\b/.test(nd)), 'ronda 2: los 3 nodos del riel son círculos (sin hexágonos)');
-  ok(/<span class="ini-como-orbe"><\/span>/.test(mc) && !/<img\b|logo-mark|ini-como-luci/.test(mc) && /querySelector\('\.ini-como-orbe'\)/.test(efJs.como) && !/ini-como-luci['"\s]/.test(efJs.como), 'ronda 2: por el riel pasa una luz (orbe), no la imagen de la luciérnaga');
-  ok(/\.ini-como-orbe \{[^}]*border-radius: 50%[^}]*#00BFFF[^}]*box-shadow:[^}]*rgba\(0, 191, 255/.test(bc) && /\.ini-como-orbe::before \{[^}]*rgba\(0, 191, 255/.test(bc) && /prefers-reduced-motion: reduce\) \{[\s\S]*\.ini-como-orbe::before \{ animation: none; \}/.test(bc), 'ronda 2: el orbe es una luz azul (núcleo claro, halo #00BFFF) y su pulso se apaga con reduced-motion');
-  ok(!/\.ini-paso-ico \{[^}]*clip-path/.test(cssTw) && /\.ini-como-on \.ini-paso-ico \{ border-radius: 999px;/.test(bc) && /\.ini-paso-ico \{[^}]*border-radius: 999px/.test(cssTw), 'ronda 2: los íconos de los 3 pasos son circulares (sin recorte hexagonal)');
+  ok(/<div class="kit-tiempo" data-kit-tiempo>/.test(como) && /class="kit-tiempo-aparato kit-tiempo-doc kit-vidrio"/.test(como) && (como.match(/<div class="kit-tiempo-pant" aria-hidden="true">/g) || []).length === 3 && (como.match(/<em>Ejemplo ilustrativo<\/em>/g) || []).length === 3 && /class="[^"]*\bkit-sec-libre\b/.test(como) && posIni('kit-tiempo') > -1 && posIni('kit-tiempo') < posIni('inicio') && !/ini-como-orbe|ini-como-via|inicio-como\.js/.test(html), '22 dic: cómo trabajamos con kit-tiempo: una pantalla de ejemplo por paso, sección sin overflow (sticky) y sin el riel viejo');
+  ok(!/\$|USD|Bs\.|\d+\s*(días|semanas|meses)/.test(texto(como)), '22 dic: cómo trabajamos sin precios ni plazos inventados');
 }
 // 3. consola: barra de Windows PowerShell con su logo en SVG en línea y los botones de ventana (minimizar, maximizar, cerrar), todo decorativo
 {
@@ -567,6 +574,17 @@ ok(!/ini-guia-luci|logo-mark/.test(sinComentariosJs(efJs.guia) + bloqueCss('guia
   ok(/KIT\.selector\(\{[^}]*evento: 'inicio_quien'/.test(js) && /#diagnostico/.test(js) && /data-elegida/.test(js), 'kit: el selector manda su evento, marca la línea elegida y «No estoy seguro» lleva al diagnóstico');
   ok(/data-ini-maq="hex" data-kit-escena/.test(lineas) && /data-ini-maq="tri" data-kit-escena/.test(lineas) && /data-kit-escena-grupo/.test(lineas) && (lineas.match(/Ejemplo ilustrativo con datos ficticios\./g) || []).length === 2, 'kit: una maqueta por línea (escenas del kit en grupo: una sola se mueve a la vez), con su rótulo de datos ficticios');
   ok(!/\$|USD|Bs\./.test(texto(lineas)), 'kit: los montos de las maquetas los escribe el JS (el HTML de #lineas no trae cifras de dinero)');
+}
+// 22 dic 2026 (encargo de Ricardo) (2): diagnóstico, «Del caos al tablero» y «Cómo trabajamos»
+{
+  ok(/marcarQuien\(k === 'hex' \? 'gerencia' : 'negocio'\)/.test(js) && /KIT\.poner\(id\)/.test(js) && /if \(desdeQuiz\) return;/.test(js), 'kit: el resultado del diagnóstico marca la opción del selector (KIT.poner) sin llevar al visitante a #lineas');
+  ok(/relleno\.style\.transform = 'scaleX\('/.test(js) && !/relleno\.style\.width/.test(js) && /\.ini-quiz \.ini-prog > i \{[^}]*transform: scaleX\(0\)/.test(cssTw), 'kit: la barra del diagnóstico avanza con transform (no con width)');
+  const ejs = [...(caos + como).matchAll(/data-ej="(\w+)"/g)].map(m => m[1]);
+  const opcion = n => { const m = js.match(new RegExp('var ' + n + ' = \\{([\\s\\S]*?)\\};')); return m ? m[1] : ''; };
+  ok(ejs.length >= 12 && ['EJ_GERENCIA', 'EJ_NEGOCIO'].every(n => ejs.every(k => new RegExp('\\b' + k + ':').test(opcion(n)))) && /gerencia: \{ linea: 'hex', ej: EJ_GERENCIA/.test(js) && /negocio: \{ linea: 'tri', ej: EJ_NEGOCIO/.test(js), `kit: los ejemplos de «Del caos al tablero» y «Cómo trabajamos» cambian según la elección (${ejs.length} campos)`);
+  const ejTxt = opcion('EJ_GERENCIA') + opcion('EJ_NEGOCIO');
+  ok(ejTxt && !/\$|USD|Bs\.|Pago Móvil|Zelle|USDT|transferencia/i.test(ejTxt) && !pal('tú|tu|tus|te|ti|contigo').test(ejTxt.replace(/'[A-Z][a-z]+_[^']*'/g, '')), 'kit: los ejemplos por elección no traen montos ni métodos de pago y van en «usted»');
+  ok(!/localStorage|sessionStorage|document\.cookie/.test(js), 'kit: la elección (del selector o del diagnóstico) no se guarda en el navegador');
 }
 
 console.log(`inicio: ${n} comprobaciones${process.exitCode ? ' (CON FALLAS)' : ' correctas'}`);
