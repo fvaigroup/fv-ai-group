@@ -256,7 +256,7 @@
     pintarPregunta();
   }
 
-  /* ----- la parte final sigue la elección de «¿Quién decide en su organización?» (antes assets/inicio-cierre.js; 22 dic 2026, encargo de Ricardo)
+  /* ----- la parte final sigue la elección de «¿Quién decide en su organización?» (22 dic 2026)
      #delta-app[data-elegida="hex"] (gerencia o junta) se reduce: sin la ventana de las apps (CSS; el texto nombra las cuatro).
      #cierre[data-elegida]: el botón principal es «Agendar diagnóstico gratis» (hex) o «Escribir por WhatsApp» (tri); sin elegir, los dos (CSS).
      El WhatsApp del cierre lleva un mensaje según la elección (sin datos personales; la opción no se guarda). Siempre «usted». */
@@ -278,8 +278,9 @@
 
   /* ----- Luci con personalidad: un aviso según la sección que se está viendo
      El globo «¿Dudas?» del primer pantallazo sigue siendo el de assets/luci.js (5 s después de cargar, se va a los 15 s).
-     Aquí solo se añaden los avisos por sección. Reglas: cada mensaje sale una sola vez por visita (memoria en variables, no en el navegador),
-     ~2 s después de llegar a la sección, dura ~6 s, máximo 3 en total, no roba el foco, se cierra con la X y, si se cierra, no vuelve. */
+     Aquí solo se añaden los avisos por sección. Reglas: cada mensaje sale una sola vez por visita (sin guardar nada),
+     ~2 s después de llegar a la sección, dura ~6 s, máximo 3 en total, no roba el foco, se cierra con la X y, si se cierra, no vuelve.
+     Oculto lleva aria-hidden y su enlace se quita al terminar el fundido (22 dic 2026). */
   var AVISOS = {
     lineas: { texto: '¿No sabe cuál es la suya? Le ayudo en 3 preguntas.', href: '#diagnostico', evento: 'luci_lineas' },
     diagnostico: { texto: 'Son 3 preguntas. Menos de un minuto.', evento: 'luci_diagnostico' },
@@ -291,7 +292,7 @@
   var widgetLuci = document.getElementById('luci-widget');
   if (widgetLuci && 'IntersectionObserver' in window) {
     var aviso = document.createElement('div');
-    aviso.className = 'ini-aviso'; aviso.setAttribute('data-aviso-luci', '');
+    aviso.className = 'ini-aviso'; aviso.setAttribute('data-aviso-luci', ''); aviso.setAttribute('aria-hidden', 'true');
     var cuerpo = document.createElement('div'); cuerpo.className = 'ini-aviso-cuerpo';
     var vivo = document.createElement('span'); vivo.className = 'ini-aviso-texto'; vivo.setAttribute('aria-live', 'polite'); vivo.setAttribute('aria-atomic', 'true');
     cuerpo.appendChild(vivo);
@@ -306,10 +307,12 @@
       if (abierto) return;
       if (parseFloat(getComputedStyle(aviso).opacity) > 0) { tVacia = setTimeout(vaciar, 150); return; } // el fundido aún no acaba
       vivo.textContent = '';
+      var el = cuerpo.querySelector('.ini-aviso-link');
+      if (el) { cuerpo.insertBefore(vivo, el); cuerpo.removeChild(el); }
     }
     function ocultar() {
       clearTimeout(tOculta); abierto = false;
-      aviso.classList.remove('is-visible'); equis.tabIndex = -1;
+      aviso.classList.remove('is-visible'); aviso.setAttribute('aria-hidden', 'true'); equis.tabIndex = -1;
       // el texto se borra cuando el fundido (0,3 s) terminó de verdad: si se borrara ya, se vería una caja vacía con la X
       clearTimeout(tVacia); tVacia = setTimeout(vaciar, 350);
       var a = cuerpo.querySelector('a, [data-evento]'); if (a) a.tabIndex = -1;
@@ -340,6 +343,7 @@
       var m = AVISOS[id];
       clearTimeout(tVacia);
       vistos[id] = true; mostrados++; abierto = true;
+      aviso.removeAttribute('aria-hidden');
       cuerpo.textContent = ''; vivo.textContent = '';
       var el;
       if (m.href) { el = document.createElement('a'); el.href = m.href; if (m.externo) { el.target = '_blank'; el.rel = 'noopener'; } }
