@@ -144,6 +144,13 @@ El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js`
 - **Eventos:** ninguno de medición: la pieza **nunca** manda la selección a analítica ni la guarda. Emite el evento DOM `kit:mapa` (`detail = { marcadas, objetivos, nombres }`) para que la página arme, si quiere, su mensaje de WhatsApp (en un enlace sin `data-kit-wa`, avisando junto al botón que la lista va en el mensaje). `KIT.mapa(caja)` → `{ marcadas(), objetivos(), limpiar() }`.
 - **Cuándo NO:** si marcar no cambia nada visible, o si la selección es un dato sensible que el visitante no esperaría ver en un mensaje.
 
+### 3.12 Botón «Copiar» (`kit-copiar`, 22 dic 2026)
+- **Qué es:** un botón para llevarse un texto de la página (la petición bien hecha a la IA de /hexagonal/capacitacion), con confirmación visible («Copiado ✓», 2,2 s) y anunciada (región `aria-live` propia). Generaliza el de `contacto.js` (teléfono y correo), que no se tocó.
+- **Cómo:** `assets/kit-copiar.js` (defer, después de `kit.js`) y CSS `kit:copiar`. Portapapeles con respaldo `execCommand`; si los dos fallan, deja el texto seleccionado y avisa que lo copie a mano.
+- **Marcado mínimo:** `<p id="peticion-buena">…</p>` + `<button type="button" class="kit-copiar" data-kit-copiar="#peticion-buena" data-evento="<pagina>_copiar" data-anuncio="Petición copiada." hidden><span data-kit-copiar-txt>Copiar</span></button>`. También `data-kit-copiar-texto="…"` (texto fijo) y `data-copiado` (rótulo de confirmación). Viene con `hidden`: sin JS no se ve y el texto se selecciona a mano.
+- **Eventos:** el `data-evento` del botón lo manda `assets/medicion.js` como cualquier clic (sin el texto copiado); la pieza no manda nada. Evento DOM `kit:copiado`.
+- **Cuándo NO:** para copiar datos del visitante ni textos largos que no se vayan a pegar en otro lado.
+
 ---
 
 ## 4. Creatividad: maquetas vivas y qué comunica cada una

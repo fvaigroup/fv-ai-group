@@ -4487,6 +4487,17 @@ html:not(.kit-js) .kit-antes-ayuda { display: none; }
 @media (prefers-reduced-motion: reduce) { .kit-mapa .kit-check, .kit-mapa [data-kit-objetivo] { transition: none; } }
 /* ===== /kit:mapa ===== */
 
+/* ===== kit:copiar ===== */
+/* Botón «Copiar» (assets/kit-copiar.js, 22 dic 2026). Viene con hidden y el JS lo muestra: [hidden] gana a display:inline-flex.
+   Ancho mínimo para que «Copiar» → «Copiado ✓» no mueva lo que está al lado. */
+.kit-copiar { display: inline-flex; justify-content: center; align-items: center; gap: .45rem; min-width: 8.5rem; min-height: 44px; padding: .55rem 1.1rem; border-radius: 999px; border: 1px solid rgba(var(--k1), .5); background: rgba(var(--k1), .07); color: #fff; font: 600 .9375rem/1.2 'Space Grotesk', sans-serif; cursor: pointer; transition: border-color .2s, background-color .2s, transform .2s var(--k-curva); }
+.kit-copiar[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) { .kit-copiar:hover { border-color: rgba(var(--k2), .8); background: rgba(var(--k2), .12); } }
+.kit-copiar:active { transform: scale(.97); }
+.kit-copiar.is-copiado { border-color: rgb(var(--k1)); background: rgba(var(--k1), .16); color: var(--k-claro); }
+@media (prefers-reduced-motion: reduce) { .kit-copiar { transition: none; } }
+/* ===== /kit:copiar ===== */
+
 /* ===== kit:volteo ===== */
 /* Tarjetas que se voltean (assets/kit-volteo.js). Sin JS: frente y reverso uno debajo del otro. Con JS: giro 3D de .6 s
    (con reduced-motion, cambio inmediato). El botón cubre la tarjeta (44 px de sobra) y lleva el foco visible. */

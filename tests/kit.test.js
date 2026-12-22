@@ -32,6 +32,11 @@ const js = leer('assets/kit-mapa.js');
 ok(!/gtag|KIT\.evento|sendBeacon|fetch\(|XMLHttpRequest|localStorage|sessionStorage|cookie/.test(js.replace(/\/\*[\s\S]*?\*\//g, '')), 'kit-mapa no envía ni guarda la selección');
 ok(/querySelectorAll\('\[data-kit-mapa\]'\)/.test(js), 'kit-mapa solo actúa dentro de [data-kit-mapa]');
 const css = leer('src/tailwind.css');
-['kit:mapa'].forEach(b => ok(css.includes('/* ===== ' + b + ' ===== */') && css.includes('/* ===== /' + b + ' ===== */'), 'bloque CSS ' + b));
+['kit:mapa', 'kit:copiar'].forEach(b => ok(css.includes('/* ===== ' + b + ' ===== */') && css.includes('/* ===== /' + b + ' ===== */'), 'bloque CSS ' + b));
+
+// kit-copiar: sin JS no se ve (viene con hidden y el CSS respeta [hidden]); no manda el texto copiado a analítica
+const cop = leer('assets/kit-copiar.js').replace(/\/\*[\s\S]*?\*\//g, '');
+ok(/b\.hidden = false/.test(cop) && /\.kit-copiar\[hidden\] \{ display: none; \}/.test(css), 'kit-copiar: oculto sin JS');
+ok(!/gtag|KIT\.evento/.test(cop), 'kit-copiar: no envía el texto a analítica');
 
 console.log('kit.test.js: ' + n + ' comprobaciones OK');
