@@ -4,7 +4,7 @@ Referencias: **/triangular/cobranza** (`triangular/cobranza.html`, `assets/cobra
 
 Revisado en el código y en el navegador a 375, 768 y 1280 px (21 dic 2026). Lo que hace buenas a estas dos páginas: **demuestran en vez de describir**. El visitante elige su caso, toca, arrastra, calcula y ve el producto funcionando con datos de ejemplo.
 
-El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js` + `assets/kit-<efecto>.js`, CSS en los bloques `kit:<clave>`). Lo usan /hexagonal, /triangular y /nosotros. Las dos referencias no se tocaron.
+El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js` + `assets/kit-<efecto>.js`, CSS en los bloques `kit:<clave>`). Lo usan /hexagonal, /triangular, /nosotros y el inicio (desde el 22 dic 2026; piezas propias de la home en los bloques `inicio:*`). Las dos referencias no se tocaron.
 
 ---
 
@@ -49,17 +49,19 @@ El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js`
 - **Problema:** el visitante sabe en qué línea está sin leerlo.
 - **Cómo:** las referencias escriben los colores a mano (`#4ade80` en cada regla). El kit los toma de las variables del sitio `--acento-1-rgb` / `--acento-2-rgb` (`.linea-hex`, `.linea-tri`) y agrega `--k-grad` (degradado del texto y los botones) y `--k-claro` (el tono claro de las etiquetas).
 - **Cuándo NO:** el header, el pie y Luci quedan con la marca madre en todas las páginas.
+- **Línea por bloque (22 dic 2026, inicio):** `.kit-linea-hex` y `.kit-linea-tri` fijan las variables del kit (`--k1`, `--k2`, `--k-grad`, `--k-btn`, `--k-claro`, `--k-claro-2`) en un bloque suelto, para mostrar una línea dentro de una página que no es de esa línea (la home es de la marca madre y tiene la tarjeta ⬡ y la franja Delta ▲). Con `.kit-linea-tri` la pastilla `.kit-etq` lleva un triángulo en vez del hexágono. Verde y morado solo dentro de un `.kit-linea-tri`.
 
 ### 2.4 Fondo «mesh»
 - **Qué es:** dos o tres manchas grandes (34–50vmax) desenfocadas (`blur(70px)`) con los colores de la línea, que flotan en 18, 22 y 26 s (`translate` 4 % / 6 %, alternado). En secciones internas, versión suave (opacidad .28).
 - **Problema:** da profundidad y color de línea sin imágenes pesadas.
 - **Cómo:** `.log-mesh > .log-mancha-1/2/3` + `.log-velo` (degradado al negro abajo). Se pausa fuera de pantalla (`.is-pausa`, IntersectionObserver en `logistica.js`). Kit: `.kit-mesh`, `.kit-mancha-1/2/3`, `.kit-mesh-suave`, `.kit-velo`.
 - **Cuándo NO:** en más de una sección seguida (cansa y cuesta pintar en el celular). Con movimiento reducido las manchas quedan quietas.
+- **Versión liviana (22 dic 2026, inicio):** `.kit-mesh-liviana` quita el `filter: blur()` y el `will-change` de las manchas; el difuminado sale del propio `radial-gradient` (paradas intermedias al 38 % y 68 %). Se ve casi igual y no obliga a desenfocar en cada cuadro. Combina con `.kit-mesh-suave`. En la home: portada, manifiesto y cierre (sin la mancha del medio, `.kit-mancha-3`, por pedido de Ricardo).
 
 ### 2.5 Vidrio
 - **Qué es:** degradado blanco 9 % → 3 %, borde blanco 13 %, radio 1.25rem, `backdrop-filter: blur(18px) saturate(150%)`, brillo interno arriba (`inset 0 1px 0`) y sombra `0 20px 50px rgba(0,0,0,.35)`.
 - **Cómo:** `.cob-vidrio`, `.log-vidrio`. Kit: `.kit-vidrio`.
-- **Cuándo NO:** dentro de otro vidrio (se duplica el desenfoque): las piezas internas usan fondos planos `rgba(255,255,255,.05)`.
+- **Cuándo NO:** dentro de otro vidrio (se duplica el desenfoque): las piezas internas usan fondos planos `rgba(255,255,255,.05)`. Tampoco sobre un fondo liso (sin malla ni imagen detrás): el desenfoque no se ve y se recalcula en cada cuadro del scroll. En la home se quita el `backdrop-filter` de `.kit-vidrio` dentro de `.ini-k` y `.ini-esencial` (22 dic 2026).
 
 ### 2.6 Botones y estados
 - **Qué es:** botón principal con el degradado de la línea, 52px de alto, texto oscuro, sube 2px con el mouse y baja a escala .97 al presionar; foco con contorno blanco de 2px. El secundario es un **enlace subrayado** del color de la línea (44px de alto), no otro botón que compita.
