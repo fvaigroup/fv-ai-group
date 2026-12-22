@@ -325,4 +325,19 @@
       if (subir) subir.classList.toggle('avoid-footer', ve);
     }).observe(pie);
   })();
+
+  /* ---------------------------------------------------------------- 6. assets/eventos.js (fechas de cursos) se pide al primer toque, tecla,
+     foco o al pasar sobre la lupa (22 dic 2026, rendimiento): la home no muestra fechas y su arranque costaba ~1 s de CPU en móvil. Solo lo leen
+     Luci (al responder) y la lupa (al abrirse); los dos tienen texto de respaldo si aún no llegó. Revertir: volver a poner su <script defer>. */
+  (function () {
+    if (window.FV_EVENTOS) return;
+    var hecho = false, tipos = ['pointerdown', 'keydown', 'touchstart', 'focusin'], lupa = document.getElementById('search-trigger');
+    function cargar() {
+      if (hecho) return; hecho = true;
+      tipos.forEach(function (t) { removeEventListener(t, cargar, true); });
+      var s = document.createElement('script'); s.src = '/assets/eventos.js'; s.async = true; document.head.appendChild(s);
+    }
+    tipos.forEach(function (t) { addEventListener(t, cargar, { capture: true, passive: true }); });
+    if (lupa) lupa.addEventListener('pointerenter', cargar, { once: true });
+  })();
 })();
