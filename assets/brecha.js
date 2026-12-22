@@ -38,16 +38,25 @@
   var WA = 'https://wa.me/584244125386?text=';
   function evento(nombre, datos) { if (typeof window.gtag === 'function') window.gtag('event', nombre, datos || {}); }
 
+  /* Parte de navegador (22 dic 2026, encargo de Ricardo): estilo de las calculadoras del kit (.kit-calc): la cifra grande cuenta (KIT.contar) y dos
+     barras comparan lo que habría recibido el día del cobro con lo que recibió. Absorbe lo que hacía assets/inicio-brecha.js (ya no se carga).
+     Privacidad: los campos no tienen name, el formulario no tiene action (nada va a la URL), la caja lleva data-clarity-mask y la analítica solo
+     recibe { perdio: 'si' | 'no' }. El resultado va en el mensaje de WhatsApp (avisado junto al botón; el enlace lleva data-product fijo). */
   function iniciar() {
     var caja = document.querySelector('[data-brecha]');
     if (!caja) return;
-    var form = caja.querySelector('[data-brecha-form]');
-    var sinJs = caja.querySelector('[data-brecha-sinjs]');
-    var res = caja.querySelector('[data-brecha-res]');
-    var chip = caja.querySelector('[data-brecha-bcv]');
-    var campos = { monto: form.elements.monto, t1: form.elements.t1, t2: form.elements.t2 };
+    var KIT = window.KIT;
+    var q = function (s) { return caja.querySelector(s); };
+    var form = q('[data-brecha-form]');
+    var sinJs = document.querySelector('[data-brecha-sinjs]');
+    var chip = q('[data-brecha-bcv]');
+    var eN = q('[data-brecha-n]'), eFrase = q('[data-brecha-frase]'), graf = q('[data-brecha-graf]');
+    var eV1 = q('[data-brecha-v1]'), eV2 = q('[data-brecha-v2]'), eF1 = q('[data-brecha-f1]'), eF2 = q('[data-brecha-f2]');
+    var cajaWa = q('[data-brecha-wa]'), eWa = q('[data-brecha-wa-a]');
+    var campos = { monto: document.getElementById('brecha-monto'), t1: document.getElementById('brecha-t1'), t2: document.getElementById('brecha-t2') };
     var NOMBRES = { monto: 'el monto que cobró', t1: 'la tasa del día en que cobró', t2: 'la tasa del día en que compró los dólares' };
-    var calculado = false;
+    var FRASE0 = eFrase ? eFrase.textContent : '';
+    var calculado = false, mostrado = 0, parar = function () {}, ultimo = null;
 
     function error(k, msg) {
       var p = document.getElementById('brecha-' + k + '-err');
@@ -65,36 +74,54 @@
       });
       return bueno ? v : null;
     }
+    function limpiar() {
+      parar(); mostrado = 0; ultimo = null;
+      eN.textContent = formato(0);
+      eFrase.textContent = FRASE0;
+      eF1.style.width = '0'; eF2.style.width = '0'; eV1.textContent = ''; eV2.textContent = '';
+      caja.classList.remove('is-calculado', 'is-sin-perdida');
+      cajaWa.hidden = true;
+    }
 
-    function pintar(v) {
+    function pintar(v, animar) {
       var r = calcular(v.monto, v.t1, v.t2);
+      ultimo = r;
+      var perdida = r.perdio && r.diferencia > 0;
       var dolares = formato(Math.abs(r.diferencia)), pct = formato(Math.abs(r.porcentaje));
       var texto, msg;
-      if (r.perdio && r.diferencia > 0) {
+      if (perdida) {
         texto = 'Se le fueron ' + dolares + ' dólares (' + pct + ' %) solo por esperar.';
         msg = 'Hola F&V, usé la calculadora de la web: se me fueron ' + dolares + ' dólares (' + pct + ' %) esperando para cambiar. Quiero ordenar eso.';
       } else {
         texto = 'Esta vez no perdió por la tasa. ¿Siempre es así?';
         msg = 'Hola F&V, usé la calculadora de la web y esta vez no perdí por la tasa. Quiero revisar si siempre es así.';
       }
-      res.textContent = '';
-      var t = document.createElement('p'); t.className = 'ini-brecha-grande'; t.textContent = texto;
-      var det = document.createElement('p'); det.className = 'ini-brecha-detalle';
-      det.textContent = 'Si hubiera cambiado el día del cobro: ' + formato(r.siCambiaba) + ' dólares. Recibió: ' + formato(r.recibio) + ' dólares.';
-      var a = document.createElement('a'); a.className = 'ini-wa btn-primary btn-glow-on-hover'; a.textContent = 'Escribir por WhatsApp';
-      a.href = WA + encodeURIComponent(msg); a.target = '_blank'; a.rel = 'noopener';
-      a.setAttribute('data-evento', 'inicio_brecha_whatsapp'); a.setAttribute('data-cta', 'inicio_brecha');
-      a.addEventListener('click', function () { evento('inicio_brecha_whatsapp', { perdio: r.perdio ? 'si' : 'no' }); });
-      res.appendChild(t); res.appendChild(det); res.appendChild(a);
-      res.hidden = false;
+      // la cifra grande cuenta desde lo que mostraba (el texto completo, para lectores de pantalla, está en la frase)
+      var hasta = perdida ? r.diferencia : 0;
+      parar();
+      if (KIT && KIT.contar && animar) parar = KIT.contar(eN, hasta, 700, formato, mostrado);
+      else eN.textContent = formato(hasta);
+      mostrado = hasta;
+      eFrase.textContent = texto;
+      // barras: lo que habría recibido el día del cobro contra lo que recibió (la más larga ocupa todo el ancho)
+      var max = Math.max(r.siCambiaba, r.recibio);
+      eV1.textContent = formato(r.siCambiaba) + ' dólares';
+      eV2.textContent = formato(r.recibio) + ' dólares';
+      eF1.style.width = (r.siCambiaba / max * 100).toFixed(2) + '%';
+      eF2.style.width = (r.recibio / max * 100).toFixed(2) + '%';
+      caja.classList.add('is-calculado');
+      caja.classList.toggle('is-sin-perdida', !perdida);
+      eWa.href = WA + encodeURIComponent(msg);
+      cajaWa.hidden = false;
       return r;
     }
 
+    eWa.addEventListener('click', function () { evento('inicio_brecha_whatsapp', { perdio: ultimo && ultimo.perdio ? 'si' : 'no' }); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = leer();
-      if (!v) { res.hidden = true; res.textContent = ''; var mal = form.querySelector('[aria-invalid="true"]'); if (mal) mal.focus(); return; }
-      var r = pintar(v);
+      if (!v) { limpiar(); var mal = form.querySelector('[aria-invalid="true"]'); if (mal) mal.focus(); return; }
+      var r = pintar(v, true);
       calculado = true;
       evento('inicio_brecha_calculo', { perdio: r.perdio ? 'si' : 'no' });
     });
@@ -102,8 +129,8 @@
     form.addEventListener('input', function () {
       if (!calculado) return;
       var n1 = parsear(campos.monto.value), n2 = parsear(campos.t1.value), n3 = parsear(campos.t2.value);
-      if (n1 && n2 && n3) { Object.keys(campos).forEach(function (k) { error(k, ''); }); pintar({ monto: n1, t1: n2, t2: n3 }); }
-      else { res.hidden = true; res.textContent = ''; }
+      if (n1 && n2 && n3) { Object.keys(campos).forEach(function (k) { error(k, ''); }); pintar({ monto: n1, t1: n2, t2: n3 }, true); }
+      else limpiar();
     });
 
     // Tasa BCV de hoy (solo si llegó en vivo)
@@ -116,8 +143,8 @@
     }
     if (window.FV_BCV) window.FV_BCV.onChange(tasaBcv);
 
+    limpiar();
     if (sinJs) sinJs.hidden = true;
-    form.hidden = false;
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();

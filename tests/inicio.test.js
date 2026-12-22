@@ -164,7 +164,9 @@ const posIni = k => html.indexOf('<script defer src="/assets/' + k + '.js"></scr
 // 6 dic 2026, pedido de Ricardo: se quitan los efectos «hero» (halo, barrido de luz y tarjetas de vidrio alrededor del hexágono; las chispas
 // quedan como CSS de la portada) y «marcas» (la franja de logos vuelve a ser la de main, sin botón de pausa). Sus archivos se borraron.
 // 22 dic 2026 (encargo de Ricardo): «como» y «caos» dejan de ser efectos propios: #como-trabajamos usa kit-tiempo y #caos-tablero kit-antes (sus archivos se borran en la limpieza)
-const efectosIni = ['lineas', 'manifiesto', 'brecha', 'faqcierre', 'guia'];
+// 22 dic 2026 (encargo de Ricardo) (3): «brecha» y «faqcierre» tampoco: la calculadora usa .kit-calc (su parte de navegador vive en assets/brecha.js)
+//   y las preguntas y el cierre son del kit (sin barrido de luz); sus archivos se borran en la limpieza
+const efectosIni = ['lineas', 'manifiesto', 'guia'];
 const nucleoIni = fs.readFileSync(path.join(RAIZ, 'assets/inicio-efectos.js'), 'utf8');
 ok(posIni('inicio-efectos') > posIni('inicio') && posIni('inicio') > -1 && /window\.INI\s*=/.test(nucleoIni) && /prefers-reduced-motion: reduce/.test(nucleoIni) && /IntersectionObserver/.test(nucleoIni), 'inicio: el núcleo inicio-efectos.js se carga con defer después de inicio.js, expone window.INI y respeta reduced-motion');
 ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(nucleoIni), 'inicio: el núcleo de efectos no guarda datos ni llama a servidores');
@@ -173,12 +175,14 @@ efectosIni.forEach(k => ok(fs.existsSync(path.join(RAIZ, 'assets/inicio-' + k + 
 ok(cssTw.includes('/* ===== inicio:base ===== */') && /\.ini-mesh \{[^}]*z-index: -1[^}]*overflow: clip/.test(cssTw) && !/\.ini-hexgrid\s*\{/.test(cssTw) && /\.ini-vidrio, [^{]*\{[^}]*backdrop-filter: blur\(16px\)/.test(cssTw), 'inicio: sistema visual compartido (malla sin rejilla hexagonal, vidrio) en el bloque inicio:base');
 // 22 dic 2026 (encargo de Ricardo): portada, «Lo esencial» y las líneas usan el kit (portada con .kit-mesh liviana; #esencial con .kit-sec; #lineas sin malla propia)
 // 22 dic 2026 (encargo de Ricardo) (2): también el diagnóstico, «Del caos al tablero» y «Cómo trabajamos» (secciones .kit-sec / .kit-sec-libre)
-const KIT_SECS = ['inicio', 'esencial', 'lineas', 'diagnostico', 'caos-tablero', 'como-trabajamos'];
+// 22 dic 2026 (encargo de Ricardo) (3): también la calculadora, Delta, las preguntas y el cierre
+const KIT_SECS = ['inicio', 'esencial', 'lineas', 'diagnostico', 'caos-tablero', 'como-trabajamos', 'brecha', 'delta-app', 'faq', 'cierre'];
 ok(secciones.filter(s => !KIT_SECS.includes(s.id)).every(s => /class="[^"]*\bini-sec\b/.test(s.html) && /<div class="ini-mesh[^"]*" aria-hidden="true">/.test(s.html)) && /<div class="kit-mesh kit-mesh-liviana" aria-hidden="true">/.test(sec('inicio')) && /class="kit-sec\b/.test(sec('esencial')), 'inicio: las secciones con el sistema viejo tienen su malla (ini-sec + ini-mesh); la portada usa la malla del kit');
 // 6 dic 2026, pedido de Ricardo: el separador hexagonal solo queda arriba y abajo de la franja Delta (antes iba en todas las secciones después de la portada)
 ok(JSON.stringify(secciones.filter(s => /class="[^"]*\bini-sep\b/.test(s.html)).map(s => s.id)) === JSON.stringify(['delta-app', 'faq']) && ORDEN.indexOf('faq') === ORDEN.indexOf('delta-app') + 1, 'inicio: separador hexagonal solo en #delta-app y #faq (arriba y abajo de la franja Delta)');
 // 22 dic 2026 (encargo de Ricardo): las secciones del kit no llevan las manchas con paralaje de la malla vieja (menos capas que mover al bajar); el vidrio puede ser el del kit
-ok((main.match(/data-paralaje="/g) || []).length >= 15 && (main.match(/ini-vidrio|kit-vidrio/g) || []).length >= 8, 'inicio: paralaje y vidrio en el recorrido');
+// 22 dic 2026 (encargo de Ricardo) (3): con la calculadora, Delta, preguntas y cierre en el kit quedan menos capas (el encargo pide pocas): de 15 a 6
+ok((main.match(/data-paralaje="/g) || []).length >= 6 && (main.match(/ini-vidrio|kit-vidrio/g) || []).length >= 8, 'inicio: paralaje y vidrio en el recorrido');
 // 6 dic 2026 (ronda 2), pedido de Ricardo: los h2 pasan a MAYÚSCULAS (antes esta prueba exigía text-transform: none, decisión del 24 nov 2026).
 // Las mayúsculas las pone el CSS: el HTML sigue con el texto normal (sin la clase uppercase ni el texto escrito en mayúsculas).
 ok(/h2\.ini-h2 \{[^}]*text-transform: uppercase/.test(cssTw) && !/h2\.ini-h2 \{[^}]*text-transform: none/.test(cssTw) && !/<h2[^>]*class="[^"]*\buppercase\b/.test(main), 'inicio: los h2 van en mayúsculas por CSS (6 dic 2026, ronda 2), igual que el h1');
@@ -195,8 +199,12 @@ ok(/Ejemplo ilustrativo con datos ficticios\./.test(caos) && /Antes/.test(caos) 
 const delta = sec('delta-app');
 // 24 nov 2026 (decisión de Ricardo): la franja ya no habla de «Delta App» (clubes, condominios y gimnasios), que contradecía a Delta:
 // ahora dice que Delta es la familia de apps ▲ (texto de /triangular/delta) y lleva a /triangular/delta, con el logo ▲ y los colores verde/morado.
-ok(texto(delta).includes('Delta es la familia de apps ▲ de F&V AI Group: Cobranza, Cont App, Dist App y Delta Logística.') && /<a href="\/triangular\/delta" class="ini-btn-tri" data-evento="inicio_delta_app" data-cta="inicio_delta">Conocer Delta<\/a>/.test(delta) && fs.existsSync(path.join(RAIZ, 'triangular/delta.html')), 'franja Delta: familia de apps ▲, botón «Conocer Delta» → /triangular/delta (la página existe) con su data-evento y data-cta');
-ok(/class="[^"]*\blinea-tri\b/.test(delta) && /<img src="assets\/logo-full-tri\.webp" alt="" aria-hidden="true"[^>]*loading="lazy"/.test(delta) && /ini-mesh-tri/.test(delta) && /ini-vidrio-tri/.test(delta) && !/Software para clubes|href="\/delta-app"/.test(delta), 'franja Delta: línea Triangular (verde/morado), logo ▲ decorativo y sin el texto viejo de Delta App');
+// 22 dic 2026 (encargo de Ricardo): Delta deja de ser una franja de texto: ventana pequeña con las cuatro apps (Cont App y Dist App «Próximamente»),
+// un solo botón (ahora .kit-btn, antes .ini-btn-tri) y colores ▲ del kit (.kit-linea-tri, antes ini-mesh-tri / ini-vidrio-tri)
+ok(texto(delta).includes('Delta es la familia de apps ▲ de F&V AI Group: Cobranza, Cont App, Dist App y Delta Logística.') && /<a href="\/triangular\/delta" class="kit-btn" data-evento="inicio_delta_app" data-cta="inicio_delta">Conocer Delta<\/a>/.test(delta) && (delta.match(/<a\b/g) || []).length === 1 && fs.existsSync(path.join(RAIZ, 'triangular/delta.html')), 'Delta: familia de apps ▲, un solo botón «Conocer Delta» → /triangular/delta (la página existe) con su data-evento y data-cta');
+ok(/class="[^"]*\blinea-tri\b/.test(delta) && /class="[^"]*\bkit-linea-tri\b/.test(delta) && /<img src="assets\/logo-full-tri\.webp" alt="" aria-hidden="true"[^>]*loading="lazy"/.test(delta) && !/Software para clubes|href="\/delta-app"/.test(delta), 'Delta: línea Triangular (verde/morado del kit), logo ▲ decorativo y sin el texto viejo de Delta App');
+ok(/class="dl-ven\b/.test(delta) && ['Cobranza', 'Delta Logística', 'Cont App', 'Dist App'].every(a => delta.includes('<b>' + a + '</b>')) && (delta.match(/>Próximamente</g) || []).length === 2 && !/data-kit-sel-panel/.test(delta) && texto(delta).includes('Cont App y Dist App todavía no están disponibles.'), 'Delta: ventana con las cuatro apps, Cont App y Dist App «Próximamente» (y dicho también en el texto, que se ve aunque la ventana se oculte)');
+ok(/\.ini-delta\[data-elegida="hex"\] \.ini-delta-ven[^{]*\{ display: none/.test(cssTw) && /data-elegida=""/.test(delta), 'Delta: con «gerencia o junta» (data-elegida="hex") la sección se reduce (sin la ventana)');
 const faq = sec('faq');
 const preguntas = [...faq.matchAll(/<summary><span>([^<]+)<\/span><\/summary>\s*<p>([^<]+)<\/p>/g)].map(m => [decodificar(m[1]), decodificar(m[2])]);
 ok(preguntas.length === 4 && /<details>/.test(faq), `FAQ: 4 preguntas en <details> (hay ${preguntas.length})`);
@@ -205,6 +213,12 @@ const cierre = sec('cierre');
 ok(/Hablemos de <span class="ini-h1-grad">su empresa<\/span>/.test(cierre) && /Escribir por WhatsApp/.test(cierre) && /Agendar diagnóstico gratis/.test(cierre) && !/Agendar consulta gratis/.test(cierre) && /href="\/contacto#agenda"/.test(cierre), 'cierre: título, WhatsApp y «Agendar diagnóstico gratis»');   // 22 dic 2026 (encargo de Ricardo): antes «Agendar consulta gratis», ahora como en el resto del sitio
 ok(decodeURIComponent((cierre.match(/wa\.me\/584244125386\?text=([^"]+)/) || [, ''])[1]) === 'Hola F&V, vengo de la página de inicio y quiero conversar.', 'cierre: mensaje de WhatsApp');
 ok(!/\bmin\b|minutos/i.test(texto(cierre)), 'el cierre no pone la duración de la consulta (TODO: unificar 20/15/30 minutos)');
+// 22 dic 2026 (encargo de Ricardo): el botón principal del cierre depende de la elección (gerencia → agenda; mi negocio → WhatsApp; sin elegir → los dos)
+{
+  const cierreJs = fs.readFileSync(path.join(RAIZ, 'assets/inicio-cierre.js'), 'utf8');
+  ok(/data-elegida=""/.test(cierre) && /class="kit-btn ini-cierre-wa"/.test(cierre) && /class="kit-btn-sec ini-cierre-agenda"/.test(cierre) && /\.ini-cierre\[data-elegida="hex"\] \.ini-cierre-agenda \{ order: -1/.test(cssTw) && /\.ini-cierre\[data-elegida="hex"\] \.ini-cierre-agenda, \.ini-cierre\[data-elegida="tri"\] \.ini-cierre-wa \{[^}]*background: var\(--k-btn\)/.test(cssTw), 'cierre: sin elegir, los dos botones; con «gerencia» manda la agenda y con «mi negocio» el WhatsApp');
+  ok(/<script defer src="\/assets\/inicio-cierre\.js"><\/script>/.test(html) && /KIT\.alCambiar/.test(cierreJs) && /gerencia: 'hex', negocio: 'tri'/.test(cierreJs) && !/localStorage|sessionStorage|document\.cookie|fetch\(/.test(cierreJs) && !/\b(tú|tu|tus|te|ti)\b/i.test(cierreJs.replace(/\/\*[\s\S]*?\*\//g, '')), 'cierre: inicio-cierre.js sigue la elección sin guardarla y en «usted»');
+}
 
 const manifiesto = sec('manifiesto');
 const frasesM = [...manifiesto.matchAll(/<p class="ini-frase" data-frase>([\s\S]*?)<\/p>/g)].map(m => texto(m[1]).replace(/\s+([.,;:])/g, '$1'));
@@ -444,7 +458,7 @@ efectosIni.forEach(k => {
 });
 // 6 dic 2026, pedido de Ricardo: sin los montajes «hero» y «marcas» (efectos quitados); 21 dic 2026: el de «faqcierre» queda vacío (sin sello en el cierre)
 ok(montaje('faqcierre').trim() === '', 'ronda 3: el montaje «faqcierre» queda vacío (el cierre ya no tiene sello)');
-['brecha', 'guia'].forEach(k => ok(montaje(k).trim().length > 100, // 22 dic 2026 (encargo de Ricardo): sin montajes «como» y «caos» (kit-tiempo y kit-antes)
+['guia'].forEach(k => ok(montaje(k).trim().length > 100, // 22 dic 2026 (encargo de Ricardo): sin montajes «como» y «caos» (kit-tiempo y kit-antes) ni «brecha» (kit-calc)
   `rediseño: el montaje «${k}» trae su HTML`));
 ok(montaje('lineas').trim() === '' && montaje('manifiesto').trim() === '', 'rediseño: los montajes «lineas» y «manifiesto» quedan vacíos (sus capas las crea el JS dentro de las figuras)');
 const VIDRIO_RE = /\bini-vidrio\b|\bini-pasos-lista\b|\bini-faq-lista\b|class="ini-ps"/;
@@ -454,10 +468,19 @@ const efCss = efectosIni.map(bloqueCss).join('\n') + bloqueCss('base');
 const dosParadas = /(?:linear|radial|conic)-gradient\([^;{}]*?(?:#00FFFF|#0ff\b|rgba?\(0,\s*255,\s*255[^)]*\))\s*(?:\d+%\s*)?,\s*(?:#FF8C00|rgba?\(255,\s*140,\s*0[^)]*\))/i;
 ok(!dosParadas.test(efCss) && !efectosIni.some(k => dosParadas.test(efJs[k])), 'rediseño: ningún degradado cian→naranja directo en el CSS ni en el JS de los efectos (blanco en medio)');
 const svgGrads = [...main.matchAll(/<(linear|radial)Gradient\b[^>]*>([\s\S]*?)<\/\1Gradient>/g)].map(m => [...m[2].matchAll(/stop-color="([^"]+)"/g)].map(x => x[1].toUpperCase()));
-ok(svgGrads.length >= 4 && svgGrads.every(c => !c.some((x, i) => x === '#00FFFF' && c[i + 1] === '#FF8C00')), 'rediseño: los degradados SVG del inicio no pasan de cian a naranja sin blanco');
+// 22 dic 2026 (encargo de Ricardo) (3): la gráfica SVG de la brecha pasó a barras del kit (3 degradados SVG menos): de 4 a 1
+ok(svgGrads.length >= 1 && svgGrads.every(c => !c.some((x, i) => x === '#00FFFF' && c[i + 1] === '#FF8C00')), 'rediseño: los degradados SVG del inicio no pasan de cian a naranja sin blanco');
 // 22 dic 2026 (encargo de Ricardo): el comparador es el del kit (kit-antes: <input type="range"> para teclado y lectores, marco oculto sin JS)
 ok(/Ejemplo ilustrativo con datos ficticios\./.test(texto(caos)) && /<input type="range" class="kit-antes-rango"[^>]*aria-label="Comparar antes y después"/.test(caos) && /data-kit-antes data-antes="antes" data-despues="después" hidden>/.test(caos) && /ArrowLeft/.test(fs.readFileSync(path.join(RAIZ, 'assets/kit-antes.js'), 'utf8')) && posIni('kit-antes') > -1 && posIni('kit-antes') < posIni('inicio'), 'rediseño: comparador antes/después accesible por teclado, oculto sin JS y con el rótulo de datos ficticios');
-ok(/data-sin-precios-excepcion="brecha"/.test(sec('brecha')) && sec('brecha').includes('data-brecha-graf') && !/\$|Bs\.|%/.test(texto(montaje('brecha'))) && /FV_BRECHA/.test(efJs.brecha), 'rediseño: la mini gráfica de la brecha usa la fórmula de FV_BRECHA y su HTML no trae montos');
+// 22 dic 2026 (encargo de Ricardo): la calculadora usa .kit-calc (cifra que cuenta y dos barras, sin la gráfica SVG ni el campo de días); el HTML no trae montos;
+// los montos no van a la URL ni a la analítica (campos sin name, sin action, data-clarity-mask, eventos solo con { perdio }) y el aviso del WhatsApp va junto al botón
+{
+  const br = sec('brecha'), brJs = fs.readFileSync(path.join(RAIZ, 'assets/brecha.js'), 'utf8');
+  ok(/data-sin-precios-excepcion="brecha"/.test(br) && /class="kit-calc\b[^"]*" data-brecha data-clarity-mask="true"/.test(br) && br.includes('data-brecha-graf') && /class="kit-barras\b/.test(br) && /class="kit-calc-n"/.test(br) && !/\$|Bs\.|%/.test(texto(br)), 'brecha: calculadora del kit (cifra grande y barras), con máscara de Clarity y sin montos en el HTML');
+  ok(!/<input\b[^>]*\bname=/.test(br) && !/<form\b[^>]*\baction=/.test(br) && /evento\('inicio_brecha_calculo', \{ perdio: [^}]*\}\)/.test(brJs) && /evento\('inicio_brecha_whatsapp', \{ perdio: [^}]*\}\)/.test(brJs) && !/history\.|location\.(hash|search|href)\s*=/.test(brJs), 'brecha: los montos no van a la URL ni a la analítica (campos sin name, formulario sin action, eventos solo con perdio)');
+  ok(/data-brecha-wa-a[^>]*data-product="calculadora-brecha"[^>]*aria-describedby="brecha-wa-aviso"/.test(br) && texto(br).includes('El mensaje lleva su resultado.') && /KIT\.contar/.test(brJs), 'brecha: el botón de WhatsApp avisa que el mensaje lleva el resultado y la cifra cuenta (KIT.contar)');
+  ok(!/inicio-brecha\.js|inicio-faqcierre\.js/.test(html), 'brecha y cierre: ya no se cargan inicio-brecha.js ni inicio-faqcierre.js');
+}
 ok(/href="#delta-app"[^>]*>[\s\S]*?<polygon points="12,3\.5 21,19\.5 3,19\.5"/.test(montaje('guia')) && (montaje('guia').match(/data-guia="/g) || []).length === secciones.length - 1 && !/data-guia="esencial"/.test(montaje('guia')), 'rediseño: la guía tiene un paso por sección (salvo «Lo esencial», 22 dic 2026) y la franja Delta va con el triángulo ▲');
 ok(/href="\/triangular\/delta"/.test(delta) && !/href="\/delta-app"/.test(main), 'rediseño: Delta lleva a /triangular/delta y el inicio ya no enlaza a /delta-app');
 // 6 dic 2026 (ronda 2), pedido de Ricardo: «PowerShell» vuelve, pero solo en la consola del manifiesto (barra y aria-label de la figura); el azul de fondo de Windows sigue fuera.

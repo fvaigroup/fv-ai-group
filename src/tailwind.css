@@ -5598,6 +5598,63 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
   .ini-como .kit-tiempo-capas { min-height: 14rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ini-quiz .ini-prog > i, .ini-quiz .ini-opcion { transition: none; } }
+/* Calculadora, Delta, preguntas y cierre con el kit (22 dic 2026, encargo de Ricardo) */
+/* #brecha (kit-calc): sin JS se ve el texto con WhatsApp; con JS, el formulario a la izquierda y el resultado (cifra que cuenta y dos barras) a la derecha */
+.kit-js .ini-brecha-sinjs { display: none; }
+.ini-brecha-sinjs { max-width: 48rem; margin: 0; padding: 1.25rem 1.5rem; color: #e2e8f0; line-height: 1.6; }
+.ini-brecha .kit-calc { align-items: start; }
+.ini-brecha .kit-campo { margin-bottom: 1.1rem; }
+.ini-brecha .kit-campo label { color: #fff; font: 600 .9375rem/1.35 'Space Grotesk', sans-serif; }
+.ini-brecha .kit-num[aria-invalid="true"] { border-color: #f87171; }
+.ini-brecha .ini-campo-ayuda, .ini-brecha .ini-err { margin: 0; }
+.ini-brecha-calcular { width: 100%; margin-top: .4rem; border: 0; cursor: pointer; }
+@media (min-width: 640px) { .ini-brecha-calcular { width: auto; } }
+.ini-brecha .kit-calc-n { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .6rem; }
+.ini-brecha-u { color: #cbd5e1; font: 600 1.05rem/1.2 'Space Grotesk', sans-serif; letter-spacing: 0; }
+.ini-brecha [data-brecha-n] { font-variant-numeric: tabular-nums; }
+.ini-brecha .kit-calc:not(.is-calculado) [data-brecha-n] { opacity: .4; }
+.ini-brecha .kit-calc:not(.is-calculado) .ini-brecha-barras { display: none; }
+@media (max-width: 899px) { .ini-brecha .kit-calc:not(.is-calculado) :is(.kit-calc-etq, .kit-calc-n) { display: none; } } /* en el celular, antes de calcular, solo la frase: la sección no se alarga */
+.ini-brecha-b1 .kit-barra-fill { background: rgba(255, 255, 255, .4); }
+.ini-brecha-b2 .kit-barra-fill { background: var(--k-btn); }
+.ini-brecha-wa { display: flex; flex-direction: column; align-items: flex-start; gap: .5rem; }
+.ini-brecha-wa[hidden] { display: none; }
+.ini-brecha-aviso { margin: 0; color: #94a3b8; font-size: .8125rem; line-height: 1.45; }
+
+/* #delta-app: texto y una ventana pequeña con las cuatro apps (piezas .dl-* de /triangular/delta, sin selector ni pasos). Con «gerencia» se reduce. */
+.kit-sec.ini-sep { overflow: visible; } /* el hexágono del separador queda a medias sobre el borde (estas secciones no tienen malla que recortar) */
+.ini-delta-caja { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 900px) { .ini-delta-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 3rem; } }
+.ini-delta-logo { display: block; width: 7.5rem; height: auto; margin-bottom: 1rem; }
+.ini-delta .kit-h2 { margin: .9rem 0 .75rem; }
+.ini-delta-texto { max-width: 36rem; margin: 0 0 .6rem; color: #e2e8f0; font-size: 1.0625rem; line-height: 1.6; }
+.ini-delta-pronto { color: #cbd5e1; font-size: .9375rem; }
+.ini-delta .kit-botones { margin-top: 1.25rem; }
+.ini-delta-ven { justify-self: center; width: min(100%, 26rem); }
+.ini-delta-ven .dl-ven-cuerpo { height: auto; }
+.ini-delta-ven .dl-mosaico b { font-size: .8125rem; }
+@media (max-width: 639px) { /* en el celular la ventana es solo el mosaico (el menú repite las cuatro apps) y sin el logo: la sección no se alarga */
+  .ini-delta-ven .dl-ven-cuerpo { grid-template-columns: minmax(0, 1fr); } .ini-delta-ven .dl-ven-menu, .ini-delta-logo { display: none; }
+}
+.ini-delta[data-elegida="hex"] { padding: 2.5rem 0; }
+.ini-delta[data-elegida="hex"] .ini-delta-caja { grid-template-columns: minmax(0, 1fr); }
+.ini-delta[data-elegida="hex"] .ini-delta-ven, .ini-delta[data-elegida="hex"] .ini-delta-logo { display: none; }
+
+/* #faq: acordeón del kit; cada pregunta con el vidrio del kit pero sin desenfoque (más liviano) y sin efecto hover (pedido de Ricardo) */
+.ini-faq .kit-faq > details { border: 1px solid rgba(255, 255, 255, .13); border-radius: var(--k-radio); background: linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03)); }
+.ini-faq .kit-faq details p { padding: 0 1.4rem; }
+.ini-faq .kit-faq details p::after { content: ""; display: block; height: 1.25rem; } /* el aire de abajo va dentro de la respuesta: se pliega con ella */
+
+/* #cierre: con «gerencia» manda «Agendar diagnóstico gratis»; con «mi negocio», «Escribir por WhatsApp». El otro llamado queda como enlace.
+   Espacio abajo para que Luci (abajo a la izquierda) no tape los botones. */
+.ini-cierre.kit-cierre { padding: 4.5rem 0 7rem; }
+@media (min-width: 640px) { .ini-cierre.kit-cierre { padding: 6rem 0 7rem; } }
+.ini-cierre .kit-intro { margin-bottom: 2rem; }
+.ini-cierre-botones { flex-wrap: wrap; }
+@media (min-width: 640px) { .ini-cierre-botones { flex-direction: row; } }
+.ini-cierre[data-elegida="hex"] .ini-cierre-agenda { order: -1; }
+.ini-cierre[data-elegida="hex"] .ini-cierre-agenda, .ini-cierre[data-elegida="tri"] .ini-cierre-wa { min-height: 52px; padding: .875rem 1.75rem; border: 0; background: var(--k-btn); color: #05070B; font-size: 1rem; box-shadow: 0 10px 30px rgba(var(--k2), .28); }
+.ini-cierre[data-elegida="hex"] .ini-cierre-wa, .ini-cierre[data-elegida="tri"] .ini-cierre-agenda { min-height: 44px; padding: .5rem .25rem; border: 0; background: none; box-shadow: none; color: rgb(var(--k1)); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(var(--k1), .5); }
 /* ===== /inicio:kit ===== */
 
 /* ===== finanzas-con-ia:base ===== */

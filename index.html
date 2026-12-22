@@ -1017,95 +1017,100 @@
   </div>
 </section>
 
-<!-- ============ A. CALCULADORA DE LA BRECHA (muestra montos del usuario, no precios de F&V) ============ -->
-<section id="brecha" class="ini-brecha ini-sec relative py-16 lg:py-24 border-t border-white/5 scroll-mt-28" data-sin-precios-excepcion="brecha" aria-labelledby="brecha-titulo">
-  <div class="ini-mesh" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.12"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.2"></span><span class="ini-mancha ini-mancha-3" data-paralaje="0.08"></span></div>
-  <div class="max-w-3xl mx-auto px-6 lg:px-8">
-    <p class="ini-etq-naranja">LA PLATA QUE SE PIERDE ESPERANDO</p>
-    <h2 id="brecha-titulo" class="ini-h2 font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance">¿Cuánto se le va entre <span class="ini-h1-grad">que cobra y cambia?</span></h2>
-    <p class="ini-ayuda-lineas">Si cobra en bolívares hoy y compra dólares días después, la diferencia de tasa se come parte de su ganancia. Calcúlelo con sus números.</p>
-    <div class="ini-quiz-caja ini-vidrio" data-brecha data-ini-ve>
-      <p class="ini-quiz-sinjs" data-brecha-sinjs>Escríbanos por WhatsApp y le ayudamos a calcularlo con sus números.
-        <a class="ini-wa btn-primary btn-glow-on-hover" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20calcular%20cu%C3%A1nto%20pierdo%20entre%20que%20cobro%20y%20cambio." target="_blank" rel="noopener" data-evento="inicio_brecha_whatsapp_general" data-cta="inicio_brecha">Escribir por WhatsApp</a></p>
-      <form class="ini-brecha-form" data-brecha-form novalidate hidden>
-        <div class="ini-campo">
+<!-- ============ CALCULADORA DE LA BRECHA (muestra montos del usuario, no precios de F&V; fórmula en assets/brecha.js, probada en tests/brecha.test.js).
+     22 dic 2026 (encargo de Ricardo): estilo de las calculadoras del kit (kit-calc: resultado grande que cuenta y barras). Lo que se escribe no va a
+     analítica ni a la URL (campos sin name, formulario sin action, data-clarity-mask); el resultado solo va al mensaje de WhatsApp, avisado junto al botón. ============ -->
+<section id="brecha" class="ini-brecha ini-k kit-sec scroll-mt-28" data-sin-precios-excepcion="brecha" aria-labelledby="brecha-titulo">
+  <div class="kit-caja">
+    <p class="kit-etq">LA PLATA QUE SE PIERDE ESPERANDO</p>
+    <h2 id="brecha-titulo" class="ini-h2 kit-h2">¿Cuánto se le va entre <span class="ini-h1-grad">que cobra y cambia?</span></h2>
+    <p class="kit-intro">Si cobra en bolívares hoy y compra dólares días después, la diferencia de tasa se come parte de su ganancia. Calcúlelo con sus números.</p>
+    <p class="ini-brecha-sinjs kit-vidrio" data-brecha-sinjs>Escríbanos por WhatsApp y le ayudamos a calcularlo con sus números.
+      <a class="kit-link" href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20calcular%20cu%C3%A1nto%20pierdo%20entre%20que%20cobro%20y%20cambio." target="_blank" rel="noopener" data-evento="inicio_brecha_whatsapp_general" data-cta="inicio_brecha">Escribir por WhatsApp</a></p>
+    <div class="kit-calc kit-vidrio" data-brecha data-clarity-mask="true">
+      <form class="ini-brecha-form" data-brecha-form novalidate autocomplete="off">
+        <div class="kit-campo">
           <label for="brecha-monto">Monto que cobró en bolívares</label>
-          <input id="brecha-monto" name="monto" type="text" inputmode="decimal" autocomplete="off" aria-describedby="brecha-monto-err">
+          <input id="brecha-monto" class="kit-num" type="text" inputmode="decimal" autocomplete="off" aria-describedby="brecha-monto-err">
           <p id="brecha-monto-err" class="ini-err" role="alert"></p>
         </div>
-        <div class="ini-campo">
+        <div class="kit-campo">
           <label for="brecha-t1">Tasa del día en que cobró (bolívares por dólar)</label>
-          <input id="brecha-t1" name="t1" type="text" inputmode="decimal" autocomplete="off" aria-describedby="brecha-t1-bcv brecha-t1-err">
+          <input id="brecha-t1" class="kit-num" type="text" inputmode="decimal" autocomplete="off" aria-describedby="brecha-t1-bcv brecha-t1-err">
           <p id="brecha-t1-bcv" class="ini-campo-ayuda" data-brecha-bcv></p>
           <p id="brecha-t1-err" class="ini-err" role="alert"></p>
         </div>
-        <div class="ini-campo">
+        <div class="kit-campo">
           <label for="brecha-t2">Tasa del día en que compró los dólares (bolívares por dólar)</label>
-          <input id="brecha-t2" name="t2" type="text" inputmode="decimal" autocomplete="off" aria-describedby="brecha-t2-err">
+          <input id="brecha-t2" class="kit-num" type="text" inputmode="decimal" autocomplete="off" aria-describedby="brecha-t2-err">
           <p id="brecha-t2-err" class="ini-err" role="alert"></p>
         </div>
-        <button type="submit" class="ini-calcular btn-primary btn-glow-on-hover" data-evento="inicio_brecha_calcular_boton">Calcular</button>
+        <button type="submit" class="kit-btn ini-brecha-calcular" data-evento="inicio_brecha_calcular_boton">Calcular</button>
       </form>
-      <div class="ini-brecha-res" data-brecha-res aria-live="polite" hidden></div>
-      <div class="ini-montaje" data-ini-montaje="brecha"><!-- ini:brecha:inicio --><div class="ini-brecha-graf" data-brecha-graf data-ini-pausa hidden>
-          <figure class="ini-brecha-graf-fig">
-          <figcaption class="ini-brecha-graf-cab">
-            <span class="ini-brecha-graf-tit">Cómo crece la pérdida mientras espera</span>
-            <span class="ini-brecha-graf-etq">Cálculo aproximado</span>
-          </figcaption>
-          <div class="ini-brecha-graf-lienzo">
-            <span class="ini-brecha-graf-ymax" data-brecha-graf-ymax aria-hidden="true"></span>
-            <svg class="ini-brecha-graf-svg" viewBox="0 0 600 200" role="img" aria-labelledby="brecha-graf-desc" focusable="false">
-              <desc id="brecha-graf-desc" data-brecha-graf-desc>Gráfica de la pérdida según los días de espera.</desc>
-              <defs>
-                <linearGradient id="brecha-graf-linea" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient>
-                <linearGradient id="brecha-graf-area" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8C00" stop-opacity=".34"/><stop offset="1" stop-color="#FF8C00" stop-opacity="0"/></linearGradient>
-                <radialGradient id="brecha-graf-luz"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".35" stop-color="#FFB347"/><stop offset="1" stop-color="#FF8C00" stop-opacity="0"/></radialGradient>
-              </defs>
-              <g class="ini-brecha-graf-rejilla" aria-hidden="true"><line x1="0" y1="20" x2="600" y2="20"/><line x1="0" y1="80" x2="600" y2="80"/><line x1="0" y1="140" x2="600" y2="140"/><line class="ini-brecha-graf-base" x1="0" y1="190" x2="600" y2="190"/></g>
-              <path class="ini-brecha-graf-relleno" data-brecha-graf-area d="" fill="url(#brecha-graf-area)"/>
-              <path class="ini-brecha-graf-trazo" data-brecha-graf-linea d="" pathLength="1" fill="none" stroke="url(#brecha-graf-linea)"/>
-              <path class="ini-brecha-graf-hex" d="M0,-9 L7.8,-4.5 L7.8,4.5 L0,9 L-7.8,4.5 L-7.8,-4.5 Z" transform="translate(10 190)"/>
-              <g class="ini-brecha-graf-punto" data-brecha-graf-punto transform="translate(590 20)"><circle class="ini-brecha-graf-halo" r="22" fill="url(#brecha-graf-luz)"/><circle r="5.5" fill="#FFFFFF"/></g>
-            </svg>
-          </div>
-          <div class="ini-brecha-graf-eje" aria-hidden="true"><span data-brecha-graf-x0>Día del cobro</span><span data-brecha-graf-x1>Día de la compra</span></div>
-          </figure>
-          <div class="ini-campo ini-brecha-dias">
-            <label for="brecha-dias">¿Cuántos días esperó para comprar los dólares? (opcional)</label>
-            <input id="brecha-dias" name="dias" type="text" inputmode="numeric" autocomplete="off" maxlength="3" aria-describedby="brecha-dias-nota">
-            <p id="brecha-dias-nota" class="ini-campo-ayuda" data-brecha-graf-nota>Supone que la tasa subió de forma pareja entre las dos fechas.</p>
-          </div>
-        </div><!-- ini:brecha:fin --></div>
-      <p class="ini-nota-chica">Cálculo ilustrativo con las tasas que usted ingresó. No es una recomendación financiera.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 7. FRANJA DELTA (familia de apps ▲; texto de /triangular/delta) ============ -->
-<section id="delta-app" class="ini-delta ini-sec ini-sep relative py-12 lg:py-16 border-t border-white/5 linea-tri" aria-labelledby="delta-titulo">
-  <div class="ini-mesh ini-mesh-tri ini-mesh-suave" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.1"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.18"></span><span class="ini-mancha ini-mancha-3" data-paralaje="0.06"></span></div>
-  <div class="max-w-6xl mx-auto px-6 lg:px-8">
-    <div class="ini-delta-fila ini-vidrio ini-vidrio-tri" data-ini-ve>
-      <div class="ini-delta-marca">
-        <img src="assets/logo-full-tri.webp" alt="" aria-hidden="true" width="677" height="369" loading="lazy" decoding="async" class="ini-delta-logo">
-        <div>
-          <p class="ini-etq-tri">▲ Línea Triangular</p>
-          <h2 id="delta-titulo" class="ini-h2 font-sans text-2xl sm:text-3xl font-semibold text-white leading-tight"><span class="ini-grad-tri">Delta</span></h2>
-          <p class="ini-delta-texto">Delta es la familia de apps ▲ de F&amp;V AI Group: Cobranza, Cont App, Dist App y Delta Logística.</p>
+      <div class="kit-calc-res" data-brecha-res>
+        <p class="kit-calc-etq">Lo que se le fue por esperar</p>
+        <p class="kit-calc-n" aria-hidden="true"><span class="kit-grad" data-brecha-n>0,00</span> <span class="ini-brecha-u">dólares</span></p>
+        <p class="kit-calc-frase" data-brecha-frase aria-live="polite" aria-atomic="true">Escriba sus números y pulse «Calcular».</p>
+        <ul class="kit-barras ini-brecha-barras" data-brecha-graf aria-hidden="true">
+          <li class="kit-barra ini-brecha-b1"><span class="kit-barra-l"><span>Si hubiera cambiado el día del cobro</span><b data-brecha-v1></b></span><span class="kit-barra-pista"><i class="kit-barra-fill" data-brecha-f1></i></span></li>
+          <li class="kit-barra ini-brecha-b2"><span class="kit-barra-l"><span>Lo que recibió</span><b data-brecha-v2></b></span><span class="kit-barra-pista"><i class="kit-barra-fill" data-brecha-f2></i></span></li>
+        </ul>
+        <p class="kit-calc-rotulo">Cálculo ilustrativo con las tasas que usted ingresó. No es una recomendación financiera. Sus números no se guardan.</p>
+        <div class="ini-brecha-wa" data-brecha-wa hidden>
+          <a class="kit-btn-sec" href="https://wa.me/584244125386" target="_blank" rel="noopener" data-brecha-wa-a data-evento="inicio_brecha_whatsapp" data-cta="inicio_brecha" data-product="calculadora-brecha" aria-describedby="brecha-wa-aviso">Escribir por WhatsApp</a>
+          <p id="brecha-wa-aviso" class="ini-brecha-aviso">El mensaje lleva su resultado. Puede cambiarlo antes de enviarlo.</p>
         </div>
       </div>
-      <a href="/triangular/delta" class="ini-btn-tri" data-evento="inicio_delta_app" data-cta="inicio_delta">Conocer Delta</a>
     </div>
   </div>
 </section>
 
-<!-- ============ 8. PREGUNTAS FRECUENTES ============ -->
-<section id="faq" class="ini-faq ini-sec ini-sep relative py-16 lg:py-24 border-t border-white/5 bg-fv-surface2/40 scroll-mt-28" aria-labelledby="faq-titulo">
-  <div class="ini-mesh ini-mesh-suave" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.1"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.18"></span><span class="ini-mancha ini-mancha-3" data-paralaje="0.24"></span></div>
-  <div class="max-w-3xl mx-auto px-6 lg:px-8">
-    <h2 id="faq-titulo" class="ini-h2 font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance">Preguntas <span class="ini-h1-grad">frecuentes</span></h2>
-    <div class="ini-faq-lista" data-ini-ve>
+<!-- ============ DELTA (familia de apps ▲; texto de /triangular/delta). 22 dic 2026 (encargo de Ricardo): una ventana pequeña con las cuatro apps
+     (Cont App y Dist App «Próximamente») y un solo botón. Si eligió «gerencia o junta» (data-elegida="hex") la ventana se oculta y queda el texto,
+     que ya nombra las cuatro apps y cuáles no están disponibles: no se pierde información. ============ -->
+<section id="delta-app" class="ini-delta ini-k kit-sec kit-linea-tri linea-tri ini-sep scroll-mt-28" aria-labelledby="delta-titulo" data-elegida="">
+  <div class="kit-caja ini-delta-caja">
+    <div class="ini-delta-txt" data-kit-ve>
+      <img src="assets/logo-full-tri.webp" alt="" aria-hidden="true" width="677" height="369" loading="lazy" decoding="async" class="ini-delta-logo">
+      <p class="kit-etq">Línea Triangular</p>
+      <h2 id="delta-titulo" class="ini-h2 kit-h2"><span class="ini-grad-tri">Delta</span></h2>
+      <p class="ini-delta-texto">Delta es la familia de apps ▲ de F&amp;V AI Group: Cobranza, Cont App, Dist App y Delta Logística.</p>
+      <p class="ini-delta-texto ini-delta-pronto">Cont App y Dist App todavía no están disponibles.</p>
+      <div class="kit-botones">
+        <a href="/triangular/delta" class="kit-btn" data-evento="inicio_delta_app" data-cta="inicio_delta">Conocer Delta</a>
+      </div>
+    </div>
+    <div class="dl-ven kit-vidrio ini-delta-ven" aria-hidden="true" data-dl-app="todas" data-kit-ve>
+      <div class="dl-ven-barra"><span class="dl-ven-puntos"><i></i><i></i><i></i></span><span class="dl-ven-t">Delta</span></div>
+      <div class="dl-ven-cuerpo">
+        <ul class="dl-ven-menu">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg>Cobranza</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 6.5h11v9.5h-11zM13.5 10h4l3.5 3.5V16h-7.5"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg>Logística</li>
+          <li class="dl-ico-pronto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Cont App</li>
+          <li class="dl-ico-pronto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M3 7.5l9-4.5 9 4.5v9l-9 4.5-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></svg>Dist App</li>
+        </ul>
+        <div class="dl-ven-pant">
+          <div class="dl-pant">
+            <p class="dl-pant-t">Inicio</p>
+            <ul class="dl-mosaico">
+              <li><b>Cobranza</b><small>Quién pagó y quién debe</small><span class="kit-pill">Pida su demo</span></li>
+              <li><b>Delta Logística</b><small>Cuánto le deja cada viaje</small><span class="kit-pill">Pida su demo</span></li>
+              <li><b>Cont App</b><small>Sus facturas, registradas</small><span class="kit-pill kit-pill-2">Próximamente</span></li>
+              <li><b>Dist App</b><small>Pedidos y almacén</small><span class="kit-pill kit-pill-2">Próximamente</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PREGUNTAS FRECUENTES (las mismas 4 del FAQPage del JSON-LD, palabra por palabra) ============ -->
+<section id="faq" class="ini-faq ini-k kit-sec kit-sec-alt ini-sep scroll-mt-28" aria-labelledby="faq-titulo">
+  <div class="kit-caja">
+    <p class="kit-etq">Preguntas</p>
+    <h2 id="faq-titulo" class="ini-h2 kit-h2">Preguntas <span class="ini-h1-grad">frecuentes</span></h2>
+    <div class="kit-faq" data-kit-ve>
       <details>
         <summary><span>¿Cuánto cuesta?</span></summary>
         <p>Depende de la línea. En la Línea Triangular los precios están publicados en la página de cada producto. En la Línea Hexagonal el precio depende del alcance y se lo damos después del diagnóstico gratis de 30 minutos.</p>
@@ -1126,17 +1131,17 @@
   </div>
 </section>
 
-<!-- ============ 9. CIERRE ============ -->
-<section id="cierre" class="ini-cierre ini-sec relative py-16 lg:py-24 border-t border-white/5" aria-labelledby="cierre-titulo" data-ini-pausa>
-  <div class="ini-mesh ini-mesh-intensa" aria-hidden="true"><span class="ini-mancha ini-mancha-1" data-paralaje="0.14"></span><span class="ini-mancha ini-mancha-2" data-paralaje="0.22"></span><span class="ini-mancha ini-mancha-3" data-paralaje="0.1"></span></div>
-  <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center">
-    <div class="ini-cierre-caja ini-vidrio" data-ini-ve>
-    <h2 id="cierre-titulo" class="ini-h2 font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance">Hablemos de <span class="ini-h1-grad">su empresa</span></h2>
-    <div class="ini-cierre-botones">
-      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20inicio%20y%20quiero%20conversar." target="_blank" rel="noopener" class="ini-boton ini-boton-pill btn-primary btn-glow-on-hover" data-evento="inicio_cierre_whatsapp" data-cta="inicio_cierre">Escribir por WhatsApp</a>
-      <a href="/contacto#agenda" class="ini-boton ini-boton-pill btn-secondary" data-evento="inicio_cierre_agenda" data-cta="inicio_cierre">Agendar diagnóstico gratis</a>
-    </div>
-    <div class="ini-montaje" data-ini-montaje="faqcierre"><!-- ini:faqcierre:inicio --><!-- ini:faqcierre:fin --></div>
+<!-- ============ CIERRE. 22 dic 2026 (encargo de Ricardo): el botón principal depende de la elección (data-elegida, assets/inicio-cierre.js):
+     gerencia (hex) → «Agendar diagnóstico gratis»; mi negocio (tri) → «Escribir por WhatsApp»; sin elegir → los dos, como antes. El otro llamado
+     no se quita: pasa a enlace. ============ -->
+<section id="cierre" class="ini-cierre kit-cierre scroll-mt-28" aria-labelledby="cierre-titulo" data-elegida="">
+  <div class="kit-mesh kit-mesh-liviana" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.14"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.22"></span></div>
+  <div class="kit-caja">
+    <h2 id="cierre-titulo" class="ini-h2 kit-h2">Hablemos de <span class="ini-h1-grad">su empresa</span></h2>
+    <p class="kit-intro">Cuéntenos su caso y le decimos por dónde conviene empezar.</p>
+    <div class="kit-botones kit-botones-centro ini-cierre-botones">
+      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20vengo%20de%20la%20p%C3%A1gina%20de%20inicio%20y%20quiero%20conversar." target="_blank" rel="noopener" class="kit-btn ini-cierre-wa" data-cierre-wa data-evento="inicio_cierre_whatsapp" data-cta="inicio_cierre">Escribir por WhatsApp</a>
+      <a href="/contacto#agenda" class="kit-btn-sec ini-cierre-agenda" data-evento="inicio_cierre_agenda" data-cta="inicio_cierre">Agendar diagnóstico gratis</a>
     </div>
   </div>
 </section>
@@ -1517,11 +1522,10 @@
 <script defer src="/assets/kit-tiempo.js"></script>
 <script defer src="/assets/figuras.js"></script>
 <script defer src="/assets/inicio.js"></script>
+<script defer src="/assets/inicio-cierre.js"></script>
 <script defer src="/assets/inicio-efectos.js"></script>
 <script defer src="/assets/inicio-lineas.js"></script>
 <script defer src="/assets/inicio-manifiesto.js"></script>
-<script defer src="/assets/inicio-brecha.js"></script>
-<script defer src="/assets/inicio-faqcierre.js"></script>
 <script defer src="/assets/inicio-guia.js"></script>
 <script defer src="/assets/bcv.js"></script>
 <script defer src="/assets/brecha.js"></script>
