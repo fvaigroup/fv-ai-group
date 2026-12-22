@@ -5,7 +5,10 @@
    Un contenedor [data-kit-escena-grupo] corre sus escenas una detrás de otra (nunca dos maquetas en movimiento a la vez).
    Solo corre con al menos la mitad de la maqueta en pantalla y la pestaña visible. Con reduced-motion: estado final, sin animar.
    Sin JS: data-paso no existe y el CSS muestra el estado final. Cada paso emite «kit:paso» (detail = { paso }) en el elemento.
-   API: KIT.escena(el) → { reiniciar(), ir(n) } (p. ej. para volver a contar la historia cuando cambia el selector). */
+   API: KIT.escena(el) → { reiniciar(), ir(n) } (p. ej. para volver a contar la historia cuando cambia el selector).
+   Una sola maqueta en movimiento (22 dic 2026, opt-in): con <main data-kit data-kit-una-escena> solo corre la escena suelta que más se ve
+   (con al menos la mitad en pantalla); las demás esperan en su paso. Es el coordinador de assets/delta.js llevado al kit. Las escenas
+   de un [data-kit-escena-grupo] no entran (el grupo ya corre una sola a la vez). Sin el atributo, todo sigue como antes. */
 (function () {
   'use strict';
   var KIT = window.KIT;
@@ -54,10 +57,26 @@
   }
 
   // escenas sueltas (fuera de un grupo)
+  var una = KIT.raiz.hasAttribute('data-kit-una-escena') && !KIT.reducir && 'IntersectionObserver' in window;
+  var sueltas = [];
   [].forEach.call(KIT.raiz.querySelectorAll('[data-kit-escena]'), function (el) {
     if (el.closest('[data-kit-escena-grupo]')) return;
-    crear(el).encender();
+    var c = crear(el);
+    if (una) sueltas.push({ c: c, r: 0 }); else c.encender();
   });
+  // una sola en movimiento: la que más se ve (≥ 50 %) se enciende y las demás se apagan
+  if (una && sueltas.length) {
+    var elegirUna = KIT.porCuadro(function () {
+      var mejor = null;
+      sueltas.forEach(function (e) { if (e.r >= 0.5 && (!mejor || e.r > mejor.r)) mejor = e; });
+      sueltas.forEach(function (e) { if (e === mejor) e.c.encender(); else e.c.apagar(); });
+    });
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (en) { sueltas.forEach(function (e) { if (e.c.el === en.target) e.r = en.isIntersecting ? en.intersectionRatio : 0; }); });
+      elegirUna();
+    }, { threshold: [0, 0.25, 0.5, 0.6, 0.7, 0.8, 0.9, 1] });
+    sueltas.forEach(function (e) { io.observe(e.c.el); });
+  }
   // grupos: una escena detrás de otra
   [].forEach.call(KIT.raiz.querySelectorAll('[data-kit-escena-grupo]'), function (g) {
     var lista = [].slice.call(g.querySelectorAll('[data-kit-escena]'));

@@ -168,6 +168,13 @@ El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js`
 - **Eventos:** ninguno propio; los enlaces de cada fila llevan su `data-evento`, `data-cta` y `data-product`.
 - **Cuándo NO:** con más de 5 o 6 columnas (en escritorio no cabe sin desplazar) o si las filas no se comparan entre sí.
 
+### 3.14 Una sola maqueta en movimiento (`data-kit-una-escena`, 22 dic 2026)
+- **Qué es:** cuando una página tiene varias maquetas por pasos (`[data-kit-escena]`), solo corre la que más se ve (con al menos la mitad en pantalla); las demás esperan en su paso y siguen cuando vuelven a ser la principal. Es el coordinador que tenía `delta.js`, llevado al kit como opción.
+- **Cómo:** `<main id="main-content" class="kit linea-hex" data-kit data-kit-una-escena>`; lo hace `assets/kit-escena.js`. Sin el atributo, cada escena corre sola como antes (las páginas que ya usan el kit no cambian; /triangular/delta conserva su propio coordinador). Con movimiento reducido no hace falta: todas quedan en su estado final.
+- **Marcado:** ninguno extra en las escenas. Las de un `[data-kit-escena-grupo]` no entran (el grupo ya corre una sola a la vez): en una página con `data-kit-una-escena`, mejor escenas sueltas.
+- **Eventos:** ninguno (sigue `kit:paso` en cada escena).
+- **Cuándo NO:** si la página tiene una sola escena (no hace nada) o si dos maquetas cuentan juntas la misma historia (entonces van en un grupo).
+
 ---
 
 ## 4. Creatividad: maquetas vivas y qué comunica cada una

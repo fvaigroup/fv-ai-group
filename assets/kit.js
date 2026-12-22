@@ -4,7 +4,7 @@
    salen de las variables CSS de la línea (--acento-1-rgb, --acento-2-rgb, --k-grad, --k-claro; CSS en los bloques kit:<clave>).
    Cada efecto vive en assets/kit-<clave>.js y se carga con defer DESPUÉS de este y ANTES del archivo de la página:
      kit-vuelo (luciérnaga) · kit-constelacion (portada) · kit-antes (comparador) · kit-tiempo (línea de tiempo con pantalla fija)
-     kit-escena (maquetas por pasos) · kit-pestanas (pestañas) · kit-volteo (tarjetas que se voltean) · kit-tablero (kanban)
+     kit-escena (maquetas por pasos; <main data-kit-una-escena>: solo corre la que más se ve) · kit-pestanas (pestañas) · kit-volteo (tarjetas que se voltean) · kit-tablero (kanban)
      kit-marco (botón de subir, barra de progreso, barra de carga y estela del cursor)
      kit-mapa (casillas que encienden objetivos) · kit-copiar (botón «Copiar» con confirmación anunciada)
    Sin JS se lee todo. Con prefers-reduced-motion: estado final, sin animar. Nada corre fuera de pantalla ni con la pestaña oculta.
