@@ -117,7 +117,7 @@
         ultima: c.fechas[c.fechas.length - 1], cuposLibres: c.cuposLibres };
     });
     // una cohorte se puede reservar hasta el día de su primera clase (inclusive); si ya empezó, no
-    function abierta(c) { return hoy <= c.fechas[0]; }
+    function abierta(c) { return hoy <= c.fechas[0] && c.cuposLibres > 0; }   // sin cupos = no se ofrece (se pide aviso de la próxima)
     var abiertas = coh.filter(abierta);
     var proxima = abiertas[0] || null;   // la primera que no ha empezado; null si no queda ninguna
     var tallerVigente = !!t && hoy <= t.fecha;

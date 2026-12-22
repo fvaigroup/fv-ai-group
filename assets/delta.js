@@ -43,7 +43,7 @@
     var sel = APPS.filter(function (a) { return (ids || []).indexOf(a.id) >= 0; });
     if (!sel.length) return 'Hola F&V, quiero saber qué app de Delta me sirve.';
     var lineas = sel.map(function (a) {
-      if (a.estado === 'pronto') return '• ' + a.nombre + ': próximamente, avísame cuando esté lista';
+      if (a.estado === 'pronto') return '• ' + a.nombre + ': avísame cuando esté listo';
       if (a.id === 'logistica') return '• ' + a.nombre + ': ' + (planes && planes.length ? 'desde ' + dolares(planes[0].base) + ' al mes' : 'precio publicado en su página');
       return '• ' + a.nombre + ': quiero ver el precio en la demo';
     });

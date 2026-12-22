@@ -21,6 +21,8 @@ ok(FC.parsear('10.000,50') === 10000.5, 'parsear «10.000,50»');
 ok(FC.parsear('10000.5') === 10000.5, 'parsear «10000.5»');
 ok(FC.parsear('500') === 500 && FC.parsear('0') === 0, 'parsear «500» y «0»');
 ok(FC.parsear('') === null && FC.parsear('  ') === null && FC.parsear(null) === null, 'vacío → null (cuenta como 0)');
+ok(FC.parsear('10,000.50') === 10000.5 && FC.parsear('1,234.5') === 1234.5, 'formato inglés «10,000.50» (Binance, Zelle)');
+ok(FC.parsear('1500,') === 1500 && FC.parsear('12.000,') === 12000 && FC.parsear(',') === null, 'número a medio escribir («1500,») no es error');
 ['abc', '-5', '10 Bs', '1,2,3', '$50'].forEach(x => ok(Number.isNaN(FC.parsear(x)), 'parsear rechaza ' + JSON.stringify(x)));
 
 // ---------- 2) total ----------
@@ -124,8 +126,9 @@ ok(/a\.href = WA \+ encodeURIComponent\(E\.wa\)/.test(js), 'los enlaces de Whats
 const faqVis = [...main.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map(m => [m[1].trim(), m[2].replace(/<[^>]+>/g, '').trim()]);
 const lds = [...html.matchAll(/<script type="application\/ld\+json">\n?([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));
 const faq = lds.find(l => l['@type'] === 'FAQPage');
-ok(faq && faq.mainEntity.length === faqVis.length && faqVis.length === 5, 'FAQPage con las 5 preguntas visibles');
-faq.mainEntity.forEach((q, i) => ok(q.name === faqVis[i][0] && q.acceptedAnswer.text === faqVis[i][1], 'FAQPage = pregunta visible: ' + q.name));
+const SIN_CONFIRMAR = ['¿Hay reembolso?', '¿Qué pasa si no se llena el grupo?', '¿Emiten factura?'];   // políticas pendientes del dueño: visibles, pero fuera del FAQPage
+ok(faqVis.length === 5 && faq && faq.mainEntity.length === 2, 'FAQPage con las 2 preguntas confirmadas de las 5 visibles');
+faq.mainEntity.forEach(q => ok(!SIN_CONFIRMAR.includes(q.name) && faqVis.some(f => f[0] === q.name && f[1] === q.acceptedAnswer.text), 'FAQPage = pregunta visible: ' + q.name));
 ['¿Hay reembolso?', '¿Qué pasa si no se llena el grupo?', '¿Emiten factura?', '¿Necesito saber de contabilidad o programación?', '¿Qué tengo que llevar?'].forEach(q => ok(faqVis.some(f => f[0] === q), 'pregunta: ' + q));
 ok(lds.filter(l => l['@type'] === 'Course').length === 1, 'un JSON-LD de Course (el generado en el build)');
 
@@ -141,5 +144,15 @@ ok(/rel="preload" as="font"[^>]*plusjakartasans/.test(html), 'Plus Jakarta Sans 
 // ---------- 6) CSS en su bloque ----------
 const css = leer('src/tailwind.css');
 ok(css.includes('/* ===== finanzas-con-ia:base ===== */') && css.trimEnd().endsWith('/* ===== /finanzas-con-ia:base ===== */'), 'CSS en el bloque finanzas-con-ia:base al final de src/tailwind.css');
+
+// metas y textos fijos del head = la fuente (eventos.js): si cambian precio o aforo, esto falla
+{
+  const cur = EV.EVENTOS.curso, precio = '$' + cur.precio.toFixed(2).replace('.', ',');
+  const head = html.slice(0, html.indexOf('</head>'));
+  const precios = [...head.matchAll(/\$\d+(?:[.,]\d+)?/g)].map(m => m[0]);
+  ok(precios.every(x => x === precio), 'los precios del head son ' + precio + ' (eventos.js): ' + precios.join(' '));
+  const aforos = [...head.matchAll(/(\d+) personas/g)].map(m => Number(m[1]));
+  ok(aforos.every(x => x === cur.cuposTotales), 'el aforo del head es ' + cur.cuposTotales + ' (eventos.js)');
+}
 
 console.log('finanzas-con-ia: ' + n + ' comprobaciones correctas');

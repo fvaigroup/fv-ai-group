@@ -122,4 +122,14 @@ ok(EV.calcular('2027-01-10', conCohorte(Object.assign({}, FUTURA, { cuposLibres:
   ok(r.status === 0, '--check con otra fecha (FV_HOY=2030-01-01) no encuentra cambios: ' + (r.stderr || r.stdout).trim());
 }
 
+// cohorte sin cupos: no se ofrece (ni reserva, ni contador, ni InStock)
+{
+  const AGOT = conCohorte(Object.assign({}, FUTURA, { cuposLibres: 0 }));
+  const r0 = EV.calcular('2027-01-10', AGOT);
+  ok(!r0.estado['curso:vigente'] && !r0.cursoProximo().vigente && r0.cursoProximo().cuposLibres > 0, 'cohorte con 0 cupos: no se anuncia y nada dice «Quedan 0 cupos»');
+  ok(!/Quedan 0/.test(JSON.stringify(r0.datos)), 'ningún dato dice «Quedan 0»');
+  const JL = require('../scripts/eventos-jsonld.js');
+  ok(!/InStock/.test(JSON.stringify(JL.cursoJsonLd('finanzas-con-ia', '2027-01-10', AGOT))), 'JSON-LD sin InStock con la cohorte agotada');
+}
+
 console.log('cursos-datos: ' + n + ' comprobaciones correctas');

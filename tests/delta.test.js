@@ -24,7 +24,7 @@ ok(vacio === 'Hola F&V, quiero saber qué app de Delta me sirve.', 'sin apps mar
 const m4 = DL.mensaje(todas, PLANES);
 ok(/^Hola F&V/.test(m4) && /^Hola F&V/.test(vacio), 'el mensaje empieza con «Hola F&V»');
 ok(['Cobranza', 'Delta Logística', 'Cont App', 'Dist App'].every(t => m4.includes('• ' + t + ':')), 'el mensaje lista cada app marcada');
-ok(/Cont App: próximamente/.test(m4) && /Dist App: próximamente/.test(m4), 'el mensaje dice que Cont App y Dist App son próximamente');
+ok(/Cont App: avísame cuando esté listo/.test(m4) && /Dist App: avísame cuando esté listo/.test(m4), 'Cont App y Dist App piden aviso con el mismo «Avísame cuando esté listo» de sus botones');
 ok(m4.includes('Delta Logística: desde ' + usd(PLANES[0].base) + ' al mes'), 'Logística con su precio desde la fuente (' + usd(PLANES[0].base) + ')');
 ok(/Cobranza: quiero ver el precio en la demo/.test(m4), 'Cobranza: precio en la demo');
 ok(!/total|suma/i.test(m4) && (m4.match(/\$\d+/g) || []).length === 1, 'sin total: el único monto es el de Logística');
@@ -112,5 +112,7 @@ ok(!/<script>(?!\s*<\/script>)/.test(cuerpo.replace(/<script type="application\/
 }, -1);
 ok(!/assets\/(kit-constelacion|kit-tiempo|kit-volteo|kit-tablero|kit-pestanas|bcv)\.js/.test(html) && !/data-kit-constelacion/.test(html), 'no carga efectos que no usa');
 ok(!/#00FFFF|#FF8C00|0, ?255, ?255|255, ?140, ?0/i.test(main + (leer('src/tailwind.css').match(/\/\* ===== delta:base ===== \*\/[\s\S]*?\/\* ===== \/delta:base ===== \*\//) || [''])[0]), 'sin cian ni naranja');
+
+{ const h = fs.readFileSync(path.join(__dirname, '..', 'triangular/delta.html'), 'utf8'); ok((h.match(/<!DOCTYPE/gi) || []).length === 1 && (h.match(/^<head>/gm) || []).length === 1, 'un solo DOCTYPE y un solo <head>'); }
 
 console.log('delta: ' + n + ' comprobaciones correctas');

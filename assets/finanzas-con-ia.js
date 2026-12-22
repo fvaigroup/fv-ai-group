@@ -42,7 +42,11 @@
     var t = String(txt == null ? '' : txt).replace(/\s+/g, '');
     if (!t) return null;
     if (!/^[0-9.,]+$/.test(t)) return NaN;
-    if (t.indexOf(',') >= 0) t = t.replace(/\./g, '').replace(',', '.');
+    t = t.replace(/[.,]$/, '');                                   // «1500,» a medio escribir cuenta como 1500
+    if (!t) return null;
+    var pc = t.lastIndexOf(','), pp = t.lastIndexOf('.');
+    if (pc >= 0 && pp > pc) t = t.replace(/,/g, '');             // formato inglés «10,000.50» (Binance, Zelle)
+    else if (pc >= 0) t = t.replace(/\./g, '').replace(',', '.');
     else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, '');
     if (!/^(\d+(\.\d+)?|\.\d+)$/.test(t)) return NaN;
     var n = parseFloat(t);
