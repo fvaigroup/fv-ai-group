@@ -36,12 +36,16 @@
   if (typeof document === 'undefined') return;
 
   var WA = 'https://wa.me/584244125386?text=';
+  var WA_FIJO = WA + encodeURIComponent('Hola F&V, quiero calcular cuánto pierdo entre que cobro y cambio.'); // el mismo del aviso sin JS
   function evento(nombre, datos) { if (typeof window.gtag === 'function') window.gtag('event', nombre, datos || {}); }
 
   /* Parte de navegador (22 dic 2026, encargo de Ricardo): estilo de las calculadoras del kit (.kit-calc): la cifra grande cuenta (KIT.contar) y dos
      barras comparan lo que habría recibido el día del cobro con lo que recibió. Absorbe lo que hacía assets/inicio-brecha.js (ya no se carga).
      Privacidad: los campos no tienen name, el formulario no tiene action (nada va a la URL), la caja lleva data-clarity-mask y la analítica solo
-     recibe { perdio: 'si' | 'no' }. El resultado va en el mensaje de WhatsApp (avisado junto al botón; el enlace lleva data-product fijo). */
+     recibe { perdio: 'si' | 'no' }. El resultado va en el mensaje de WhatsApp (avisado junto al botón; el enlace lleva data-product fijo).
+     22 dic 2026 (revisión): el href del botón NO lleva montos (Analytics registra los clics salientes con su URL). Queda fijo con WA_FIJO
+     y el mensaje con el resultado se arma solo al hacer clic (preventDefault + window.open). Con Ctrl/Cmd/Mayús o clic medio se abre el
+     enlace fijo, sin resultado. */
   function iniciar() {
     var caja = document.querySelector('[data-brecha]');
     if (!caja) return;
@@ -56,7 +60,7 @@
     var campos = { monto: document.getElementById('brecha-monto'), t1: document.getElementById('brecha-t1'), t2: document.getElementById('brecha-t2') };
     var NOMBRES = { monto: 'el monto que cobró', t1: 'la tasa del día en que cobró', t2: 'la tasa del día en que compró los dólares' };
     var FRASE0 = eFrase ? eFrase.textContent : '';
-    var calculado = false, mostrado = 0, parar = function () {}, ultimo = null;
+    var calculado = false, mostrado = 0, parar = function () {}, ultimo = null, ultimoMsg = '';
 
     function error(k, msg) {
       var p = document.getElementById('brecha-' + k + '-err');
@@ -81,6 +85,7 @@
       eF1.style.width = '0'; eF2.style.width = '0'; eV1.textContent = ''; eV2.textContent = '';
       caja.classList.remove('is-calculado', 'is-sin-perdida');
       cajaWa.hidden = true;
+      ultimoMsg = '';
     }
 
     function pintar(v, animar) {
@@ -111,12 +116,20 @@
       eF2.style.width = (r.recibio / max * 100).toFixed(2) + '%';
       caja.classList.add('is-calculado');
       caja.classList.toggle('is-sin-perdida', !perdida);
-      eWa.href = WA + encodeURIComponent(msg);
+      ultimoMsg = msg;
+      eWa.href = WA_FIJO; // sin montos en la URL: el resultado se agrega solo al hacer clic (abajo)
       cajaWa.hidden = false;
       return r;
     }
 
-    eWa.addEventListener('click', function () { evento('inicio_brecha_whatsapp', { perdio: ultimo && ultimo.perdio ? 'si' : 'no' }); });
+    eWa.addEventListener('click', function (e) {
+      evento('inicio_brecha_whatsapp', { perdio: ultimo && ultimo.perdio ? 'si' : 'no' });
+      if (!ultimoMsg || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.button) return; // abre el enlace fijo
+      e.preventDefault();
+      var url = WA + encodeURIComponent(ultimoMsg);
+      var w = window.open(url, '_blank');
+      if (w) { try { w.opener = null; } catch (x) {} } else location.assign(url);
+    });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var v = leer();

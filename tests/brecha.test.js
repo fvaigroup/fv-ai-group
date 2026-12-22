@@ -53,5 +53,8 @@ ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(j
 ok(/inicio_brecha_calculo/.test(js) && /inicio_brecha_whatsapp/.test(js), 'eventos inicio_brecha_calculo e inicio_brecha_whatsapp');
 ok(/Se le fueron /.test(js) && /solo por esperar\./.test(js) && /Esta vez no perdió por la tasa\. ¿Siempre es así\?/.test(js), 'textos del resultado');
 ok(/Hola F&V, usé la calculadora de la web: se me fueron /.test(js) && /esperando para cambiar\. Quiero ordenar eso\./.test(js), 'mensaje de WhatsApp del resultado con pérdida');
+// 22 dic 2026 (revisión): Analytics registra los clics salientes con la URL, así que el href del botón no lleva montos; el mensaje con el resultado
+// se arma solo al hacer clic (window.open) y el href queda fijo (WA_FIJO).
+ok(/eWa\.href = WA_FIJO;/.test(js) && !/eWa\.href = WA \+/.test(js) && /e\.preventDefault\(\);[\s\S]{0,120}window\.open\(url/.test(js), 'el href del WhatsApp de la calculadora no lleva montos (el resultado se agrega solo al hacer clic)');
 
 console.log(`brecha: ${n} comprobaciones${process.exitCode ? ' (CON FALLAS)' : ' correctas'}`);
