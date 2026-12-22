@@ -4498,6 +4498,41 @@ html:not(.kit-js) .kit-antes-ayuda { display: none; }
 @media (prefers-reduced-motion: reduce) { .kit-copiar { transition: none; } }
 /* ===== /kit:copiar ===== */
 
+/* ===== kit:tabla ===== */
+/* Tabla comparativa que en el celular se vuelve tarjetas (22 dic 2026, «Los cinco formatos» de /hexagonal/capacitacion). Sin JS; solo la usa
+   quien pone .kit-tabla. Escritorio (≥768 px): tabla dentro de una caja de vidrio plano (sin backdrop-filter), filas separadas por una línea;
+   el rótulo de la fila es un <th scope="row">. Celular: cada fila es una tarjeta y cada celda muestra su rótulo (data-l). La fila
+   .is-recomendado se resalta (borde y fondo de la línea) y muestra su .kit-tabla-marca («Recomendado para usted»), oculta en las demás. */
+.kit-tabla-caja { border-radius: var(--k-radio); border: 1px solid rgba(255, 255, 255, .13); background: linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); overflow-x: auto; }
+.kit-tabla { width: 100%; border-collapse: collapse; color: #e2e8f0; font-size: .9375rem; line-height: 1.5; text-align: left; }
+.kit-tabla caption { padding: 1rem 1.25rem 0; caption-side: top; text-align: left; color: #94a3b8; font-size: .8125rem; }
+.kit-tabla th, .kit-tabla td { padding: 1rem 1.1rem; vertical-align: top; border-bottom: 1px solid rgba(255, 255, 255, .08); }
+.kit-tabla tbody tr:last-child > * { border-bottom: 0; }
+.kit-tabla thead th { color: #94a3b8; font: 600 .75rem/1.3 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.kit-tabla tbody th { color: #fff; font: 700 1rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.kit-tabla tbody tr > * { transition: background-color .3s var(--k-curva), box-shadow .3s var(--k-curva); }
+.kit-tabla tr.is-recomendado > * { background: rgba(var(--k1), .08); }
+.kit-tabla tr.is-recomendado > :first-child { box-shadow: inset 3px 0 0 rgb(var(--k1)); }
+.kit-tabla-marca { display: none; width: fit-content; margin: .45rem 0 0; padding: .2rem .6rem; border-radius: 999px; background: var(--k-btn); color: #05070B; font: 700 .6875rem/1.3 'Space Grotesk', sans-serif; letter-spacing: .04em; }
+.kit-tabla tr.is-recomendado .kit-tabla-marca { display: block; }
+.kit-tabla .kit-link { min-height: 44px; font-size: .9375rem; }
+@media (max-width: 767px) {
+  .kit-tabla-caja { border: 0; background: none; overflow: visible; }
+  .kit-tabla, .kit-tabla tbody, .kit-tabla tr, .kit-tabla th, .kit-tabla td { display: block; width: auto; }
+  .kit-tabla caption { display: block; padding: 0 0 .9rem; }
+  .kit-tabla thead { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .kit-tabla tbody { display: grid; gap: 1rem; }
+  .kit-tabla tbody tr { padding: .5rem 0 .6rem; border-radius: var(--k-radio); border: 1px solid rgba(255, 255, 255, .13); background: linear-gradient(145deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02)); transition: border-color .3s var(--k-curva), background-color .3s var(--k-curva); }
+  .kit-tabla th, .kit-tabla td { padding: .55rem 1.2rem; border-bottom: 0; }
+  .kit-tabla tbody th { padding-top: .85rem; font-size: 1.1rem; }
+  .kit-tabla td[data-l]::before { content: attr(data-l); display: block; margin: 0 0 .15rem; color: #94a3b8; font: 600 .6875rem/1.3 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+  .kit-tabla tr.is-recomendado { border-color: rgba(var(--k1), .65); background: rgba(var(--k1), .08); }
+  .kit-tabla tr.is-recomendado > * { background: none; }
+  .kit-tabla tr.is-recomendado > :first-child { box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .kit-tabla tbody tr, .kit-tabla tbody tr > * { transition: none; } }
+/* ===== /kit:tabla ===== */
+
 /* ===== kit:volteo ===== */
 /* Tarjetas que se voltean (assets/kit-volteo.js). Sin JS: frente y reverso uno debajo del otro. Con JS: giro 3D de .6 s
    (con reduced-motion, cambio inmediato). El botón cubre la tarjeta (44 px de sobra) y lleva el foco visible. */

@@ -151,6 +151,23 @@ El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js`
 - **Eventos:** el `data-evento` del botón lo manda `assets/medicion.js` como cualquier clic (sin el texto copiado); la pieza no manda nada. Evento DOM `kit:copiado`.
 - **Cuándo NO:** para copiar datos del visitante ni textos largos que no se vayan a pegar en otro lado.
 
+### 3.13 Tabla que en el celular se vuelve tarjetas (`kit-tabla`, 22 dic 2026)
+- **Qué es:** comparación de opciones (personas, duración, lugar, para quién) en una tabla desde 768 px y en tarjetas en el celular, con la opción recomendada resaltada. Ejemplo: «Los cinco formatos» de /hexagonal/capacitacion. La `.web-tabla` de /triangular/paginas-web, en cambio, se desplaza de lado.
+- **Cómo:** solo CSS (`kit:tabla`). La página pone o quita `.is-recomendado` en la fila desde su JS (p. ej. cuando el recomendador decide).
+- **Marcado mínimo:**
+  ```html
+  <div class="kit-tabla-caja">
+    <table class="kit-tabla"><caption>…</caption>
+      <thead><tr><th scope="col">Formato</th><th scope="col">Personas</th>…</tr></thead>
+      <tbody><tr data-formato="masterclass"><th scope="row">Masterclass privada<span class="kit-tabla-marca">Recomendado para usted</span></th>
+        <td data-l="Personas">Hasta 8</td>… <td data-l="Contacto"><a class="kit-link" href="…" data-evento="…">Preguntar por WhatsApp</a></td></tr></tbody>
+    </table>
+  </div>
+  ```
+  Cada `<td>` lleva `data-l` (su rótulo en la tarjeta). La marca solo se ve (y se lee) en la fila `.is-recomendado`.
+- **Eventos:** ninguno propio; los enlaces de cada fila llevan su `data-evento`, `data-cta` y `data-product`.
+- **Cuándo NO:** con más de 5 o 6 columnas (en escritorio no cabe sin desplazar) o si las filas no se comparan entre sí.
+
 ---
 
 ## 4. Creatividad: maquetas vivas y qué comunica cada una
