@@ -5245,6 +5245,9 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .ini-cierre[data-elegida="hex"] .ini-cierre-agenda { order: -1; }
 .ini-cierre[data-elegida="hex"] .ini-cierre-agenda, .ini-cierre[data-elegida="tri"] .ini-cierre-wa { min-height: 52px; padding: .875rem 1.75rem; border: 0; background: var(--k-btn); color: #05070B; font-size: 1rem; box-shadow: 0 10px 30px rgba(var(--k2), .28); }
 .ini-cierre[data-elegida="hex"] .ini-cierre-wa, .ini-cierre[data-elegida="tri"] .ini-cierre-agenda { min-height: 44px; padding: .5rem .25rem; border: 0; background: none; box-shadow: none; color: rgb(var(--k1)); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(var(--k1), .5); }
+/* Rendimiento (22 dic 2026, revisión): en la home las cajas .kit-vidrio van sobre fondos lisos (ninguna sección con .kit-vidrio tiene malla detrás),
+   así que su backdrop-filter (blur 18 px + saturate) no se veía pero se recalculaba en cada cuadro del scroll: había 15 en la página. Se quita solo aquí. */
+.ini-k .kit-vidrio, .ini-esencial .kit-vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; }
 /* ===== /inicio:kit ===== */
 
 /* ===== finanzas-con-ia:base ===== */
