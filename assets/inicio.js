@@ -95,6 +95,18 @@
     });
 
     KIT.selector({ opciones: QUIEN, inicial: 'ninguna', evento: 'inicio_quien' });
+    // «No estoy seguro» lleva al diagnóstico de 3 preguntas en CADA clic (22 dic 2026). Antes vivía en KIT.alCambiar, que solo avisa si la
+    // opción cambia: con «nose» ya elegida, un segundo clic no hacía nada.
+    var btnNose = secLin.querySelector('[data-kit-sel="nose"]');
+    if (btnNose) btnNose.addEventListener('click', function () {
+      var diag = document.getElementById('diagnostico');
+      if (!diag) return;
+      var reducir = KIT.reducido ? KIT.reducido() : KIT.reducir;
+      diag.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'start' });
+      var foco = document.getElementById('quiz-pregunta') || diag;
+      if (foco === diag && !diag.hasAttribute('tabindex')) diag.setAttribute('tabindex', '-1');
+      setTimeout(function () { try { foco.focus({ preventScroll: true }); } catch (e) {} }, reducir ? 0 : 450);
+    });
     // el diagnóstico marca la opción con desdeQuiz = true: la página se personaliza sin mover al visitante
     var desdeQuiz = false;
     marcarQuien = function (id) { desdeQuiz = true; try { KIT.poner(id); } finally { desdeQuiz = false; } };
@@ -103,17 +115,7 @@
       elegida = o.linea;
       secLin.setAttribute('data-elegida', o.linea);
       var reducir = KIT.reducido ? KIT.reducido() : KIT.reducir;
-      if (id === 'nose') { // al diagnóstico de 3 preguntas
-        var diag = document.getElementById('diagnostico');
-        if (diag) {
-          diag.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'start' });
-          var foco = document.getElementById('quiz-pregunta') || diag;
-          if (foco === diag && !diag.hasAttribute('tabindex')) diag.setAttribute('tabindex', '-1');
-          setTimeout(function () { try { foco.focus({ preventScroll: true }); } catch (e) {} }, reducir ? 0 : 450);
-        }
-        return;
-      }
-      if (!o.linea) return;
+      if (!o.linea) return; // «No estoy seguro» (o sin elegir): el clic en el botón lleva al diagnóstico (abajo)
       jugar(o.linea);
       if (desdeQuiz) return;
       // si la tarjeta de la línea elegida no está a la vista (en el celular la Triangular queda debajo de la Hexagonal), se lleva a ella
