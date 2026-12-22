@@ -121,14 +121,27 @@ ok(/window\.FIG\.activar\(art\)/.test(js) && html.indexOf('<script defer src="/a
 ok(/<!-- figura:inicio forma="hex"[^>]*-->/.test(html) && /<!-- figura:inicio forma="tri"[^>]*-->/.test(html), 'los lados del inicio salen de partials/figura-hex.html y figura-tri.html');
 ok(figs[0].html.includes('href="/hexagonal"') && figs[0].html.includes('Ver la Línea Hexagonal') && figs[1].html.includes('href="/triangular"') && figs[1].html.includes('Ver la Línea Triangular'), 'enlaces «Ver la Línea Hexagonal» → /hexagonal y «Ver la Línea Triangular» → /triangular');
 // Triangular (21 dic 2026): cada lado lleva a su página (sin WhatsApp); fuera Taller de 3 horas y Plan Arranque
+// 22 dic 2026 (encargo de Ricardo): el inicio no muestra precios de F&V; el lado «Páginas web» va sin «Desde $10 al mes, o pago único.»
+// (el marcador lleva precio="no"; /triangular conserva la frase con el precio, ver tests/hexagonal.test.js)
 const triLados = [...figs[1].html.matchAll(/<li class="ini-lado"[\s\S]*?<\/li>/g)].map(m => m[0]);
 [['Apps para su negocio: Logística, Cobranza, Distribución y Contabilidad. En dólares y bolívares a la tasa BCV.', '/triangular/delta', 'Conocer Delta'],
- ['Su página lista para vender, con pedidos por WhatsApp y precios en dólares y bolívares. Desde $10 al mes, o pago único.', '/triangular/paginas-web', 'Conocer las páginas web'],
+ ['Su página lista para vender, con pedidos por WhatsApp y precios en dólares y bolívares.', '/triangular/paginas-web', 'Conocer las páginas web'],
  ['Curso Finanzas con IA para dueños de negocio.', '/triangular/cursos', 'Ver los cursos']].forEach(([fr, h, b], i) => {
   ok(triLados[i] && triLados[i].includes(fr) && triLados[i].includes('href="' + h + '"') && triLados[i].includes('>' + b + '</a>') && !/wa\.me/.test(triLados[i]), `tri: lado ${i + 1} con su frase y «${b}» → ${h}`);
   ok(fs.existsSync(path.join(RAIZ, h.slice(1) + '.html')), `tri: la página ${h} existe`);
 });
 ok(!/Plan Arranque|Taller de 3 horas/.test(html), 'tri: sin Plan Arranque ni Taller de 3 horas');
+ok(/<!-- figura:inicio forma="tri" precio="no"/.test(html) && !/Desde \$10 al mes|pago único/.test(figs[1].html), 'tri: el triángulo del inicio va con precio="no" (sin «Desde $10 al mes, o pago único.»)');
+{
+  const b = require(path.join(RAIZ, 'scripts/build-html.js'));
+  const sinPrecio = b.insertarFiguras('<!-- figura:inicio forma="tri" precio="no" --><!-- figura:fin -->', 'x');
+  const conPrecio = b.insertarFiguras('<!-- figura:inicio forma="tri" --><!-- figura:fin -->', 'x');
+  ok(!/Desde \$10 al mes/.test(sinPrecio) && /Desde \$10 al mes, o pago único\./.test(conPrecio) && conPrecio.replace(' Desde $10 al mes, o pago único.', '').replace(' precio="no"', '') === sinPrecio.replace(' precio="no"', ''), 'build: precio="no" quita solo la frase con precio y deja igual el resto de la figura');
+  let err = ''; try { b.insertarFiguras('<!-- figura:inicio forma="hex" precio="no" --><!-- figura:fin -->', 'x'); } catch (e) { err = e.message; }
+  ok(/no se admite/.test(err), 'build: precio="no" con una forma sin lista da error');
+  err = ''; try { b.insertarFiguras('<!-- figura:inicio forma="tri" precio="si" --><!-- figura:fin -->', 'x'); } catch (e) { err = e.message; }
+  ok(/no se admite/.test(err), 'build: precio con un valor distinto de "no" da error');
+}
 ok(/<div id="video-socios" class="ini-video" hidden><\/div>/.test(html) && html.indexOf('id="video-socios"') > html.indexOf('id="lineas"') && html.indexOf('id="video-socios"') < html.indexOf('id="diagnostico"') && /<!-- VIDEO: activar cuando exista el archivo/.test(html), 'espacio de video oculto entre las líneas y el diagnóstico');
 
 // ------------------------------------------------------------ 4. diagnóstico de 60 segundos
@@ -178,7 +191,7 @@ const preguntas = [...faq.matchAll(/<summary><span>([^<]+)<\/span><\/summary>\s*
 ok(preguntas.length === 4 && /<details>/.test(faq), `FAQ: 4 preguntas en <details> (hay ${preguntas.length})`);
 ok(JSON.stringify(preguntas.map(p => p[0])) === JSON.stringify(['¿Cuánto cuesta?', '¿En qué moneda se paga?', '¿Puedo pagar por mes?', '¿Qué pasa después del primer contacto?']), 'FAQ: las 4 preguntas, en orden');
 const cierre = sec('cierre');
-ok(/Hablemos de <span class="ini-h1-grad">su empresa<\/span>/.test(cierre) && /Escribir por WhatsApp/.test(cierre) && /Agendar consulta gratis/.test(cierre) && /href="\/contacto#agenda"/.test(cierre), 'cierre: título, WhatsApp y consulta gratis');
+ok(/Hablemos de <span class="ini-h1-grad">su empresa<\/span>/.test(cierre) && /Escribir por WhatsApp/.test(cierre) && /Agendar diagnóstico gratis/.test(cierre) && !/Agendar consulta gratis/.test(cierre) && /href="\/contacto#agenda"/.test(cierre), 'cierre: título, WhatsApp y «Agendar diagnóstico gratis»');   // 22 dic 2026 (encargo de Ricardo): antes «Agendar consulta gratis», ahora como en el resto del sitio
 ok(decodeURIComponent((cierre.match(/wa\.me\/584244125386\?text=([^"]+)/) || [, ''])[1]) === 'Hola F&V, vengo de la página de inicio y quiero conversar.', 'cierre: mensaje de WhatsApp');
 ok(!/\bmin\b|minutos/i.test(texto(cierre)), 'el cierre no pone la duración de la consulta (TODO: unificar 20/15/30 minutos)');
 
@@ -235,10 +248,12 @@ if (ld) {
   ok(org.email === 'contacto@fvaigroup.com' && org.telephone === '+58-424-412-5386' && neg.address.addressLocality === 'Valencia' && neg.openingHoursSpecification[0].opens === '09:00' && neg.openingHoursSpecification[0].closes === '17:00', 'JSON-LD: datos de contacto, dirección y horario');
   ok(!/L[ií]nea (Hexagonal|Triangular)|Express/.test(JSON.stringify(org)), 'JSON-LD: la descripción de la organización no nombra las líneas');
   ok(f.mainEntity.length === 4 && f.mainEntity.every((q, i) => q.name === preguntas[i][0] && q.acceptedAnswer.text === preguntas[i][1]), 'JSON-LD: las 4 preguntas y respuestas son EXACTAMENTE las de la página');
-  // 21 dic 2026 (encargo de Ricardo): «¿Cuánto cuesta?» y «¿En qué moneda se paga?» llevan precios y formas de pago, tal cual el encargo; el resto del FAQPage, no
-  const RESP_NUEVAS = ["Depende de la línea. En la Línea Triangular los precios están publicados: las apps de Delta desde $30 al mes y las páginas web desde $10 al mes. En la Línea Hexagonal el precio depende del alcance y se lo damos después del diagnóstico gratis de 30 minutos.","En dólares a la tasa BCV del día. Puede pagar por Pago Móvil, transferencia, Zelle o USDT."];
+  // 21 dic 2026 (encargo de Ricardo): «¿Cuánto cuesta?» y «¿En qué moneda se paga?» llevaban precios y formas de pago.
+  // 22 dic 2026 (encargo de Ricardo): la home ya no muestra precios de F&V ni enumera métodos de pago; textos exactos del encargo.
+  const RESP_NUEVAS = ["Depende de la línea. En la Línea Triangular los precios están publicados en la página de cada producto. En la Línea Hexagonal el precio depende del alcance y se lo damos después del diagnóstico gratis de 30 minutos.","En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp."];
   ok(f.mainEntity[0].acceptedAnswer.text === RESP_NUEVAS[0] && f.mainEntity[1].acceptedAnswer.text === RESP_NUEVAS[1], 'JSON-LD y página: respuestas nuevas de «¿Cuánto cuesta?» y «¿En qué moneda se paga?»');
-  ok(!/\$|USD|desde/.test(JSON.stringify(f.mainEntity.slice(2))), 'JSON-LD: el resto del FAQPage no trae precios');
+  ok(!/\$|USD|desde/.test(JSON.stringify(f.mainEntity)), 'JSON-LD: el FAQPage no trae precios (22 dic 2026: tampoco «¿Cuánto cuesta?»)');
+  ok(!/Zelle|Pago M[oó]vil|USDT|transferencia/i.test(JSON.stringify(f.mainEntity)), 'JSON-LD: el FAQPage no enumera métodos de pago');
   // TODO del dueño: ProfessionalService.priceRange ($4.99 - $3000) sigue en el JSON-LD; no se toca hasta que decida
 }
 
@@ -246,9 +261,10 @@ if (ld) {
 const visible = texto(main);
 // La calculadora de la brecha (#brecha) muestra montos del USUARIO, no precios de F&V: es la ÚNICA zona exenta de la regla de cero precios
 const mainSinExcepcion = main.replace(/<section\b[^>]*data-sin-precios-excepcion="brecha"[\s\S]*?<\/section>/, '');
-// 21 dic 2026 (encargo de Ricardo): únicas frases con precio fuera de #brecha, escritas tal cual en el encargo (lado «Páginas web» y respuesta de «¿Cuánto cuesta?»)
-const FRASES_CON_PRECIO = ['Desde $10 al mes, o pago único.', 'En la Línea Triangular los precios están publicados: las apps de Delta desde $30 al mes y las páginas web desde $10 al mes.'];
-const FRASES_PAGO = ['Puede pagar por Pago Móvil, transferencia, Zelle o USDT.'];   // única mención de formas de pago (respuesta de «¿En qué moneda se paga?»)
+// 21 dic 2026: había frases con precio y formas de pago permitidas fuera de #brecha.
+// 22 dic 2026 (encargo de Ricardo): ya no hay ninguna; la home no muestra precios de F&V ni enumera métodos de pago (listas vacías).
+const FRASES_CON_PRECIO = [];
+const FRASES_PAGO = [];
 const quitarFrases = (s, lista) => lista.reduce((acc, f) => acc.split(f).join(' '), s);
 const visiblePrecios = quitarFrases(texto(mainSinExcepcion), FRASES_CON_PRECIO.concat(FRASES_PAGO));
 ok(mainSinExcepcion.length < main.length && (main.match(/data-sin-precios-excepcion=/g) || []).length === 1, 'solo hay una zona exenta de la regla de precios: #brecha');
@@ -256,6 +272,9 @@ ok(!/\$|USD|Bs\.|%|\bdesde\b/i.test(visiblePrecios), 'CERO precios en el texto v
 ok(!/\bExpress\b/i.test(texto(html)), '«Express» no existe');
 ok(!/10x|garantizad|testimonio|casos? de éxito/i.test(visible), 'sin «10x», «garantizado», testimonios ni casos inventados');
 ok(!/Zelle|Pago M[oó]vil|PayPal|Binance|USDT|transferencia|tarjeta|efectivo/i.test(quitarFrases(visible, FRASES_PAGO)), 'no se muestran métodos de pago');
+// 22 dic 2026 (encargo de Ricardo): palabras prohibidas en toda la página (texto, metadatos y JSON-LD)
+ok(!/auditor[ií]a|audita|asesor[ií]a financiera|asesor financiero|Odoo|Dynamics 365/i.test(html.replace(/<!-- (header|footer):inicio[\s\S]*?<!-- \1:fin -->/g, '')), 'sin «auditoría», «audita», «asesoría financiera», «asesor financiero», «Odoo» ni «Dynamics 365»');
+ok(!/precios? (claros )?en d[oó]lares/i.test(titulo + ' ' + descripcion) && !/servicios|productos/i.test(titulo), 'título y descripción sin «servicios»/«productos con precios en dólares»');
 ok(!/contabilidad|n[oó]mina|bot 24\/7|lectura mensual|contadores|cupos|quedan \d/i.test(quitarFrases(visible, ['Logística, Cobranza, Distribución y Contabilidad.'])), 'nada de productos que no existen todavía ni de cupos o urgencia');
 ok(!pal('tú|tu|tus|ti|puedes|quieres|necesitas|decides|pagas|tienes').test(visible), 'todo el inicio habla de «usted» (sin «tú»)');
 ok(!/Asesor F&V|Sesión Clara|datos en vivo/i.test(visible), 'no aparecen «Asesor F&V», «Sesión Clara» ni «datos en vivo»');

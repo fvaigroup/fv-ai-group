@@ -26,7 +26,7 @@
 //      (cols = 2, 3 o 4 en escritorio; 1 en el teléfono y 2 en tablet; opcional nivel="3" = encabezado del nombre);
 //   3) se rellenan las figuras interactivas compartidas (hexágono y triángulo de las líneas), una por marcador:
 //        <!-- figura:inicio forma="hex" -->  ...  <!-- figura:fin -->      (forma = hex | tri; el contenido sale de partials/figura-<forma>.html;
-//        con trato="tu" los textos en «usted» pasan a «tú», ver TRATO_TU)
+//        con trato="tu" los textos en «usted» pasan a «tú», ver TRATO_TU; con precio="no" se quitan las frases con precio, ver SIN_PRECIO)
 //      Así los lados y sus textos se editan en un solo lugar y el inicio, /hexagonal y /triangular no se desincronizan;
 //   3a) se rellena el JSON-LD de los cursos desde assets/eventos.js (scripts/eventos-jsonld.js):
 //        <!-- curso-jsonld:inicio curso="finanzas-con-ia" fecha="AAAA-MM-DD" -->  ...  <!-- curso-jsonld:fin -->   (Course)
@@ -97,6 +97,11 @@ const TRATO_TU = {
     ['Apps para su negocio:', 'Apps para tu negocio:'],
     ['Su página lista para vender', 'Tu página lista para vender'],
   ],
+};
+// precio="no" en el marcador: se quitan de la figura las frases con precio de F&V (el inicio no muestra precios, encargo de
+// Ricardo del 22 dic 2026; /triangular sí los muestra). Si una frase ya no está en el partial, el build falla para que se actualice.
+const SIN_PRECIO = {
+  tri: [' Desde $10 al mes, o pago único.'],
 };
 // eventos="<pagina>" en el marcador: la analítica de los botones de la figura lleva el nombre de esa página
 // (data-evento="inicio_lado_<forma>_…" → "<pagina>_lado_…" y data-cta="inicio_lineas" → "<pagina>_lados").
@@ -277,6 +282,13 @@ function insertarFiguras(html, archivo) {
       for (const [usted, tu] of TRATO_TU[a.forma]) {
         if (!parcial.includes(usted)) throw new Error(`${donde}: trato="tu": no está «${usted}» en partials/figura-${a.forma}.html (actualizar TRATO_TU)`);
         parcial = parcial.split(usted).join(tu);
+      }
+    }
+    if (a.precio !== undefined) {
+      if (a.precio !== 'no' || !SIN_PRECIO[a.forma]) throw new Error(`${donde}: precio="${a.precio}" no se admite con forma="${a.forma}" (solo precio="no" en: ${Object.keys(SIN_PRECIO).join(', ')})`);
+      for (const frase of SIN_PRECIO[a.forma]) {
+        if (!parcial.includes(frase)) throw new Error(`${donde}: precio="no": no está «${frase.trim()}» en partials/figura-${a.forma}.html (actualizar SIN_PRECIO)`);
+        parcial = parcial.split(frase).join('');
       }
     }
     if (a.eventos !== undefined) {
