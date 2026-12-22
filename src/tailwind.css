@@ -5380,6 +5380,9 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
    Sin verde ni morado. Vidrio sin backdrop-filter fuera de la portada (fondo liso: el desenfoque no se ve y cuesta en el celular). */
 .cs .kit-sec .kit-vidrio, .cs .kit-sec-libre .kit-vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; }
 .kit-js .cs-sin-js { display: none; } /* respaldo que solo se lee sin JS */
+/* Celular: las manchas de la malla quedan quietas (22 dic 2026). Medido con Lighthouse móvil en las mismas condiciones: la malla que flota era
+   lo que más bloqueaba el hilo principal (TBT 0,6–2,3 s → 0,14–0,64 s sin ella). En escritorio sigue flotando. */
+@media (max-width: 767px) { .cs .kit-mancha { animation: none; } }
 .cs-mas { margin: 1.5rem 0 0; }
 /* ---- Portada: la palabra gigante cabe a 320 px (CONSULTORÍA, 11 letras); el mínimo del kit (2.2rem) desbordaría la columna de 272 px ---- */
 .cs-marca { font-size: clamp(1.9rem, calc(128cqi / var(--kit-letras, 8)), 6.5rem); }
@@ -5407,7 +5410,9 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .cs-hall-q { min-height: 2.7em; margin: 0; color: #fff; font: 600 .875rem/1.35 'Geist', sans-serif; }
 .cs-acc { display: flex; align-items: center; gap: .7rem; padding: .7rem .85rem; border-radius: .9rem; border: 1px solid rgba(var(--k1), .4); background: rgba(var(--k1), .08); }
 .cs-acc .kit-orden-p { flex: none; }
-.cs-acc p { display: grid; gap: .15rem; min-width: 0; min-height: 2.6em; margin: 0; align-content: center; }
+.cs-acc p { display: grid; gap: .15rem; min-width: 0; min-height: 3.3rem; margin: 0; align-content: center; }
+@media (max-width: 479px) { .cs-hall-q { min-height: 4.05em; } .cs-acc p { min-height: 5.25rem; } .cs-hall-t { letter-spacing: .02em; } }
+@media (max-width: 379px) { .cs-hall-t { font-size: .625rem; } } /* alto reservado: cambiar de opción no mueve la página */
 .cs-acc b { color: #fff; font: 700 .8125rem/1.3 'Space Grotesk', sans-serif; }
 .cs-acc small { color: #cbd5e1; font-size: .75rem; line-height: 1.3; }
 /* ---- Así se ve un hallazgo: las cinco partes y la ficha de ejemplo por lado ---- */

@@ -138,27 +138,27 @@
   var O = {
     base: op('Elija arriba qué le preocupa y abrimos primero el lado que más le corresponde.', 'Ver la empresa completa', 'numeros',
       'Los bolívares cobrados quedan parados varios días antes de usarse.',
-      'Usar o cambiar los bolívares el mismo día del cobro', 'Administración · Desde este mes', BASE_WA),
+      'Usar los bolívares el mismo día del cobro', 'Administración · Este mes', BASE_WA),
     ganancia: op(NOTA('numeros'), 'No ve la ganancia', 'numeros',
       'Cinco productos se venden por debajo de su costo de reposición.',
-      'Ajustar sus precios al costo de reponerlos', 'Administración · Antes de la próxima compra',
+      'Ajustar sus precios al costo de reponerlos', 'Administración · Esta semana',
       BASE_WA + ' Me preocupa que vendo, pero no veo la ganancia.'),
     ventas: op(NOTA('clientes'), 'Bajan las ventas', 'clientes',
-      'Ocho clientes concentran la mayor parte de la ganancia y tres dejaron de comprar.',
-      'Llamar a esos tres clientes, cada uno con su responsable', 'Gerencia de ventas · Este mes',
+      'Ocho clientes concentran la ganancia y tres dejaron de comprar.',
+      'Llamar a esos tres clientes', 'Gerencia de ventas · Este mes',
       BASE_WA + ' Me preocupa no saber por qué bajan las ventas.'),
     depende: op(NOTA('procesos'), 'Todo depende del dueño', 'procesos',
-      'Los mensajes de WhatsApp tardan horas en responderse: todo pasa por una sola persona.',
-      'Respuestas listas y un responsable por turno', 'Coordinación de ventas · Desde la próxima semana',
+      'Los mensajes de WhatsApp tardan horas: todo pasa por una persona.',
+      'Respuestas listas y un responsable por turno', 'Ventas · Desde la próxima semana',
       BASE_WA + ' Me preocupa que todo depende de mí.'),
     crecer: op(NOTA('estrategia'), 'Crecer con orden', 'estrategia',
       'La meta del año existe, pero cada área la mide distinto.',
-      'Tres indicadores comunes, revisados cada mes por la gerencia', 'Gerencia general · Próxima reunión de gerencia',
+      'Tres indicadores comunes para la gerencia', 'Gerencia general · Este trimestre',
       BASE_WA + ' Quiero crecer con orden.')
   };
   // t4b del plan de ejemplo repite la acción de «ganancia»: si esa es la primera fila, la segunda muestra la de los bolívares
-  O.ganancia.ej.t4b = 'Usar o cambiar los bolívares el mismo día del cobro';
-  O.ganancia.ej.t4bq = 'Administración · Desde este mes';
+  O.ganancia.ej.t4b = 'Usar los bolívares el mismo día del cobro';
+  O.ganancia.ej.t4bq = 'Administración · Este mes';
 
   var fichas = raiz.querySelector('[data-cs-fichas]');
   var maq = raiz.querySelector('[data-cs-maq]');
