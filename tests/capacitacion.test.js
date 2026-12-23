@@ -146,7 +146,7 @@ ok(/<a href="#formato" class="kit-btn"[^>]*>Ver qué formato me sirve<\/a>/.test
   ok(new RegExp('id="cp-pet-' + a + '"').test(main) && new RegExp('data-kit-copiar="#cp-pet-' + a + '"[^>]*data-anuncio="[^"]+" hidden>').test(main), 'pedido bueno copiable (con aviso accesible): ' + a);
   ok(new RegExp('data-cp-res[^>]*data-cp-area="' + a + '"|data-cp-area="' + a + '"[^>]*data-cp-res').test(main), 'lugar del resultado de ejemplo: ' + a);
 });
-ok(/data-kit-pestanas data-evento="capacitacion_consulta"/.test(main), 'pestañas medidas con el patrón del kit');
+ok(/data-kit-pestanas data-kit-evento="capacitacion_consulta"/.test(main), 'pestañas medidas con el kit, un solo envío por cambio (23 dic 2026: antes data-evento, que medicion.js enviaba otra vez)');
 ok(/data-kit-antes/.test(main), 'comparador antes y después del kit');
 const FAQ = [
   ['¿Hay que saber de tecnología?', 'No. Se explica sin palabras técnicas y con ejemplos de su empresa.'],
