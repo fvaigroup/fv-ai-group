@@ -87,7 +87,7 @@ igual(Object.keys(C.PREOCUPA).sort(), ['base'].concat(ops.map(o => o[0])).sort()
 ok(C.PREOCUPA.ganancia === 'numeros' && C.PREOCUPA.ventas === 'clientes' && C.PREOCUPA.depende === 'procesos' && C.PREOCUPA.crecer === 'estrategia', 'preocupación → lado');
 ok(/evento: 'consultoria_preocupacion'/.test(js) && /KIT\.pestanas\(fichas\)\.elegir\(PREOCUPA\[id\]/.test(js), 'el selector mide con el kit y abre el lado sin evento');
 C.LADOS.forEach(l => ok(new RegExp('role="tab" id="cs-t-' + l.id + '" aria-controls="cs-p-' + l.id + '"[^>]*data-pestana="' + l.id + '">' + l.nombre + '<').test(main), 'pestaña del lado ' + l.nombre));
-ok(/data-kit-pestanas data-evento="consultoria_hallazgo"/.test(main), 'pestañas medidas con el patrón del kit');
+ok(/data-kit-pestanas data-kit-evento="consultoria_hallazgo"/.test(main), 'pestañas medidas con el kit, un solo envío por cambio (23 dic 2026: antes data-evento, que medicion.js enviaba otra vez)');
 
 // ---------- 5) estructura y textos que fija el encargo ----------
 const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
