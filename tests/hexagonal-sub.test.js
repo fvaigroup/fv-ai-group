@@ -213,6 +213,8 @@ const css = leer('src/tailwind.css');
   const bloque = (css.match(new RegExp('/\\* ===== ' + b + ':base ===== \\*/([\\s\\S]*?)/\\* ===== /' + b + ':base ===== \\*/')) || [])[1] || '';
   ok(bloque.includes('.' + c + ' > section:not(#portada) { content-visibility: auto; contain-intrinsic-block-size: auto var(--cv, 900px); }'), p.slug + ': las secciones de abajo con content-visibility (la portada no)');
   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]).filter(id => id !== 'portada');
+  // 23 dic 2026: con #ancla en la dirección no se aplica content-visibility (con altos estimados, el navegador se pasaba de largo)
+  ok(bloque.includes('.con-ancla .' + c + ' > section:not(#portada) { content-visibility: visible; }') && /if\(location\.hash\)document\.documentElement\.classList\.add\('con-ancla'\)/.test(p.head), p.slug + ': los enlaces con ancla llegan a su sección');
   ids.forEach(id => ok(new RegExp('\\.' + c + ' > #' + id + ' \\{ --cv: \\d+px; \\}[\\s\\S]*@media \\(min-width: 768px\\) \\{[^\\n]*\\.' + c + ' > #' + id + ' \\{ --cv: \\d+px; \\}').test(bloque), p.slug + ': alto reservado de #' + id + ' en el celular y en escritorio'));
   ok(/<svg class="kit-vuelo" data-kit-vuelo data-kit-vuelo-diferido /.test(p.main), p.slug + ': la luciérnaga arranca con el primer gesto');
   ok(bloque.includes('@media (max-width: 767px) { .' + c + '-hero .kit-pregunta, .' + c + '-opciones { padding-left: 4.5rem; } }'), p.slug + ': en el celular la pregunta de la portada va a la derecha de Luci');

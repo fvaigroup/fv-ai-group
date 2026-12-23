@@ -5657,6 +5657,8 @@ html:not(.kit-js) .cs .kit-tiempo-pant { display: none; } /* sin JS las pantalla
 .cp > section:not(#portada) { content-visibility: auto; contain-intrinsic-block-size: auto var(--cv, 900px); }
 .cp > #esencial { --cv: 783px; } .cp > #formato { --cv: 1443px; } .cp > #formatos { --cv: 2357px; } .cp > #consulta { --cv: 1893px; } .cp > #antes-despues { --cv: 929px; } .cp > #calculadora { --cv: 999px; } .cp > #como-se-prepara { --cv: 1129px; } .cp > #preguntas { --cv: 525px; } .cp > #cierre { --cv: 482px; }
 @media (min-width: 768px) { .cp > #esencial { --cv: 231px; } .cp > #formato { --cv: 616px; } .cp > #formatos { --cv: 745px; } .cp > #consulta { --cv: 995px; } .cp > #antes-despues { --cv: 770px; } .cp > #calculadora { --cv: 581px; } .cp > #como-se-prepara { --cv: 502px; } .cp > #preguntas { --cv: 498px; } .cp > #cierre { --cv: 379px; } }
+/* Con #ancla en la dirección (enlace compartido) no se aplica: con altos estimados el navegador se pasaría de largo. La clase la pone el script del <head> */
+.con-ancla .cp > section:not(#portada) { content-visibility: visible; }
 /* ===== /capacitacion:base ===== */
 
 /* ===== finanzas-con-ia:base ===== */
