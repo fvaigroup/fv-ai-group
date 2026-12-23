@@ -1,0 +1,3 @@
+/* M12: en las páginas ▲ (main con .linea-tri) la barra de avance, la de carga y el botón de subir toman verde y morado */
+html:has(main.linea-tri) :is(#scroll-progress, #page-load-bar) { background: linear-gradient(90deg, #4ade80, #FFFFFF, #a855f7) !important; box-shadow: 0 0 8px rgba(74, 222, 128, .45); }
+html:has(main.linea-tri) #scroll-top { background-image: linear-gradient(to bottom right, #4ade80, #FFFFFF, #a855f7); }
