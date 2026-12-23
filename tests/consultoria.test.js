@@ -106,7 +106,7 @@ ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad
 ].forEach(t => ok(txt.includes(t), 'texto «' + t + '»'));
 const FAQ = [
   ['¿Cuánto cuesta?', 'Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.'],
-  ['¿Quién hace el trabajo?', 'Los dos socios de F&V, Ricardo Freitas y Cristhian Vargas, participan en cada proyecto. Sin subcontratistas. Conózcalos .'],
+  ['¿Quién hace el trabajo?', 'Los dos socios de F&V, Ricardo Freites y Cristhian Vargas, participan en cada proyecto. Sin subcontratistas. Conózcalos .'],
   ['¿Qué pasa si mis datos están incompletos?', 'Trabajamos con lo que tenga y le decimos con claridad qué no se pudo analizar.'],
   ['¿Reemplaza a mi contador?', 'No. Leemos y explicamos sus números para decidir mejor. Certificar estados financieros le corresponde a su contador público.'],
   ['¿Ustedes también implementan?', 'Sí. Hacemos el ciclo completo: diagnóstico, arquitectura, implementación y soporte continuo, todo resuelto por nosotros, sin subcontratistas. Y nos quedamos después de la implementación para que funcione.']

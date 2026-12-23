@@ -57,7 +57,7 @@ const ld = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/
 const about = ld.find(x => x['@type'] === 'AboutPage');
 ok(about && about.mainEntity && /F&V/.test(JSON.stringify(about)), 'nosotros: JSON-LD AboutPage');
 ok(!ld.some(x => x['@type'] === 'FAQPage'), 'nosotros: sin FAQPage (la página no tiene preguntas)');
-ok(/Ricardo Freitas/.test(JSON.stringify(about)) && /Cristhian Vargas/.test(JSON.stringify(about)), 'nosotros: el JSON-LD nombra a los dos socios');
+ok(/Ricardo Freites/.test(JSON.stringify(about)) && /Cristhian Vargas/.test(JSON.stringify(about)), 'nosotros: el JSON-LD nombra a los dos socios');
 
 // ---------- secciones en orden
 const SECCIONES = ['portada', 'esencial', 'equipo', 'proceso', 'antes-despues', 'diferencial', 'historia', 'ubicacion', 'cierre'];
@@ -71,7 +71,7 @@ ok(pos.every(p => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), 'no
   'Consultoría estratégica de IA, automatización e ingeniería web para empresas que exigen resultados medibles.',
   'Agende su diagnóstico gratis',
   'Dos socios, un mismo estándar en cada proyecto. Quienes fundamos F&V somos quienes lideramos su solución.',
-  'Ricardo Freitas', 'Fundador · Dirección técnica y finanzas',
+  'Ricardo Freites', 'Fundador · Dirección técnica y finanzas',
   'Dirige la arquitectura técnica, la ingeniería de IA y la estructura financiera de cada proyecto. Su obsesión: que cada implementación entregue resultados medibles, estables y sin fricción.',
   'Cristhian Vargas', 'Socio · Marketing, diseño y legal',
   'Lidera la dirección visual, la experiencia de usuario, la estrategia comercial y los marcos legales. Se asegura de que cada solución sea clara, cumpla lo prometido y eleve el valor percibido del negocio.',
