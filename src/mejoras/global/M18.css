@@ -1,0 +1,16 @@
+/* M18: una malla que se note. Dos manchas por página con tiempos distintos, recorrido de 15 % y un vaivén de color entre las dos.
+   Sin filter: blur (el degradado ya es suave): cuesta menos que antes. En el celular, una sola mancha y quieta. No toca la portada del inicio. */
+main:is(.linea-hex, .linea-tri) .kit-mancha { filter: none; will-change: auto; }
+main:is(.linea-hex, .linea-tri) .kit-mancha-1 { width: 58vmax; height: 58vmax; background: radial-gradient(circle, rgba(var(--k1), .46), rgba(var(--k1), .14) 38%, transparent 68%); animation: m18-ida 13s ease-in-out infinite alternate; }
+main:is(.linea-hex, .linea-tri) .kit-mancha-2 { width: 62vmax; height: 62vmax; background: radial-gradient(circle, rgba(var(--k2), .46), rgba(var(--k2), .14) 38%, transparent 68%); animation: m18-vuelta 17s ease-in-out infinite alternate; }
+main:is(.linea-hex, .linea-tri) .kit-mancha-3 { display: none; }
+main:is(.linea-hex, .linea-tri) .kit-mancha-3:first-child { display: block; }
+main:is(.linea-hex, .linea-tri) .kit-mesh-suave .kit-mancha { opacity: .5; }
+@keyframes m18-ida { from { translate: -4% -4%; opacity: .75; } to { translate: 15% 12%; opacity: .4; } }
+@keyframes m18-vuelta { from { translate: 5% 6%; opacity: .4; } to { translate: -15% -10%; opacity: .75; } }
+main .kit-mesh.is-pausa .kit-mancha { animation-play-state: paused; }
+@media (max-width: 767px) {
+  main:is(.linea-hex, .linea-tri) .kit-mancha { animation: none; opacity: .5; }
+  main:is(.linea-hex, .linea-tri) .kit-mesh .kit-mancha ~ .kit-mancha { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { main:is(.linea-hex, .linea-tri) .kit-mancha { animation: none; opacity: .55; } }
