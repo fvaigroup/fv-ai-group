@@ -30,3 +30,5 @@ fuentes.forEach(([f, h]) => {
 });
 (fs.existsSync(path.join(RAIZ, 'partials/mejoras')) ? fs.readdirSync(path.join(RAIZ, 'partials/mejoras')) : []).filter(f => /\.html$/.test(f)).forEach(f => ok(usadas.has(f.replace(/(-antes)?\.html$/, '')), `partials/mejoras/${f} se usa en alguna página`));
 console.log(`mejoras: ${n} comprobaciones${process.exitCode ? ' (CON FALLAS)' : ' correctas'}`);
+// una prueba por mejora, en su propio archivo: al revertir la mejora se va con ella
+if (fs.existsSync(path.join(__dirname, 'mejoras'))) fs.readdirSync(path.join(__dirname, 'mejoras')).sort().forEach(f => require('./mejoras/' + f));
