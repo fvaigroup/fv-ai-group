@@ -204,7 +204,8 @@ ok(bloque.length > 1000 && ![...bloque.matchAll(/linear-gradient\(([^;]*)\)/g)].
 ok(css.lastIndexOf('/* ===== capacitacion:base ===== */') < css.lastIndexOf('finanzas-con-ia'), 'el bloque de capacitación va antes del de finanzas-con-ia');
 
 // ---------- 8) SEO: título, canonical y JSON-LD (Service sin oferta, BreadcrumbList y FAQPage con las preguntas visibles) ----------
-ok(/<title>Capacitación en inteligencia artificial para empresas \| F&amp;V AI Group<\/title>/.test(head) && /<link rel="canonical" href="https:\/\/www\.fvaigroup\.com\/hexagonal\/capacitacion">/.test(head), 'título y canonical de siempre');
+// 22 dic 2026 (encargo de Ricardo, commit 4: SEO): título y descripción nuevos, más precisos; antes «Capacitación en inteligencia artificial para empresas»
+ok(/<title>Capacitación en IA para empresas: 5 formatos \| F&amp;V AI Group<\/title>/.test(head) && /<link rel="canonical" href="https:\/\/www\.fvaigroup\.com\/hexagonal\/capacitacion">/.test(head), 'título nuevo y canonical de siempre');
 ok(lds.length === 1, 'un JSON-LD');
 const grafo = lds.map(s => JSON.parse(s)).flatMap(o => o['@graph'] || [o]);
 const tipo = t => grafo.find(o => o['@type'] === t);

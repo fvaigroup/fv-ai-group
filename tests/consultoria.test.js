@@ -151,7 +151,8 @@ ok(!VERDE_MORADO.test(main) && !VERDE_MORADO.test(bloque) && !VERDE_MORADO.test(
 ok(bloque.length > 1000 && ![...bloque.matchAll(/linear-gradient\(([^;]*)\)/g)].some(m => /k1|00FFFF|0, ?255, ?255/i.test(m[1]) && /k2|FF8C00|255, ?140, ?0/i.test(m[1]) && !/255, ?255, ?255|#fff/i.test(m[1])), 'degradados cian↔naranja con blanco en medio');
 
 // ---------- 8) SEO: título, descripción, canonical y JSON-LD (Service, BreadcrumbList y FAQPage con las preguntas visibles) ----------
-ok(/<title>Consultoría con inteligencia artificial para empresas \| F&amp;V AI Group<\/title>/.test(head) && /<link rel="canonical" href="https:\/\/www\.fvaigroup\.com\/hexagonal\/consultoria">/.test(head), 'título y canonical de siempre');
+// 22 dic 2026 (encargo de Ricardo, commit 4: SEO): título y descripción nuevos, más precisos; antes «Consultoría con inteligencia artificial para empresas»
+ok(/<title>Consultoría con IA: su empresa desde 6 lados \| F&amp;V AI Group<\/title>/.test(head) && /<link rel="canonical" href="https:\/\/www\.fvaigroup\.com\/hexagonal\/consultoria">/.test(head), 'título nuevo y canonical de siempre');
 ok(lds.length >= 1, 'tiene JSON-LD');
 const grafo = lds.map(s => JSON.parse(s)).flatMap(o => o['@graph'] || [o]);
 const tipo = t => grafo.find(o => o['@type'] === t);
