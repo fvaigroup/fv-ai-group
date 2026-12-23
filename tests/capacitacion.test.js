@@ -91,9 +91,13 @@ P.personas.forEach(p => P.lugar.forEach(l => P.busca.forEach(b => {
     ok(cabeP(a, p.id) || /Sería (solo para usted|para un grupo de hasta \d personas de su equipo)\./.test(q.alternaPorque), k + ': si el grupo es más grande, lo dice');
   }
   const m = C.mensaje(r);
-  ok(m.startsWith(C.BASE_WA + ' Me interesa ') && m.includes(F[q.formato].nombre) && m.includes(p.wa.replace(/^solo yo$/, 'solo yo, una persona')) && m.includes(l.wa) && m.includes(b.wa), k + ': el WhatsApp lleva el formato y las respuestas');
+  ok(m.startsWith(C.BASE_WA + ' Me interesa ') && m.includes(F[q.formato].nombre) && m.includes(p.wa) && m.includes(l.wa) && m.includes(b.wa), k + ': el WhatsApp lleva el formato y las respuestas');
 })));
 ok(combos === 48, 'las 48 combinaciones');
+// 23 dic 2026: a una sola persona se le escribe en singular
+ok(C.mensaje({ personas: 'uno', lugar: 'oficina', busca: 'dominar' }).endsWith('. Es solo para mí, en la oficina de F&V, y busco dominar la IA en la gestión.'), 'mensaje de una persona, en singular');
+ok(C.mensaje({ personas: 'seis', lugar: 'sede', busca: 'conciliar' }).endsWith('. Somos de 2 a 6 personas, en nuestra empresa, y buscamos conciliar pagos.'), 'mensaje de un grupo, en plural');
+ok(!/su grupo/.test(C.recomendar({ personas: 'uno', lugar: 'oficina', busca: 'conciliar' }).porque), 'a una persona no se le habla de «su grupo»');
 // casos fijos
 ok(C.recomendar({ personas: 'seis', lugar: 'sede', busca: 'conciliar' }).formato === 'finanzas', '2 a 6, sede, conciliar → Finanzas con IA');
 ok(C.recomendar({ personas: 'ocho', lugar: 'sede', busca: 'conciliar' }).formato === 'equipo', '7 u 8 no caben en Finanzas con IA → Formación para su equipo');

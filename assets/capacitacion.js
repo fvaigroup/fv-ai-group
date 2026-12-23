@@ -43,7 +43,7 @@
   // «Encuentre su formato»: tres preguntas (las del encargo). hasta = personas como máximo de esa respuesta (Infinity = más de 8).
   var PREGUNTAS = {
     personas: [
-      { id: 'uno', txt: 'Solo yo', hasta: 1, wa: 'solo yo' },
+      { id: 'uno', txt: 'Solo yo', hasta: 1, wa: 'solo para mí' },
       { id: 'seis', txt: '2 a 6', hasta: 6, wa: 'de 2 a 6 personas' },
       { id: 'ocho', txt: '7 u 8', hasta: 8, wa: '7 u 8 personas' },
       { id: 'mas', txt: 'Más de 8', hasta: Infinity, wa: 'más de 8 personas' }
@@ -137,7 +137,7 @@
     else {
       formato = 'equipo';
       porque = r.lugar === 'oficina'
-        ? 'Ningún formato fijo encaja exacto con lo que marcó. Esta se arma a la medida de su grupo y se dicta en su sede.'
+        ? 'Ningún formato fijo encaja exacto con lo que marcó. Esta se arma a la medida de ' + (r.personas === 'uno' ? 'lo que necesita' : 'su grupo') + ' y se dicta en su sede.'
         : 'Ningún formato fijo encaja exacto con lo que marcó. Esta se arma a la medida: según cuántas personas son y qué necesitan aprender.';
     }
     var alterna = null, alternaPorque = '';
@@ -164,8 +164,9 @@
   function mensaje(r) {
     var rec = recomendar(r);
     if (!rec.completo) return BASE_WA;
-    return BASE_WA + ' Me interesa ' + conArt(rec.formato) + '. Somos ' + opcion('personas', r.personas).wa.replace(/^solo yo$/, 'solo yo, una persona') +
-      ', ' + opcion('lugar', r.lugar).wa + ' y buscamos ' + opcion('busca', r.busca).wa + '.';
+    var uno = r.personas === 'uno';
+    return BASE_WA + ' Me interesa ' + conArt(rec.formato) + (uno ? '. Es ' : '. Somos ') + opcion('personas', r.personas).wa +
+      ', ' + opcion('lugar', r.lugar).wa + (uno ? ', y busco ' : ', y buscamos ') + opcion('busca', r.busca).wa + '.';
   }
   // Mensaje de WhatsApp de cada formato (tabla)
   function mensajeFormato(id) {
