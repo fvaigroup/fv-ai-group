@@ -5468,6 +5468,7 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .cs-mapa-aviso { margin: 0; color: #cbd5e1; font-size: .875rem; line-height: 1.5; }
 @media (max-width: 1023px) { .cs-mapa-wa { padding-left: 5.5rem; } } /* Luci (abajo a la izquierda, 68–80 px de ancho) no tapa el botón */
 /* ---- Cómo se hace: pantallas del portátil ---- */
+html:not(.kit-js) .cs .kit-tiempo-pant { display: none; } /* sin JS las pantallas quedarían vacías (los datos de ejemplo los escribe el JS): se leen los pasos */
 .kit-tiempo-txt .cs-lados-lista { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .35rem .9rem; }
 .kit-tiempo-txt .cs-lados-lista li { display: flex; align-items: center; gap: .45rem; font-size: .875rem; }
 .cs-lados-lista li::before { content: ""; flex: none; width: .5rem; height: .5rem; background: rgb(var(--k1)); clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
