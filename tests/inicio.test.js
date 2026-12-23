@@ -464,7 +464,7 @@ ok((webMain.match(/class="web-chip" data-chip="/g) || []).length >= 93, 'página
 ok(webTxt.includes('Próximamente: pago con tarjeta en línea, cuando haya una pasarela que funcione en Venezuela.'), 'páginas web: «Próximamente: pago con tarjeta en línea…» del dueño');
 const webPasos = [...webMain.matchAll(/<li class="web-paso[^"]*" data-web-paso="(\d)"/g)].map(m => m[1]).join('');
 ok(webPasos === '1234567' && ['Conversamos', 'Pagas para empezar:', 'Nos envías tus textos y fotos.', 'Te mostramos la maqueta', 'Construimos tu página', 'Publicamos', 'Te acompañamos:'].every(p => webSec('proceso').includes(p)), 'páginas web: los 7 pasos, en orden');
-ok(webSec('proceso').includes('Formas de pago: Pago Móvil, Transferencia o USDT. En bolívares, a la tasa BCV del día.'), 'páginas web: formas de pago exactas');
+ok(webSec('proceso').includes('Cómo pagas: En dólares, a la tasa BCV del día. Te damos las formas de pago por WhatsApp.'), 'páginas web: formas de pago exactas');
 const WEB_FAQ = [
   ['¿El dominio es mío?', 'Sí, siempre se registra a nombre de tu negocio.'],
   ['¿Hay contrato o permanencia?', 'No. En el plan mensual puedes cancelar cuando quieras.'],

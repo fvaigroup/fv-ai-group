@@ -54,7 +54,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
     'Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.', 'Ver la capacitación',
     'Cálculo aproximado con la variación que usted indique. No es una predicción ni una recomendación financiera.',
     '¿Cuánto cuesta?', 'Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.',
-    '¿En qué moneda se paga?', 'En dólares a la tasa BCV del día. Puede pagar por Pago Móvil, transferencia, Zelle o USDT.',
+    '¿En qué moneda se paga?', 'En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp.',
     '¿Quién hace el trabajo?', 'Sin subcontratistas', '¿Y si mi negocio es pequeño?'
   ].forEach(t => ok(p.txt.includes(t), 'hexagonal: texto «' + t.slice(0, 60) + '»'));
   ok((p.main.match(/data-kit-sel="/g) || []).length === 5 && /aria-pressed="true"[^>]*data-kit-sel="empresa"|data-kit-sel="empresa"[^>]*aria-pressed="true"/.test(p.main), 'hexagonal: selector de 5 organizaciones, «Empresa» elegida');

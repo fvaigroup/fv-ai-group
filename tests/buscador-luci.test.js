@@ -267,6 +267,12 @@ P.forEach(([q, destino, re]) => {
   ok(r && re.test(r.a), 'Luci «' + q + '»: ' + (r && r.a));
   ok(destino.split('|').some(d => (d === 'wa' ? esWa(r.c) : r.c.h === d)), 'Luci «' + q + '»: botón a ' + destino + ' (salió ' + r.c.h + ')');
 });
+// 23 dic 2026 (M2): cómo se le paga a F&V: una sola frase en todo el sitio, sin lista de métodos
+ok(resp(L, '¿Cómo pago?').a === 'En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp.', 'Luci «usted»: cómo se paga');
+ok(resp(LT, '¿Aceptan Zelle o Zinli?').a === 'En dólares, a la tasa BCV del día. Te damos las formas de pago por WhatsApp.', 'Luci «tú»: cómo se paga');
+['contacto.html', 'hexagonal.html', 'ejecutivos.html', 'club.html'].forEach(f => ok(leer(f).includes('Le damos las formas de pago por WhatsApp.'), f + ': cómo se paga'));
+['triangular.html', 'triangular/delta/logistica.html', 'triangular/paginas-web.html', 'triangular/cursos/finanzas-con-ia.html', 'productos.html'].forEach(f => ok(leer(f).includes('Te damos las formas de pago por WhatsApp.'), f + ': cómo se paga'));
+fs.readdirSync(RAIZ).filter(f => /\.html$/.test(f) && f !== 'terminos.html').forEach(f => ok(!/(Puedes? pagar|pagaderos|Pagas)[^<]{0,80}(Zinli|USDT|Zelle)/.test(leer(f)), f + ': sin lista de métodos para pagarle a F&V'));
 // todos los atajos de cada página tienen respuesta
 [...leer('assets/luci.js').match(/var QUICK_HEX[\s\S]*?var css/)[0].matchAll(/'([^'\/][^']{8,})'/g)].forEach(m => ok(L.buscar(m[1]), 'atajo «' + m[1] + '» con respuesta'));
 

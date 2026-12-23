@@ -140,7 +140,7 @@ ok(!/gtag\([^)]*(nombre|mensaje|negocio)\b/.test(js), 'a la analítica no va el 
 ok(/Edificio Torre Trébol/.test(txt) && /estacionamiento gratuito/i.test(txt) && /maps\.app\.goo\.gl/.test(main), 'dirección, estacionamiento y Google Maps');
 
 // preguntas
-ok(/En dólares a la tasa BCV del día\. Puede pagar por Pago Móvil, transferencia, Zelle o USDT\./.test(txt), '¿Cómo se paga?');
+ok(/En dólares, a la tasa BCV del día\. Le damos las formas de pago por WhatsApp\./.test(txt), '¿Cómo se paga?');
 ok(/apps de Delta desde \$30 al mes y páginas web desde \$10 al mes/.test(txt), 'negocios pequeños: Delta desde $30 y páginas desde $10');
 igual((main.match(/<details\b/g) || []).length, 4, 'cuatro preguntas');
 

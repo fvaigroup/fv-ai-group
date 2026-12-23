@@ -1607,7 +1607,7 @@
             "texto": "Proyectar tu caja y decidir con números, más tu plan de 30 días. Al terminar: saldrás con tu proyección de caja y tu plan de 30 días."
           }
         ],
-        "pago": "En 3 cuotas, una por sábado. También puedes pagarlo todo de una vez, al mismo precio. Se paga en bolívares a la tasa BCV del día, o en USDT, Zinli o dólares en efectivo.",
+        "pago": "En 3 cuotas, una por sábado. También puedes pagarlo todo de una vez, al mismo precio. Se paga en dólares, a la tasa BCV del día. Te damos las formas de pago por WhatsApp.",
         "faq": [
           {
             "p": "¿Hay reembolso?",
@@ -2318,7 +2318,7 @@
     },
     "pago-tri": {
       "titulo": "Cómo pagas",
-      "texto": "Los precios son en dólares. Pagas en bolívares a la tasa BCV del día, o en USDT, Zinli o dólares en efectivo.",
+      "texto": "En dólares, a la tasa BCV del día. Te damos las formas de pago por WhatsApp.",
       "items": [
         "Mensual: pagas mes a mes, sin descuento.",
         "30 % de descuento si pagas 12 meses por adelantado.",
