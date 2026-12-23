@@ -66,7 +66,6 @@ const PAGINAS = {
   'triangular/paginas-web.html': { activo: 'triangular', hijo: true },
   'hexagonal.html': { activo: 'hexagonal' },
   'triangular.html': { activo: 'triangular' },
-  'delta-app.html': { activo: 'ninguno' },
   'triangular/cobranza.html': { activo: 'triangular', hijo: true },
   'triangular/cont-app.html': { activo: 'triangular', hijo: true },
   'triangular/dist-app.html': { activo: 'triangular', hijo: true },

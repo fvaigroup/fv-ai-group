@@ -10,7 +10,6 @@
   // Para añadir una página al buscador: una línea más en este arreglo.
   var SEARCH_INDEX = [
     { title: 'Cursos', desc: 'Cursos presenciales en Valencia.', url: '/triangular/cursos', cat: 'Pagina', kw: 'cursos talleres clases formacion' },
-    { title: 'Delta App', desc: 'Software para clubes, condominios y gimnasios.', url: '/delta-app', cat: 'Pagina', kw: 'delta app club condominio gimnasio gym software plataforma' },
     { title: 'Cobranza', desc: 'Cobra cuotas, mensualidades y membresías de cualquier rubro, con pasarelas de pago.', url: '/triangular/cobranza', cat: 'Pagina', kw: 'cobranza cobrar cobros cuotas mensualidades membresias recurrente pasarela pago movil gimnasio gym condominio club colegio academia alquiler suscripcion triangular' },
     { title: 'Cont App', desc: 'Tu contabilidad sale sola.', url: '/triangular/cont-app', cat: 'Pagina', kw: 'cont app software triangular negocios pequenos' },
     { title: 'Dist App', desc: 'Pedidos, almacenes y cobranza de tu distribuidora.', url: '/triangular/dist-app', cat: 'Pagina', kw: 'dist app software triangular negocios pequenos' },
