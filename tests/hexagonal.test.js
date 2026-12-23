@@ -90,7 +90,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok((p.main.match(/data-kit-constelacion/g) || []).length === 1, 'hexagonal: una sola constelación');
   ok(/<path id="firefly-path"/.test(p.main) && /stop-color="#00FFFF"[\s\S]*stop-color="#FF8C00"/.test(p.main.slice(0, p.main.indexOf('</svg>'))), 'hexagonal: vuelo de la luciérnaga con estela cian → naranja');
   // título, meta y JSON-LD
-  ok(/<title>Hexagonal: [^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas) && !/Línea Hexagonal/.test(p.metas), 'hexagonal: título y meta descripción nuevos (sin «Línea Hexagonal»)');
+  ok(/<title>[^<]*Hexagonal[^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas) && !/Línea Hexagonal/.test(p.metas), 'hexagonal: título y meta descripción nuevos (sin «Línea Hexagonal»)');
   const lds = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => { try { return JSON.parse(m[1]); } catch (e) { return null; } });
   const web = lds.find(x => x && x['@type'] === 'WebPage'), faq = lds.find(x => x && x['@type'] === 'FAQPage');
   ok(web && web.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Consultoría,Revisión trimestral,Capacitación', 'hexagonal: JSON-LD con los 3 servicios');

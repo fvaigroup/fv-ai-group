@@ -115,7 +115,7 @@ ok(EV.calcular('2027-01-10', conCohorte(Object.assign({}, FUTURA, { cuposLibres:
   ok(m, 'finanzas-con-ia.html: JSON-LD entre los marcadores, con su fecha');
   ok(JSON.stringify(JSON.parse(m[2])) === JSON.stringify(J.cursoJsonLd('finanzas-con-ia', m[1])), 'finanzas-con-ia.html: el JSON-LD es el que genera eventos.js para su fecha');
   const bloques = [...html.matchAll(/<script type="application\/ld\+json">\n?([\s\S]*?)<\/script>/g)].map(x => JSON.parse(x[1]));
-  ok(bloques.length === 2 && bloques.filter(b => b['@type'] === 'Course').length === 1 && bloques.filter(b => b['@type'] === 'FAQPage').length === 1, 'finanzas-con-ia.html: un JSON-LD de Course (el generado) y uno de FAQPage, nada más');
+  ok(bloques.filter(b => !b['@graph']).length === 2 && bloques.filter(b => b['@type'] === 'Course').length === 1 && bloques.filter(b => b['@type'] === 'FAQPage').length === 1, 'finanzas-con-ia.html: un JSON-LD de Course (el generado) y uno de FAQPage, más las migas (M10)');
   ok(/<!-- curso-jsonld:inicio lista="cursos" -->/.test(leer('triangular/cursos.html')), 'cursos.html: ItemList generado');
   // --check no falla solo porque pasó el tiempo
   const r = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/build-html.js'), '--check'], { encoding: 'utf8', env: Object.assign({}, process.env, { FV_HOY: '2030-01-01' }) });
