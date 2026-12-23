@@ -28,5 +28,5 @@ fuentes.forEach(([f, h]) => {
     [...x.matchAll(/<script[^>]+src="(\/assets\/[^"]+)"/g)].forEach(m => ok(fs.existsSync(path.join(RAIZ, m[1])), `${f}: existe ${m[1]}`));
   });
 });
-fs.readdirSync(path.join(RAIZ, 'partials/mejoras')).filter(f => /\.html$/.test(f)).forEach(f => ok(usadas.has(f.replace(/(-antes)?\.html$/, '')), `partials/mejoras/${f} se usa en alguna página`));
+(fs.existsSync(path.join(RAIZ, 'partials/mejoras')) ? fs.readdirSync(path.join(RAIZ, 'partials/mejoras')) : []).filter(f => /\.html$/.test(f)).forEach(f => ok(usadas.has(f.replace(/(-antes)?\.html$/, '')), `partials/mejoras/${f} se usa en alguna página`));
 console.log(`mejoras: ${n} comprobaciones${process.exitCode ? ' (CON FALLAS)' : ' correctas'}`);
