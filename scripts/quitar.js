@@ -11,8 +11,8 @@ if (m === 'M36') fin('M36 es la base de todas las demás: no se quita sola. Para
 if (git('status', '--porcelain').stdout.trim()) fin('Hay cambios sin guardar. Haz commit primero y vuelve a correrlo.');
 const inicio = git('rev-parse', 'HEAD').stdout.trim();
 const log = git('log', '--format=%h %s', 'antes-camino-c..HEAD').stdout.split('\n').filter(l => l.includes(' ' + m + ':'));
-if (log.some(l => l.includes('se quita'))) fin(m + ' ya se quitó.');
-const commits = log.filter(l => new RegExp('^\\w+ ' + m + ':').test(l)).map(l => l.split(' ')[0]);
+if (log[0] && new RegExp('^\\w+ ' + m + ': se quita').test(log[0])) fin(m + ' ya se quitó.');
+const commits = log.filter(l => new RegExp('^\\w+ ' + m + ':').test(l) && !l.includes('se quita')).map(l => l.split(' ')[0]);
 if (!commits.length) fin('No encuentro commits de ' + m + '.');
 const parche = 'docs/quitar/' + m + '.patch';
 let r;
