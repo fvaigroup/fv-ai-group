@@ -121,6 +121,7 @@
   KIT.ejemplos({
     ini: 'DE', org: 'Distribuidora Ejemplo',
     doc1: 'ventas_2026.xlsx', doc2: 'Chat de ventas', doc3: 'lista_precios.pdf', doc4: 'estado_cuenta.pdf', doc5: 'cuentas_por_cobrar.xlsx',
+    doc1c: 'Ventas', doc2c: 'Chat', doc3c: 'Precios', doc4c: 'Banco', // los mismos, cortos, para la portada en el celular
     t1c: 'Ventas, precios y banco', t1d: 'Podemos ayudarle. Siguiente paso: reunir la información.',
     t3a: 'Analizado', t3b: 'Analizado', t3c: 'Analizado', t3d: 'Analizado', t3e: 'Analizado', t3f: 'Analizado',
     t4b: 'Ajustar precios al costo de reposición', t4bq: 'Administración · Antes de la próxima compra',

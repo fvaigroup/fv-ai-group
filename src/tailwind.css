@@ -5395,7 +5395,9 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .cs-maq { width: min(100%, 27rem); }
 .cs-docs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; margin: 0 0 .85rem; }
 .cs-doc { display: flex; align-items: center; gap: .5rem; min-width: 0; margin: 0; padding: .55rem .65rem; border-radius: .7rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(255, 255, 255, .05); color: #e2e8f0; font: 600 .75rem/1.25 'Space Grotesk', sans-serif; transition: transform .8s var(--k-curva), background-color .6s, color .6s, border-color .6s; transition-delay: calc(var(--i, 0) * 90ms); }
-.cs-doc span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-doc-l, .cs-doc-c { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cs-doc-c { display: none; }
+@media (max-width: 479px) { .cs-doc-l { display: none; } .cs-doc-c { display: block; } } /* celular: el nombre corto, que se lee entero */
 .cs-doc::after { content: "\2713"; margin-left: auto; padding-left: .25rem; color: var(--k-claro); font-size: .7rem; transition: opacity .4s; }
 .cs-doc-ico { flex: none; width: .8rem; height: 1rem; border-radius: .15rem; background: linear-gradient(180deg, rgba(var(--k1), .7), rgba(255, 255, 255, .7) 50%, rgba(var(--k2), .7)); }
 .cs-maq[data-paso="0"] .cs-doc { transform: translate(var(--x), var(--y)) rotate(var(--r)); box-shadow: 0 10px 24px rgba(0, 0, 0, .45); }
