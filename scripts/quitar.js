@@ -10,7 +10,7 @@ if (!/^M\d+$/.test(m)) fin('Uso: node scripts/quitar.js M16');
 if (m === 'M36') fin('M36 es la base de todas las demás: no se quita sola. Para volver a todo lo anterior, usa la rama main o la etiqueta antes-camino-c.');
 if (git('status', '--porcelain').stdout.trim()) fin('Hay cambios sin guardar. Haz commit primero y vuelve a correrlo.');
 const inicio = git('rev-parse', 'HEAD').stdout.trim();
-const log = git('log', '--format=%h %s', 'antes-camino-c..HEAD').stdout.split('\n').filter(l => l.includes(' ' + m + ':'));
+const log = git('log', '--format=%h %s', 'antes-camino-c..HEAD').stdout.split('\n').filter(l => new RegExp('[ "]' + m + ':').test(l));
 if (log[0] && new RegExp('^\\w+ ' + m + ': se quita').test(log[0])) fin(m + ' ya se quitó.');
 const commits = log.filter(l => new RegExp('^\\w+ ' + m + ':').test(l) && !l.includes('se quita')).map(l => l.split(' ')[0]);
 if (!commits.length) fin('No encuentro commits de ' + m + '.');
