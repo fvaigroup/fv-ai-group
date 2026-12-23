@@ -119,10 +119,10 @@
     h += '<div class="log-panel-card log-panel-cob" role="group" aria-labelledby="log-panel-cob-t">' +
       '<div class="log-panel-card-cab"><h3 class="log-panel-h" id="log-panel-cob-t">Cobranza de fletes' + chip('I') + '</h3></div>' +
       '<dl class="log-panel-kpis">' +
-      '<div class="log-panel-kpi"><dt>Facturado</dt><dd data-log-panel-n="' + COBRO.fact + '">$0</dd></div>' +
-      '<div class="log-panel-kpi is-ok"><dt>Cobrado</dt><dd data-log-panel-n="' + COBRO.cobr + '">$0</dd></div>' +
-      '<div class="log-panel-kpi is-pend"><dt>Por cobrar</dt><dd data-log-panel-n="' + COBRO.porc + '">$0</dd></div>' +
-      '<div class="log-panel-kpi is-venc"><dt>Vencido</dt><dd data-log-panel-n="' + COBRO.venc + '">$0</dd></div></dl>' +
+      '<div class="log-panel-kpi"><dt>Facturado</dt><dd data-log-panel-n="' + COBRO.fact + '">' + usd(COBRO.fact) + '</dd></div>' +
+      '<div class="log-panel-kpi is-ok"><dt>Cobrado</dt><dd data-log-panel-n="' + COBRO.cobr + '">' + usd(COBRO.cobr) + '</dd></div>' +
+      '<div class="log-panel-kpi is-pend"><dt>Por cobrar</dt><dd data-log-panel-n="' + COBRO.porc + '">' + usd(COBRO.porc) + '</dd></div>' +
+      '<div class="log-panel-kpi is-venc"><dt>Vencido</dt><dd data-log-panel-n="' + COBRO.venc + '">' + usd(COBRO.venc) + '</dd></div></dl>' +
       '<div class="log-panel-pila" aria-hidden="true">' +
       '<span class="is-ok" style="--p:' + (COBRO.cobr / COBRO.fact) + '"></span>' +
       '<span class="is-pend" style="--p:' + (COBRO.porc / COBRO.fact) + '"></span>' +
@@ -148,7 +148,7 @@
       '<div class="log-panel-card-cab"><h3 class="log-panel-h" id="log-panel-km-t">Costo por kilómetro' + chip('I') + '</h3></div><ul class="log-panel-barras log-panel-barras-chicas">';
     KM.forEach(function (x) {
       h += '<li data-flota="' + x.f + '" style="--p:' + (x.v / maxKm) + '"><span class="log-panel-fila"><span class="log-panel-n">' + esc(unidad(x.f, x.n)) + '</span>' +
-        '<b class="log-panel-v" data-log-panel-km="' + x.v + '">$0,00</b></span>' + barra() + '</li>';
+        '<b class="log-panel-v" data-log-panel-km="' + x.v + '">' + usd2(x.v) + '</b></span>' + barra() + '</li>';
     });
     h += '</ul><p class="log-panel-nota">Con la foto del odómetro al salir y al llegar, o con el GPS si está conectado.</p></div>';
 
@@ -156,11 +156,11 @@
     var maxL = Math.max.apply(null, COMB.filas.map(function (x) { return x.v; }));
     h += '<div class="log-panel-card log-panel-comb" role="group" aria-labelledby="log-panel-comb-t">' +
       '<div class="log-panel-card-cab"><h3 class="log-panel-h" id="log-panel-comb-t"><span class="log-panel-alarma" aria-hidden="true"></span>Alerta de combustible' + chip('A') + '</h3></div>' +
-      '<p class="log-panel-alerta">El <b>' + esc(unidad('npr', alertaF.n)) + '</b> gasta <b class="log-panel-mas"><span data-log-panel-pct="' + masPct + '">0</span> %</b> más que los otros NPR en la misma ruta (' + esc(COMB.ruta) + ').</p>' +
+      '<p class="log-panel-alerta">El <b>' + esc(unidad('npr', alertaF.n)) + '</b> gasta <b class="log-panel-mas"><span data-log-panel-pct="' + masPct + '">' + masPct + '</span> %</b> más que los otros NPR en la misma ruta (' + esc(COMB.ruta) + ').</p>' +
       '<ul class="log-panel-barras log-panel-barras-chicas">';
     COMB.filas.forEach(function (x) {
       h += '<li class="' + (x.alerta ? 'is-alerta' : '') + '" style="--p:' + (x.v / maxL) + '"><span class="log-panel-fila"><span class="log-panel-n">' + esc(unidad('npr', x.n)) + '</span>' +
-        '<b class="log-panel-v"><span data-log-panel-l="' + x.v + '">0</span> L/100 km</b></span>' + barra() + '</li>';
+        '<b class="log-panel-v"><span data-log-panel-l="' + x.v + '">' + x.v + '</span> L/100 km</b></span>' + barra() + '</li>';
     });
     h += '</ul><p class="log-panel-nota">Litros cargados frente a kilómetros recorridos. Es una estimación, no un sensor.</p></div>';
 
@@ -206,7 +206,7 @@
         var p = x.v < 0 ? 0.04 : x.v / max;
         hh += '<li class="' + (x.v < 0 ? 'is-neg ' : '') + (x.mala ? 'is-mala' : '') + '"' + (x.f ? ' data-flota="' + x.f + '"' : '') + ' style="--p:' + p + '">' +
           '<span class="log-panel-fila"><span class="log-panel-n">' + esc(x.n) + (x.tag ? ' <span class="log-panel-tag">' + x.tag + '</span>' : '') + '</span>' +
-          '<b class="log-panel-v" data-v="' + x.v + '">' + (animar ? usd(0) : usd(x.v)) + '</b></span>' + barra() + '</li>';
+          '<b class="log-panel-v" data-v="' + x.v + '">' + usd(x.v) + '</b></span>' + barra() + '</li>';
       });
       lista.innerHTML = hh;
       marcarFlota();
@@ -273,11 +273,7 @@
     if (reducir) { final(); visto = true; return; }
 
     pintarGanancia('camion', false);
-    totalEl.textContent = usd(0);
-    qa('[data-log-panel-barras] [data-v]').forEach(function (el) { el.textContent = usd(0); });
     lista.classList.remove('is-lleno');
-    qa('[data-log-panel-dias]').forEach(function (el) { el.textContent = '30'; });
-    qa('[data-log-panel-falta]').forEach(function (el) { el.textContent = LOG.miles(parseFloat(el.getAttribute('data-log-panel-cada'))); });
 
     LOG.alVer(env, function () {
       visto = true;

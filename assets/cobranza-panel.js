@@ -6,41 +6,20 @@
   if (!COB) return;
   var reducir = !!COB.reducir;
   var hayIO = 'IntersectionObserver' in window;
-  var raf = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
-  function suave(t) { return 1 - Math.pow(1 - t, 3); }
-  function siempre() { return true; }
   function entero(v) { return String(Math.round(v)); }
   function pct(v) { return Math.round(v) + ' %'; }
   function monto(v) { return COB.num(Math.round(v), 0); }
 
-  // Cuenta de "desde" a "hasta" en ms (tras "retraso"), escribiendo solo cuando cambia el texto
-  function contar(el, desde, hasta, ms, retraso, fmt, vivo, listo) {
-    if (!el) return;
-    var t0 = null, ultimo = fmt(desde);
-    el.textContent = ultimo;
-    function paso(t) {
-      if (!vivo()) return;
-      if (t0 === null) t0 = t + retraso;
-      var p = (t - t0) / ms;
-      if (p < 0) { raf(paso); return; }
-      if (p > 1) p = 1;
-      var s = fmt(desde + (hasta - desde) * suave(p));
-      if (s !== ultimo) { el.textContent = s; ultimo = s; }
-      if (p < 1) raf(paso);
-      else if (listo) listo();
-    }
-    raf(paso);
-  }
+  // El valor final desde el principio; entra con un desenfoque corto (KIT.contar)
+  function contar(el, hasta, fmt) { window.KIT.contar(el, hasta, 0, fmt); }
 
   /* ------------------------------------------------------------ Lo esencial: 2 monedas, 6 métodos, 2 canales, 0 descargas (9 → 0) */
   [].forEach.call((COB.raiz || document).querySelectorAll('[data-panel-cuenta]'), function (n) {
     var hasta = parseFloat(n.getAttribute('data-panel-cuenta'));
-    var desde = parseFloat(n.getAttribute('data-panel-desde')) || 0;
     if (isNaN(hasta) || reducir || !hayIO) return;
-    n.textContent = entero(desde);
     var tarjeta = (n.closest && n.closest('li')) || n;
     COB.alVer(tarjeta, function () {
-      contar(n, desde, hasta, Math.abs(hasta - desde) > 3 ? 1300 : 900, 250, entero, siempre, function () { n.classList.add('cob-panel-salta'); });
+      contar(n, hasta, entero); n.classList.add('cob-panel-salta');
     }, 0.5);
   });
 
@@ -119,15 +98,13 @@
     pintar(x, d);
     gen++;
     if (reducir || !hayIO) { tab.classList.add('is-in'); return; }
-    var mio = gen;
-    var vivo = function () { return mio === gen; };
     ocultar();
     void tab.offsetWidth;
     tab.classList.add('is-in');
-    contar(el.cobrado, 0, x.c, 1500, 250, monto, vivo);
-    contar(el.alDia, 0, 100 - ultimo(x.mora), 1400, 350, pct, vivo);
-    contar(el.aprobar, 0, x.ap, 1000, 450, entero, vivo);
-    contar(el.mora, x.mora[0], ultimo(x.mora), 1700, 800, pct, vivo);
+    contar(el.cobrado, x.c, monto);
+    contar(el.alDia, 100 - ultimo(x.mora), pct);
+    contar(el.aprobar, x.ap, entero);
+    contar(el.mora, ultimo(x.mora), pct);
   }
 
   /* Línea de movimientos que se teclea sola; se detiene fuera de pantalla o con la pestaña oculta */

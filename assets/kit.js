@@ -16,7 +16,7 @@
      KIT.alVer(el, fn, umbral)     fn() una sola vez cuando el elemento entra en pantalla
      KIT.alVisible(el, fn)         fn(visible) al entrar o salir de pantalla y al ocultar o mostrar la pestaña (para pausar)
      KIT.porCuadro(fn)             agrupa llamadas en un solo requestAnimationFrame
-     KIT.contar(el, hasta, ms, fmt?, desde?)  cuenta hasta el valor (fmt(v) da el texto); devuelve una función para cancelar
+     KIT.contar(el, hasta, ms, fmt?)  pone el valor final y lo hace entrar con un desenfoque corto (fmt(v) da el texto); devuelve una función para cancelar
      KIT.teclear(el, texto, ms, listo)        escribe letra por letra; devuelve una función para cancelar
      KIT.tasa(fn)                  fn({ rate, fecha, live }) con la tasa BCV (assets/bcv.js) cuando la haya
      KIT.num(n) / KIT.miles(n, dec) / KIT.bs(n)  "$1.234" · "1.234,56" · "Bs 1.234,56"
@@ -78,24 +78,13 @@
       raf(function () { pendiente = false; fn(); });
     };
   }
-  function suave(t) { return 1 - Math.pow(1 - t, 3); }
-  function contar(el, hasta, ms, fmt, desde) {
+  // M5: el valor final está desde el primer cuadro (nunca un número falso); la cifra solo entra con un desenfoque corto
+  function contar(el, hasta, ms, fmt) {
     if (!el) return function () {};
-    fmt = fmt || function (v) { return String(Math.round(v)); };
-    desde = desde || 0;
-    if (reducir) { el.textContent = fmt(hasta); return function () {}; }
-    var vivo = true, t0 = null, ultimo = fmt(desde);
-    el.textContent = ultimo;
-    function paso(t) {
-      if (!vivo) return;
-      if (t0 === null) t0 = t;
-      var p = Math.min(1, (t - t0) / (ms || 1200));
-      var s = fmt(desde + (hasta - desde) * suave(p));
-      if (s !== ultimo) { el.textContent = s; ultimo = s; }
-      if (p < 1) raf(paso);
-    }
-    raf(paso);
-    return function () { vivo = false; };
+    el.textContent = fmt ? fmt(hasta) : String(Math.round(hasta));
+    if (reducir || !el.animate) return function () {};
+    var a = el.animate([{ opacity: .2, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 420, easing: 'cubic-bezier(.22, .8, .3, 1)' });
+    return function () { a.cancel(); };
   }
   function teclear(el, texto, ms, listo) {
     var vivo = true, i = 0;
@@ -225,13 +214,11 @@
     ves.forEach(function (el) { io.observe(el); });
   }
 
-  // ---------- cifras que cuentan (el HTML ya trae el valor final) ----------
+  // ---------- cifras: el HTML ya trae el valor final; al verse entran con un desenfoque ----------
   [].forEach.call(raiz.querySelectorAll('[data-kit-cuenta]'), function (n) {
     var hasta = parseFloat(n.getAttribute('data-kit-cuenta'));
-    var desde = parseFloat(n.getAttribute('data-kit-desde')) || 0;
     if (isNaN(hasta) || reducir || !('IntersectionObserver' in window)) return;
-    n.textContent = String(desde);
-    alVer((n.closest && n.closest('li')) || n, function () { contar(n, hasta, Math.abs(hasta - desde) > 9 ? 1400 : 900, null, desde); }, 0.5);
+    alVer((n.closest && n.closest('li')) || n, function () { contar(n, hasta); }, 0.5);
   });
 
   // ---------- las manchas de la malla se pausan fuera de pantalla ----------
