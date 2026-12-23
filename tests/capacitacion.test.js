@@ -169,6 +169,9 @@ const pet = a => plano((main.match(new RegExp('id="cp-pet-' + a + '">([^<]+)<'))
 ok(/el cliente más atrasado\. Entrégueme el resultado en una lista/.test(pet('adm')) && (js.match(/Recordatorio para /g) || []).length === 1, 'Administración: pide y recibe un recordatorio, en lista');
 ok(/para el primero de la lista/.test(pet('ven')) && (js.match(/Mensaje para /g) || []).length === 1, 'Ventas: pide y recibe un mensaje');
 ok(/un responsable sugerido para cada una/.test(pet('ger')) && (js.match(/\(responde [A-Z]/g) || []).length === 3, 'Gerencia: cada decisión con su responsable');
+// 23 dic 2026: sin JS no quedan instrucciones para controles que no se ven
+ok(![...main.matchAll(/<p class="kit-intro">([\s\S]*?)<\/p>/g)].some(m => /Marque|Arrastre|Ponga/.test(m[1].replace(/<span class="kit-opciones-js">[\s\S]*?<\/span>/g, ''))), 'sin JS: sin instrucciones de controles ocultos');
+ok(!/<p class="kit-aviso-ej">/.test(main), 'sin JS: el rótulo de ejemplo se va con su maqueta');
 const FAQ = [
   ['¿Hay que saber de tecnología?', 'No. Se explica sin palabras técnicas y con ejemplos de su empresa.'],
   ['¿Mis datos quedan seguros?', null],
