@@ -1,6 +1,6 @@
 /* M13: botón «Pausar movimiento» del pie, recordado entre páginas (localStorage «fv-pausa»).
    En pausa el sitio se comporta como si el equipo pidiera menos movimiento: matchMedia lo dice así a los demás scripts y las reglas CSS
-   de prefers-reduced-motion se aplican. Va primero y sin defer (al inicio del encabezado, ~2 KB) para que los demás ya lo encuentren hecho.
+   de prefers-reduced-motion se aplican. Va primero (defer, al inicio del encabezado: no frena la página) para que los demás ya lo encuentren hecho.
    Si el equipo ya pide menos movimiento, el botón no hace falta y no se muestra. */
 (function () {
   'use strict';
