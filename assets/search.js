@@ -2,6 +2,8 @@
    Al abrirse despliega un panel justo debajo de la barra, a todo el ancho, como un mapa del sitio: columnas ⬡ Hexagonal, ▲ Triangular y Páginas;
    en cada línea, Servicios y Productos; y dentro, los grupos (las categorías del catálogo, lo cercano entre sí) que se abren y se cierran con flecha.
    Al escribir, los grupos se abren solos y muestran solo lo que coincide. Se construye la primera vez que se abre: cerrado no hay texto suelto.
+   M11 (23 dic 2026): las páginas con ln: 'hex' o 'tri' salen directo en su columna. Mientras /servicios y /productos estén ocultas no hay grupos: todo lo demás
+   de cada línea también sale directo (SIN_GRUPOS); si se vuelven a publicar, los grupos regresan solos.
    El índice sigue el catálogo (data/catalogo.json): /servicios y /productos, sus 10 categorías (grupo: true, con ancla), los 19 servicios y los 15 productos,
    cada uno con la url de su detalle y g = el id de su categoría. Es ⬡ todo servicio (cat: 'Servicio' o bajo /servicios) y lo marcado con ln: 'hex'; el resto es ▲.
    Los encabezados de columna dicen «Hexagonal» y «Triangular» por decisión del dueño (27 oct 2026); en los textos de cada resultado se usa solo la forma
@@ -9,12 +11,17 @@
 (function () {
   // Para añadir una página al buscador: una línea más en este arreglo.
   var SEARCH_INDEX = [
-    { title: 'Cursos', desc: 'Cursos presenciales en Valencia.', url: '/triangular/cursos', cat: 'Pagina', kw: 'cursos talleres clases formacion' },
-    { title: 'Cobranza', desc: 'Cobra cuotas, mensualidades y membresías de cualquier rubro, con pasarelas de pago.', url: '/triangular/cobranza', cat: 'Pagina', kw: 'cobranza cobrar cobros cuotas mensualidades membresias recurrente pasarela pago movil gimnasio gym condominio club colegio academia alquiler suscripcion triangular' },
-    { title: 'Cont App', desc: 'Tu contabilidad sale sola.', url: '/triangular/cont-app', cat: 'Pagina', kw: 'cont app software triangular negocios pequenos' },
-    { title: 'Dist App', desc: 'Pedidos, almacenes y cobranza de tu distribuidora.', url: '/triangular/dist-app', cat: 'Pagina', kw: 'dist app software triangular negocios pequenos' },
-    { title: 'Delta', desc: 'Las apps de tu negocio, juntas.', url: '/triangular/delta', cat: 'Pagina', kw: 'delta apps suite triangular negocios pequenos cobranza contabilidad distribuidora logistica' },
-    { title: 'Delta Logística', desc: 'Cuánto te deja cada viaje.', url: '/triangular/delta/logistica', cat: 'Pagina', kw: 'delta logistica flet fletes viajes camiones transporte triangular negocios pequenos' },
+    // ⬡ y ▲: las páginas que hoy existen (ln = la columna donde salen)
+    { title: 'Hexagonal', desc: 'Inteligencia de negocios para empresas e instituciones.', url: '/hexagonal', ln: 'hex', cat: 'Pagina', kw: 'empresas instituciones servicios inteligencia de negocios 6 lados' },
+    { title: 'Consultoría', desc: 'El análisis de los 6 lados de su empresa, con plan de acción.', url: '/hexagonal/consultoria', ln: 'hex', cat: 'Pagina', kw: 'consultoria diagnostico analisis plan de accion gerencia empresas asesoria' },
+    { title: 'Capacitación', desc: 'Formación en IA para dueños, directivos y equipos de empresas.', url: '/hexagonal/capacitacion', ln: 'hex', cat: 'Pagina', kw: 'capacitacion formacion equipo masterclass programa ejecutivo empresas curso taller' },
+    { title: 'Triangular', desc: 'Apps, páginas web y cursos para negocios donde decide el dueño.', url: '/triangular', ln: 'tri', cat: 'Pagina', kw: 'negocios pequenos emprendedores productos precios' },
+    { title: 'Delta', desc: 'Las apps de tu negocio, juntas.', url: '/triangular/delta', ln: 'tri', cat: 'Pagina', kw: 'delta apps suite triangular negocios pequenos cobranza contabilidad distribuidora logistica' },
+    { title: 'Delta Logística', desc: 'Cuánto te deja cada viaje.', url: '/triangular/delta/logistica', ln: 'tri', cat: 'Pagina', kw: 'delta logistica flet fletes viajes camiones transporte triangular negocios pequenos' },
+    { title: 'Cobranza', desc: 'Cobra cuotas, mensualidades y membresías de cualquier rubro, con pasarelas de pago.', url: '/triangular/cobranza', ln: 'tri', cat: 'Pagina', kw: 'cobranza cobrar cobros cuotas mensualidades membresias recurrente pasarela pago movil gimnasio gym condominio club colegio academia alquiler suscripcion triangular' },
+    { title: 'Cont App', desc: 'Tu contabilidad sale sola.', url: '/triangular/cont-app', ln: 'tri', cat: 'Pagina', kw: 'cont app software triangular negocios pequenos' },
+    { title: 'Dist App', desc: 'Pedidos, almacenes y cobranza de tu distribuidora.', url: '/triangular/dist-app', ln: 'tri', cat: 'Pagina', kw: 'dist app software triangular negocios pequenos' },
+    { title: 'Cursos', desc: 'Cursos presenciales en Valencia.', url: '/triangular/cursos', ln: 'tri', cat: 'Pagina', kw: 'cursos talleres clases formacion' },
     { title: 'Inicio', desc: 'Servicios para empresas e instituciones y productos para negocios pequeños.', url: '/', cat: 'Pagina' },
     { title: 'Servicios', desc: 'Servicio: el equipo de F&V trabaja con usted, en su empresa o con su equipo.', url: '/servicios', cat: 'Pagina', kw: 'precios cuanto cuesta tarifas catalogo a la medida empresas instituciones' },
     { title: 'Productos', desc: 'Producto: listo para usar, con el mismo precio y la misma entrega para todos.', url: '/productos', cat: 'Pagina', kw: 'precios cuanto cuesta tarifas catalogo precio fijo negocios pequenos emprendedores' },
@@ -66,6 +73,7 @@
     { g: 'ventas', title: 'Asistente IA de WhatsApp', desc: 'Asistente que responde precios, horarios y ubicación, toma pedidos y te pasa lo difícil. Desde $119,99 al mes.', url: '/productos/asistente-ia', cat: 'Producto', kw: 'asistente chatbot whatsapp citas pedidos instagram automatico' },
     { g: 'presencia', title: 'Demo: Catálogo con tasa BCV', desc: 'Prueba un catálogo funcionando con la tasa BCV del día.', url: '/demo-catalogo', cat: 'Producto', kw: 'catalogo menu digital demo pagina web' },
     { title: 'Nosotros', desc: 'Cómo trabajamos y por qué elegir a F&V.', url: '/nosotros', cat: 'Pagina' },
+    { title: 'Diagnóstico gratis de 30 minutos', desc: 'Elija el horario en el calendario.', url: '/contacto#agenda', ln: 'hex', cat: 'Pagina', kw: 'agendar agenda cita llamada reunion diagnostico calendario' },
     { title: 'Contacto', desc: 'WhatsApp directo y diagnóstico gratis de 20 minutos.', url: '/contacto', cat: 'Pagina', kw: 'consulta gratis agendar cita llamada whatsapp telefono direccion mapa' },
     { title: 'Casos de clientes', desc: 'Qué hicimos y qué dijo el cliente. Pregunta por el precio de lanzamiento.', url: '/casos', cat: 'Pagina' },
     { title: 'Calculadora de precios', desc: 'Calcula a cuánto vender en $ y Bs con la tasa BCV del día. Gratis.', url: '/calculadora', cat: 'Pagina', kw: 'precio margen tasa bcv' },
@@ -80,6 +88,7 @@
   var TITULO_GRUPO = { presencia: 'Páginas web' };
   SEARCH_INDEX.forEach(function (r) { if (r.grupo) { var id = r.url.split('#')[1]; if (!TITULO_GRUPO[id]) TITULO_GRUPO[id] = r.title; } });
   SEARCH_INDEX = SEARCH_INDEX.filter(function (r) { return !OCULTAS.test(r.url); });
+  var SIN_GRUPOS = !SEARCH_INDEX.some(function (r) { return r.grupo; });
 
   var css = '' +
     '#search-overlay{position:fixed;left:0;right:0;bottom:0;top:77px;display:block;padding:0;z-index:200;background:rgba(0,0,0,.6);backdrop-filter:blur(3px);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s cubic-bezier(.23,1,.32,1),visibility 0s linear .2s}' +
@@ -93,7 +102,7 @@
     '#search-toggle-all,#search-close{flex-shrink:0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;padding:0 14px;background:transparent;border:1px solid #2a2f3a;border-radius:10px;color:#cbd5e1;font:600 13px "Space Grotesk",sans-serif;cursor:pointer}' +
     '#search-close{font-size:22px;line-height:1;padding:0}' +
     '#search-toggle-all:hover,#search-close:hover{border-color:rgba(0,255,255,.5);color:#fff}' +
-    '#search-overlay.sr-q #search-toggle-all{display:none}' +
+    '#search-overlay.sr-q #search-toggle-all,#search-overlay.sr-plano #search-toggle-all{display:none}' +
     '#search-results{padding:6px 0 0;overflow:visible}' +
     '.sr-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:8px 36px;align-items:start}' +
     '.sr-col{min-width:0}' +
@@ -116,7 +125,7 @@
     '.sr-tri .search-result:hover,.sr-tri .search-result.is-active{background:rgba(74,222,128,.09)}' +
     '.search-result .sr-title{color:#fff;font-family:"Space Grotesk",sans-serif;font-size:14px;display:flex;align-items:center;gap:8px}' +
     '.search-result .sr-desc{color:#94a3b8;font-size:12.5px;display:none}' +
-    '#search-results.sr-buscando .sr-desc{display:block}' +
+    '#search-results.sr-buscando .sr-desc,.sr-dir .sr-desc{display:block}' +
     '.sr-tag{font-size:10px;padding:1px 7px;border-radius:999px;font-family:"Space Grotesk",sans-serif;text-transform:uppercase;letter-spacing:.03em}' +
     '.sr-tag.cat-Servicio{background:rgba(0,255,255,.1);color:#00FFFF}.sr-tag.cat-Curso{background:rgba(255,140,0,.12);color:#FF8C00}' +
     '.sr-tag.cat-Pagina{background:rgba(255,255,255,.08);color:#94a3b8}.sr-tag.cat-Legal{background:rgba(255,255,255,.06);color:#94a3b8}' +
@@ -146,6 +155,7 @@
     document.head.appendChild(st);
     overlay = document.createElement('div');
     overlay.id = 'search-overlay';
+    if (SIN_GRUPOS) overlay.className = 'sr-plano';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-label', 'Buscar y explorar el sitio');
@@ -189,9 +199,9 @@
   // A qué columna (⬡ / ▲ / páginas), tipo y grupo va un resultado.
   function lugar(r) {
     if (r.grupo) { var serv = r.url.indexOf('/servicios') === 0; return { col: serv ? 'hex' : 'tri', tipo: serv ? 'servicio' : 'producto', g: r.url.split('#')[1] }; }
-    if (r.cat === 'Pagina' || r.cat === 'Legal') return { col: 'pag' };
+    if (r.cat === 'Pagina' || r.cat === 'Legal') return r.ln ? { col: r.ln, directo: true } : { col: 'pag' };
     var servicio = r.url.indexOf('/servicios') === 0 || r.cat === 'Servicio'; // /ejecutivos es un servicio ⬡ aunque no cuelgue de /servicios
-    return { col: (servicio || r.ln === 'hex') ? 'hex' : 'tri', tipo: servicio ? 'servicio' : 'producto', g: r.g };
+    return { col: (servicio || r.ln === 'hex') ? 'hex' : 'tri', tipo: servicio ? 'servicio' : 'producto', g: r.g, directo: SIN_GRUPOS };
   }
   function filaGrupo(tipo, id) {
     var u = (tipo === 'servicio' ? '/servicios#' : '/productos#') + id;
@@ -212,10 +222,11 @@
     }
     var mejor = list.filter(function (r) { return !r.grupo; })[0] || list[0]; // el de mayor puntaje (una categoría solo si no hay otro): se abre con Enter
     mejorActual = hayConsulta ? mejor : null;
-    var cols = { hex: { servicio: {}, producto: {} }, tri: { servicio: {}, producto: {} }, pag: [] };
+    var cols = { hex: { servicio: {}, producto: {}, directo: [] }, tri: { servicio: {}, producto: {}, directo: [] }, pag: [] };
     list.forEach(function (r) {
       var l = lugar(r);
       if (l.col === 'pag') { cols.pag.push(r); return; }
+      if (l.directo) { cols[l.col].directo.push(r); return; }
       var gs = cols[l.col][l.tipo], g = gs[l.g] || (gs[l.g] = { items: [], fila: false });
       if (r.grupo) g.fila = true; else g.items.push(r);
     });
@@ -239,13 +250,13 @@
         '<div class="sr-gl">' + cat + items(g.items) + '</div></details>';
     }
     function columna(clave) {
-      var cuerpo = '', total = 0;
+      var dir = cols[clave].directo, cuerpo = dir.length ? '<div class="sr-gl sr-dir">' + items(dir) + '</div>' : '', total = dir.length;
       ['servicio', 'producto'].forEach(function (tipo) {
         var gs = cols[clave][tipo], ids = ORDEN[tipo].filter(function (id) { return gs[id]; });
         Object.keys(gs).forEach(function (id) { if (ids.indexOf(id) === -1) ids.push(id); });
         if (!ids.length) {
           // sin búsqueda se ven las dos secciones; ▲ aún no tiene servicios y se dice sin inventar nada
-          if (!hayConsulta && clave === 'tri' && tipo === 'servicio') cuerpo += '<div class="sr-sub">Servicios</div><div class="sr-vacio">Por ahora, solo productos listos para usar.</div>';
+          if (!hayConsulta && !SIN_GRUPOS && clave === 'tri' && tipo === 'servicio') cuerpo += '<div class="sr-sub">Servicios</div><div class="sr-vacio">Por ahora, solo productos listos para usar.</div>';
           return;
         }
         total++;

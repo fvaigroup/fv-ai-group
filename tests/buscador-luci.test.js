@@ -293,6 +293,18 @@ const nGrupos = (mapa.match(/<details class="sr-g"/g) || []).length;
 ok(nGrupos === 12 && (mapa.match(/class="sr-chev"/g) || []).length === 12, 'doce grupos desplegables, cada uno con su flecha (hay ' + nGrupos + ')');
 ok(!/<details class="sr-g" open>/.test(mapa), 'al abrir la lupa todos los grupos están cerrados (menos densidad)');
 ok(/<button type="button" id="search-toggle-all">Expandir todo<\/button>/.test(leer('assets/search.js').replace(/'\s*\+\s*\n\s*'/g, '')), 'hay un botón «Expandir todo» para abrir o cerrar todos los grupos');
+// 23 dic 2026 (M11): lo que ve el visitante hoy: sin grupos, con las páginas que existen en su columna
+(function () {
+  const V = cargarBuscador('/'); V.buscar(''); const h = V.html();
+  const c = (a, z) => [...h.slice(h.indexOf('sr-col sr-' + a), z ? h.indexOf('sr-col sr-' + z) : h.length).matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  const hx = c('hex', 'tri'), tr = c('tri', 'pag'), pg = c('pag');
+  ok(JSON.stringify(hx) === JSON.stringify(['/hexagonal', '/hexagonal/consultoria', '/hexagonal/capacitacion', '/contacto#agenda']), 'lupa: columna Hexagonal: ' + hx);
+  ok(['/triangular', '/triangular/delta', '/triangular/delta/logistica', '/triangular/cobranza', '/triangular/cont-app', '/triangular/dist-app', '/triangular/cursos', '/triangular/cursos/finanzas-con-ia', '/triangular/paginas-web'].every(u => tr.includes(u)), 'lupa: columna Triangular: ' + tr);
+  ok(['/', '/nosotros', '/contacto', '/privacidad', '/terminos'].every(u => pg.includes(u)) && !/<details|Ver todos los/.test(h), 'lupa: páginas generales y sin grupos vacíos');
+  ok(V.buscar('consultoría')[0].url === '/hexagonal/consultoria' && V.buscar('capacitación')[0].url === '/hexagonal/capacitacion', 'lupa: encuentra Consultoría y Capacitación');
+  const p404 = leer('404.html').replace(/<!--[\s\S]*?-->|<footer[\s\S]*?<\/footer>/g, '');
+  ok(['/hexagonal', '/triangular', '/triangular/delta', '/contacto'].every(u => p404.includes('href="' + u + '"')) && !/href="\/(servicios|productos|club)"/.test(p404), '404: cuatro salidas que existen');
+})();
 B.buscar('tablero');
 const mapaQ = B.html();
 const gq = (mapaQ.match(/<details class="sr-g"/g) || []).length, gqAbiertos = (mapaQ.match(/<details class="sr-g" open>/g) || []).length;
