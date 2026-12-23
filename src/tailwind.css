@@ -5495,6 +5495,134 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 }
 /* ===== /consultoria:base ===== */
 
+/* ===== capacitacion:base ===== */
+/* /hexagonal/capacitacion (22 dic 2026, encargo de Ricardo): «¿qué formato le sirve a mi gente?». Página armada con el kit (bloques kit:<clave>;
+   la tabla de los cinco formatos es kit:tabla; .linea-hex = cian y naranja, siempre con blanco en medio); aquí solo lo propio, con prefijo cp-.
+   Lógica en assets/capacitacion.js. Sin verde ni morado. Vidrio sin backdrop-filter fuera de la portada (fondo liso: no se ve y cuesta en el celular). */
+.cp .kit-sec .kit-vidrio { -webkit-backdrop-filter: none; backdrop-filter: none; }
+.kit-js .cp-sin-js { display: none; } /* respaldo que solo se lee sin JS */
+@media (max-width: 767px) { .cp .kit-mancha { animation: none; } } /* celular: la malla quieta (lo mismo que consultoría, por el rendimiento) */
+.cp-mas { margin: 1.75rem 0 0; color: #cbd5e1; }
+/* ---- Portada: CAPACITACIÓN (12 letras) cabe a 320 px sin cortarse; el mínimo del kit (2.2rem) desbordaría la columna de 272 px ---- */
+.cp-marca { font-size: clamp(1.65rem, calc(122cqi / var(--kit-letras, 8)), 6.5rem); }
+@media (max-width: 639px) { .cp-opciones { grid-template-columns: 1fr; } .cp-opciones .kit-opcion { text-align: left; } }
+@media (max-width: 767px) { .cp-hero .kit-botones { padding-left: 5.5rem; } } /* Luci (abajo a la izquierda) no tapa los botones */
+/* Maqueta: una persona le pide algo a la IA (paso 1, se escribe), la IA lee (2), llega el resultado (3) y la persona lo revisa (4).
+   Sin data-paso (sin JS) o con reduced-motion (paso final): todo a la vista. Altos reservados: cambiar de opción no mueve la página. */
+.cp-maq { width: min(100%, 27rem); }
+.cp-pants { display: grid; }
+.cp-pant { grid-area: 1 / 1; min-width: 0; }
+.cp-pant[hidden] { display: block; visibility: hidden; }
+.cp-msg { margin: 0 0 .7rem; padding: .75rem .9rem; border-radius: 1rem; }
+.cp-msg-de { display: block; margin: 0 0 .3rem; font: 700 .6875rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.cp-msg-yo { margin-left: 1.5rem; border: 1px solid rgba(var(--k2), .45); background: rgba(var(--k2), .1); border-bottom-right-radius: .3rem; }
+.cp-msg-yo .cp-msg-de { color: var(--k-claro-2); }
+.cp-pide { display: block; color: #fff; font: 500 .875rem/1.35 'Geist', sans-serif; }
+.cp-lee { display: flex; align-items: center; gap: .55rem; margin: 0 0 .7rem; color: #94a3b8; font: 600 .75rem/1.3 'Space Grotesk', sans-serif; }
+.cp-lee-p { display: inline-flex; gap: .2rem; }
+.cp-lee-p i { width: .4rem; height: .4rem; border-radius: 50%; background: rgb(var(--k1)); opacity: .5; }
+.cp-maq[data-paso="2"] .cp-lee-p i { animation: cp-punto 1s ease-in-out infinite; }
+.cp-maq[data-paso="2"] .cp-lee-p i:nth-child(2) { animation-delay: .15s; }
+.cp-maq[data-paso="2"] .cp-lee-p i:nth-child(3) { animation-delay: .3s; }
+@keyframes cp-punto { 50% { opacity: 1; transform: translateY(-2px); } }
+.cp-msg-ia { margin-right: 1.5rem; border: 1px solid rgba(var(--k1), .4); background: rgba(var(--k1), .07); border-bottom-left-radius: .3rem; }
+.cp-msg-ia .cp-msg-de { color: var(--k-claro); }
+.cp-msg-l { display: grid; gap: .35rem; margin: 0; padding: 0; list-style: none; }
+.cp-msg-l li { display: flex; gap: .5rem; color: #e2e8f0; font-size: .8125rem; line-height: 1.35; }
+.cp-msg-l li::before { content: ""; flex: none; width: .45rem; height: .45rem; margin-top: .4em; background: rgb(var(--k1)); clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%); }
+.cp-rev { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .5rem; margin: 0; padding: .55rem .75rem; border-radius: .8rem; background: rgba(255, 255, 255, .05); color: #fff; font: 600 .8125rem/1.3 'Space Grotesk', sans-serif; }
+.cp-rev em { color: #94a3b8; font-style: normal; font-weight: 500; }
+.cp-rev-ok { display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--k-btn); color: #05070B; font-size: .75rem; }
+@media (max-width: 479px) { .cp-msg-yo { margin-left: .5rem; } .cp-msg-ia { margin-right: .5rem; } }
+/* ---- Lo esencial: dos cifras son palabras ---- */
+.cp-cifra-txt { font-size: clamp(1.9rem, 5vw, 2.4rem); }
+/* ---- Encuentre su formato: preguntas a la izquierda, resultado a la derecha (en el celular, uno debajo del otro) ---- */
+.cp-rec { display: grid; gap: 1.25rem; }
+@media (min-width: 960px) { .cp-rec { grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 2rem; align-items: start; } }
+.cp-preguntas { display: grid; gap: 1.5rem; padding: 1.5rem; }
+@media (min-width: 640px) { .cp-preguntas { padding: 1.75rem 2rem; } }
+.cp-preg { margin: 0; padding: 0; border: 0; min-width: 0; }
+.cp-preg legend { float: left; width: 100%; margin: 0 0 .7rem; padding: 0; color: #fff; font: 700 1.05rem/1.35 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.cp-preg .kit-seg { clear: both; }
+.cp-res { display: grid; gap: 1rem; padding: 1.5rem; border-color: rgba(var(--k1), .3); }
+@media (min-width: 640px) { .cp-res { padding: 1.75rem 2rem; } }
+@media (min-width: 960px) { .cp-res { position: sticky; top: 6.5rem; } }
+.cp-res-etq { margin: 0; color: #94a3b8; font: 600 .8125rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.cp-res-txt { display: grid; gap: .6rem; min-height: 12.5rem; align-content: start; }
+.cp-res-t { margin: 0; color: #fff; font: 800 1.3rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; letter-spacing: -.01em; text-wrap: balance; }
+.cp-rec.is-completo .cp-res-t { background-image: var(--k-grad); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+.cp-res-p { margin: 0; color: #e2e8f0; line-height: 1.55; }
+.cp-res-a { margin: 0; padding-top: .6rem; border-top: 1px solid rgba(255, 255, 255, .08); color: #cbd5e1; font-size: .9375rem; line-height: 1.55; }
+.cp-res-a:empty, .cp-res-p:empty { display: none; }
+.cp-res-wa { display: grid; gap: .6rem; justify-items: start; }
+.cp-res-aviso { margin: 0; color: #94a3b8; font-size: .8125rem; line-height: 1.45; }
+@media (max-width: 1023px) { .cp-res-wa .kit-btn { margin-left: 4.5rem; } } /* Luci no tapa el botón */
+@media (max-width: 767px) { .cp-res-txt { min-height: 16rem; } }
+@media (max-width: 379px) { .cp-res-txt { min-height: 19rem; } }
+.cp-guia { display: grid; gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.cp-guia li { padding: 1rem 1.2rem; color: #cbd5e1; line-height: 1.55; }
+.cp-guia b { display: block; color: #fff; }
+/* ---- Los cinco formatos (kit:tabla): en el celular el enlace va a la derecha, lejos de Luci ---- */
+.cp-tabla tbody th { min-width: 11rem; }
+@media (min-width: 768px) { .cp-tabla td:nth-child(5) { min-width: 14rem; } }
+@media (max-width: 767px) { .cp-tabla td:last-child { text-align: right; } }
+/* ---- Pruebe una consulta: petición vaga y bien hecha, cada una con su resultado de ejemplo ---- */
+/* Las cuatro áreas ocupan la misma celda (las ocultas, invisibles): cambiar de pestaña no mueve la página */
+.cp-consulta.kit-pestanas-js { display: grid; }
+.cp-consulta.kit-pestanas-js > .kit-tabs { grid-area: 1 / 1; }
+.cp-consulta.kit-pestanas-js > .kit-pestana { grid-area: 2 / 1; min-width: 0; }
+.cp-consulta.kit-pestanas-js > .kit-pestana[hidden] { display: block; visibility: hidden; }
+.cp-area-t { margin: 0 0 1rem; color: #fff; font: 700 1.15rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.kit-pestanas-js .cp-area-t { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+.cp-par { display: grid; gap: 1.25rem; }
+@media (min-width: 768px) { .cp-par { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: stretch; } }
+.cp-pet { display: flex; flex-direction: column; gap: .9rem; min-width: 0; padding: 1.4rem; }
+.cp-pet-etq { display: flex; align-items: center; gap: .5rem; margin: 0; color: var(--k-claro-2); font: 700 .75rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .1em; text-transform: uppercase; }
+.cp-pet-etq::before { content: "\2715"; display: grid; place-items: center; width: 1.4rem; height: 1.4rem; border-radius: 50%; background: rgba(var(--k2), .18); font-size: .7rem; letter-spacing: 0; }
+.cp-pet-buena { border-color: rgba(var(--k1), .4); }
+.cp-pet-buena .cp-pet-etq { color: var(--k-claro); }
+.cp-pet-buena .cp-pet-etq::before { content: "\2713"; background: rgba(var(--k1), .18); }
+.cp-pet-txt { margin: 0; padding: .9rem 1rem; border-radius: .9rem; border: 1px solid rgba(255, 255, 255, .1); background: rgba(5, 7, 11, .6); color: #fff; font: 500 .9375rem/1.55 'Geist', sans-serif; }
+.cp-pet-buena .kit-copiar { align-self: flex-end; }
+.cp-salida { margin-top: auto; padding: .9rem 1rem; border-radius: .9rem; border: 1px dashed rgba(148, 163, 184, .35); }
+.cp-salida-cab { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .6rem; margin: 0 0 .6rem; color: #94a3b8; font: 600 .75rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .06em; text-transform: uppercase; }
+.cp-salida-cab em { padding: .2rem .55rem; border-radius: 999px; border: 1px solid rgba(var(--k2), .35); background: rgba(var(--k2), .12); color: var(--k-claro-2); font-style: normal; letter-spacing: 0; text-transform: none; white-space: nowrap; }
+.cp-salida-t { margin: 0 0 .5rem; color: #e2e8f0; font-weight: 600; font-size: .875rem; line-height: 1.45; }
+.cp-salida-l { display: grid; gap: .35rem; margin: 0; padding: 0 0 0 1.1rem; color: #cbd5e1; font-size: .875rem; line-height: 1.45; }
+.cp-pet:not(.cp-pet-buena) .cp-salida-l { list-style: disc; color: #94a3b8; }
+.cp-pet-buena .cp-salida-l { list-style: none; padding: 0; }
+.cp-pet-buena .cp-salida-l li { padding: .45rem .6rem; border-radius: .6rem; background: rgba(var(--k1), .07); color: #fff; }
+.cp-aviso { display: flex; align-items: flex-start; gap: .7rem; max-width: 46rem; margin: 1.5rem 0 0; padding: .9rem 1.1rem; border-radius: .9rem; border: 1px solid rgba(var(--k2), .45); background: rgba(var(--k2), .08); color: #fff; font-weight: 600; line-height: 1.5; }
+.cp-aviso-i { display: grid; place-items: center; flex: none; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: rgb(var(--k2)); color: #05070B; font: 800 .8rem/1 'Space Grotesk', sans-serif; }
+/* ---- Antes y después: el mismo día, a mano y con IA y revisión ---- */
+.cp-dia { display: grid; gap: .55rem; max-width: 34rem; }
+.cp-dia-d { margin-left: auto; }
+.cp-dia-cab { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem .7rem; margin: 0 0 .3rem; }
+.cp-dia-f { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) auto; align-items: center; gap: .7rem; margin: 0; padding: .65rem .8rem; border-radius: .8rem; font-size: .875rem; line-height: 1.35; }
+.cp-dia-f b { color: #fff; font: 600 .875rem/1.35 'Geist', sans-serif; }
+.cp-dia-h { color: #94a3b8; font: 700 .8125rem/1 'Space Grotesk', sans-serif; font-variant-numeric: tabular-nums; }
+.cp-dia-a .cp-dia-f { border: 1px dashed rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .03); }
+.cp-dia-a .cp-dia-f b { color: #cbd5e1; }
+.cp-dia-d .cp-dia-f { border: 1px solid rgba(var(--k1), .3); background: rgba(var(--k1), .07); }
+.cp-dia-pie { margin: .3rem 0 0; color: var(--k-claro); font: 600 .8125rem/1.4 'Space Grotesk', sans-serif; }
+.cp-caos-nota { right: 8%; bottom: 7%; max-width: 12rem; }
+@media (max-width: 639px) { .cp-dia-f { grid-template-columns: 2.8rem minmax(0, 1fr); } .cp-dia-f .kit-pill { grid-column: 2; justify-self: start; } .cp-caos-nota { right: 5%; bottom: 3%; } }
+/* ---- Calculadora: el botón lejos de Luci en el celular ---- */
+@media (max-width: 1023px) { .cp .kit-calc .kit-botones { padding-left: 4.5rem; } }
+/* ---- Cómo se prepara ---- */
+.cp-pasos { counter-reset: none; }
+.cp-paso-n { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; margin-bottom: .9rem; border-radius: .7rem; background: var(--k-btn); color: #05070B; font: 800 .95rem/1 'Space Grotesk', sans-serif; }
+/* ---- Cierre ---- */
+.cp-cierre-diag { margin: 1.75rem 0 0; color: #e2e8f0; }
+.cp-cierre-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem 1.75rem; margin: 1rem 0 0; }
+@media (max-width: 767px) { .cp .kit-cierre { padding-bottom: 7rem; } .cp-cierre-btn { padding-left: 4.5rem; } .cp-cierre-btn .kit-btn { min-height: 4.6rem; } }
+@media (max-width: 399px) { .cp-cierre-btn .kit-btn { min-height: 5.6rem; } }
+@media (min-width: 768px) and (max-width: 1023px) { .cp-cierre-btn { padding-left: 4.5rem; } }
+@media (prefers-reduced-motion: reduce) {
+  .cp-maq[data-paso="2"] .cp-lee-p i { animation: none; }
+}
+/* ===== /capacitacion:base ===== */
+
 /* ===== finanzas-con-ia:base ===== */
 /* /triangular/cursos/finanzas-con-ia (21 dic 2026): convencer y conseguir la inscripción. Página armada con el kit (bloques kit:<clave>, .linea-tri =
    verde #4ade80 y morado #a855f7); aquí solo lo propio, con prefijo fc-. Lógica en assets/finanzas-con-ia.js. Sin cian ni naranja.

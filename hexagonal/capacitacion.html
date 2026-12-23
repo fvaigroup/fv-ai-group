@@ -21,6 +21,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('kit-js')</script>
 <title>Capacitación en inteligencia artificial para empresas | F&amp;V AI Group</title>
 <meta name="description" content="Formación ejecutiva 1 a 1, formación para su equipo, masterclass privada y Finanzas con IA en su sede, con los números y las herramientas de su empresa.">
 <link rel="canonical" href="https://www.fvaigroup.com/hexagonal/capacitacion">
@@ -43,7 +44,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
-<style>/* Space Grotesk y Geist (Google Fonts), incluidas en la página y precargadas: sin pedir CSS aparte y sin saltos de diseño */
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9TR_V.woff2" crossorigin>
+<style>@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:block;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9Qx_VIKg.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:block;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9TR_V.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Space Grotesk y Geist (Google Fonts), incluidas en la página y precargadas: sin pedir CSS aparte y sin saltos de diseño */
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:block;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:block;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:'Space Grotesk';font-style:normal;font-weight:400 700;font-display:block;src:url(https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPb94C-s0.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
@@ -266,9 +270,6 @@
 <div id="trail-cyan" class="firefly-trail-dot" style="opacity:0;"></div>
 <div id="trail-orange" class="firefly-trail-dot" style="opacity:0;"></div>
 
-<canvas id="constellation-canvas"></canvas>
-
-<div id="mouse-spotlight"></div>
 
 
 <!-- ============ HEADER ============ -->
@@ -320,45 +321,506 @@
 <div id="scroll-progress"></div>
 
 
-<main id="main-content" class="linea-hex hex-legible">
+<main id="main-content" class="kit linea-hex cp" data-kit data-kit-una-escena>
 
-<!-- ============ CAPACITACIÓN ============ -->
-<section class="relative pt-40 pb-24 overflow-hidden border-b border-white/5">
-  <div class="absolute inset-0 grain opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_0%,transparent_65%)]"></div>
-  <div class="max-w-5xl mx-auto px-6 lg:px-8 relative z-10">
-    <p class="mb-5"><span class="ini-forma nav-forma nav-hex" aria-hidden="true"></span></p>
-    <h1 class="font-sans text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight mb-5 text-balance">Capacitación</h1>
-    <p class="text-xl sm:text-2xl text-slate-300 leading-relaxed max-w-2xl mb-12">Formación práctica en IA y gestión, con los números y las herramientas de su empresa.</p>
+<!-- /hexagonal/capacitacion (22 dic 2026, encargo de Ricardo): responde «¿qué formato le sirve a mi gente?». Kit compartido:
+     assets/kit.js (window.KIT) + kit-vuelo, kit-escena, kit-pestanas, kit-copiar, kit-antes y kit-marco (CSS en los bloques kit:<clave>; la
+     tabla que en el celular se vuelve tarjetas es kit:tabla). Propio: assets/capacitacion.js (selector «¿A quién quiere formar?», recomendador,
+     resultados de ejemplo, calculadora) y el bloque capacitacion:base de src/tailwind.css (prefijo cp-). Trato de «usted», cian y naranja, sin precios
+     ni plazos. Los cinco formatos: los datos exactos del encargo (FORMATOS en capacitacion.js; tests/capacitacion.test.js compara la tabla).
+     Datos de ejemplo (personas, clientes, horas del día): solo los escribe el JS, dentro de maquetas rotuladas «Ejemplo ilustrativo».
+     Sin JS se lee todo: las preguntas del recomendador quedan ocultas y se lee la guía en texto; las peticiones se leen sin su resultado de ejemplo.
+     <main data-kit-una-escena>: solo corre la maqueta que más se ve. No repite las piezas de /hexagonal (enlaza a ellas). -->
 
-    <h2 class="font-sans text-xl sm:text-2xl font-semibold text-white mb-3 tracking-tight">Para usted y su equipo</h2>
-    <p class="text-lg text-slate-300 leading-relaxed mb-6 max-w-2xl">Elija el formato que le sirve; todos se trabajan con su propia operación.</p>
-    <ul class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
-      <li class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Formación ejecutiva 1 a 1</h3>
-        <p class="text-slate-300 leading-relaxed">IA aplicada a las finanzas y la gestión de su empresa, explicada para dueños. Solo usted y el instructor, con los temas de su empresa: 8 sesiones de 4 horas.</p>
+<!-- Vuelo de la luciérnaga (assets/kit-vuelo.js): capa detrás del contenido, con los puntos de cada sección (data-kit-puntos). -->
+<svg class="kit-vuelo" data-kit-vuelo aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="kit-estela-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="4000" data-kit-grad>
+      <stop offset="0" stop-color="#00FFFF"/>
+      <stop offset="0.45" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#FF8C00"/>
+    </linearGradient>
+    <filter id="kit-estela-blur" x="-20%" y="-5%" width="140%" height="110%">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="difuso"/>
+      <feMerge><feMergeNode in="difuso"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <radialGradient id="kit-luci-halo">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".45" stop-color="#00FFFF" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#00FFFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g class="kit-vuelo-mundo" data-kit-mundo>
+    <path id="firefly-path" class="kit-estela" d="M 0 0" fill="none" stroke="url(#kit-estela-grad)" stroke-width="2" stroke-linecap="round" filter="url(#kit-estela-blur)"/>
+    <g class="kit-luci" data-kit-luci transform="translate(-200 -200)">
+      <g class="kit-luci-flota">
+        <circle class="kit-luci-brillo" r="34" fill="url(#kit-luci-halo)"/>
+        <image href="/assets/logo-mark-hex.webp" x="-26" y="-26" width="52" height="52"/>
+      </g>
+    </g>
+  </g>
+</svg>
+
+<!-- ============ 1. PORTADA: selector «¿A quién quiere formar?» + una persona le pide algo a la IA en su puesto y recibe un resultado útil
+     (kit-escena: la petición se escribe, la IA lee, llega el resultado y la persona lo revisa). Cambia con la opción elegida. ============ -->
+<section id="portada" class="kit-hero cp-hero" aria-labelledby="cp-h1" data-kit-ancla data-kit-puntos="0.9,0.2" data-kit-puntos-movil="0.88,0.12">
+  <div class="kit-mesh kit-mesh-liviana" aria-hidden="true">
+    <span class="kit-mancha kit-mancha-1" data-paralaje="0.18"></span>
+    <span class="kit-mancha kit-mancha-2" data-paralaje="0.1"></span>
+    <span class="kit-velo"></span>
+  </div>
+  <div class="kit-caja kit-hero-grid">
+    <div>
+      <p class="kit-etq">Formación en IA para empresas</p>
+      <h1 id="cp-h1" class="kit-h1"><span class="kit-marca kit-grad cp-marca" style="--kit-letras:12">Capacitación</span><span class="kit-titular">Su equipo aprende IA con su propio trabajo.</span></h1>
+      <p class="kit-lead">Formación práctica en IA y gestión, con los números y las herramientas de su empresa.</p>
+      <p class="kit-pregunta kit-opciones-js" id="cp-pregunta">¿A quién quiere formar?</p>
+      <ul class="kit-opciones kit-opciones-js cp-opciones" aria-labelledby="cp-pregunta">
+        <li><button type="button" class="kit-opcion" data-kit-sel="yo" aria-pressed="false">A mí</button></li>
+        <li><button type="button" class="kit-opcion" data-kit-sel="directivos" aria-pressed="false">A mis directivos</button></li>
+        <li><button type="button" class="kit-opcion" data-kit-sel="equipo" aria-pressed="false">A mi equipo</button></li>
+      </ul>
+      <div class="kit-botones">
+        <a href="#formato" class="kit-btn" data-evento="capacitacion_ver_formato" data-cta="capacitacion_portada">Ver qué formato me sirve</a>
+        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20capacitaci%C3%B3n%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-link" data-kit-wa data-evento="hexagonal_capacitacion_whatsapp" data-cta="capacitacion_portada" data-product="capacitacion">Escribir por WhatsApp</a>
+      </div>
+      <p class="kit-nota">Respondemos el mismo día, de lunes a viernes de 9:00 a 17:00.</p>
+    </div>
+
+    <div class="kit-escena-col">
+      <!-- Una pantalla por opción (data-kit-sel-panel); todas ocupan la misma celda y las ocultas quedan invisibles: el alto es el de la más
+           larga, así que cambiar de opción no mueve la página. El texto lo escribe assets/capacitacion.js. -->
+      <div class="kit-maq kit-vidrio cp-maq kit-maqueta" aria-hidden="true" data-cp-maq data-kit-escena data-pasos="4" data-ms="1500" data-fin="5600" data-bucle>
+        <div class="cp-pants">
+          <div class="cp-pant" data-kit-sel-panel="base" data-cp-pant="base">
+            <div class="kit-maq-cab">
+              <span class="kit-ini" data-cp="pIni"></span>
+              <div><p class="kit-maq-t" data-cp="pQuien"></p><p class="kit-maq-s" data-cp="pPuesto"></p></div>
+              <span class="kit-maq-ej">Ejemplo</span>
+            </div>
+            <p class="cp-msg cp-msg-yo" data-kit-n="1"><span class="cp-msg-de">Le pide a la IA</span><span class="cp-pide" data-cp="pPide"></span></p>
+            <p class="cp-lee" data-kit-n="2"><span class="cp-lee-p" aria-hidden="true"><i></i><i></i><i></i></span>La IA lee el archivo y ordena la información</p>
+            <div class="cp-msg cp-msg-ia" data-kit-n="3">
+              <span class="cp-msg-de">Resultado</span>
+              <ul class="cp-msg-l"><li data-cp="pR1"></li><li data-cp="pR2"></li><li data-cp="pR3"></li></ul>
+            </div>
+            <p class="cp-rev" data-kit-n="4"><span class="cp-rev-ok" aria-hidden="true">✓</span><span data-cp="pRev"></span><em>antes de usarlo</em></p>
+          </div>
+          <div class="cp-pant" data-kit-sel-panel="yo" data-cp-pant="yo" hidden>
+            <div class="kit-maq-cab">
+              <span class="kit-ini" data-cp="pIni"></span>
+              <div><p class="kit-maq-t" data-cp="pQuien"></p><p class="kit-maq-s" data-cp="pPuesto"></p></div>
+              <span class="kit-maq-ej">Ejemplo</span>
+            </div>
+            <p class="cp-msg cp-msg-yo" data-kit-n="1"><span class="cp-msg-de">Le pide a la IA</span><span class="cp-pide" data-cp="pPide"></span></p>
+            <p class="cp-lee" data-kit-n="2"><span class="cp-lee-p" aria-hidden="true"><i></i><i></i><i></i></span>La IA lee el archivo y ordena la información</p>
+            <div class="cp-msg cp-msg-ia" data-kit-n="3">
+              <span class="cp-msg-de">Resultado</span>
+              <ul class="cp-msg-l"><li data-cp="pR1"></li><li data-cp="pR2"></li><li data-cp="pR3"></li></ul>
+            </div>
+            <p class="cp-rev" data-kit-n="4"><span class="cp-rev-ok" aria-hidden="true">✓</span><span data-cp="pRev"></span><em>antes de usarlo</em></p>
+          </div>
+          <div class="cp-pant" data-kit-sel-panel="directivos" data-cp-pant="directivos" hidden>
+            <div class="kit-maq-cab">
+              <span class="kit-ini" data-cp="pIni"></span>
+              <div><p class="kit-maq-t" data-cp="pQuien"></p><p class="kit-maq-s" data-cp="pPuesto"></p></div>
+              <span class="kit-maq-ej">Ejemplo</span>
+            </div>
+            <p class="cp-msg cp-msg-yo" data-kit-n="1"><span class="cp-msg-de">Le pide a la IA</span><span class="cp-pide" data-cp="pPide"></span></p>
+            <p class="cp-lee" data-kit-n="2"><span class="cp-lee-p" aria-hidden="true"><i></i><i></i><i></i></span>La IA lee el archivo y ordena la información</p>
+            <div class="cp-msg cp-msg-ia" data-kit-n="3">
+              <span class="cp-msg-de">Resultado</span>
+              <ul class="cp-msg-l"><li data-cp="pR1"></li><li data-cp="pR2"></li><li data-cp="pR3"></li></ul>
+            </div>
+            <p class="cp-rev" data-kit-n="4"><span class="cp-rev-ok" aria-hidden="true">✓</span><span data-cp="pRev"></span><em>antes de usarlo</em></p>
+          </div>
+          <div class="cp-pant" data-kit-sel-panel="equipo" data-cp-pant="equipo" hidden>
+            <div class="kit-maq-cab">
+              <span class="kit-ini" data-cp="pIni"></span>
+              <div><p class="kit-maq-t" data-cp="pQuien"></p><p class="kit-maq-s" data-cp="pPuesto"></p></div>
+              <span class="kit-maq-ej">Ejemplo</span>
+            </div>
+            <p class="cp-msg cp-msg-yo" data-kit-n="1"><span class="cp-msg-de">Le pide a la IA</span><span class="cp-pide" data-cp="pPide"></span></p>
+            <p class="cp-lee" data-kit-n="2"><span class="cp-lee-p" aria-hidden="true"><i></i><i></i><i></i></span>La IA lee el archivo y ordena la información</p>
+            <div class="cp-msg cp-msg-ia" data-kit-n="3">
+              <span class="cp-msg-de">Resultado</span>
+              <ul class="cp-msg-l"><li data-cp="pR1"></li><li data-cp="pR2"></li><li data-cp="pR3"></li></ul>
+            </div>
+            <p class="cp-rev" data-kit-n="4"><span class="cp-rev-ok" aria-hidden="true">✓</span><span data-cp="pRev"></span><em>antes de usarlo</em></p>
+          </div>
+        </div>
+      </div>
+      <p class="kit-aviso-ej kit-maqueta">Ejemplo ilustrativo con datos ficticios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2. LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final) ============ -->
+<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="cp-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
+  <div class="kit-caja">
+    <h2 id="cp-esencial-t" class="sr-only">Lo esencial de la capacitación</h2>
+    <ul class="kit-grid kit-grid-4">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="5" aria-hidden="true">5</span><span class="kit-cifra-u" aria-hidden="true">formatos</span><span class="sr-only">5 formatos</span></p>
+        <h3>Para cada necesidad</h3><p>De una sesión de 3 horas a 8 sesiones de 4 horas.</p>
       </li>
-      <li class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Formación para su equipo</h3>
-        <p class="text-slate-300 leading-relaxed">Capacitación práctica de su equipo sobre sus propias herramientas y sistemas, en su sede. Se arma según cuántas personas son y qué necesitan aprender.</p>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-u" aria-hidden="true">desde</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">persona</span><span class="sr-only">Desde 1 persona</span></p>
+        <h3>Usted o su equipo</h3><p>Solo usted y el instructor, o su equipo completo.</p>
       </li>
-      <li class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Masterclass privada</h3>
-        <p class="text-slate-300 leading-relaxed">IA aplicada al trabajo de su empresa, para hasta 8 personas, en una sesión de 3 horas.</p>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad cp-cifra-txt">Su sede</span><span class="kit-cifra-u">o nuestra oficina</span></p>
+        <h3>Donde le quede mejor</h3><p>En su empresa, o en nuestra oficina de Torre Trébol, Valencia.</p>
       </li>
-      <li class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Finanzas con IA en su sede</h3>
-        <p class="text-slate-300 leading-relaxed">El curso de conciliación de pagos con IA, en sus oficinas, para un grupo de hasta 6 personas: 2 sesiones.</p>
-      </li>
-      <li class="rounded-2xl border border-white/10 bg-white/[0.03] p-6 sm:p-7">
-        <h3 class="font-sans text-xl font-bold text-white mb-2 tracking-tight">Programa ejecutivo entre semana</h3>
-        <p class="text-slate-300 leading-relaxed">Aprenda a ver sus números con IA y a recibir sus reportes por WhatsApp. 10 horas en 2 días: martes y jueves en la mañana, en nuestra oficina de Torre Trébol, Valencia.</p>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad cp-cifra-txt">Sus</span><span class="kit-cifra-u">propias herramientas</span></p>
+        <h3>Con su propio trabajo</h3><p>Su gente practica con los sistemas y las tareas de todos los días.</p>
       </li>
     </ul>
+  </div>
+</section>
 
-    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20capacitaci%C3%B3n%20para%20mi%20empresa." target="_blank" rel="noopener" data-evento="hexagonal_capacitacion_whatsapp" data-cta="hexagonal_hexagonal_capacitacion" class="btn-linea estado-interactivo inline-flex justify-center items-center min-h-[52px] px-7 py-3.5 font-head font-semibold rounded-xl">Pregunte por WhatsApp</a>
-      <a href="/hexagonal" data-evento="hexagonal_capacitacion_volver" class="inline-flex items-center min-h-[44px] font-head font-semibold text-fv-cyan">Volver a Hexagonal</a>
+<!-- ============ 3. ENCUENTRE SU FORMATO: tres preguntas → un formato y una alternativa, con el porqué (CP.recomendar en assets/capacitacion.js,
+     probado con todas las combinaciones). Respeta los límites de cada formato; si nada encaja exacto, «Formación para su equipo».
+     El WhatsApp lleva el formato y las respuestas (enlace sin data-kit-wa). A analítica solo va el formato (capacitacion_formato). ============ -->
+<section id="formato" class="kit-sec scroll-mt-28" aria-labelledby="cp-formato-t" data-kit-ancla data-kit-puntos="0.94,0.3" data-kit-puntos-movil="0.92,0.3">
+  <div class="kit-caja">
+    <p class="kit-etq">Encuentre su formato</p>
+    <h2 id="cp-formato-t" class="kit-h2">Tres preguntas cortas, <span class="kit-grad">un formato.</span></h2>
+    <p class="kit-intro">Marque sus respuestas y le decimos qué formato le sirve, con una alternativa y el porqué.</p>
+    <div class="cp-rec" data-cp-rec data-clarity-mask="true">
+      <div class="cp-preguntas kit-vidrio kit-opciones-js">
+        <fieldset class="cp-preg">
+          <legend>¿Cuántas personas?</legend>
+          <div class="kit-seg">
+            <label><input type="radio" name="cp-personas" value="uno"><span>Solo yo</span></label>
+            <label><input type="radio" name="cp-personas" value="seis"><span>2 a 6</span></label>
+            <label><input type="radio" name="cp-personas" value="ocho"><span>7 u 8</span></label>
+            <label><input type="radio" name="cp-personas" value="mas"><span>Más de 8</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="cp-preg">
+          <legend>¿Dónde prefiere?</legend>
+          <div class="kit-seg">
+            <label><input type="radio" name="cp-lugar" value="sede"><span>En nuestra empresa</span></label>
+            <label><input type="radio" name="cp-lugar" value="oficina"><span>En la oficina de F&amp;V</span></label>
+            <label><input type="radio" name="cp-lugar" value="igual"><span>Me da igual</span></label>
+          </div>
+        </fieldset>
+        <fieldset class="cp-preg">
+          <legend>¿Qué busca?</legend>
+          <div class="kit-seg">
+            <label><input type="radio" name="cp-busca" value="intro"><span>Una introducción práctica</span></label>
+            <label><input type="radio" name="cp-busca" value="dominar"><span>Dominar la IA en su gestión</span></label>
+            <label><input type="radio" name="cp-busca" value="conciliar"><span>Conciliar pagos</span></label>
+            <label><input type="radio" name="cp-busca" value="medida"><span>Algo a la medida</span></label>
+          </div>
+        </fieldset>
+      </div>
+      <div class="cp-res kit-vidrio kit-opciones-js">
+        <p class="cp-res-etq">Su formato</p>
+        <div class="cp-res-txt" aria-live="polite">
+          <p class="cp-res-t" data-cp-rec-t>Responda las tres preguntas y le decimos qué formato le sirve.</p>
+          <p class="cp-res-p" data-cp-rec-porque></p>
+          <p class="cp-res-a" data-cp-rec-alt></p>
+        </div>
+        <div class="cp-res-wa">
+          <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20capacitaci%C3%B3n%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-btn" data-cp-rec-wa data-evento="capacitacion_formato_whatsapp" data-cta="capacitacion_formato" data-product="capacitacion">Escribir por WhatsApp</a>
+          <p class="cp-res-aviso">El mensaje lleva el formato y sus respuestas; usted lo revisa antes de enviarlo.</p>
+        </div>
+      </div>
+      <!-- Sin JS: la misma guía, en texto -->
+      <ul class="cp-guia cp-sin-js">
+        <li class="kit-vidrio"><b>¿Es para usted solo?</b> La Formación ejecutiva 1 a 1: solo usted y el instructor, con los temas de su empresa.</li>
+        <li class="kit-vidrio"><b>¿Busca una introducción práctica para un grupo de hasta 8?</b> La Masterclass privada: una sesión de 3 horas.</li>
+        <li class="kit-vidrio"><b>¿Quiere conciliar pagos, con un grupo de hasta 6, en su sede?</b> Finanzas con IA en su sede: 2 sesiones.</li>
+        <li class="kit-vidrio"><b>¿Prefiere venir a nuestra oficina entre semana?</b> El Programa ejecutivo entre semana: 10 horas en 2 días, en Torre Trébol.</li>
+        <li class="kit-vidrio"><b>¿Nada de esto encaja exacto?</b> La Formación para su equipo: se arma en su sede, según cuántas personas son y qué necesitan aprender.</li>
+      </ul>
     </div>
+  </div>
+</section>
+
+<!-- ============ 4. LOS CINCO FORMATOS: tabla en escritorio, tarjetas en el celular (kit:tabla). La fila recomendada la resalta el JS (.is-recomendado).
+     Datos exactos del encargo, sin precios. Cada uno con su mensaje de WhatsApp (sin precio). ============ -->
+<section id="formatos" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="cp-formatos-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.08,0.2">
+  <div class="kit-caja">
+    <p class="kit-etq">Los cinco formatos</p>
+    <h2 id="cp-formatos-t" class="kit-h2">Compárelos <span class="kit-grad">de un vistazo.</span></h2>
+    <p class="kit-intro">Personas, duración, lugar y para quién es cada uno. Todos se trabajan con la operación de su empresa.</p>
+    <div class="kit-tabla-caja cp-tabla" data-cp-tabla>
+      <table class="kit-tabla">
+        <caption>Los cinco formatos de capacitación</caption>
+        <thead>
+          <tr><th scope="col">Formato</th><th scope="col">Personas</th><th scope="col">Duración</th><th scope="col">Lugar</th><th scope="col">Para quién</th><th scope="col"><span class="sr-only">Consultar</span></th></tr>
+        </thead>
+        <tbody>
+          <tr data-cp-formato="uno">
+            <th scope="row">Formación ejecutiva 1 a 1<span class="kit-tabla-marca">Recomendado para usted</span></th>
+            <td data-l="Personas">Solo usted y el instructor</td>
+            <td data-l="Duración">8 sesiones de 4 horas</td>
+            <td data-l="Lugar">Se acuerda con usted</td>
+            <td data-l="Para quién">El dueño: los temas de su empresa, explicados para dueños.</td>
+            <td><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Formaci%C3%B3n%20ejecutiva%201%20a%201%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-link" data-evento="capacitacion_formato_tabla" data-cta="capacitacion_formatos" data-product="formacion-ejecutiva" aria-label="Preguntar por la Formación ejecutiva 1 a 1 por WhatsApp">Preguntar</a></td>
+          </tr>
+          <tr data-cp-formato="equipo">
+            <th scope="row">Formación para su equipo<span class="kit-tabla-marca">Recomendado para usted</span></th>
+            <td data-l="Personas">Según cuántas personas son</td>
+            <td data-l="Duración">Se arma según cuántas personas son y qué necesitan aprender</td>
+            <td data-l="Lugar">En su sede</td>
+            <td data-l="Para quién">Su equipo, sobre sus propias herramientas.</td>
+            <td><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Formaci%C3%B3n%20para%20su%20equipo%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-link" data-evento="capacitacion_formato_tabla" data-cta="capacitacion_formatos" data-product="formacion-equipo" aria-label="Preguntar por la Formación para su equipo por WhatsApp">Preguntar</a></td>
+          </tr>
+          <tr data-cp-formato="masterclass">
+            <th scope="row">Masterclass privada<span class="kit-tabla-marca">Recomendado para usted</span></th>
+            <td data-l="Personas">Hasta 8 personas</td>
+            <td data-l="Duración">Una sesión de 3 horas</td>
+            <td data-l="Lugar">Se acuerda con usted</td>
+            <td data-l="Para quién">Un grupo que quiere ver la IA aplicada al trabajo de su empresa.</td>
+            <td><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20la%20Masterclass%20privada%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-link" data-evento="capacitacion_formato_tabla" data-cta="capacitacion_formatos" data-product="masterclass-privada" aria-label="Preguntar por la Masterclass privada por WhatsApp">Preguntar</a></td>
+          </tr>
+          <tr data-cp-formato="finanzas">
+            <th scope="row">Finanzas con IA en su sede<span class="kit-tabla-marca">Recomendado para usted</span></th>
+            <td data-l="Personas">Hasta 6 personas</td>
+            <td data-l="Duración">2 sesiones</td>
+            <td data-l="Lugar">En su sede</td>
+            <td data-l="Para quién">Quienes concilian los pagos de su empresa: conciliación de pagos con IA.</td>
+            <td><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20curso%20Finanzas%20con%20IA%20en%20su%20sede%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-link" data-evento="capacitacion_formato_tabla" data-cta="capacitacion_formatos" data-product="finanzas-ia-sede" aria-label="Preguntar por Finanzas con IA en su sede por WhatsApp">Preguntar</a></td>
+          </tr>
+          <tr data-cp-formato="ejecutivo">
+            <th scope="row">Programa ejecutivo entre semana<span class="kit-tabla-marca">Recomendado para usted</span></th>
+            <td data-l="Personas">Se confirma al conversar</td>
+            <td data-l="Duración">10 horas en 2 días: martes y jueves en la mañana</td>
+            <td data-l="Lugar">En nuestra oficina de Torre Trébol, Valencia</td>
+            <td data-l="Para quién">Directivos que quieren ver sus números con IA y recibir sus reportes por WhatsApp.</td>
+            <td><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20Programa%20ejecutivo%20entre%20semana%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-link" data-evento="capacitacion_formato_tabla" data-cta="capacitacion_formatos" data-product="programa-ejecutivo" aria-label="Preguntar por el Programa ejecutivo entre semana por WhatsApp">Preguntar</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. PRUEBE UNA CONSULTA: cuatro áreas (kit-pestanas), una petición vaga y una bien hecha con su resultado de ejemplo (contenido fijo:
+     la página no llama a ninguna IA; los resultados los escribe el JS dentro de una maqueta rotulada). «Copiar» con kit-copiar. ============ -->
+<section id="consulta" class="kit-sec scroll-mt-28" aria-labelledby="cp-consulta-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.4">
+  <div class="kit-caja">
+    <p class="kit-etq">Pruebe una consulta</p>
+    <h2 id="cp-consulta-t" class="kit-h2">La diferencia está <span class="kit-grad">en cómo se pide.</span></h2>
+    <p class="kit-intro">Elija un área y compare una petición vaga con una bien hecha. Llévese la buena y pruébela con su propio trabajo.</p>
+    <div class="cp-consulta" data-kit-pestanas data-evento="capacitacion_consulta">
+      <div class="kit-tabs" role="tablist" aria-label="Áreas de la empresa">
+        <button type="button" class="kit-tab-btn" role="tab" id="cp-t-adm" aria-controls="cp-p-adm" aria-selected="true" data-pestana="administracion">Administración</button>
+        <button type="button" class="kit-tab-btn" role="tab" id="cp-t-ven" aria-controls="cp-p-ven" aria-selected="false" data-pestana="ventas">Ventas</button>
+        <button type="button" class="kit-tab-btn" role="tab" id="cp-t-ope" aria-controls="cp-p-ope" aria-selected="false" data-pestana="operaciones">Operaciones</button>
+        <button type="button" class="kit-tab-btn" role="tab" id="cp-t-ger" aria-controls="cp-p-ger" aria-selected="false" data-pestana="gerencia">Gerencia</button>
+      </div>
+      <div class="kit-pestana" role="tabpanel" id="cp-p-adm" aria-labelledby="cp-t-adm" tabindex="0">
+        <h3 class="cp-area-t">Administración</h3>
+        <div class="cp-par">
+          <div class="cp-pet kit-vidrio">
+            <p class="cp-pet-etq">Petición vaga</p>
+            <p class="cp-pet-txt">Ayúdeme con las cuentas por cobrar.</p>
+            <div class="cp-salida kit-maqueta" data-cp-res="vaga" data-cp-area="adm"></div>
+          </div>
+          <div class="cp-pet cp-pet-buena kit-vidrio">
+            <p class="cp-pet-etq">Petición bien hecha</p>
+            <p class="cp-pet-txt" id="cp-pet-adm">Actúe como analista de cobranza. Le paso la lista de facturas por cobrar de este mes, con el cliente, la fecha de emisión y los días de atraso. Ordénelas de la más atrasada a la más reciente, marque las que pasan de 30 días y redacte un recordatorio corto y cordial para cada cliente. Entrégueme el resultado en una tabla.</p>
+            <button type="button" class="kit-copiar" data-kit-copiar="#cp-pet-adm" data-evento="capacitacion_copiar" data-cta="capacitacion_consulta" data-anuncio="Petición de Administración copiada." hidden><span data-kit-copiar-txt>Copiar</span></button>
+            <div class="cp-salida kit-maqueta" data-cp-res="buena" data-cp-area="adm"></div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-pestana" role="tabpanel" id="cp-p-ven" aria-labelledby="cp-t-ven" tabindex="0">
+        <h3 class="cp-area-t">Ventas</h3>
+        <div class="cp-par">
+          <div class="cp-pet kit-vidrio">
+            <p class="cp-pet-etq">Petición vaga</p>
+            <p class="cp-pet-txt">¿Cómo vendo más?</p>
+            <div class="cp-salida kit-maqueta" data-cp-res="vaga" data-cp-area="ven"></div>
+          </div>
+          <div class="cp-pet cp-pet-buena kit-vidrio">
+            <p class="cp-pet-etq">Petición bien hecha</p>
+            <p class="cp-pet-txt" id="cp-pet-ven">Actúe como gerente comercial. Le paso los pedidos de este mes y del mes pasado, con el cliente, el producto y la cantidad. Dígame qué clientes compraron menos este mes y qué productos dejaron de pedir, y proponga un mensaje de seguimiento corto para cada uno. Entrégueme el resultado en una lista.</p>
+            <button type="button" class="kit-copiar" data-kit-copiar="#cp-pet-ven" data-evento="capacitacion_copiar" data-cta="capacitacion_consulta" data-anuncio="Petición de Ventas copiada." hidden><span data-kit-copiar-txt>Copiar</span></button>
+            <div class="cp-salida kit-maqueta" data-cp-res="buena" data-cp-area="ven"></div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-pestana" role="tabpanel" id="cp-p-ope" aria-labelledby="cp-t-ope" tabindex="0">
+        <h3 class="cp-area-t">Operaciones</h3>
+        <div class="cp-par">
+          <div class="cp-pet kit-vidrio">
+            <p class="cp-pet-etq">Petición vaga</p>
+            <p class="cp-pet-txt">Mejore las entregas.</p>
+            <div class="cp-salida kit-maqueta" data-cp-res="vaga" data-cp-area="ope"></div>
+          </div>
+          <div class="cp-pet cp-pet-buena kit-vidrio">
+            <p class="cp-pet-etq">Petición bien hecha</p>
+            <p class="cp-pet-txt" id="cp-pet-ope">Actúe como coordinador de operaciones. Le paso el registro de entregas de la semana, con la ruta, el día, la hora de salida y la hora de llegada. Dígame qué rutas se retrasan más, en qué días y en qué parte del recorrido, y proponga un cambio concreto para la ruta más atrasada. Sea breve.</p>
+            <button type="button" class="kit-copiar" data-kit-copiar="#cp-pet-ope" data-evento="capacitacion_copiar" data-cta="capacitacion_consulta" data-anuncio="Petición de Operaciones copiada." hidden><span data-kit-copiar-txt>Copiar</span></button>
+            <div class="cp-salida kit-maqueta" data-cp-res="buena" data-cp-area="ope"></div>
+          </div>
+        </div>
+      </div>
+      <div class="kit-pestana" role="tabpanel" id="cp-p-ger" aria-labelledby="cp-t-ger" tabindex="0">
+        <h3 class="cp-area-t">Gerencia</h3>
+        <div class="cp-par">
+          <div class="cp-pet kit-vidrio">
+            <p class="cp-pet-etq">Petición vaga</p>
+            <p class="cp-pet-txt">Hágame un resumen de la empresa.</p>
+            <div class="cp-salida kit-maqueta" data-cp-res="vaga" data-cp-area="ger"></div>
+          </div>
+          <div class="cp-pet cp-pet-buena kit-vidrio">
+            <p class="cp-pet-etq">Petición bien hecha</p>
+            <p class="cp-pet-txt" id="cp-pet-ger">Actúe como asistente de la gerencia general. Le paso los reportes de ventas, cobranza y compras de este mes. Prepare los puntos para la reunión de gerencia del lunes: qué mejoró, qué empeoró y qué decisiones hay que tomar, con un responsable sugerido para cada una. Máximo una página.</p>
+            <button type="button" class="kit-copiar" data-kit-copiar="#cp-pet-ger" data-evento="capacitacion_copiar" data-cta="capacitacion_consulta" data-anuncio="Petición de Gerencia copiada." hidden><span data-kit-copiar-txt>Copiar</span></button>
+            <div class="cp-salida kit-maqueta" data-cp-res="buena" data-cp-area="ger"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="cp-aviso"><span class="cp-aviso-i" aria-hidden="true">!</span>No ponga datos confidenciales en una herramienta de IA sin revisar antes su configuración.</p>
+    <p class="kit-aviso-ej kit-maqueta">Resultados de ejemplo con datos ficticios. Esta página no se conecta a ninguna IA.</p>
+  </div>
+</section>
+
+<!-- ============ 6. ANTES Y DESPUÉS (assets/kit-antes.js): el mismo día de trabajo, con tareas repetidas a mano y con el equipo usando IA y revisando
+     el resultado. Las piezas del día las escribe el JS (ejemplo ilustrativo); sin JS se leen las dos listas. ============ -->
+<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="cp-antes-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.1,0.5">
+  <div class="kit-caja">
+    <p class="kit-etq">Antes y después</p>
+    <h2 id="cp-antes-t" class="kit-h2">El mismo día de trabajo, <span class="kit-grad">otra forma de hacerlo.</span></h2>
+    <p class="kit-intro">Arrastre la barra: a la izquierda, las tareas repetidas a mano; a la derecha, su equipo usando IA y revisando el resultado.</p>
+    <div data-kit-antes-env data-kit-ve>
+      <div class="kit-dos">
+        <div class="kit-vidrio"><h3 class="kit-caja-t">A mano</h3><ul class="kit-mal"><li>Se copian los pedidos del WhatsApp a la hoja de cálculo.</li><li>Los pagos se cuadran uno por uno.</li><li>El reporte se arma a mano al final del día.</li><li>Se pierde tiempo buscando documentos.</li></ul></div>
+        <div class="kit-vidrio"><h3 class="kit-caja-t">Con IA y revisión</h3><ul class="kit-bien"><li>La IA ordena los pedidos y la persona los revisa.</li><li>La IA cruza los pagos con el banco y la persona confirma los que no cuadran.</li><li>La IA arma el borrador del reporte y la persona lo corrige.</li><li>Cada resultado lo revisa una persona antes de usarlo.</li></ul></div>
+      </div>
+      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="a mano" data-despues="con IA y revisión" hidden>
+        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar el día a mano y con IA y revisión" data-kit-antes-rango>
+        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
+          <p class="kit-antes-etq kit-antes-etq-d">Con IA y revisión</p>
+          <div class="cp-dia cp-dia-d">
+            <p class="cp-dia-cab"><span class="kit-maq-t">Un día de trabajo</span><span class="kit-maq-s" data-ej="org"></span></p>
+            <p class="cp-dia-f"><span class="cp-dia-h" data-ej="h1"></span><b data-ej="d1"></b><span class="kit-pill">Revisado</span></p>
+            <p class="cp-dia-f"><span class="cp-dia-h" data-ej="h2"></span><b data-ej="d2"></b><span class="kit-pill">Revisado</span></p>
+            <p class="cp-dia-f"><span class="cp-dia-h" data-ej="h3"></span><b data-ej="d3"></b><span class="kit-pill">Revisado</span></p>
+            <p class="cp-dia-f"><span class="cp-dia-h" data-ej="h4"></span><b data-ej="d4"></b><span class="kit-pill">Revisado</span></p>
+            <p class="cp-dia-pie" data-ej="dPie"></p>
+          </div>
+        </div>
+        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
+          <p class="kit-antes-etq kit-antes-etq-a">A mano</p>
+          <div class="cp-dia cp-dia-a">
+            <p class="cp-dia-cab"><span class="kit-maq-t">Un día de trabajo</span><span class="kit-maq-s" data-ej="org"></span></p>
+            <p class="cp-dia-f"><span class="cp-dia-h" data-ej="h1"></span><b data-ej="a1"></b><span class="kit-pill kit-pill-2">A mano</span></p>
+            <p class="cp-dia-f"><span class="cp-dia-h" data-ej="h2"></span><b data-ej="a2"></b><span class="kit-pill kit-pill-2">A mano</span></p>
+            <p class="cp-dia-f"><span class="cp-dia-h" data-ej="h3"></span><b data-ej="a3"></b><span class="kit-pill kit-pill-2">A mano</span></p>
+            <p class="cp-dia-f"><span class="cp-dia-h" data-ej="h4"></span><b data-ej="a4"></b><span class="kit-pill kit-pill-2">A mano</span></p>
+          </div>
+          <div class="kit-caos-pieza kit-caos-nota cp-caos-nota" data-ej="a5"></div>
+        </div>
+        <div class="kit-antes-mango" aria-hidden="true">
+          <span class="kit-antes-linea"></span>
+          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+        </div>
+      </div>
+      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
+    </div>
+    <p class="kit-aviso-ej">Ejemplo ilustrativo con datos ficticios.</p>
+  </div>
+</section>
+
+<!-- ============ 7. CALCULADORA: horas al mes que se van HOY en tareas repetidas = personas × horas por semana × 52 ÷ 12 (5 y 6 → 130).
+     Sin ahorro ni porcentajes. Fórmula pura en assets/capacitacion.js (horasMes), probada en tests/capacitacion.test.js. ============ -->
+<section id="calculadora" class="kit-sec scroll-mt-28" aria-labelledby="cp-calc-t" data-kit-ancla data-kit-puntos="0.94,0.4" data-kit-puntos-movil="0.9,0.5">
+  <div class="kit-caja">
+    <p class="kit-etq">Calculadora</p>
+    <h2 id="cp-calc-t" class="kit-h2">¿Cuántas horas al mes se van <span class="kit-grad">en tareas repetidas?</span></h2>
+    <p class="kit-intro">Copiar datos de un lado a otro, cuadrar a mano, armar el mismo reporte cada semana. Ponga sus números y vea cuántas horas son hoy.</p>
+    <p class="kit-calc-resp">Horas al mes = personas × horas por semana de cada una × 52 ÷ 12. Por ejemplo, 5 personas con 6 horas por semana cada una suman 130 horas al mes. Son las horas que se van hoy en tareas repetidas.</p>
+    <div class="kit-calc kit-vidrio" data-cp-calc data-clarity-mask="true">
+      <div>
+        <div class="kit-campo">
+          <label class="kit-campo-l" for="cp-personas"><span>Personas que hacen tareas repetidas</span><output for="cp-personas" data-calc-out="personas">5 personas</output></label>
+          <input id="cp-personas" class="kit-rango" type="range" min="1" max="50" step="1" value="5" data-calc-in="personas">
+        </div>
+        <div class="kit-campo">
+          <label class="kit-campo-l" for="cp-horas"><span>Horas por semana de cada una</span><output for="cp-horas" data-calc-out="horas">6 horas</output></label>
+          <input id="cp-horas" class="kit-rango" type="range" min="0" max="40" step="1" value="6" data-calc-in="horas">
+          <small>Las que dedica cada persona a tareas que se repiten igual todas las semanas.</small>
+        </div>
+      </div>
+      <div class="kit-calc-res">
+        <p class="kit-calc-etq">Horas al mes, hoy</p>
+        <p class="kit-calc-n kit-grad" data-calc="total" aria-live="polite">130 h</p>
+        <p class="kit-calc-frase" data-calc="frase"></p>
+        <p class="kit-calc-rotulo">Cuenta solo las horas que se van hoy. No es una promesa de cuánto se ahorra.</p>
+        <div class="kit-botones">
+          <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20capacitaci%C3%B3n%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-btn" data-calc="wa" data-evento="capacitacion_calculadora_whatsapp" data-cta="capacitacion_calculadora" data-product="capacitacion">Conversar sobre estas horas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 8. CÓMO SE PREPARA: tres pasos, sin plazos (lista simple: la página ya tiene su maqueta en movimiento) ============ -->
+<section id="como-se-prepara" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="cp-prepara-t" data-kit-ancla data-kit-puntos="0.06,0.4" data-kit-puntos-movil="0.08,0.4">
+  <div class="kit-caja">
+    <p class="kit-etq">Cómo se prepara</p>
+    <h2 id="cp-prepara-t" class="kit-h2">Se prepara <span class="kit-grad">con su operación.</span></h2>
+    <!-- PROVISIONAL: revisar con Ricardo (textos de apoyo de los 3 pasos, redactados para esta página) -->
+    <p class="kit-intro">Tres pasos. Primero entendemos su trabajo; después su gente practica con él.</p>
+    <ol class="kit-grid kit-grid-3 cp-pasos">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <span class="cp-paso-n" aria-hidden="true">1</span>
+        <h3>Conversamos sobre su operación</h3>
+        <p>Nos cuenta cómo trabaja su gente, qué herramientas usa y qué tareas se repiten.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <span class="cp-paso-n" aria-hidden="true">2</span>
+        <h3>Elegimos los temas y el formato</h3>
+        <p>Con lo que conversamos, le proponemos el formato y los temas que su gente necesita.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <span class="cp-paso-n" aria-hidden="true">3</span>
+        <h3>Su gente practica con su propio trabajo</h3>
+        <p>Cada persona practica con sus herramientas y sus tareas de todos los días, y aprende a revisar lo que la IA le entrega.</p>
+      </li>
+    </ol>
+    <p class="cp-mas">¿Quiere ver primero toda su empresa? <a href="/hexagonal/consultoria" class="kit-link" data-evento="capacitacion_a_consultoria" data-cta="capacitacion_como">Conozca la consultoría</a></p>
+  </div>
+</section>
+
+<!-- ============ 9. PREGUNTAS (las mismas del JSON-LD FAQPage del <head>). «¿Mis datos quedan seguros?»: la respuesta de data/catalogo.json
+     (formacion-ejecutiva). «¿Pueden ir a nuestra sede?»: lo que dicen los datos de cada formato. ============ -->
+<section id="preguntas" class="kit-sec scroll-mt-28" aria-labelledby="cp-faq-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.3">
+  <div class="kit-caja">
+    <p class="kit-etq">Preguntas</p>
+    <h2 id="cp-faq-t" class="kit-h2">Lo que suelen preguntar.</h2>
+    <div class="kit-faq">
+      <details class="kit-vidrio"><summary>¿Hay que saber de tecnología?</summary><p>No. Se explica sin palabras técnicas y con ejemplos de su empresa.</p></details>
+      <details class="kit-vidrio"><summary>¿Mis datos quedan seguros?</summary><p>Usted decide qué información comparte, y la usamos solo para su caso. No vendemos, alquilamos ni compartimos su información con terceros. Y le enseñamos qué datos conviene cargar en una herramienta de IA, cuáles no, y cómo configurarla para cuidar su información.</p></details>
+      <details class="kit-vidrio"><summary>¿Pueden ir a nuestra sede?</summary><p>Sí. La Formación para su equipo y Finanzas con IA se dictan en su sede. El Programa ejecutivo entre semana es en nuestra oficina de Torre Trébol, Valencia. En la Formación ejecutiva 1 a 1 y la Masterclass privada, el lugar se acuerda con usted.</p></details>
+      <details class="kit-vidrio"><summary>¿Cuánto cuesta?</summary><p>Depende del formato y del grupo. Se lo decimos por escrito después de conversar.</p></details>
+      <details class="kit-vidrio"><summary>¿Y si soy un negocio pequeño?</summary><p>Para negocios pequeños tenemos cursos presenciales en Valencia, en grupos pequeños y con los números de su propio negocio. <a href="/triangular/cursos" data-evento="capacitacion_a_cursos" data-cta="capacitacion_preguntas">Vea los cursos</a>.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 10. CIERRE: un botón principal según lo elegido (el formato recomendado o a quién quiere formar; lo arma capacitacion.js)
+     y la línea al diagnóstico gratis ============ -->
+<section id="cierre" class="kit-cierre" aria-labelledby="cp-cierre-t" data-kit-ancla data-kit-puntos="0.5,0.4" data-kit-puntos-movil="0.5,0.3">
+  <div class="kit-mesh kit-mesh-liviana" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.14"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.22"></span></div>
+  <div class="kit-caja">
+    <h2 id="cp-cierre-t" class="kit-h2">Su gente, <span class="kit-grad">con su propio trabajo.</span></h2>
+    <p class="kit-intro">Cuéntenos a quién quiere formar y qué necesita aprender. Le decimos qué formato le sirve.</p>
+    <div class="kit-botones kit-botones-centro cp-cierre-btn">
+      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20informaci%C3%B3n%20sobre%20capacitaci%C3%B3n%20para%20mi%20empresa." target="_blank" rel="noopener" class="kit-btn" data-cp-cierre data-evento="hexagonal_capacitacion_whatsapp" data-cta="hexagonal_hexagonal_capacitacion" data-product="capacitacion">Pregunte por WhatsApp</a>
+    </div>
+    <p class="cp-cierre-diag">¿No sabe qué necesita su empresa? <a href="/contacto#agenda" class="kit-link" data-evento="capacitacion_diagnostico" data-cta="capacitacion_cierre" data-product="diagnostico">Empiece por el diagnóstico gratis</a></p>
+    <p class="cp-cierre-links"><a href="/hexagonal" class="kit-link" data-evento="hexagonal_capacitacion_volver">Volver a Hexagonal</a><a href="/hexagonal/consultoria" class="kit-link" data-evento="capacitacion_a_consultoria" data-cta="capacitacion_cierre">Ver la consultoría</a></p>
   </div>
 </section>
 
@@ -457,227 +919,16 @@
 </button>
 
 
-<script>
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { threshold: 0.15 });
-  revealEls.forEach(el => io.observe(el));
-
-  const scrollTopBtn = document.getElementById('scroll-top');
-  if (scrollTopBtn) {
-    window.addEventListener('scroll', () => {
-      const show = window.scrollY > 500;
-      scrollTopBtn.classList.toggle('opacity-0', !show);
-      scrollTopBtn.classList.toggle('pointer-events-none', !show);
-      scrollTopBtn.classList.toggle('translate-y-3', !show);
-    });
-    scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-  }
-
-  // ---- Barra de progreso de scroll ----
-  (function () {
-    const bar = document.getElementById('scroll-progress');
-    if (!bar) return;
-    function updateProgress() {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      bar.style.width = pct + '%';
-    }
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('resize', updateProgress);
-    updateProgress();
-  })();
-
-  // ---- Spotlight que sigue el mouse ----
-  (function () {
-    const spotlight = document.getElementById('mouse-spotlight');
-    if (!spotlight || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    window.addEventListener('mousemove', (e) => {
-      spotlight.style.setProperty('--x', e.clientX + 'px');
-      spotlight.style.setProperty('--y', e.clientY + 'px');
-    }, { passive: true });
-  })();
-
-  // ---- Fondo de constelación interactivo (canvas, requestAnimationFrame) ----
-  (function () {
-    const canvas = document.getElementById('constellation-canvas');
-    if (!canvas || window.matchMedia('(max-width: 1023px)').matches) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion) return; // se deja el canvas vacío/transparente, no penaliza nada
-
-    const ctx = canvas.getContext('2d');
-    let w, h, particles, mouse = { x: null, y: null };
-
-    function resize() {
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-    }
-
-    function makeParticles() {
-      const count = Math.min(70, Math.floor((w * h) / 22000));
-      particles = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.25,
-        vy: (Math.random() - 0.5) * 0.25,
-      }));
-    }
-
-    function tick() {
-      ctx.clearRect(0, 0, w, h);
-      const linkDist = 130;
-
-      particles.forEach(p => {
-        p.x += p.vx; p.y += p.vy;
-        if (p.x < 0 || p.x > w) p.vx *= -1;
-        if (p.y < 0 || p.y > h) p.vy *= -1;
-
-        // atracción muy sutil hacia el mouse
-        if (mouse.x !== null) {
-          const dx = mouse.x - p.x, dy = mouse.y - p.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < 160) {
-            p.x += dx * 0.0018;
-            p.y += dy * 0.0018;
-          }
-        }
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, 1.4, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(0,255,255,0.55)';
-        ctx.fill();
-      });
-
-      for (let i = 0; i < particles.length; i++) {
-        for (let j = i + 1; j < particles.length; j++) {
-          const a = particles[i], b = particles[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < linkDist) {
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.strokeStyle = `rgba(255,140,0,${0.12 * (1 - dist / linkDist)})`;
-            ctx.lineWidth = 1;
-            ctx.stroke();
-          }
-        }
-      }
-
-      requestAnimationFrame(tick);
-    }
-
-    window.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; }, { passive: true });
-    window.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
-    window.addEventListener('resize', () => { resize(); makeParticles(); });
-
-    resize();
-    makeParticles();
-    tick();
-  })();
-
-  // ---- Rastro de partículas del cursor (estela luciérnaga, lerp) ----
-  (function () {
-    const cyanDot = document.getElementById('trail-cyan');
-    const orangeDot = document.getElementById('trail-orange');
-    if (!cyanDot || !orangeDot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    if (window.matchMedia('(pointer: coarse)').matches) return; // sin cursor real (touch), no aplica
-
-    let mouseX = -100, mouseY = -100;
-    let cyanX = -100, cyanY = -100;
-    let orangeX = -100, orangeY = -100;
-    let active = false;
-
-    window.addEventListener('mousemove', (e) => {
-      mouseX = e.clientX; mouseY = e.clientY;
-      if (!active) { active = true; cyanDot.style.opacity = '0.9'; orangeDot.style.opacity = '0.6'; }
-    }, { passive: true });
-
-    function lerp(a, b, n) { return a + (b - a) * n; }
-
-    function animateTrail() {
-      cyanX = lerp(cyanX, mouseX, 0.35);
-      cyanY = lerp(cyanY, mouseY, 0.35);
-      orangeX = lerp(orangeX, mouseX, 0.15);
-      orangeY = lerp(orangeY, mouseY, 0.15);
-      cyanDot.style.transform = `translate(${cyanX - 3.5}px, ${cyanY - 3.5}px)`;
-      orangeDot.style.transform = `translate(${orangeX - 2.5}px, ${orangeY - 2.5}px)`;
-      requestAnimationFrame(animateTrail);
-    }
-    requestAnimationFrame(animateTrail);
-  })();
-
-  // ---- Parallax en blobs de fondo (usa la propiedad CSS 'translate', independiente de 'transform',
-  // para no pisar las clases de posicionamiento -translate-x/y-* que ya tienen estos elementos) ----
-  (function () {
-    const blobs = document.querySelectorAll('.parallax-blob');
-    if (!blobs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-
-    let ticking = false;
-    function updateParallax() {
-      const scrollY = window.scrollY;
-      blobs.forEach(blob => {
-        const speed = parseFloat(blob.dataset.speed || '0.1');
-        blob.style.translate = `0 ${scrollY * speed}px`;
-      });
-      ticking = false;
-    }
-    window.addEventListener('scroll', () => {
-      if (!ticking) { requestAnimationFrame(updateParallax); ticking = true; }
-    }, { passive: true });
-    updateParallax();
-  })();
-
-  // ---- Barra de carga entre páginas (se anima al hacer clic en un link interno) ----
-  (function () {
-    const bar = document.getElementById('page-load-bar');
-    if (!bar) return;
-    const isInternalLink = (a) => {
-      if (!a.href || a.target === '_blank') return false;
-      try {
-        const url = new URL(a.href, window.location.href);
-        return url.origin === window.location.origin && !a.href.startsWith('mailto:') && !a.href.startsWith('tel:') && !a.hash;
-      } catch (e) { return false; }
-    };
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a');
-      if (!a || !isInternalLink(a)) return;
-      bar.style.opacity = '1';
-      requestAnimationFrame(() => { bar.style.width = '75%'; });
-      setTimeout(() => { bar.style.width = '92%'; }, 300);
-    });
-    window.addEventListener('pageshow', () => {
-      bar.style.transition = 'none';
-      bar.style.width = '0%';
-      bar.style.opacity = '1';
-      requestAnimationFrame(() => { bar.style.transition = ''; });
-    });
-  })();
-
-</script>
-<script>
-  // ---- Mapa: el iframe se crea al acercarse a la sección (así la URL del mapa no queda como texto en la página) ----
-  (function () {
-    var box = document.getElementById('mapa-embed');
-    if (!box) return;
-    function load() {
-      if (box.querySelector('iframe')) return;
-      var f = document.createElement('iframe');
-      f.title = box.dataset.title; f.src = box.dataset.src; f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade';
-      f.className = 'w-full h-full border-0';
-      box.textContent = ''; box.classList.remove('flex', 'items-center', 'justify-center'); box.classList.add('relative'); box.appendChild(f);
-      var sk = document.createElement('div'); sk.className = 'skeleton absolute inset-0 transition-opacity duration-300'; sk.setAttribute('aria-hidden', 'true'); box.appendChild(sk); box.setAttribute('aria-busy', 'true');
-      f.addEventListener('load', function () { sk.style.opacity = '0'; box.removeAttribute('aria-busy'); setTimeout(function () { sk.remove(); }, 320); });
-    }
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { load(); o.disconnect(); } }, { rootMargin: '400px' }).observe(box);
-    } else { load(); }
-  })();
-</script>
 <script defer src="/assets/eventos.js"></script>
 <script defer src="/assets/estados.js"></script>
+<script defer src="/assets/kit.js"></script>
+<script defer src="/assets/kit-vuelo.js"></script>
+<script defer src="/assets/kit-escena.js"></script>
+<script defer src="/assets/kit-pestanas.js"></script>
+<script defer src="/assets/kit-copiar.js"></script>
+<script defer src="/assets/kit-antes.js"></script>
+<script defer src="/assets/kit-marco.js"></script>
+<script defer src="/assets/capacitacion.js"></script>
 <script defer src="/assets/luci.js"></script>
 <script defer src="/assets/medicion.js"></script>
 <script defer src="/assets/search.js"></script>
