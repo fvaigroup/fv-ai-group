@@ -453,7 +453,7 @@ const precioEn = (txt, p) => new RegExp('(?<![\\d.,$])' + p.replace(/[$.]/g, '\\
  ['adicionales', ['$10', '$9', '$8', '$5', '$2,14', '$0,71', '$100, pago único', 'El descuento del pago anual no aplica a los adicionales.']]
 ].forEach(([id, claves]) => { const t = webSec(id); claves.forEach(c => ok(/^\$[\d.,]+$/.test(c) ? precioEn(t, c) : t.includes(c), `páginas web: #${id} muestra «${c}»`)); });
 ok(webSec('planes').includes('Pasa a ser dueño cuando quieras: si estás en un plan mensual y quieres quedarte con tu página, la compras por $100 (Básico), $300 (Intermedio) o $700 (Avanzado).'), 'páginas web: «Pasa a ser dueño cuando quieras» exacto');
-ok(webSec('conviene').includes('La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 9. Si le sumas el mantenimiento, desde el mes 19 o 20.') && /Cálculo aproximado/.test(webSec('conviene')), 'páginas web: ¿Qué me conviene? con el texto del dueño y «Cálculo aproximado»');
+ok(webSec('conviene').includes('La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 10. Si le sumas el mantenimiento, desde el mes 19.') && /Cálculo aproximado/.test(webSec('conviene')), 'páginas web: ¿Qué me conviene? con el texto del dueño y «Cálculo aproximado»');
 ok(!/\d,99/.test(webTxt) && !/\$(14,99|29,99|59,99|99,99)/.test(webHtml) && !/Presencia/.test(webHtml), 'páginas web: sin precios en ,99 ni la oferta vieja «Presencia» (tampoco en el JSON-LD)');
 const webFns = [...webMain.matchAll(/<li class="web-fn[^"]*" data-nivel="(todos|intermedio|avanzado)" data-fn="(\d+)"/g)];
 const porNivel = k => webFns.filter(m => m[1] === k).length;

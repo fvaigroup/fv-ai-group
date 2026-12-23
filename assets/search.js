@@ -74,7 +74,7 @@
     { g: 'presencia', title: 'Demo: Catálogo con tasa BCV', desc: 'Prueba un catálogo funcionando con la tasa BCV del día.', url: '/demo-catalogo', cat: 'Producto', kw: 'catalogo menu digital demo pagina web' },
     { title: 'Nosotros', desc: 'Cómo trabajamos y por qué elegir a F&V.', url: '/nosotros', cat: 'Pagina' },
     { title: 'Diagnóstico gratis de 30 minutos', desc: 'Elija el horario en el calendario.', url: '/contacto#agenda', ln: 'hex', cat: 'Pagina', kw: 'agendar agenda cita llamada reunion diagnostico calendario' },
-    { title: 'Contacto', desc: 'WhatsApp directo y diagnóstico gratis de 20 minutos.', url: '/contacto', cat: 'Pagina', kw: 'consulta gratis agendar cita llamada whatsapp telefono direccion mapa' },
+    { title: 'Contacto', desc: 'WhatsApp directo y diagnóstico gratis de 30 minutos.', url: '/contacto', cat: 'Pagina', kw: 'consulta gratis agendar cita llamada whatsapp telefono direccion mapa' },
     { title: 'Casos de clientes', desc: 'Qué hicimos y qué dijo el cliente. Pregunta por el precio de lanzamiento.', url: '/casos', cat: 'Pagina' },
     { title: 'Calculadora de precios', desc: 'Calcula a cuánto vender en $ y Bs con la tasa BCV del día. Gratis.', url: '/calculadora', cat: 'Pagina', kw: 'precio margen tasa bcv' },
     { title: 'Calculadora de ROI', desc: 'Estima cuánto puedes ahorrar automatizando tus procesos.', url: '/calculadora-roi', cat: 'Pagina', kw: 'ahorro retorno automatizacion' },

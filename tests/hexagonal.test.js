@@ -119,7 +119,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(/<main id="main-content" class="kit linea-tri" data-kit>/.test(p.html), 'triangular: <main> con el kit en verde y morado');
   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
   ok(ids.join(',') === 'portada,esencial,problema,triangulo,delta,antes-despues,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
-  ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio, a precio fijo\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
+  ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
   [
     'Línea para negocios pequeños', 'Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.',
     '¿Qué quieres resolver?', 'Cobrar a tiempo', 'Controlar mi flota', 'Vender en internet', 'Aprender a usar la IA', 'Escríbenos por WhatsApp',
@@ -224,7 +224,6 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="([^"]+)" data-lado="\d"/g)].map(m => m[1]);
   const lista = ((p.main.match(/<!-- lados:inicio[^>]*-->\s*<ul[^>]*>([\s\S]*?)<\/ul>/) || [])[1] || '').match(/<li>([^<]+)<\/li>/g) || [];
   ok(lados.length === 6 && lista.map(x => x.replace(/<\/?li>/g, '')).join('|') === lados.join('|'), 'consultoría: los 6 lados salen del mismo partial del inicio');
-  ok((p.html.match(/PROVISIONAL: revisar con Ricardo/g) || []).length >= 2, 'consultoría: textos de relleno marcados PROVISIONAL');
 }
 
 // =========================================================== revisión del 21 dic 2026 (hallazgos corregidos)

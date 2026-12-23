@@ -1,0 +1,3 @@
+/* M14: los pasos «encuesta → propuesta…» de Nosotros tenían la flecha pegada al texto en el celular */
+.nos-demo-ciclo { gap: .6rem 1.35rem; }
+.nos-demo-ciclo > span:not(:last-child)::after { right: -.675rem; }

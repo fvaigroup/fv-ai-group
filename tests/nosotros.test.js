@@ -88,7 +88,7 @@ ok(pos.every(p => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), 'no
 ok(/<span class="kit-marca kit-grad"[^>]*>F&amp;V<\/span>/.test(main), 'nosotros: palabra gigante «F&V» en el hero');
 ok(/href="\/contacto#agenda"/.test(main) && /href="https:\/\/wa\.me\/584244125386\?text=/.test(main), 'nosotros: diagnóstico en /contacto#agenda y WhatsApp del sitio');
 ok(/maps\.app\.goo\.gl/.test(main) && /target="_blank" rel="noopener"/.test(main), 'nosotros: enlace a Google Maps');
-ok(/<!-- PENDIENTE: historia real/.test(html), 'nosotros: se mantiene el aviso PENDIENTE de la historia');
+// M14: la nota interna PENDIENTE se quitó por pedido de Ricardo (la historia queda con su texto)
 
 // ---------- lo esencial: 2 · 1 · 0 · 30
 const cuentas = [...main.matchAll(/data-kit-cuenta="(\d+)"/g)].map(m => m[1]).join(',');

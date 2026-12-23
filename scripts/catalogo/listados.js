@@ -30,7 +30,7 @@ const PAGINAS = {
     extra: 'partials/servicios-extra.html',
     cierre: {
       titulo: '¿No sabe por dónde empezar?',
-      texto: 'Cuéntenos cómo es su empresa por WhatsApp, o agende una consulta gratis de 20 minutos. Le decimos qué servicio le conviene.',
+      texto: 'Cuéntenos cómo es su empresa por WhatsApp, o agende un diagnóstico gratis de 30 minutos. Le decimos qué servicio le conviene.',
       mensaje: 'Hola F&V, estoy viendo los servicios y quiero conversar sobre mi empresa',
       evento: 'servicios_whatsapp', cta: 'servicios_cierre', producto: 'consulta-servicios',
       consulta: true,
