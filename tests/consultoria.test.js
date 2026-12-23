@@ -70,6 +70,11 @@ const WA = 'https://wa.me/584244125386?text=' + encodeURIComponent(C.BASE_WA).re
 ok((main.match(new RegExp('href="' + WA.replace(/[.?+]/g, '\\$&') + '"', 'g')) || []).length >= 3, 'portada, mapa y cierre con el mensaje de WhatsApp de siempre (sin JS)');
 ok(/<a [^>]*data-cs-mapa-wa[^>]*>/.test(main) && !/<a [^>]*data-cs-mapa-wa[^>]*data-kit-wa|<a [^>]*data-kit-wa[^>]*data-cs-mapa-wa/.test(main), 'el botón del mapa no lleva data-kit-wa (el selector no le borra la lista)');
 ok(/la lista va escrita en el mensaje/.test(txt) && /No le pedimos archivos ni datos/.test(txt), 'aviso junto al botón: la lista va en el mensaje, sin archivos');
+// 23 dic 2026: GA4 mide los clics salientes con la dirección completa del enlace: la lista no puede ir en el href, solo al abrir WhatsApp
+const hrefs = [...jsCodigo.matchAll(/\.href = ([^;]+);/g)].map(m => m[1]);
+igual(hrefs, ['KIT.wa(mensaje(d && d.wa, []))'], 'el href del botón del mapa lleva solo el mensaje base, sin la lista marcada');
+ok(/preventDefault\(\);\s*window\.open\(KIT\.wa\(mensaje\(d && d\.wa, marcadas\)\), '_blank', 'noopener'\)/.test(jsCodigo) && /\['click', 'auxclick'\]/.test(jsCodigo), 'la lista se agrega al abrir WhatsApp (clic, Enter y botón central)');
+ok(!/Tengo a la mano/.test(main.replace(/<[^>]*>/g, '')) && !/href="[^"]*Tengo%20a%20la%20mano/.test(main), 'ningún enlace del HTML lleva la lista');
 ok(!/type="file"|<form\b/i.test(main), 'no pide subir archivos ni llenar formularios');
 ok(!/gtag|KIT\.evento|sendBeacon|fetch\(|XMLHttpRequest|localStorage|sessionStorage|document\.cookie/.test(jsCodigo), 'consultoria.js no envía ni guarda nada (solo el evento del selector, que manda el kit)');
 ok(/data-cs-mapa[^>]*data-clarity-mask="true"/.test(main), 'el mapa enmascarado para Clarity');

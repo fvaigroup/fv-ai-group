@@ -7,7 +7,8 @@
      Sin elegir nada vale la opción «base» (sin botón): el mensaje de WhatsApp de siempre.
    - Fichas de ejemplo de los 6 lados: las escribe este archivo, dentro de una maqueta rotulada «Ejemplo ilustrativo» (nombres ficticios).
    - «¿Qué tiene a la mano?»: kit-mapa enciende los lados. La lista marcada solo va al mensaje de WhatsApp del botón de esa sección
-     (enlace sin data-kit-wa, avisado junto al botón). No se guarda, no se envía a analítica y no se piden archivos.
+     (enlace sin data-kit-wa, avisado junto al botón) y se agrega al momento de abrirlo: el href lleva solo el mensaje base, porque GA4 mide
+     los clics salientes con la dirección completa del enlace. No se guarda, no se envía a analítica y no se piden archivos.
    Textos de ejemplo redactados para esta página: conviene revisarlos. */
 (function () {
   'use strict';
@@ -167,10 +168,18 @@
   var waMapa = raiz.querySelector('[data-cs-mapa-wa]');
   var listo = false;
 
+  // href: solo el mensaje base (nunca la lista marcada). La lista se agrega al abrir WhatsApp (clic, Enter o botón central del ratón).
   function pintarWaMapa() {
     if (!waMapa) return;
     var d = KIT.datos();
-    waMapa.href = KIT.wa(mensaje(d && d.wa, KIT.mapa(mapa).marcadas()));
+    waMapa.href = KIT.wa(mensaje(d && d.wa, []));
+  }
+  function abrirWaMapa(e) {
+    if (e.type === 'auxclick' && e.button !== 1) return;
+    var marcadas = KIT.mapa(mapa).marcadas(), d = KIT.datos();
+    if (!marcadas.length) return; // sin nada marcado, el enlace normal
+    e.preventDefault();
+    window.open(KIT.wa(mensaje(d && d.wa, marcadas)), '_blank', 'noopener');
   }
   KIT.alCambiar(function (id) {
     if (fichas) KIT.pestanas(fichas).elegir(PREOCUPA[id] || 'numeros');
@@ -179,6 +188,5 @@
   });
   KIT.selector({ opciones: O, inicial: 'base', evento: 'consultoria_preocupacion' });
   listo = true;
-  if (mapa) mapa.addEventListener('kit:mapa', pintarWaMapa);
-  pintarWaMapa();
+  if (waMapa) ['click', 'auxclick'].forEach(function (t) { waMapa.addEventListener(t, abrirWaMapa); });
 })();
