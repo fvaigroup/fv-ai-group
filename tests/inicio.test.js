@@ -609,7 +609,13 @@ ok(/\.ini-sep::after \{[^}]*url\(/.test(cssTw) && !/%3Ccircle/.test((cssTw.match
 {
   const cierre = (main.match(/<section id="cierre"[\s\S]*?<\/section>/) || [''])[0];
   ok(cierre && !/ini-fc-sello|ini-fc-aro|logo-hex|logo-mark/.test(cierre) && !/\.ini-fc-(sello|aro|luci|halo)\b/.test(cssTw), 'ronda 3: el cierre ya no tiene sello hexagonal (ni aro, ni luciérnaga, ni esfera oscura)');
-  ok(!/%3Ccircle/.test((cssTw.match(/\.ini-faq-lista summary::before \{[^}]*\}/) || [''])[0] + (cssTw.match(/\.ini-faq-lista details\[open\] summary::before \{[^}]*\}/) || [''])[0]), 'ronda 3: el hexagonito de cada pregunta frecuente va sin el punto del centro (cerrada y abierta)');
+  ok(!/%3Ccircle/.test((cssTw.match(/\.ini-faq \.kit-faq summary::before \{[^}]*\}/) || [''])[0] + (cssTw.match(/\.ini-faq \.kit-faq details\[open\] summary::before \{[^}]*\}/) || [''])[0]), 'ronda 3: el hexagonito de cada pregunta frecuente va sin el punto del centro (cerrada y abierta)');
+  // 23 dic 2026 (pedido de Ricardo): vuelve el hexágono de cada pregunta, solo en el inicio
+  const hexFaq = (cssTw.match(/\.ini-faq \.kit-faq summary::before \{[^}]*\}/) || [''])[0], hexFaqAb = (cssTw.match(/\.ini-faq \.kit-faq details\[open\] summary::before \{[^}]*\}/) || [''])[0];
+  ok(/stop-color='rgb\(0,255,255\)'.*stop-color='white'.*stop-color='rgb\(255,140,0\)'/.test(hexFaq) && /fill='none' stroke='url\(%23g\)'/.test(hexFaq), 'FAQ: hexágono de contorno cian, blanco y naranja en cada pregunta');
+  ok(/transform: rotate\(30deg\)/.test(hexFaqAb) && /fill='rgba\(255,140,0,\.12\)'/.test(hexFaqAb) && /drop-shadow\(0 0 6px rgba\(255, 140, 0, \.7\)\)/.test(hexFaqAb), 'FAQ: al abrir, el hexágono gira 30° y se enciende en naranja');
+  ok(!/(^|[\n,}]\s*)\.kit-faq [^{]*summary::before/.test(cssTw), 'FAQ: el hexágono no llega a las preguntas de las otras páginas');
+  ok(/\.ini-faq \.kit-faq summary > span \{ flex: 1 1 auto;/.test(cssTw) && /reduce\) \{ \.ini-faq \.kit-faq summary::before \{ transition: none; \} \}/.test(cssTw), 'FAQ: el signo + se queda a la derecha y con reduced-motion el hexágono cambia sin animar');
 }
 ok(!/ini-guia-luci|logo-mark/.test(sinComentariosJs(efJs.guia) + bloqueCss('guia')) && /ini-guia-luz/.test(efJs.guia), 'ronda 3: la guía lateral sin luciérnaga; queda la estela de luz del riel');
 
