@@ -1,0 +1,9 @@
+/* M29: cambio de página con la figura de la línea. El enlace que se toca crece como hexágono o triángulo, llena la pantalla y se deshace en la página nueva.
+   Lo hace el navegador (View Transitions); quien no lo tenga ve el cambio normal. assets/cambio-linea.js le pone el nombre al enlace. */
+::view-transition-group(linea-hex), ::view-transition-group(linea-tri) { z-index: 5; animation: linea-crece .6s cubic-bezier(.35, 0, .2, 1) both; }
+::view-transition-old(linea-hex), ::view-transition-old(linea-tri) { display: none; }
+::view-transition-image-pair(linea-hex) { background: linear-gradient(120deg, #00FFFF, #FFFFFF 50%, #FF8C00); clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); }
+::view-transition-image-pair(linea-tri) { background: linear-gradient(120deg, #4ade80, #c4b5fd 55%, #a855f7); clip-path: polygon(50% 0, 100% 86.6%, 0 86.6%); }
+@keyframes linea-crece { from { opacity: .95; } 60% { width: 90vmax; height: 90vmax; transform: translate(calc(50vw - 45vmax), calc(50vh - 45vmax)); opacity: .5; } to { width: 220vmax; height: 220vmax; transform: translate(calc(50vw - 110vmax), calc(50vh - 110vmax)); opacity: 0; } }
+@media (max-width: 767.98px) { ::view-transition-group(linea-hex), ::view-transition-group(linea-tri) { animation-duration: .4s; } }
+@media (prefers-reduced-motion: reduce) { ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; } }
