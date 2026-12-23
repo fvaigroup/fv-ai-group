@@ -1,6 +1,6 @@
 /* M13: botón «Pausar movimiento» del pie, recordado entre páginas (localStorage «fv-pausa»).
    En pausa el sitio se comporta como si el equipo pidiera menos movimiento: matchMedia lo dice así a los demás scripts y las reglas CSS
-   de prefers-reduced-motion se aplican. Va primero (defer, al inicio del encabezado) para que los demás ya lo encuentren hecho.
+   de prefers-reduced-motion se aplican. Va primero y sin defer (al inicio del encabezado, ~2 KB) para que los demás ya lo encuentren hecho.
    Si el equipo ya pide menos movimiento, el botón no hace falta y no se muestra. */
 (function () {
   'use strict';
@@ -25,12 +25,15 @@
     };
     [].forEach.call(document.styleSheets, reglas);
   }
-  var b = document.getElementById('fv-pausar');
-  if (!b || (!pausa && mq.call(window, '(' + R + ': reduce)').matches)) return;
-  b.hidden = false;
-  b.setAttribute('aria-pressed', String(pausa));
-  b.addEventListener('click', function () {
-    if (pausa) localStorage.removeItem(CLAVE); else localStorage.setItem(CLAVE, '1');
-    location.reload();
+  document.addEventListener('DOMContentLoaded', function () {
+    if (pausa) [].forEach.call(document.styleSheets, reglas);
+    var b = document.getElementById('fv-pausar');
+    if (!b || (!pausa && mq.call(window, '(' + R + ': reduce)').matches)) return;
+    b.hidden = false;
+    if (pausa) b.textContent = 'Reanudar movimiento';
+    b.addEventListener('click', function () {
+      if (pausa) localStorage.removeItem(CLAVE); else localStorage.setItem(CLAVE, '1');
+      location.reload();
+    });
   });
 })();
