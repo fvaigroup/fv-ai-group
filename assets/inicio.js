@@ -1,7 +1,6 @@
 /* Inicio (index.html): figuras de las dos líneas con el selector del kit, diagnóstico de 3 preguntas (marca el selector), la parte final
-   según la elección (Delta y cierre) y los avisos de Luci. Lo que es solo efecto visual (vuelo de la luciérnaga, manifiesto, guía) está en
-   assets/inicio-efectos.js (22 dic 2026: la home ya no tiene núcleo propio, usa window.KIT).
-   «Del caos al tablero» y «Cómo trabajamos» usan el kit (kit-antes y kit-tiempo); sus ejemplos los pone este archivo (22 dic 2026).
+   según la elección (Delta y cierre) y los avisos de Luci. Los efectos solo visuales están en assets/inicio-efectos.js.
+   «Del caos al tablero» y «Cómo trabajamos» usan el kit (kit-antes y kit-tiempo); sus ejemplos los pone este archivo.
    Mejora progresiva: sin este archivo el inicio se lee completo (las listas de cada línea traen todo el texto y el enlace a WhatsApp).
    No guarda nada en el navegador ni en un servidor. Los textos de los lados salen de las listas del HTML (#lineas): se editan allí. */
 (function () {
@@ -11,7 +10,7 @@
   var WA = 'https://wa.me/584244125386?text=';
   var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* La linterna del cursor (assets/linterna.js) ya no se carga: en el inicio nada sigue al mouse (6 dic 2026, pedido de Ricardo). */
+  /* En el inicio nada sigue al mouse (6 dic 2026, pedido de Ricardo). */
 
   function evento(nombre, datos) {
     if (window.KIT && window.KIT.evento) { window.KIT.evento(nombre, datos || {}); return; }
@@ -19,14 +18,13 @@
   }
 
   /* ----- las dos líneas */
-  // La lógica de las figuras es compartida con /hexagonal y /triangular: assets/figuras.js (window.FIG), cargado antes que este archivo.
-  // 22 dic 2026 (encargo de Ricardo, «nada sigue al mouse»): en el inicio pasar el mouse sobre un lado no lo abre (hover: false); se abre con clic,
-  // toque o teclado. Así la tarjeta tampoco cambia de alto si el puntero queda encima al bajar por la página.
+  // Lógica compartida con /hexagonal y /triangular: assets/figuras.js (window.FIG), cargado antes.
+  // hover: false (22 dic 2026): pasar el mouse no abre un lado; se abre con clic, toque o teclado.
   if (window.FIG) [].slice.call(document.querySelectorAll('.ini-fig')).forEach(function (art) { window.FIG.activar(art, { hover: false }); });
 
   /* ----- #lineas con el kit (22 dic 2026, encargo de Ricardo)
      Selector «¿Quién decide en su organización?» (KIT.selector; evento inicio_quien con { opcion }, sin datos personales; la elección no se guarda).
-     La línea elegida se destaca y la otra queda visible, más tenue (#lineas[data-elegida]); sin elegir, las dos iguales. Siempre «usted».
+     La línea elegida se destaca y la otra queda más tenue (#lineas[data-elegida]); sin elegir, las dos iguales. Siempre «usted».
      «No estoy seguro» lleva al diagnóstico de 3 preguntas. Maquetas (kit-escena; en escritorio una sola en movimiento a la vez): primero la
      luciérnaga recorre el hexágono (assets/inicio-efectos.js avisa con «ini:vuelo-fin»), después el plan de acción y después el teléfono.
      Al elegir una línea, su maqueta vuelve a contar su historia y la otra queda quieta en su estado final.
@@ -35,8 +33,7 @@
   var marcarQuien = null; // la define el selector de #lineas (si el kit cargó); la usa el diagnóstico
   if (KIT && KIT.raiz && secLin) {
     var WA_HEX = 'Hola F&V, vi la Línea Hexagonal en la web y quiero saber más.';
-    /* Ejemplos de «Del caos al tablero» (c*) y «Cómo trabajamos» (t*) según la elección (22 dic 2026): nombres ficticios, solo en maquetas
-       rotuladas «Ejemplo ilustrativo». Sin elegir (o «No estoy seguro») se ven los de EJ_BASE. Siempre «usted». */
+    /* Ejemplos de «Del caos al tablero» (c*) y «Cómo trabajamos» (t*) según la elección: ficticios, en maquetas rotuladas. */
     var EJ_GERENCIA = {
       cIni: 'EE', cOrg: 'Empresa Ejemplo · Gerencia', cB1: 'Ventas por sede', cNota: 'Un solo reporte para la junta directiva.',
       cCuad: 'Pendientes de cada área', cHoja: 'Ventas_sedes_final_v3.xlsx', cChatDe: 'Gerencia comercial', cChat: '¿Cuál de los dos números es el bueno?', cRepDe: 'Administración',
@@ -80,8 +77,8 @@
     var maq = { hex: secLin.querySelector('[data-ini-maq="hex"]'), tri: secLin.querySelector('[data-ini-maq="tri"]') };
     var esc = function (k) { return maq[k] && KIT.escena ? KIT.escena(maq[k]) : null; };
     var vueloListo = !!KIT.reducir, elegida = '';
-    /* Maquetas (22 dic 2026): escenas sueltas (el grupo las dejaba vacías en el celular). Esperan en su estado final, arrancan una vez al
-       verse a la mitad (el plan, tras el vuelo); en escritorio el teléfono espera al plan. Al elegir una línea, su maqueta se repite. */
+    /* Maquetas: esperan en su estado final y arrancan una vez al verse a la mitad (el plan, tras el vuelo); en escritorio el teléfono
+       espera al plan. Al elegir una línea, su maqueta se repite. */
     var LIN = ['hex', 'tri'], anchoEsc = window.matchMedia('(min-width: 1024px)');
     var pend = { hex: true, tri: true }, ve = { hex: false, tri: false }, corre = { hex: false, tri: false };
     function pasosDe(k) { return parseInt(maq[k].getAttribute('data-pasos'), 10) || 1; }
@@ -135,7 +132,7 @@
       if (foco === diag && !diag.hasAttribute('tabindex')) diag.setAttribute('tabindex', '-1');
       setTimeout(function () { try { foco.focus({ preventScroll: true }); } catch (e) {} }, reducir ? 0 : 450);
     });
-    // el diagnóstico marca la opción con desdeQuiz = true: la página se personaliza sin mover al visitante
+    // desdeQuiz: el diagnóstico personaliza la página sin mover al visitante
     var desdeQuiz = false;
     marcarQuien = function (id) { desdeQuiz = true; try { KIT.poner(id); } finally { desdeQuiz = false; } };
     KIT.alCambiar(function (id) {
@@ -146,7 +143,7 @@
       if (!o.linea) return; // «No estoy seguro» (o sin elegir): el clic en el botón lleva al diagnóstico (abajo)
       jugar(o.linea);
       if (desdeQuiz) return;
-      // si la tarjeta de la línea elegida no está a la vista (en el celular la Triangular queda debajo de la Hexagonal), se lleva a ella
+      // si la tarjeta de la línea elegida no está a la vista, se lleva a ella
       var art = figLin[o.linea], r = art && art.getBoundingClientRect();
       if (r && (r.top > window.innerHeight * 0.7 || r.bottom < 120)) {
         art.scrollIntoView({ behavior: reducir ? 'auto' : 'smooth', block: 'start' });
@@ -170,8 +167,7 @@
       { q: '¿Qué quiere ver primero?', o: [
         { t: 'Mis números claros' }, { t: 'Ahorrar horas de trabajo' }, { t: 'Vender más' }] },
     ];
-    // 21 dic 2026: catálogo nuevo. Hexagonal empieza por la Consultoría. Triangular: Páginas web si lo que más le cuesta es atender
-    // clientes por WhatsApp o quiere vender más; si no, Delta (apps de cobranza, contabilidad, logística y distribución).
+    // Hexagonal empieza por Consultoría. Triangular: Páginas web si le cuesta atender por WhatsApp o quiere vender más; si no, Delta.
     var RECOMIENDA = { hex: { linea: 'Hexagonal', empezar: 'Consultoría', clase: 'linea-hex' }, tri: { linea: 'Triangular', empezar: 'Delta', clase: 'linea-tri' } };
     function empezarPor(k) {
       if (k === 'tri' && (resp[1].t === 'Atender clientes por WhatsApp' || resp[2].t === 'Vender más')) return 'Páginas web';
@@ -180,7 +176,7 @@
     var paso = 0, resp = [], empezo = false;
 
     function el(tag, clase, texto) { var n = document.createElement(tag); if (clase) n.className = clase; if (texto) n.textContent = texto; return n; }
-    // una sola barra de progreso, que avanza con transform (22 dic 2026); qCuerpo: no confundir con el cuerpo del aviso de Luci
+    // una sola barra de progreso, que avanza con transform
     var progTxt = el('p', 'ini-prog-txt');
     var barra = el('div', 'ini-prog'); barra.setAttribute('role', 'progressbar');
     barra.setAttribute('aria-label', 'Progreso del diagnóstico'); barra.setAttribute('aria-valuemin', '0'); barra.setAttribute('aria-valuemax', String(PREGUNTAS.length));
@@ -216,6 +212,18 @@
       if (paso < PREGUNTAS.length) pintarPregunta(); else resultado();
     }
 
+    /* 23 dic 2026 (pedido de Ricardo): vuelve de main la figura que se dibuja sola con la línea recomendada (hexágono con la luciérnaga o
+       triángulo con el punto verde). Decorativa; tiempos y brillo en el CSS (.ini-como-fig, bloque inicio:diagnostico). */
+    function figura(k) {
+      var hex = k === 'hex', d = hex ? 'M32 6H88L114 54L88 102H32L6 54Z' : 'M60 8L112 100H8Z';
+      var f = el('div', 'ini-como-fig ini-como-fig-' + k); f.setAttribute('aria-hidden', 'true');
+      f.innerHTML = '<svg viewBox="0 0 120 108" width="120" height="108" focusable="false"><defs><linearGradient id="ini-como-g" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="120" y2="108">'
+        + (hex ? ['#00FFFF', '#FFFFFF', '#FF8C00'] : ['#4ade80', '#c4b5fd', '#a855f7']).map(function (c, i) { return '<stop offset="' + i / 2 + '" stop-color="' + c + '"/>'; }).join('')
+        + '</linearGradient></defs><path class="ini-como-fig-fondo" d="' + d + '"/><path class="ini-como-fig-trazo" d="' + d + '" pathLength="1" stroke="url(#ini-como-g)"/>'
+        + (hex ? '</svg><img class="ini-como-fig-luci" src="/assets/logo-mark-hex.webp" alt="" width="500" height="500" decoding="async">' : '<circle class="ini-como-fig-punto" cx="60" cy="69" r="7"/></svg>');
+      return f;
+    }
+
     function resultado() {
       var k = resp[0].linea, r = RECOMIENDA[k];
       var msg = 'Hola F&V, hice el diagnóstico en la web. Línea: ' + r.linea + '. Equipo: ' + resp[0].t + '. Lo que más me cuesta: ' + resp[1].t + '. Quiero: ' + resp[2].t + '.';
@@ -227,9 +235,8 @@
       if (marcarQuien) marcarQuien(k === 'hex' ? 'gerencia' : 'negocio');
       var caja2 = el('div', 'ini-resultado ' + r.clase);
       var cab = el('div', 'ini-resultado-cab');
-      var forma = el('span', 'ini-forma nav-forma ' + (k === 'hex' ? 'nav-hex' : 'nav-tri')); forma.setAttribute('aria-hidden', 'true');
       var h = el('h3', null, 'Su línea: ' + r.linea); h.tabIndex = -1; h.id = 'quiz-resultado';
-      cab.appendChild(forma); cab.appendChild(h);
+      cab.appendChild(h);
       var p = el('p', null, 'Le recomendamos empezar por: ' + empezarPor(k));
       var p2 = el('p', 'ini-resultado-nota', marcarQuien ? 'Marcamos su línea en «Elija el camino que le corresponde» y los ejemplos de la página ahora son de un caso como el suyo.' : '');
       var botones = el('div', 'ini-resultado-botones');
@@ -243,7 +250,7 @@
       var rep = el('button', 'ini-repetir', 'Repetir'); rep.type = 'button';
       rep.addEventListener('click', function () { paso = 0; resp = []; pintarPregunta(); });
       botones.appendChild(a); botones.appendChild(ver); botones.appendChild(rep);
-      caja2.appendChild(cab); caja2.appendChild(p); if (p2.textContent) caja2.appendChild(p2); caja2.appendChild(botones);
+      caja2.appendChild(figura(k)); caja2.appendChild(cab); caja2.appendChild(p); if (p2.textContent) caja2.appendChild(p2); caja2.appendChild(botones);
       qCuerpo.appendChild(caja2);
       var dy = caja.getBoundingClientRect().top - y0;
       if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: 'instant' });
@@ -278,9 +285,7 @@
 
   /* ----- Luci con personalidad: un aviso según la sección que se está viendo
      El globo «¿Dudas?» del primer pantallazo sigue siendo el de assets/luci.js (5 s después de cargar, se va a los 15 s).
-     Aquí solo se añaden los avisos por sección. Reglas: cada mensaje sale una sola vez por visita (sin guardar nada),
-     ~2 s después de llegar a la sección, dura ~6 s, máximo 3 en total, no roba el foco, se cierra con la X y, si se cierra, no vuelve.
-     Oculto lleva aria-hidden y su enlace se quita al terminar el fundido (22 dic 2026). */
+     Aquí solo los avisos por sección: una vez por visita, ~2 s después de llegar, duran ~6 s, máximo 3, no roban el foco y con la X no vuelven. */
   var AVISOS = {
     lineas: { texto: '¿No sabe cuál es la suya? Le ayudo en 3 preguntas.', href: '#diagnostico', evento: 'luci_lineas' },
     diagnostico: { texto: 'Son 3 preguntas. Menos de un minuto.', evento: 'luci_diagnostico' },
@@ -325,8 +330,7 @@
         && !(panel && panel.classList.contains('is-open'))
         && !widgetLuci.classList.contains('avoid-footer');
     }
-    // el globo (fijo abajo a la izquierda) no sale encima de algo que se usa o se mira en esa sección: figuras, enlaces, botones,
-    // campos o preguntas. Si lo taparía, se espera (se reintenta cada segundo mientras se siga en la sección).
+    // el globo no sale encima de figuras, enlaces, botones, campos ni preguntas: si los taparía, se reintenta cada segundo.
     var EVITAR = 'a[href], button, input, select, textarea, summary, svg, [role="slider"], .ini-fig, img';
     function libre(id) {
       var sec = document.getElementById(id); if (!sec) return true;

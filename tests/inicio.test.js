@@ -164,6 +164,24 @@ ok(/role', 'progressbar'/.test(js) && /\.focus\(/.test(js), 'el cuestionario tie
 ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest/.test(js), 'el JS no guarda datos ni llama a servidores');
 ok(Buffer.byteLength(js) < 25 * 1024, `assets/inicio.js pesa ${Buffer.byteLength(js)} bytes (< 25 KB)`);
 ok(/<script defer src="\/assets\/inicio\.js"><\/script>/.test(html), 'inicio.js se carga con defer');
+// 23 dic 2026 (pedido de Ricardo): vuelve de main la figura que se dibuja sola en el resultado del diagnóstico. Se ejecuta figura() tal como está en inicio.js.
+{
+  const src = (js.match(/function figura\(k\) \{[\s\S]*?\n    \}/) || [''])[0];
+  const pinta = k => new Function('el', src + '; return figura(' + JSON.stringify(k) + ');')((tag, clase) => ({ tag, clase, at: {}, setAttribute(a, v) { this.at[a] = v; }, innerHTML: '' }));
+  const h = pinta('hex'), t = pinta('tri');
+  const colores = f => [...f.innerHTML.matchAll(/<stop offset="([\d.]+)" stop-color="(#\w+)"/g)].map(m => m[1] + m[2]).join(' ');
+  ok(h.clase === 'ini-como-fig ini-como-fig-hex' && h.innerHTML.split('d="M32 6H88L114 54L88 102H32L6 54Z"').length === 3 && colores(h) === '0#00FFFF 0.5#FFFFFF 1#FF8C00', 'figura del resultado hexagonal: hexágono con degradado cian, blanco y naranja');
+  ok(/<img class="ini-como-fig-luci" src="\/assets\/logo-mark-hex\.webp" alt=""/.test(h.innerHTML) && !/<circle/.test(h.innerHTML) && fs.existsSync(path.join(RAIZ, 'assets/logo-mark-hex.webp')), 'figura del resultado hexagonal: la luciérnaga en el centro');
+  ok(t.clase === 'ini-como-fig ini-como-fig-tri' && t.innerHTML.split('d="M60 8L112 100H8Z"').length === 3 && colores(t) === '0#4ade80 0.5#c4b5fd 1#a855f7', 'figura del resultado triangular: triángulo con degradado verde, lila y morado');
+  ok(/<circle class="ini-como-fig-punto" cx="60" cy="69" r="7"\/>/.test(t.innerHTML) && !/<img/.test(t.innerHTML), 'figura del resultado triangular: el punto en el centro');
+  ok([h, t].every(f => f.at['aria-hidden'] === 'true' && /pathLength="1" stroke="url\(#ini-como-g\)"/.test(f.innerHTML) && /id="ini-como-g"/.test(f.innerHTML) && !/aria-label|<title/.test(f.innerHTML)), 'figuras del resultado: decorativas (aria-hidden, sin texto alternativo) y con trazo que se dibuja');
+  const res = (js.match(/function resultado\(\) \{[\s\S]*?\n    \}/) || [''])[0];
+  ok(/limpiar\(\);/.test(res) && /caja2\.appendChild\(figura\(k\)\); caja2\.appendChild\(cab\)/.test(res) && !/ini-forma|nav-hex|nav-tri/.test(res), 'resultado: la figura se crea de nuevo en cada resultado y reemplaza al ícono pequeño');
+  ok(/\.ini-como-fig-trazo \{[^}]*animation: ini-como-traza 1\.1s \.15s/.test(cssTw) && /\.ini-como-fig-punto \{[^}]*ini-como-brota \.6s 1\.05s/.test(cssTw) && /\.ini-como-fig-luci \{[^}]*ini-como-brota \.7s \.95s/.test(cssTw), 'figuras del resultado: los tiempos de main (trazo 1,1 s y el centro al cerrarse)');
+  ok(/prefers-reduced-motion: reduce\) \{\s*\.ini-como-fig-trazo, \.ini-como-fig-fondo, \.ini-como-fig-punto, \.ini-como-fig-luci \{ animation: none; opacity: 1; stroke-dashoffset: 0; transform: none; \}/.test(cssTw), 'figuras del resultado: con reduced-motion salen ya dibujadas');
+  ok(/@media \(min-width: 640px\) \{ \.ini-como-fig \{ float: right;/.test(cssTw) && !/\.ini-como-fig \{ position: relative; float/.test(cssTw), 'figuras del resultado: en el celular van en su propia fila, sin apretar el texto');
+  ok(!/inicio-como\.js/.test(html) && !/ini-como-(riel|orbe|nodo|via)/.test(html + js + cssTw), 'no vuelven inicio-como.js ni el riel de «Cómo trabajamos»');
+}
 // Rediseño del 24 nov 2026: núcleo window.INI (assets/inicio-efectos.js) y un archivo por efecto (assets/inicio-<clave>.js), como en Cobranza, Logística y Páginas web
 const posIni = k => html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
 // 6 dic 2026, pedido de Ricardo: se quitan los efectos «hero» (halo, barrido de luz y tarjetas de vidrio alrededor del hexágono; las chispas
@@ -516,7 +534,7 @@ ok(/\.ini-lin-fx \.ini-lado-svg:focus-visible \.vis, [^{]*\{ opacity: 1 !importa
 ok(/@media \(max-width: 1023px\), \(pointer: coarse\) \{\s*\.ini-vidrio, [^{]*\{ -webkit-backdrop-filter: none; backdrop-filter: none; \}/.test(cssTw) && !/\.ini-mancha \{[^}]*will-change/.test(cssTw) && !/\.ini-lin-m \{[^}]*will-change/.test(cssTw), 'revisión: sin backdrop-filter en celular y táctil, y sin will-change permanente en las manchas de la malla');
 ok(/tVacia = setTimeout\(vaciar, 350\)/.test(js) && /function vaciar\(\)/.test(js) && /function libre\(id\)/.test(js) && /puede\(\) && libre\(id\)/.test(js), 'revisión: el aviso de Luci no se ve vacío al irse y no sale encima de figuras, enlaces, botones ni campos');
 ok(/<span class="ini-ps-rotulo">Ejemplo ilustrativo<\/span>/.test(manifiesto), 'revisión: la consola del manifiesto lleva el rótulo visible «Ejemplo ilustrativo»');
-ok(!/logo-mark-hex\.png/.test(main) && !/logo-mark-hex\.png/.test(js), // 22 dic 2026 (encargo de Ricardo): la figura del resultado del diagnóstico (antes en inicio-como.js) es la forma .nav-hex del sitio
+ok(!/logo-mark-hex\.png/.test(main) && !/logo-mark-hex\.png/.test(js), // 23 dic 2026: la figura del resultado del diagnóstico (figura() en inicio.js) usa la versión WebP
    'revisión: el inicio usa la luciérnaga en WebP y el sello del cierre un aro pequeño (256 px)');
 // 6 dic 2026, pedido de Ricardo: la estela del cursor se quitó (antes esta prueba cuidaba que se detuviera al alcanzar al mouse)
 // 22 dic 2026 (encargo de Ricardo, limpieza): las partículas del hero y la constelación se quitaron (antes esta prueba cuidaba que se detuvieran fuera de pantalla)
