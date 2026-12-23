@@ -1,0 +1,32 @@
+/* M33: una malla continua. Un solo fondo por página, detrás de todo, que se mueve y cambia de fuerza al bajar (lo mueve el navegador con el scroll, sin JavaScript).
+   En el inicio vira a verde y morado mientras se ve el bloque de Delta. En celular y tableta es un fondo quieto que baja con la página.
+   Reemplaza la malla de cada sección (.kit-mesh), que solo se conserva en las portadas de celular. */
+html:root { background: #05070B; } body, body.bg-fv-black, main#main-content { background: transparent; }
+.m33 { display: none; }
+main:is(.linea-hex, .linea-tri, .ini-pagina, #main-content) > section > .kit-mesh { display: none; }
+.kit-sec-alt { background: transparent; } main > section:is(.kit-sec, .kit-sec-libre, .kit-hero, .cob-hero, .log-hero, .web-hero, .cob-tiempo, .cob-sec) { border-bottom-color: transparent; }
+.cob-tiempo { background: none; }
+@media (max-width: 1023.98px) {
+  main > section:is(.kit-hero, .cob-hero, .log-hero, .web-hero, .ini-portada):first-of-type > .kit-mesh { display: block; }
+  body { --m1: 0, 255, 255; --m2: 255, 140, 0; background: radial-gradient(ellipse 75% 24rem at 0 34%, rgba(var(--m1), .15), transparent), radial-gradient(ellipse 75% 24rem at 100% 78%, rgba(var(--m2), .14), transparent) 0 0 / 100% 105rem; }
+  body.bg-fv-black { background-color: transparent; background-image: radial-gradient(ellipse 75% 24rem at 0 34%, rgba(var(--m1), .15), transparent), radial-gradient(ellipse 75% 24rem at 100% 78%, rgba(var(--m2), .14), transparent); background-size: 100% 105rem; }
+  body:has(main.linea-tri) { --m1: 74, 222, 128; --m2: 168, 85, 247; }
+}
+@media (min-width: 1024px) {
+  .m33 { --m1: 0, 255, 255; --m2: 255, 140, 0; display: block; position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+  body:has(main.linea-tri) .m33, .m33-tri { --m1: 74, 222, 128; --m2: 168, 85, 247; }
+  .m33 div { position: absolute; inset: 0; } .m33-tri { opacity: 0; }
+  .m33 i { position: absolute; width: 62vw; height: 62vw; border-radius: 50%; will-change: transform; }
+  .m33 i:first-child { left: -24vw; top: -18vw; background: radial-gradient(circle, rgba(var(--m1), .3), rgba(var(--m1), .1) 40%, transparent 68%); }
+  .m33 i:last-child { right: -26vw; top: -6vw; background: radial-gradient(circle, rgba(var(--m2), .3), rgba(var(--m2), .1) 40%, transparent 68%); }
+  @supports (animation-timeline: scroll()) {
+    .m33 i { animation: m33-a linear both; animation-timeline: scroll(root); } .m33 i:last-child { animation-name: m33-b; }
+    body:has(.m33-gira) { timeline-scope: --m33; } .m33-gira { view-timeline: --m33; }
+    body:has(.m33-gira) .m33-tri { animation: m33-ver linear both; animation-timeline: --m33; } body:has(.m33-gira) .m33-hex { animation: m33-ocultar linear both; animation-timeline: --m33; }
+  }
+}
+@keyframes m33-a { 20% { transform: translate(14vw, 30vh); } 40% { transform: translate(64vw, 8vh); } 60% { transform: translate(40vw, 46vh); } 80% { transform: translate(-4vw, 20vh); } 100% { transform: translate(10vw, 44vh); } }
+@keyframes m33-b { 20% { transform: translate(-6vw, 24vh); } 40% { transform: translate(-58vw, 40vh); } 60% { transform: translate(-70vw, 0); } 80% { transform: translate(-10vw, 34vh); } 100% { transform: translate(-6vw, 6vh); } }
+@keyframes m33-ver { 0%, 100% { opacity: 0; } 35%, 65% { opacity: 1; } }
+@keyframes m33-ocultar { 0%, 100% { opacity: 1; } 35%, 65% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .m33 i, .m33 div { animation: none !important; } }
