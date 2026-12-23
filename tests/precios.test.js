@@ -102,6 +102,7 @@ const DELTA_RE = /\bDelta\b(?! App| les cobra)/;   // «Delta» sola es la marca
 //   // «Delta App» es el nombre del software desde el 30 oct 2026 (decisión de Ricardo); «Delta les cobra…» es el texto aprobado de la tarjeta en /triangular
 if (FINAL) PROHIBIDO.push(/clubes? y condominios?/i, /clubes? o condominios?/i, /Premium/);
 PAGINAS.forEach(f => {
+  const leer = g => fs.readFileSync(path.join(RAIZ, g), 'utf8').replace(/<footer[\s\S]*?<\/footer>/, ''); // 23 dic 2026 (M8): el pie enlaza Delta en todas las páginas
   const txt = visible(leer(f));
   PROHIBIDO.forEach(re => ok(!re.test(txt), f + ' contiene un texto viejo: ' + re));
   // index.html: la franja Delta del inicio (#delta-app) dice que Delta es la familia de apps ▲ (decisión de Ricardo, 24 nov 2026).
