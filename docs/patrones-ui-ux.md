@@ -175,6 +175,13 @@ El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js`
 - **Eventos:** ninguno (sigue `kit:paso` en cada escena).
 - **Cuándo NO:** si la página tiene una sola escena (no hace nada) o si dos maquetas cuentan juntas la misma historia (entonces van en un grupo).
 
+### 3.15 Luciérnaga que arranca con el primer gesto (`data-kit-vuelo-diferido`, 22 dic 2026)
+- **Qué es:** el primer armado del recorrido de la luciérnaga (`assets/kit-vuelo.js`: mide las secciones y calcula cientos de puntos del trazo) es la tarea más larga del arranque en el celular. Con este atributo espera al primer gesto del visitante (scroll, toque, puntero o tecla) o a 8 s después de «load», como la analítica; mientras tanto la luciérnaga no se ve.
+- **Cómo:** `<svg class="kit-vuelo" data-kit-vuelo data-kit-vuelo-diferido aria-hidden="true" …>`. Sin el atributo, todo sigue como antes (arma al terminar la carga).
+- **Eventos:** ninguno.
+- **Dónde:** /hexagonal/consultoria y /hexagonal/capacitacion (Lighthouse móvil: el tiempo de bloqueo bajaba sobre todo por esto).
+- **Cuándo NO:** si la luciérnaga tiene que verse en la portada desde el primer segundo (p. ej. cuando la página la presenta).
+
 ---
 
 ## 4. Creatividad: maquetas vivas y qué comunica cada una

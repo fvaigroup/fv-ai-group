@@ -5,7 +5,8 @@
    (x = fracción del ancho de la pantalla, y = fracción del alto de la sección; en < 768 px se usan los «-movil», con menos curvas; sin ellos la sección no suma puntos).
    La luciérnaga (assets/logo-mark-hex.webp, la misma del inicio) va al punto del path que queda a media pantalla y la estela se
    dibuja hasta ahí (stroke-dashoffset). El color de la estela es el degradado del SVG de cada página. Al dejar de hacer scroll 150 ms flota
-   (0 → -4 px → 0, 3 s) con un pulso leve. Con reduced-motion: quieta en la portada y sin recorrido. Scroll pasivo + requestAnimationFrame. */
+   (0 → -4 px → 0, 3 s) con un pulso leve. Con reduced-motion: quieta en la portada y sin recorrido. Scroll pasivo + requestAnimationFrame.
+   Opcional: data-kit-vuelo-diferido en el <svg> retrasa el primer armado hasta el primer gesto o 8 s (ver arrancar, al final). */
 (function () {
   'use strict';
   var KIT = window.KIT;
@@ -120,5 +121,19 @@
 
   // el primer armado espera a que la página termine de cargar (fuentes e imágenes ya en su sitio): no compite con el primer pintado
   function primero() { anchoPrevio = window.innerWidth; armar(); armado = true; if (!KIT.reducido()) svg.classList.add('is-reposo'); }
-  if (document.readyState === 'complete') primero(); else window.addEventListener('load', primero, { once: true });
+  // Opcional (22 dic 2026, /hexagonal/consultoria y /hexagonal/capacitacion): con data-kit-vuelo-diferido en el <svg>, el primer armado
+  // (la tarea más larga del arranque en el celular) espera al primer gesto del visitante (scroll, toque, puntero o tecla) o a 8 s después
+  // de «load», como la analítica. Mientras tanto la luciérnaga no se ve. Sin el atributo, todo sigue igual que antes.
+  function arrancar() {
+    if (!svg.hasAttribute('data-kit-vuelo-diferido')) { primero(); return; }
+    var hecho = false, gestos = ['scroll', 'pointerdown', 'touchstart', 'keydown'], t = 0;
+    function ir() {
+      if (hecho) return; hecho = true; clearTimeout(t);
+      gestos.forEach(function (g) { window.removeEventListener(g, ir); });
+      primero();
+    }
+    gestos.forEach(function (g) { window.addEventListener(g, ir, { passive: true }); });
+    t = setTimeout(ir, 8000);
+  }
+  if (document.readyState === 'complete') arrancar(); else window.addEventListener('load', arrancar, { once: true });
 })();
