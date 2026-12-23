@@ -1,0 +1,11 @@
+/* M7: el contenido llega antes que el ojo. El disparo se adelanta 300 px en assets/kit.js; aquí, la entrada corta (0,4 s) y los títulos siempre visibles. */
+html.kit-js [data-kit-ve] { transform: translateY(14px); transition: opacity .4s var(--k-curva, ease-out), transform .4s var(--k-curva, ease-out); }
+html.kit-js [data-kit-ve].is-in { transform: none; }
+html.kit-js .log-precio-card[data-kit-ve] { transition: opacity .4s var(--k-curva, ease-out), transform .4s var(--k-curva, ease-out), border-color .35s, box-shadow .35s; }
+html.kit-js [data-kit-ve]:is(h1, h2, h3, .kit-etq, .kit-h2, :has(h2)) { opacity: 1; transform: none; }
+/* Tableros de ejemplo: las tarjetas ya están; solo suben un poco al verse */
+html.kit-js .cob-panel-anim:not(.is-in) .cob-panel-bloque, html .log-panel-card { opacity: 1; }
+html.kit-js .cob-panel-anim .cob-panel-bloque { transition-duration: .4s; transition-delay: calc(var(--d, 0) * .4s); }
+.ini-js .ini-frase { transition-duration: .4s; }
+.ini-fx [data-ini-ve] { transition-duration: .4s; }
+@media (prefers-reduced-motion: reduce) { html.kit-js [data-kit-ve] { opacity: 1; transform: none; transition: none; } }

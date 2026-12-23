@@ -59,7 +59,7 @@
     if (!('IntersectionObserver' in window)) { fn(); return; }
     var o = new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) { o.disconnect(); fn(); }
-    }, { threshold: umbral == null ? 0.3 : umbral });
+    }, { threshold: Math.min(umbral == null ? 0.3 : umbral, 0.2) }); // M7: basta con ver un 20 %
     o.observe(el);
   }
   function alVisible(el, fn) {
@@ -210,7 +210,7 @@
   else {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { rootMargin: '0px 0px 300px 0px' }); // M7: se adelanta 300 px
     ves.forEach(function (el) { io.observe(el); });
   }
 
