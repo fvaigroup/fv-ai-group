@@ -1,0 +1,10 @@
+/* M17: una sola receta de vidrio con tres alturas: lámina (fondo), tarjeta (.kit-vidrio, lo normal) y pieza flotante (maquetas y paneles).
+   Más cerca = borde superior más claro, brillo interior de 1 px y sombra más larga. .kit-vidrio y los selectores de Logística y Páginas web
+   leen estas variables (src/tailwind.css). */
+:root { --v-fondo: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .035) 60%); --v-sombra: 0 18px 44px rgba(0, 0, 0, .34); --v-luz: rgba(255, 255, 255, .26); }
+.kit-lamina { --v-fondo: linear-gradient(160deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .02) 60%); --v-sombra: 0 6px 18px rgba(0, 0, 0, .22); --v-luz: rgba(255, 255, 255, .16); }
+.kit-flotante, .kit-vidrio.kit-maqueta { --v-fondo: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05) 60%); --v-sombra: 0 34px 80px rgba(0, 0, 0, .48); --v-luz: rgba(255, 255, 255, .38); }
+.kit-flotante .kit-vidrio, .kit-maqueta .kit-vidrio { --v-fondo: linear-gradient(160deg, rgba(255, 255, 255, .1), rgba(255, 255, 255, .035) 60%); --v-sombra: 0 6px 18px rgba(0, 0, 0, .22); --v-luz: rgba(255, 255, 255, .2); }
+/* Quién va a cada altura */
+.kit-faq > details, .web-faq, .web-cat, .log-cat { --v-fondo: linear-gradient(160deg, rgba(255, 255, 255, .065), rgba(255, 255, 255, .02) 60%); --v-sombra: 0 6px 18px rgba(0, 0, 0, .22); --v-luz: rgba(255, 255, 255, .16); }
+.kit-antes-marco, .cob-antes-marco, .log-antes-marco, .kit-tiempo-aparato, .log-tablero, .log-panel, .log-tel, .cob-tel, .cob-panel-tablero, .web-nav, .fig-grande { --v-fondo: linear-gradient(160deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .05) 60%); --v-sombra: 0 34px 80px rgba(0, 0, 0, .48); --v-luz: rgba(255, 255, 255, .38); }
