@@ -1,0 +1,789 @@
+diff --git a/contacto.html b/contacto.html
+index 9970f8a..c28cfef 100644
+--- a/contacto.html
++++ b/contacto.html
+@@ -22,20 +22,20 @@
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>document.documentElement.classList.add('kit-js')</script>
+-<title>Contacto y diagnóstico gratis de 30 minutos | F&amp;V AI Group</title>
++<title>Contacto: agende su diagnóstico gratis de 30 minutos | F&V AI Group</title>
+ <meta name="description" content="Agende un diagnóstico gratis de 30 minutos o escríbanos por WhatsApp: respondemos el mismo día, de lunes a viernes. Valencia, Carabobo, Venezuela.">
+ <link rel="canonical" href="https://www.fvaigroup.com/contacto">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+-<meta property="og:title" content="Contacto y diagnóstico gratis de 30 minutos | F&amp;V AI Group">
++<meta property="og:title" content="Contacto: agende su diagnóstico gratis de 30 minutos | F&V AI Group">
+ <meta property="og:description" content="Agende un diagnóstico gratis de 30 minutos o escríbanos por WhatsApp: respondemos el mismo día, de lunes a viernes. Valencia, Carabobo, Venezuela.">
+ <meta property="og:url" content="https://www.fvaigroup.com/contacto">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/contacto.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="Contacto y diagnóstico gratis de 30 minutos | F&amp;V AI Group">
++<meta name="twitter:title" content="Contacto: agende su diagnóstico gratis de 30 minutos | F&V AI Group">
+ <meta name="twitter:description" content="Agende un diagnóstico gratis de 30 minutos o escríbanos por WhatsApp: respondemos el mismo día, de lunes a viernes. Valencia, Carabobo, Venezuela.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/contacto.jpg">
+diff --git a/hexagonal.html b/hexagonal.html
+index ac8216a..b426dea 100644
+--- a/hexagonal.html
++++ b/hexagonal.html
+@@ -22,21 +22,21 @@
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>document.documentElement.classList.add('kit-js')</script>
+-<title>Consultoría con IA para empresas: Hexagonal | F&amp;V AI Group</title>
+-<meta name="description" content="Consultoría con IA para empresas e instituciones: 6 lados, plan de acción, revisión cada 3 meses y capacitación. Diagnóstico gratis de 30 minutos.">
++<title>Hexagonal: consultoría con IA para empresas e instituciones | F&V AI Group</title>
++<meta name="description" content="Su empresa vista desde 6 lados: diagnóstico gratis de 30 minutos, consultoría con plan de acción, revisión cada 3 meses y capacitación con IA. Valencia, Venezuela.">
+ <link rel="canonical" href="https://www.fvaigroup.com/hexagonal">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+-<meta property="og:title" content="Consultoría con IA para empresas: Hexagonal | F&amp;V AI Group">
+-<meta property="og:description" content="Consultoría con IA para empresas e instituciones: 6 lados, plan de acción, revisión cada 3 meses y capacitación. Diagnóstico gratis de 30 minutos.">
++<meta property="og:title" content="Hexagonal: consultoría con IA para empresas e instituciones | F&V AI Group">
++<meta property="og:description" content="Su empresa vista desde 6 lados: diagnóstico gratis de 30 minutos, consultoría con plan de acción, revisión cada 3 meses y capacitación con IA. Valencia, Venezuela.">
+ <meta property="og:url" content="https://www.fvaigroup.com/hexagonal">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/hexagonal.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="Consultoría con IA para empresas: Hexagonal | F&amp;V AI Group">
+-<meta name="twitter:description" content="Consultoría con IA para empresas e instituciones: 6 lados, plan de acción, revisión cada 3 meses y capacitación. Diagnóstico gratis de 30 minutos.">
++<meta name="twitter:title" content="Hexagonal: consultoría con IA para empresas e instituciones | F&V AI Group">
++<meta name="twitter:description" content="Su empresa vista desde 6 lados: diagnóstico gratis de 30 minutos, consultoría con plan de acción, revisión cada 3 meses y capacitación con IA. Valencia, Venezuela.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/hexagonal.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+diff --git a/hexagonal/consultoria.html b/hexagonal/consultoria.html
+index 96e231c..ea94578 100644
+--- a/hexagonal/consultoria.html
++++ b/hexagonal/consultoria.html
+@@ -23,20 +23,20 @@
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>document.documentElement.classList.add('kit-js');if(location.hash)document.documentElement.classList.add('con-ancla')</script>
+ <title>Consultoría con IA: su empresa desde 6 lados | F&amp;V AI Group</title>
+-<meta name="description" content="Hallazgos claros y un plan de acción desde los 6 lados de su empresa, presentado a la gerencia. Empiece con un diagnóstico gratis de 30 minutos.">
++<meta name="description" content="Hallazgos claros y un plan de acción desde los 6 lados de su empresa, presentado a la gerencia. Empiece con lo que tenga y un diagnóstico gratis de 30 minutos.">
+ <link rel="canonical" href="https://www.fvaigroup.com/hexagonal/consultoria">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+ <meta property="og:title" content="Consultoría con IA: su empresa desde 6 lados | F&amp;V AI Group">
+-<meta property="og:description" content="Hallazgos claros y un plan de acción desde los 6 lados de su empresa, presentado a la gerencia. Empiece con un diagnóstico gratis de 30 minutos.">
++<meta property="og:description" content="Hallazgos claros y un plan de acción desde los 6 lados de su empresa, presentado a la gerencia. Empiece con lo que tenga y un diagnóstico gratis de 30 minutos.">
+ <meta property="og:url" content="https://www.fvaigroup.com/hexagonal/consultoria">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/consultoria.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="Consultoría con IA: su empresa desde 6 lados | F&amp;V AI Group">
+-<meta name="twitter:description" content="Hallazgos claros y un plan de acción desde los 6 lados de su empresa, presentado a la gerencia. Empiece con un diagnóstico gratis de 30 minutos.">
++<meta name="twitter:description" content="Hallazgos claros y un plan de acción desde los 6 lados de su empresa, presentado a la gerencia. Empiece con lo que tenga y un diagnóstico gratis de 30 minutos.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/consultoria.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+diff --git a/index.html b/index.html
+index e66c63c..6b3dfe4 100644
+--- a/index.html
++++ b/index.html
+@@ -23,20 +23,20 @@
+ </script>
+ <script>document.documentElement.classList.add('kit-js')</script>
+ <title>F&amp;V AI Group | Estrategia con inteligencia artificial</title>
+-<meta name="description" content="Estrategia con inteligencia artificial: Hexagonal para empresas y Triangular para negocios pequeños. Diagnóstico gratis. Valencia, Venezuela.">
++<meta name="description" content="F&amp;V AI Group, Valencia: estrategia con inteligencia artificial en dos líneas, Hexagonal para empresas y Triangular para negocios pequeños. Diagnóstico gratis.">
+ <link rel="canonical" href="https://www.fvaigroup.com/">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&amp;V AI Group">
+ <meta property="og:locale" content="es_VE">
+ <meta property="og:title" content="F&amp;V AI Group | Estrategia con inteligencia artificial">
+-<meta property="og:description" content="Estrategia con inteligencia artificial: Hexagonal para empresas y Triangular para negocios pequeños. Diagnóstico gratis. Valencia, Venezuela.">
++<meta property="og:description" content="F&amp;V AI Group, Valencia: estrategia con inteligencia artificial en dos líneas, Hexagonal para empresas y Triangular para negocios pequeños. Diagnóstico gratis.">
+ <meta property="og:url" content="https://www.fvaigroup.com/">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/inicio.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+ <meta name="twitter:title" content="F&amp;V AI Group | Estrategia con inteligencia artificial">
+-<meta name="twitter:description" content="Estrategia con inteligencia artificial: Hexagonal para empresas y Triangular para negocios pequeños. Diagnóstico gratis. Valencia, Venezuela.">
++<meta name="twitter:description" content="F&amp;V AI Group, Valencia: estrategia con inteligencia artificial en dos líneas, Hexagonal para empresas y Triangular para negocios pequeños. Diagnóstico gratis.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/inicio.jpg">
+ <script type="application/ld+json">
+diff --git a/tests/cursos-datos.test.js b/tests/cursos-datos.test.js
+index 65c641a..6222000 100644
+--- a/tests/cursos-datos.test.js
++++ b/tests/cursos-datos.test.js
+@@ -115,7 +115,7 @@ ok(EV.calcular('2027-01-10', conCohorte(Object.assign({}, FUTURA, { cuposLibres:
+   ok(m, 'finanzas-con-ia.html: JSON-LD entre los marcadores, con su fecha');
+   ok(JSON.stringify(JSON.parse(m[2])) === JSON.stringify(J.cursoJsonLd('finanzas-con-ia', m[1])), 'finanzas-con-ia.html: el JSON-LD es el que genera eventos.js para su fecha');
+   const bloques = [...html.matchAll(/<script type="application\/ld\+json">\n?([\s\S]*?)<\/script>/g)].map(x => JSON.parse(x[1]));
+-  ok(bloques.filter(b => !b['@graph']).length === 2 && bloques.filter(b => b['@type'] === 'Course').length === 1 && bloques.filter(b => b['@type'] === 'FAQPage').length === 1, 'finanzas-con-ia.html: un JSON-LD de Course (el generado) y uno de FAQPage, más las migas (M10)');
++  ok(bloques.length === 2 && bloques.filter(b => b['@type'] === 'Course').length === 1 && bloques.filter(b => b['@type'] === 'FAQPage').length === 1, 'finanzas-con-ia.html: un JSON-LD de Course (el generado) y uno de FAQPage, nada más');
+   ok(/<!-- curso-jsonld:inicio lista="cursos" -->/.test(leer('triangular/cursos.html')), 'cursos.html: ItemList generado');
+   // --check no falla solo porque pasó el tiempo
+   const r = spawnSync(process.execPath, [path.join(RAIZ, 'scripts/build-html.js'), '--check'], { encoding: 'utf8', env: Object.assign({}, process.env, { FV_HOY: '2030-01-01' }) });
+diff --git a/tests/hexagonal.test.js b/tests/hexagonal.test.js
+index 405c850..66a765f 100644
+--- a/tests/hexagonal.test.js
++++ b/tests/hexagonal.test.js
+@@ -90,7 +90,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   ok((p.main.match(/data-kit-constelacion/g) || []).length === 1, 'hexagonal: una sola constelación');
+   ok(/<path id="firefly-path"/.test(p.main) && /stop-color="#00FFFF"[\s\S]*stop-color="#FF8C00"/.test(p.main.slice(0, p.main.indexOf('</svg>'))), 'hexagonal: vuelo de la luciérnaga con estela cian → naranja');
+   // título, meta y JSON-LD
+-  ok(/<title>[^<]*Hexagonal[^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas) && !/Línea Hexagonal/.test(p.metas), 'hexagonal: título y meta descripción nuevos (sin «Línea Hexagonal»)');
++  ok(/<title>Hexagonal: [^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas) && !/Línea Hexagonal/.test(p.metas), 'hexagonal: título y meta descripción nuevos (sin «Línea Hexagonal»)');
+   const lds = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => { try { return JSON.parse(m[1]); } catch (e) { return null; } });
+   const web = lds.find(x => x && x['@type'] === 'WebPage'), faq = lds.find(x => x && x['@type'] === 'FAQPage');
+   ok(web && web.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Consultoría,Revisión trimestral,Capacitación', 'hexagonal: JSON-LD con los 3 servicios');
+diff --git a/tests/mejoras/M10.test.js b/tests/mejoras/M10.test.js
+deleted file mode 100644
+index 927a55f..0000000
+--- a/tests/mejoras/M10.test.js
++++ /dev/null
+@@ -1,21 +0,0 @@
+-// M10: títulos y descripciones que Google no corta; datos de las apps sin precio ni disponibilidad.
+-const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '../..');
+-const dec = t => t.replace(/&amp;/g, '&');
+-const P = ['index', 'contacto', 'nosotros', 'hexagonal', 'hexagonal/consultoria', 'hexagonal/capacitacion', 'triangular', 'triangular/paginas-web', 'triangular/delta', 'triangular/cobranza',
+-  'triangular/cont-app', 'triangular/dist-app', 'triangular/delta/logistica', 'triangular/cursos', 'triangular/cursos/finanzas-con-ia'];
+-const APPS = ['triangular/cobranza', 'triangular/delta/logistica', 'triangular/cont-app', 'triangular/dist-app'];
+-const mal = m => { console.error('FALLA M10 ' + m); process.exitCode = 1; };
+-P.forEach(p => {
+-  const h = fs.readFileSync(path.join(raiz, p + '.html'), 'utf8');
+-  const t = dec(h.match(/<title>([^<]*)/)[1]), d = dec(h.match(/name="description" content="([^"]*)/)[1]);
+-  if (t.length > 60) mal(p + ': título de ' + t.length);
+-  if (d.length > 155) mal(p + ': descripción de ' + d.length);
+-  const g = [...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m => { const o = JSON.parse(m[1]); return o['@graph'] || [o]; });
+-  if (APPS.includes(p)) {
+-    const a = g.find(o => o['@type'] === 'SoftwareApplication');
+-    if (!a) mal(p + ': falta SoftwareApplication');
+-    if (/"(offers|price|availability|aggregateRating|review)"/.test(JSON.stringify(g))) mal(p + ': oferta o calificación en los datos');
+-  }
+-  const f = g.find(o => o['@type'] === 'FAQPage');
+-  if (f && f.mainEntity.length !== (h.match(/<summary>/g) || []).length && APPS.includes(p)) mal(p + ': las preguntas para Google no son las visibles');
+-});
+diff --git a/triangular/cobranza.html b/triangular/cobranza.html
+index b7e07b9..21ae68a 100644
+--- a/triangular/cobranza.html
++++ b/triangular/cobranza.html
+@@ -21,21 +21,21 @@
+ </script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-<title>App de cobranza por WhatsApp para tu negocio | F&amp;V AI Group</title>
+-<meta name="description" content="App para cobrar cuotas, mensualidades y membresías en dólares o bolívares, con recordatorios por WhatsApp. Para gimnasios, condominios, clubes y colegios.">
++<title>Cobranza: cobra lo recurrente de tu negocio sin perseguir a nadie | F&amp;V AI Group</title>
++<meta name="description" content="Cobranza es la app para cobrar cuotas, mensualidades y membresías en dólares o bolívares, con pasarelas de pago y recordatorios por WhatsApp. Se adapta a gimnasios, condominios, clubes, colegios y cualquier negocio.">
+ <link rel="canonical" href="https://www.fvaigroup.com/triangular/cobranza">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+-<meta property="og:title" content="App de cobranza por WhatsApp para tu negocio | F&amp;V AI Group">
+-<meta property="og:description" content="App para cobrar cuotas, mensualidades y membresías en dólares o bolívares, con recordatorios por WhatsApp. Para gimnasios, condominios, clubes y colegios.">
++<meta property="og:title" content="Cobranza: cobra lo recurrente de tu negocio sin perseguir a nadie | F&amp;V AI Group">
++<meta property="og:description" content="Cobranza es la app para cobrar cuotas, mensualidades y membresías en dólares o bolívares, con pasarelas de pago y recordatorios por WhatsApp. Se adapta a gimnasios, condominios, clubes, colegios y cualquier negocio.">
+ <meta property="og:url" content="https://www.fvaigroup.com/triangular/cobranza">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/cobranza.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="App de cobranza por WhatsApp para tu negocio | F&amp;V AI Group">
+-<meta name="twitter:description" content="App para cobrar cuotas, mensualidades y membresías en dólares o bolívares, con recordatorios por WhatsApp. Para gimnasios, condominios, clubes y colegios.">
++<meta name="twitter:title" content="Cobranza: cobra lo recurrente de tu negocio sin perseguir a nadie | F&amp;V AI Group">
++<meta name="twitter:description" content="Cobranza es la app para cobrar cuotas, mensualidades y membresías en dólares o bolívares, con pasarelas de pago y recordatorios por WhatsApp. Se adapta a gimnasios, condominios, clubes, colegios y cualquier negocio.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/cobranza.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+@@ -261,102 +261,6 @@
+   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
+   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
+ </style>
+-<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+-<script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "SoftwareApplication",
+-      "name": "Cobranza",
+-      "applicationCategory": "BusinessApplication",
+-      "operatingSystem": "Web",
+-      "url": "https://www.fvaigroup.com/triangular/cobranza",
+-      "description": "App para cobrar cuotas, mensualidades y membresías en dólares o bolívares, con recordatorios por WhatsApp. Para gimnasios, condominios, clubes y colegios.",
+-      "inLanguage": "es-VE",
+-      "provider": {
+-        "@type": "Organization",
+-        "name": "F&V AI Group",
+-        "url": "https://www.fvaigroup.com/"
+-      }
+-    },
+-    {
+-      "@type": "BreadcrumbList",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "Inicio",
+-          "item": "https://www.fvaigroup.com/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "Triangular",
+-          "item": "https://www.fvaigroup.com/triangular"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 3,
+-          "name": "Delta",
+-          "item": "https://www.fvaigroup.com/triangular/delta"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 4,
+-          "name": "Cobranza",
+-          "item": "https://www.fvaigroup.com/triangular/cobranza"
+-        }
+-      ]
+-    },
+-    {
+-      "@type": "FAQPage",
+-      "mainEntity": [
+-        {
+-          "@type": "Question",
+-          "name": "¿Sirve para mi negocio?",
+-          "acceptedAnswer": {
+-            "@type": "Answer",
+-            "text": "Si cobras algo de forma recurrente (cuotas, mensualidades, membresías, alquileres o suscripciones), sí. La configuramos para tu sector: cambian los nombres, los conceptos de cobro y las funciones."
+-          }
+-        },
+-        {
+-          "@type": "Question",
+-          "name": "¿Mis clientes tienen que descargar algo?",
+-          "acceptedAnswer": {
+-            "@type": "Answer",
+-            "text": "No. Entran desde el navegador de su teléfono con su correo o cédula y un código que les llega por correo o WhatsApp."
+-          }
+-        },
+-        {
+-          "@type": "Question",
+-          "name": "¿Cómo me pagan?",
+-          "acceptedAnswer": {
+-            "@type": "Answer",
+-            "text": "Por la pasarela de pago en línea, desde el enlace del recordatorio, o por Pago Móvil, transferencia, Zelle, USDT o efectivo. Todo queda registrado con la tasa BCV del día."
+-          }
+-        },
+-        {
+-          "@type": "Question",
+-          "name": "¿Quién carga mis datos?",
+-          "acceptedAnswer": {
+-            "@type": "Answer",
+-            "text": "Nosotros. Nos pasas tu Excel y hacemos la carga; tú no tienes que digitar nada."
+-          }
+-        },
+-        {
+-          "@type": "Question",
+-          "name": "¿Cuánto cuesta?",
+-          "acceptedAnswer": {
+-            "@type": "Answer",
+-            "text": "Depende del tamaño de tu negocio. Escríbenos por WhatsApp y en la demo te decimos el plan que te corresponde."
+-          }
+-        }
+-      ]
+-    }
+-  ]
+-}
+-</script>
+ </head>
+ <body class="bg-fv-black text-slate-300 font-sans antialiased">
+ <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+diff --git a/triangular/cont-app.html b/triangular/cont-app.html
+index d7ed3e2..f195b62 100644
+--- a/triangular/cont-app.html
++++ b/triangular/cont-app.html
+@@ -22,20 +22,20 @@
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>document.documentElement.classList.add('kit-js')</script>
+-<title>App de contabilidad por WhatsApp: Cont App | F&amp;V AI Group</title>
++<title>Cont App: tu contabilidad sale sola | F&amp;V AI Group</title>
+ <meta name="description" content="Cont App: manda la foto de tus facturas por WhatsApp, registra tus ventas y cobros y ve cuánto ganas en dólares. Próximamente.">
+ <link rel="canonical" href="https://www.fvaigroup.com/triangular/cont-app">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+-<meta property="og:title" content="App de contabilidad por WhatsApp: Cont App | F&amp;V AI Group">
++<meta property="og:title" content="Cont App: tu contabilidad sale sola | F&amp;V AI Group">
+ <meta property="og:description" content="Cont App: manda la foto de tus facturas por WhatsApp, registra tus ventas y cobros y ve cuánto ganas en dólares. Próximamente.">
+ <meta property="og:url" content="https://www.fvaigroup.com/triangular/cont-app">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/cont-app.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="App de contabilidad por WhatsApp: Cont App | F&amp;V AI Group">
++<meta name="twitter:title" content="Cont App: tu contabilidad sale sola | F&amp;V AI Group">
+ <meta name="twitter:description" content="Cont App: manda la foto de tus facturas por WhatsApp, registra tus ventas y cobros y ve cuánto ganas en dólares. Próximamente.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/cont-app.jpg">
+@@ -264,57 +264,6 @@
+   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
+   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
+ </style>
+-<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+-<script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "SoftwareApplication",
+-      "name": "Cont App",
+-      "applicationCategory": "BusinessApplication",
+-      "operatingSystem": "Web",
+-      "url": "https://www.fvaigroup.com/triangular/cont-app",
+-      "description": "Cont App: manda la foto de tus facturas por WhatsApp, registra tus ventas y cobros y ve cuánto ganas en dólares. Próximamente.",
+-      "inLanguage": "es-VE",
+-      "provider": {
+-        "@type": "Organization",
+-        "name": "F&V AI Group",
+-        "url": "https://www.fvaigroup.com/"
+-      }
+-    },
+-    {
+-      "@type": "BreadcrumbList",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "Inicio",
+-          "item": "https://www.fvaigroup.com/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "Triangular",
+-          "item": "https://www.fvaigroup.com/triangular"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 3,
+-          "name": "Delta",
+-          "item": "https://www.fvaigroup.com/triangular/delta"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 4,
+-          "name": "Cont App",
+-          "item": "https://www.fvaigroup.com/triangular/cont-app"
+-        }
+-      ]
+-    }
+-  ]
+-}
+-</script>
+ </head>
+ <body class="bg-fv-black text-slate-300 font-sans antialiased">
+ <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+diff --git a/triangular/cursos.html b/triangular/cursos.html
+index 4b8e8c2..95d8419 100644
+--- a/triangular/cursos.html
++++ b/triangular/cursos.html
+@@ -22,20 +22,20 @@
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>document.documentElement.classList.add('kit-js')</script>
+-<title>Cursos de finanzas e IA en Valencia | F&amp;V AI Group</title>
++<title>Cursos presenciales de finanzas e IA en Valencia | F&amp;V AI Group</title>
+ <meta name="description" content="Cursos presenciales en Valencia para ver clara la plata de tu negocio y usar la IA sin depender de nadie. En grupos pequeños y con tus propios datos.">
+ <link rel="canonical" href="https://www.fvaigroup.com/triangular/cursos">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+-<meta property="og:title" content="Cursos de finanzas e IA en Valencia | F&amp;V AI Group">
++<meta property="og:title" content="Cursos presenciales de finanzas e IA en Valencia | F&amp;V AI Group">
+ <meta property="og:description" content="Cursos presenciales en Valencia para ver clara la plata de tu negocio y usar la IA sin depender de nadie. En grupos pequeños y con tus propios datos.">
+ <meta property="og:url" content="https://www.fvaigroup.com/triangular/cursos">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/cursos.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="Cursos de finanzas e IA en Valencia | F&amp;V AI Group">
++<meta name="twitter:title" content="Cursos presenciales de finanzas e IA en Valencia | F&amp;V AI Group">
+ <meta name="twitter:description" content="Cursos presenciales en Valencia para ver clara la plata de tu negocio y usar la IA sin depender de nadie. En grupos pequeños y con tus propios datos.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/cursos.jpg">
+@@ -296,37 +296,6 @@
+ }
+ </script>
+ <!-- curso-jsonld:fin -->
+-<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+-<script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "BreadcrumbList",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "Inicio",
+-          "item": "https://www.fvaigroup.com/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "Triangular",
+-          "item": "https://www.fvaigroup.com/triangular"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 3,
+-          "name": "Cursos",
+-          "item": "https://www.fvaigroup.com/triangular/cursos"
+-        }
+-      ]
+-    }
+-  ]
+-}
+-</script>
+ </head>
+ <body class="bg-fv-black text-slate-300 font-sans antialiased">
+ <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+diff --git a/triangular/cursos/finanzas-con-ia.html b/triangular/cursos/finanzas-con-ia.html
+index e78f8ba..251c7c1 100644
+--- a/triangular/cursos/finanzas-con-ia.html
++++ b/triangular/cursos/finanzas-con-ia.html
+@@ -22,13 +22,13 @@
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>document.documentElement.classList.add('kit-js')</script>
+-<title>Curso de finanzas con IA en Valencia | F&amp;V AI Group</title>
++<title>Finanzas con IA: curso presencial en Valencia, Venezuela | F&V AI Group</title>
+ <meta name="description" content="Curso presencial de 3 sábados en Valencia para automatizar tus finanzas con IA. Máximo 6 personas, $299,99 en 3 cuotas.">
+ <link rel="canonical" href="https://www.fvaigroup.com/triangular/cursos/finanzas-con-ia">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+-<meta property="og:title" content="Curso de finanzas con IA en Valencia | F&amp;V AI Group">
++<meta property="og:title" content="Finanzas con IA: curso presencial en Valencia, Venezuela | F&V AI Group">
+ <meta property="og:description" content="Curso presencial de 3 sábados en Valencia para automatizar tus finanzas con IA. Máximo 6 personas, $299,99 en 3 cuotas.">
+ <meta property="og:url" content="https://www.fvaigroup.com/triangular/cursos/finanzas-con-ia">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/finanzas-con-ia.jpg">
+@@ -36,7 +36,7 @@
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="Curso de finanzas con IA en Valencia | F&amp;V AI Group">
++<meta name="twitter:title" content="Finanzas con IA: curso presencial en Valencia, Venezuela | F&V AI Group">
+ <meta name="twitter:description" content="Curso presencial de 3 sábados en Valencia para automatizar tus finanzas con IA. Máximo 6 personas, $299,99 en 3 cuotas.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/finanzas-con-ia.jpg">
+@@ -312,43 +312,6 @@
+   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
+   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
+ </style>
+-<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+-<script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "BreadcrumbList",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "Inicio",
+-          "item": "https://www.fvaigroup.com/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "Triangular",
+-          "item": "https://www.fvaigroup.com/triangular"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 3,
+-          "name": "Cursos",
+-          "item": "https://www.fvaigroup.com/triangular/cursos"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 4,
+-          "name": "Finanzas con IA",
+-          "item": "https://www.fvaigroup.com/triangular/cursos/finanzas-con-ia"
+-        }
+-      ]
+-    }
+-  ]
+-}
+-</script>
+ </head>
+ <body class="bg-fv-black text-slate-300 font-sans antialiased">
+ <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+diff --git a/triangular/delta.html b/triangular/delta.html
+index 3a6ed7b..4197a00 100644
+--- a/triangular/delta.html
++++ b/triangular/delta.html
+@@ -388,37 +388,6 @@
+   ]
+ }
+ </script>
+-<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+-<script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "BreadcrumbList",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "Inicio",
+-          "item": "https://www.fvaigroup.com/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "Triangular",
+-          "item": "https://www.fvaigroup.com/triangular"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 3,
+-          "name": "Delta",
+-          "item": "https://www.fvaigroup.com/triangular/delta"
+-        }
+-      ]
+-    }
+-  ]
+-}
+-</script>
+ </head>
+ <body class="bg-fv-black text-slate-300 font-sans antialiased">
+ <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+diff --git a/triangular/delta/logistica.html b/triangular/delta/logistica.html
+index ded2fb8..73f73db 100644
+--- a/triangular/delta/logistica.html
++++ b/triangular/delta/logistica.html
+@@ -21,21 +21,21 @@
+ </script>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+-<title>Control de viajes y flota: Delta Logística | F&amp;V AI Group</title>
+-<meta name="description" content="Control de viajes para transportistas: órdenes, app del chofer, gastos con foto del recibo y ganancia por viaje y por camión. De la pick-up a la gandola.">
++<title>Delta Logística: cuánto te deja cada viaje | F&amp;V AI Group</title>
++<meta name="description" content="Delta Logística: órdenes de viaje, app del chofer, gastos con foto del recibo y ganancia por viaje y por camión. Para todo tipo de flota, de la pick-up a la gandola.">
+ <link rel="canonical" href="https://www.fvaigroup.com/triangular/delta/logistica">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+-<meta property="og:title" content="Control de viajes y flota: Delta Logística | F&amp;V AI Group">
+-<meta property="og:description" content="Control de viajes para transportistas: órdenes, app del chofer, gastos con foto del recibo y ganancia por viaje y por camión. De la pick-up a la gandola.">
++<meta property="og:title" content="Delta Logística: cuánto te deja cada viaje | F&amp;V AI Group">
++<meta property="og:description" content="Delta Logística: órdenes de viaje, app del chofer, gastos con foto del recibo y ganancia por viaje y por camión. Para todo tipo de flota, de la pick-up a la gandola.">
+ <meta property="og:url" content="https://www.fvaigroup.com/triangular/delta/logistica">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/logistica.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="Control de viajes y flota: Delta Logística | F&amp;V AI Group">
+-<meta name="twitter:description" content="Control de viajes para transportistas: órdenes, app del chofer, gastos con foto del recibo y ganancia por viaje y por camión. De la pick-up a la gandola.">
++<meta name="twitter:title" content="Delta Logística: cuánto te deja cada viaje | F&amp;V AI Group">
++<meta name="twitter:description" content="Delta Logística: órdenes de viaje, app del chofer, gastos con foto del recibo y ganancia por viaje y por camión. Para todo tipo de flota, de la pick-up a la gandola.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/logistica.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+@@ -261,57 +261,6 @@
+   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
+   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
+ </style>
+-<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+-<script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "SoftwareApplication",
+-      "name": "Delta Logística",
+-      "applicationCategory": "BusinessApplication",
+-      "operatingSystem": "Web",
+-      "url": "https://www.fvaigroup.com/triangular/delta/logistica",
+-      "description": "Control de viajes para transportistas: órdenes, app del chofer, gastos con foto del recibo y ganancia por viaje y por camión. De la pick-up a la gandola.",
+-      "inLanguage": "es-VE",
+-      "provider": {
+-        "@type": "Organization",
+-        "name": "F&V AI Group",
+-        "url": "https://www.fvaigroup.com/"
+-      }
+-    },
+-    {
+-      "@type": "BreadcrumbList",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "Inicio",
+-          "item": "https://www.fvaigroup.com/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "Triangular",
+-          "item": "https://www.fvaigroup.com/triangular"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 3,
+-          "name": "Delta",
+-          "item": "https://www.fvaigroup.com/triangular/delta"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 4,
+-          "name": "Delta Logística",
+-          "item": "https://www.fvaigroup.com/triangular/delta/logistica"
+-        }
+-      ]
+-    }
+-  ]
+-}
+-</script>
+ </head>
+ <body class="bg-fv-black text-slate-300 font-sans antialiased">
+ <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+diff --git a/triangular/dist-app.html b/triangular/dist-app.html
+index 6468f44..fcb93e7 100644
+--- a/triangular/dist-app.html
++++ b/triangular/dist-app.html
+@@ -22,20 +22,20 @@
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+ <script>document.documentElement.classList.add('kit-js')</script>
+-<title>App para distribuidoras: Dist App | F&amp;V AI Group</title>
++<title>Dist App: pedidos y cobranza de tu distribuidora | F&amp;V AI Group</title>
+ <meta name="description" content="Dist App: pedidos con el precio del día, varios almacenes, mercancía en consignación y cobranza por WhatsApp. Próximamente.">
+ <link rel="canonical" href="https://www.fvaigroup.com/triangular/dist-app">
+ <meta property="og:type" content="website">
+ <meta property="og:site_name" content="F&V AI Group">
+ <meta property="og:locale" content="es_VE">
+-<meta property="og:title" content="App para distribuidoras: Dist App | F&amp;V AI Group">
++<meta property="og:title" content="Dist App: pedidos y cobranza de tu distribuidora | F&amp;V AI Group">
+ <meta property="og:description" content="Dist App: pedidos con el precio del día, varios almacenes, mercancía en consignación y cobranza por WhatsApp. Próximamente.">
+ <meta property="og:url" content="https://www.fvaigroup.com/triangular/dist-app">
+ <meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/dist-app.jpg">
+ <meta property="og:image:width" content="1200">
+ <meta property="og:image:height" content="630">
+ <meta name="twitter:card" content="summary_large_image">
+-<meta name="twitter:title" content="App para distribuidoras: Dist App | F&amp;V AI Group">
++<meta name="twitter:title" content="Dist App: pedidos y cobranza de tu distribuidora | F&amp;V AI Group">
+ <meta name="twitter:description" content="Dist App: pedidos con el precio del día, varios almacenes, mercancía en consignación y cobranza por WhatsApp. Próximamente.">
+ 
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/dist-app.jpg">
+@@ -264,57 +264,6 @@
+   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
+   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
+ </style>
+-<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+-<script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "SoftwareApplication",
+-      "name": "Dist App",
+-      "applicationCategory": "BusinessApplication",
+-      "operatingSystem": "Web",
+-      "url": "https://www.fvaigroup.com/triangular/dist-app",
+-      "description": "Dist App: pedidos con el precio del día, varios almacenes, mercancía en consignación y cobranza por WhatsApp. Próximamente.",
+-      "inLanguage": "es-VE",
+-      "provider": {
+-        "@type": "Organization",
+-        "name": "F&V AI Group",
+-        "url": "https://www.fvaigroup.com/"
+-      }
+-    },
+-    {
+-      "@type": "BreadcrumbList",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "Inicio",
+-          "item": "https://www.fvaigroup.com/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "Triangular",
+-          "item": "https://www.fvaigroup.com/triangular"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 3,
+-          "name": "Delta",
+-          "item": "https://www.fvaigroup.com/triangular/delta"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 4,
+-          "name": "Dist App",
+-          "item": "https://www.fvaigroup.com/triangular/dist-app"
+-        }
+-      ]
+-    }
+-  ]
+-}
+-</script>
+ </head>
+ <body class="bg-fv-black text-slate-300 font-sans antialiased">
+ <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+diff --git a/triangular/paginas-web.html b/triangular/paginas-web.html
+index e7d988d..a87e8a7 100644
+--- a/triangular/paginas-web.html
++++ b/triangular/paginas-web.html
+@@ -427,37 +427,6 @@
+   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
+   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
+ </style>
+-<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+-<script type="application/ld+json">
+-{
+-  "@context": "https://schema.org",
+-  "@graph": [
+-    {
+-      "@type": "BreadcrumbList",
+-      "itemListElement": [
+-        {
+-          "@type": "ListItem",
+-          "position": 1,
+-          "name": "Inicio",
+-          "item": "https://www.fvaigroup.com/"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 2,
+-          "name": "Triangular",
+-          "item": "https://www.fvaigroup.com/triangular"
+-        },
+-        {
+-          "@type": "ListItem",
+-          "position": 3,
+-          "name": "Páginas web",
+-          "item": "https://www.fvaigroup.com/triangular/paginas-web"
+-        }
+-      ]
+-    }
+-  ]
+-}
+-</script>
+ </head>
+ <body class="bg-fv-black text-slate-300 font-sans antialiased">
+ <a href="#main-content" class="skip-link">Saltar al contenido principal</a>

@@ -1,0 +1,335 @@
+diff --git a/404.html b/404.html
+index 076ec44..590b249 100644
+--- a/404.html
++++ b/404.html
+@@ -26,7 +26,7 @@
+ <meta name="robots" content="noindex">
+ <base href="/">
+ <link rel="icon" type="image/png" href="assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/404.css">
++<link rel="stylesheet" href="assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/assets/luci.js b/assets/luci.js
+index 47542c8..8146150 100644
+--- a/assets/luci.js
++++ b/assets/luci.js
+@@ -120,7 +120,7 @@
+     '.luci-wrap{max-width:85%}.luci-wrap .luci-bubble-bot{max-width:100%}#luci-pill{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#0D0E12;border:1px solid rgba(0,255,255,.35);color:#fff;font:600 12.5px "Space Grotesk",sans-serif;padding:9px 14px;min-height:44px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}#luci-pill.is-visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease}@media (prefers-reduced-motion:reduce){#luci-pill,#luci-pill.is-visible{transition:none}}';
+   css.textContent += '#luci-toggle{width:68px!important;height:68px!important;background:none!important;box-shadow:none!important;animation:none!important;border-radius:0!important}@media(min-width:768px){#luci-toggle{width:80px!important;height:80px!important}}#luci-toggle img{width:100%!important;height:100%!important;object-fit:contain}#luci-pill{left:0;top:auto;bottom:calc(100% + 4px);transform:none}';
+   // El icono es la luciérnaga en PNG (con fondo transparente)
+-  var imgToggle = toggle.querySelector('img'); if (imgToggle) { imgToggle.src = '/assets/logo-mark-hex.webp'; imgToggle.removeAttribute('loading'); }
++  var imgToggle = toggle.querySelector('img'); if (imgToggle) { imgToggle.src = '/assets/logo-mark-hex.png'; imgToggle.removeAttribute('loading'); }
+   document.head.appendChild(css);
+ 
+   toggle.setAttribute('aria-label', TEXTO_BOTON); toggle.setAttribute('title', TEXTO_BOTON); toggle.setAttribute('aria-expanded', 'false');
+diff --git a/contacto.html b/contacto.html
+index 9970f8a..a654489 100644
+--- a/contacto.html
++++ b/contacto.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/contacto.jpg">
+ <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/contacto.css">
++<link rel="stylesheet" href="assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/hexagonal.html b/hexagonal.html
+index ac8216a..280f239 100644
+--- a/hexagonal.html
++++ b/hexagonal.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/hexagonal.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/hexagonal.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/hexagonal/capacitacion.html b/hexagonal/capacitacion.html
+index 15dea49..73ce2d6 100644
+--- a/hexagonal/capacitacion.html
++++ b/hexagonal/capacitacion.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/capacitacion.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/hexagonal-capacitacion.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/hexagonal/consultoria.html b/hexagonal/consultoria.html
+index 96e231c..899b02d 100644
+--- a/hexagonal/consultoria.html
++++ b/hexagonal/consultoria.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/consultoria.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/hexagonal-consultoria.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/index.html b/index.html
+index e66c63c..026cbb1 100644
+--- a/index.html
++++ b/index.html
+@@ -150,7 +150,7 @@
+ </script>
+ <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/index.css">
++<link rel="stylesheet" href="assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/nosotros.html b/nosotros.html
+index 98672dc..5731e15 100644
+--- a/nosotros.html
++++ b/nosotros.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/nosotros.jpg">
+ <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/nosotros.css">
++<link rel="stylesheet" href="assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/package.json b/package.json
+index fa4e179..18690e3 100644
+--- a/package.json
++++ b/package.json
+@@ -1,7 +1,7 @@
+ {
+   "private": true,
+   "scripts": {
+-    "build": "node scripts/build-html.js && node scripts/mejoras.js && tailwindcss -i ./assets/css/entrada.css -o ./assets/css/tailwind.css --minify && node scripts/css-por-pagina.js",
++    "build": "node scripts/build-html.js && node scripts/mejoras.js && tailwindcss -i ./assets/css/entrada.css -o ./assets/css/tailwind.css --minify",
+     "test": "node tests/mejoras.test.js && node tests/planes.test.js && node tests/precios.test.js && node tests/software.test.js && node tests/club.test.js && node tests/eventos.test.js && node tests/catalogo.test.js && node tests/listados.test.js && node tests/detalle.test.js && node tests/estructura.test.js && node tests/inicio.test.js && node tests/extras.test.js && node tests/buscador-luci.test.js && node tests/enlaces.test.js && node tests/redirecciones.test.js && node tests/sitemap.test.js && node tests/meta.test.js && node tests/brecha.test.js && node tests/logistica.test.js && node tests/paginas-web.test.js && node tests/nosotros.test.js && node tests/hexagonal.test.js && node tests/contacto.test.js && node tests/cursos-datos.test.js && node tests/delta.test.js && node tests/cursos.test.js && node tests/finanzas-con-ia.test.js && node tests/kit.test.js && node tests/consultoria.test.js && node tests/capacitacion.test.js && node tests/hexagonal-sub.test.js"
+   },
+   "devDependencies": {
+diff --git a/privacidad.html b/privacidad.html
+index f5f658b..bdef991 100644
+--- a/privacidad.html
++++ b/privacidad.html
+@@ -27,7 +27,7 @@
+ <meta name="robots" content="noindex">
+ <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/privacidad.css">
++<link rel="stylesheet" href="assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/scripts/css-por-pagina.js b/scripts/css-por-pagina.js
+deleted file mode 100644
+index 1a2ca51..0000000
+--- a/scripts/css-por-pagina.js
++++ /dev/null
+@@ -1,69 +0,0 @@
+-// M15: cada página visible descarga solo su parte de assets/css/tailwind.css (de 488 KB a unos 150).
+-// Quita los estilos de las familias propias de otras páginas (.log- es de Logística, .cob- de Cobranza…) cuando ni la página ni sus scripts
+-// nombran esa familia. Lo demás queda igual y en el mismo orden. Corre al final del build y escribe assets/css/p/<página>.css (no se sube a git).
+-const fs = require('fs'), path = require('path');
+-const RAIZ = path.resolve(__dirname, '..');
+-const FAMILIAS = ['log', 'cob', 'ini', 'web', 'dl', 'fc', 'ct', 'cs', 'cp', 'cu', 'nos', 'det', 'tr', 'hx', 'trm', 'nhm', 'lst', 'trw', 'ap', 'ca', 'da', 'm23', 'm24', 'm28', 'm31'];
+-const leer = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
+-
+-// [{ cabeza, cuerpo }] de un CSS minificado; cuerpo null = regla sin bloque (@charset…)
+-function reglas(css) {
+-  const r = []; let i = 0, ini = 0, prof = 0, abre = 0, com = '';
+-  for (; i < css.length; i++) {
+-    const c = css[i];
+-    if (com) { if (c === '\\') i++; else if (c === com) com = ''; continue; }
+-    if (c === '"' || c === "'") com = c;
+-    else if (c === '\\') i++;
+-    else if (c === '/' && css[i + 1] === '*') { i = css.indexOf('*/', i) + 1; if (!prof) ini = i + 1; }
+-    else if (c === '{') { if (!prof++) abre = i; }
+-    else if (c === '}') { if (!--prof) { r.push({ cabeza: css.slice(ini, abre).trim(), cuerpo: css.slice(abre + 1, i) }); ini = i + 1; } }
+-    else if (c === ';' && !prof) { r.push({ cabeza: css.slice(ini, i).trim(), cuerpo: null }); ini = i + 1; }
+-  }
+-  return r;
+-}
+-function selectores(s) {
+-  const r = []; let p = 0, ini = 0;
+-  for (let i = 0; i < s.length; i++) { const c = s[i]; if (c === '\\') i++; else if (c === '(' || c === '[') p++; else if (c === ')' || c === ']') p--; else if (c === ',' && !p) { r.push(s.slice(ini, i)); ini = i + 1; } }
+-  return r.concat(s.slice(ini));
+-}
+-function sinParentesis(s) { let p = 0, r = ''; for (const c of s) { if (c === '(') p++; if (!p) r += c; if (c === ')') p--; } return r; }
+-
+-function recortar(css, fuera) {
+-  const re = new RegExp('\\.(' + fuera.join('|') + ')-'), quita = s => re.test(sinParentesis(s));
+-  return reglas(css).map(({ cabeza, cuerpo }) => {
+-    if (cuerpo === null) return cabeza + ';';
+-    if (/^@(media|supports|layer|container)/.test(cabeza)) { const d = recortar(cuerpo, fuera); return d ? cabeza + '{' + d + '}' : ''; }
+-    if (cabeza[0] === '@') return cabeza + '{' + cuerpo + '}';
+-    const s = selectores(cabeza).filter(x => !quita(x));
+-    return s.length ? s.join(',') + '{' + cuerpo + '}' : '';
+-  }).join('');
+-}
+-// La página, sus scripts y los scripts que esos cargan
+-function contenido(html) {
+-  // sin comentarios: nombran archivos y clases de otras páginas
+-  const limpio = x => x.replace(/<!--[\s\S]*?-->/g, '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[\s;{}])\/\/[^\n]*/g, '$1');
+-  const vistos = new Set(), cola = [...html.matchAll(/["']\/?assets\/([\w-]+\.js)/g)].map(m => m[1]); let t = limpio(html);
+-  while (cola.length) {
+-    const f = cola.pop(); if (vistos.has(f) || !fs.existsSync(path.join(RAIZ, 'assets', f))) continue;
+-    vistos.add(f); const js = limpio(leer('assets/' + f)); t += js; for (const m of js.matchAll(/["']\/?assets\/([\w-]+\.js)/g)) cola.push(m[1]);
+-  }
+-  return t;
+-}
+-const nombre = p => p.replace(/\.html$/, '').replace(/\//g, '-');
+-function paginas() {
+-  return ['', 'hexagonal', 'triangular', 'triangular/delta', 'triangular/cursos'].flatMap(d => fs.readdirSync(path.join(RAIZ, d)).filter(f => /\.html$/.test(f)).map(f => d ? d + '/' + f : f))
+-    .filter(p => leer(p).includes(`/assets/css/p/${nombre(p)}.css`));
+-}
+-function main() {
+-  const css = leer('assets/css/tailwind.css'), dir = path.join(RAIZ, 'assets/css/p'), pesos = [];
+-  fs.mkdirSync(dir, { recursive: true });
+-  for (const p of paginas()) {
+-    const t = contenido(leer(p)), fuera = FAMILIAS.filter(f => !new RegExp('(^|[^a-z/])' + f + '-').test(t));
+-    let r = recortar(css, fuera);
+-    r = reglas(r).filter(x => { const k = x.cabeza.match(/^@(?:-webkit-)?keyframes\s+(\S+)/); return !k || r.split(k[1]).length > 2 || t.includes(k[1]); }).map(x => x.cabeza + (x.cuerpo === null ? ';' : '{' + x.cuerpo + '}')).join('');
+-    fs.writeFileSync(path.join(dir, nombre(p) + '.css'), r); pesos.push(nombre(p) + ' ' + Math.round(r.length / 1024));
+-  }
+-  console.log('css por página (KB; completo ' + Math.round(css.length / 1024) + '): ' + pesos.join(' · '));
+-}
+-module.exports = { recortar, reglas, paginas, nombre };
+-if (require.main === module) main();
+diff --git a/tests/mejoras/M15.test.js b/tests/mejoras/M15.test.js
+deleted file mode 100644
+index 4f4e55e..0000000
+--- a/tests/mejoras/M15.test.js
++++ /dev/null
+@@ -1,7 +0,0 @@
+-// M15: el recorte de estilos por página no toca lo que la página usa.
+-const { recortar } = require('../../scripts/css-por-pagina.js');
+-const css = '@charset "utf-8";.a{b:c}.log-x,.kit-y{d:e}.log-z .kit-y{f:g}@media (min-width:9px){.log-q{h:i}.kit-w{j:k}}.kit-n:not(.log-r){l:m}@media print{.log-s{n:o}}';
+-const espera = '@charset "utf-8";.a{b:c}.kit-y{d:e}@media (min-width:9px){.kit-w{j:k}}.kit-n:not(.log-r){l:m}';
+-if (recortar(css, ['log']) !== espera) { console.error('FALLA M15: ' + recortar(css, ['log'])); process.exitCode = 1; }
+-const h = require('fs').readFileSync(require('path').join(__dirname, '../../assets/luci.js'), 'utf8');
+-if (/logo-mark-hex\.png/.test(h)) { console.error('FALLA M15: Luci carga la imagen pesada'); process.exitCode = 1; }
+diff --git a/triangular.html b/triangular.html
+index 92215c4..cc4a076 100644
+--- a/triangular.html
++++ b/triangular.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/triangular.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/triangular/cobranza.html b/triangular/cobranza.html
+index b7e07b9..150453b 100644
+--- a/triangular/cobranza.html
++++ b/triangular/cobranza.html
+@@ -40,7 +40,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/cobranza.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular-cobranza.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/triangular/cont-app.html b/triangular/cont-app.html
+index d7ed3e2..4736f79 100644
+--- a/triangular/cont-app.html
++++ b/triangular/cont-app.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/cont-app.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular-cont-app.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/triangular/cursos.html b/triangular/cursos.html
+index 4b8e8c2..c275184 100644
+--- a/triangular/cursos.html
++++ b/triangular/cursos.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/cursos.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular-cursos.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/triangular/cursos/finanzas-con-ia.html b/triangular/cursos/finanzas-con-ia.html
+index e78f8ba..122e7e0 100644
+--- a/triangular/cursos/finanzas-con-ia.html
++++ b/triangular/cursos/finanzas-con-ia.html
+@@ -90,7 +90,7 @@
+ </script>
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular-cursos-finanzas-con-ia.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/triangular/delta.html b/triangular/delta.html
+index 3a6ed7b..84db370 100644
+--- a/triangular/delta.html
++++ b/triangular/delta.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/delta.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular-delta.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/triangular/delta/logistica.html b/triangular/delta/logistica.html
+index ded2fb8..b7c7d23 100644
+--- a/triangular/delta/logistica.html
++++ b/triangular/delta/logistica.html
+@@ -40,7 +40,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/logistica.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular-delta-logistica.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/triangular/dist-app.html b/triangular/dist-app.html
+index 6468f44..f63aa55 100644
+--- a/triangular/dist-app.html
++++ b/triangular/dist-app.html
+@@ -41,7 +41,7 @@
+ <meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/dist-app.jpg">
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular-dist-app.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+diff --git a/triangular/paginas-web.html b/triangular/paginas-web.html
+index e7d988d..347d24f 100644
+--- a/triangular/paginas-web.html
++++ b/triangular/paginas-web.html
+@@ -213,7 +213,7 @@
+ </script>
+ <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+ <link rel="icon" type="image/png" href="/assets/favicon-64.png">
+-<link rel="stylesheet" href="/assets/css/p/triangular-paginas-web.css">
++<link rel="stylesheet" href="/assets/css/tailwind.css">
+ <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
+ <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>

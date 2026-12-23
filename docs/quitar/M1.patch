@@ -1,0 +1,459 @@
+diff --git a/assets/luci.js b/assets/luci.js
+index 47542c8..ce2da99 100644
+--- a/assets/luci.js
++++ b/assets/luci.js
+@@ -1,10 +1,12 @@
+ /* Luci: asistente virtual de F&V (compartida por todas las páginas).
+    No es un modelo de IA: busca palabras clave en la pregunta y responde con textos preparados por el equipo.
+-   Solo habla de lo que está publicado: Consultoría, Capacitación, las cuatro apps de Delta, páginas web y cursos.
+-   Cada respuesta termina con un botón: una página visible o WhatsApp. En las páginas ▲ (/triangular…) trata de «tú»; en el resto, de «usted»:
+-   txt('versión de usted', 'versión de tú').
+-   Para cambiar un precio, un plazo o una respuesta, edita la lista RESPUESTAS (tests/buscador-luci.test.js avisa si un precio no coincide con el de
+-   su página, si vuelve una palabra que no se usa o si un botón lleva a una página oculta). Las fechas de cursos salen de assets/eventos.js. */
++   Cada respuesta termina con un botón de acción (producto por WhatsApp, página del catálogo o /contacto#agenda).
++   Estructura del sitio: «servicios» (a la medida, con el equipo de F&V; ⬡ empresas e instituciones, «usted») y
++   «productos» (precio fijo; sobre todo ▲ negocios pequeños, «tú»). Los nombres de las dos líneas solo existen en el inicio:
++   aquí se usa la forma (⬡, ▲) o «empresas e instituciones» / «negocios pequeños».
++   Para cambiar un precio, un plazo o una respuesta, edita la lista RESPUESTAS de abajo (los precios salen de data/catalogo.json;
++   tests/buscador-luci.test.js avisa si dejan de coincidir). Las fechas de talleres y cursos salen de assets/eventos.js (FV_EVENTOS),
++   así que no hay que tocarlas aquí. */
+ (function () {
+   'use strict';
+   var toggle = document.getElementById('luci-toggle'), panel = document.getElementById('luci-panel');
+@@ -14,79 +16,92 @@
+   var WA = 'https://wa.me/584244125386?text=';
+   var TEXTO_BOTON = '¿Dudas? Pregúntale a Luci (responde al instante)'; // etiqueta completa del botón (lectores de pantalla)
+   var TEXTO_GLOBO = '¿Dudas?'; // lo único que se ve en el globo
+-  var RUTA = location.pathname.replace(/\/$/, '') || '/';
+-  var TRI = /^\/triangular(\/|$)/.test(RUTA); // páginas ▲: de «tú»
+-  function txt(usted, tu) { return TRI ? tu : usted; }
+-  var HORARIO = 'Respondemos el mismo día de lunes a viernes de 9:00 a 17:00. Fuera de ese horario ' + txt('le atiende', 'te atiende') + ' Luci, nuestra asistente virtual, y ' + txt('le escribimos', 'te escribimos') + ' el siguiente día hábil.';
++  var HORARIO = 'Respondemos el mismo día de lunes a viernes de 9:00 a 17:00. Fuera de ese horario te atiende Luci, nuestra asistente virtual, y te escribimos el siguiente día hábil.';
+ 
++  function txt(usted, tu) { return /^\/triangular(\/|$)/.test(location.pathname) ? tu : usted; }
+   function wa(m) { return WA + encodeURIComponent(m); }
+   function ev(k, d) { try { var v = window.FV_EVENTOS && window.FV_EVENTOS.datos[k]; return v !== undefined ? v : d; } catch (e) { return d; } }
+   function sinFechas() { return (window.FV_EVENTOS && window.FV_EVENTOS.sinFechas) || 'Próximas fechas: escríbenos por WhatsApp'; }
+   function estado(k) { try { return window.FV_EVENTOS ? window.FV_EVENTOS.estado[k] : true; } catch (e) { return true; } }
+-  function pedir(texto, mensaje) { return { l: texto, h: wa('Hola F&V, ' + mensaje), wa: true }; }
+-  var HEX = { l: 'Ver Hexagonal', h: '/hexagonal' }, TRIA = { l: 'Ver Triangular', h: '/triangular' };
+-  var LINEA = TRI ? TRIA : HEX;
+-  var CONSULTORIA = { l: 'Ver la consultoría', h: '/hexagonal/consultoria' };
+-  var CAPACITACION = { l: 'Ver la capacitación', h: '/hexagonal/capacitacion' };
+-  var DELTA = { l: 'Ver Delta', h: '/triangular/delta' };
+-  var WEBS = { l: 'Ver las páginas web', h: '/triangular/paginas-web' };
+-  var DIAG = { l: 'Agendar diagnóstico gratis de 30 minutos', h: '/contacto#agenda' };
++  // ▲ productos para negocios pequeños: «quiero X (▲, $39,99/mes). ¿Cómo pago?». p = id del ítem en el catálogo (para la medición).
++  function pedir(nombre, precio, p) { return { l: 'Lo quiero por WhatsApp', h: wa('Hola F&V, quiero ' + nombre + ' (▲, ' + precio + '). ¿Cómo pago?'), wa: true, p: p }; }
++  // ⬡ empresas e instituciones: «me interesa X (⬡, $960).»
++  function interes(nombre, precio, p, conversar) { return { l: 'Lo quiero por WhatsApp', h: wa('Hola F&V, me interesa ' + nombre + ' (⬡, ' + precio + ').' + (conversar ? ' ¿Podemos conversar?' : '')), wa: true, p: p }; }
++  var VER_PROD = { l: 'Ver los productos', h: '/productos' };
++  var VER_AMBOS = { l: 'Ver las líneas', h: '/hexagonal' };
++  var VER_SOFT = { l: 'Ver el software', h: '/productos#software' };
++  var VER_IMPL = { l: 'Ver la implementación a medida', h: '/servicios#implementacion' };
++  // En las páginas de servicios (⬡) la llamada gratuita se llama «Consulta gratis de 30 min».
++  var RUTA = location.pathname.replace(/\/$/, '') || '/';
++  var PAGINA_HEX = /^\/(hexagonal|servicios|ejecutivos|calculadora-roi)/.test(RUTA);
++  var DIAG = { l: PAGINA_HEX ? 'Agendar consulta gratis de 30 min' : 'Agendar diagnóstico gratis', h: '/contacto#agenda' };
+   var ESCRIBIR = { l: 'Escribir por WhatsApp', h: wa('Hola F&V, tengo una consulta'), wa: true };
+ 
+   // k = palabras clave (sin tildes, en minúsculas; coincide con el inicio de una palabra, así "curso" también encuentra "cursos")
+   // g = respuesta general: pierde contra la de un producto o servicio concreto (puntaje × 0,5, o × f si lo trae)
+   var RESPUESTAS = [
+-    { g: 1, k: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches', 'saludos'], a: txt('Hola, ¿en qué le ayudo? Puedo contarle de la consultoría, la capacitación, las apps de Delta, las páginas web y los cursos.', 'Hola, ¿en qué te ayudo? Puedo contarte de las apps de Delta, las páginas web, los cursos, los precios y los plazos.'), c: LINEA },
+-    { k: ['eres una ia', 'eres ia', 'eres un bot', 'eres humano', 'eres real', 'eres una persona', 'quien eres', 'que eres', 'robot', 'persona real', 'luci'], a: 'Soy Luci, una asistente virtual: respondo al instante y a cualquier hora con respuestas que preparó el equipo de F&V. No soy una persona. Para algo más específico ' + txt('escríbanos por WhatsApp y le respondemos', 'escríbenos por WhatsApp y te respondemos') + ' el mismo día de lunes a viernes.', c: ESCRIBIR },
+-    { k: ['horario', 'responden', 'respuesta', 'atienden', 'atencion', 'abren', 'fin de semana', 'domingo'], a: HORARIO, c: ESCRIBIR },
+-    // ▲ Delta: las cuatro apps
+-    { k: ['delta', 'delta app', 'software', 'aplicacion', 'aplicaciones', 'app', 'apps', 'sistema para mi negocio'], a: 'Delta es nuestra familia de apps para negocios: Delta Logística (viajes y camiones), Cobranza (cuotas y mensualidades), Cont App (contabilidad) y Dist App (distribuidoras). Las dos últimas dicen «Próximamente». ' + txt('Puede empezar con la que necesita', 'Puedes empezar con la que necesitas') + ' hoy y sumar otra después. Se abren desde el navegador, sin descargar nada.', c: DELTA },
+-    { k: ['cuando esta lista', 'cuando esta listo', 'cuando estara', 'cuando sale', 'cuando salen', 'cuando lanzan', 'cuando esta disponible', 'esta disponible', 'esta lista delta', 'ya esta lista', 'ya funciona', 'lanzamiento', 'fecha de lanzamiento', 'fecha de salida'], a: 'No tengo una fecha para ' + txt('darle', 'darte') + ' por aquí. ' + txt('Escríbanos por WhatsApp, díganos', 'Escríbenos por WhatsApp, dinos') + ' qué app ' + txt('le interesa', 'te interesa') + ' y una persona del equipo ' + txt('le cuenta', 'te cuenta') + ' cómo va.', c: pedir('Preguntar por WhatsApp', 'quiero saber cuándo está lista la app de Delta que me interesa') },
+-    { k: ['logistica', 'delta logistica', 'camion', 'camiones', 'flota', 'transporte', 'transportista', 'viaje', 'viajes', 'chofer', 'choferes', 'fletes', 'flete', 'gasoil', 'despacho'], a: 'Delta Logística es la app para dueños de camiones: viajes, gastos, choferes y cuánto deja cada viaje. Básico $30 al mes (5 camiones), Intermedio $90 (15 camiones) y Avanzado $210 (35 camiones); cada camión extra cuesta $14, $6 o $2 al mes según el plan. Choferes ilimitados en todos. El pago anual es 12 meses por el precio de 10.', c: { l: 'Ver Delta Logística', h: '/triangular/delta/logistica' } },
+-    { k: ['cobranza', 'app de cobranza', 'cobranza recurrente', 'mensualidades', 'cobrar mensualidades', 'cobrar cuotas', 'cobrar', 'me deben', 'morosidad', 'cuentas por cobrar', 'pasarela', 'pasarelas', 'pasarela de pago', 'colegio', 'academia', 'alquileres', 'suscripciones', 'club', 'clubes', 'cuotas de socios', 'cuotas del club', 'condominio', 'condominios', 'alicuota', 'edificio', 'gym', 'gimnasio', 'gimnasios', 'membresia', 'membresias'], a: 'Cobranza es nuestra app para cobrar lo que se repite: cuotas, mensualidades, membresías, alquileres o suscripciones. Recuerda por WhatsApp, recibe los pagos y dice quién debe, en dólares o bolívares con la tasa BCV. Se adapta a gimnasios, condominios, clubes, colegios y academias. El precio depende del tamaño del negocio: ' + txt('se lo decimos', 'te lo decimos') + ' en la demo.', c: { l: 'Ver Cobranza', h: '/triangular/cobranza' } },
+-    { k: ['cont app', 'contabilidad', 'contador', 'contadores', 'libros contables', 'facturas', 'cuadre', 'cuanto gano', 'caja clara'], a: 'Cont App es la app de contabilidad de Delta: la foto de las facturas entra por WhatsApp, se registran ventas y cobros, y el contador recibe los libros listos. Dice «Próximamente» y todavía no tiene fecha: ' + txt('le avisamos', 'te avisamos') + ' por WhatsApp cuando esté lista.', c: { l: 'Ver Cont App', h: '/triangular/cont-app' } },
+-    { k: ['dist app', 'distribuidora', 'distribuidoras', 'distribucion', 'inventario', 'stock', 'almacen', 'almacenes', 'vendedores', 'consignacion'], a: 'Dist App es la app de Delta para distribuidoras: pedidos con el precio del día, varios almacenes, consignación y cobranza por WhatsApp. Dice «Próximamente» y todavía no tiene fecha: ' + txt('le avisamos', 'te avisamos') + ' por WhatsApp cuando esté lista.', c: { l: 'Ver Dist App', h: '/triangular/dist-app' } },
+-    { k: ['demo', 'probar', 'prueba gratis', 'ver la app', 'mostrar la app'], a: 'La demo es gratis y se pide por WhatsApp. ' + txt('Díganos qué app le interesa y cómo es su negocio, y le escribimos', 'Dinos qué app te interesa y cómo es tu negocio, y te escribimos') + ' para acordarla.', c: pedir('Pedir la demo', 'quiero una demo de Delta') },
+-    // ▲ páginas web
+-    { k: ['pagina web', 'paginas web', 'sitio web', 'una web', 'presencia', 'google maps', 'maps', 'verificacion', 'tienda online', 'tienda', 'dominio', 'hosting', 'alojamiento', 'pagina propia', 'mi pagina'], a: txt('Hacemos su página web', 'Tu página web') + ', de dos formas. Plan mensual: Básico $10, Intermedio $30 y Avanzado $70 al mes; el primer pago (mes más instalación) es de $20, $60 o $140, o se paga el año: 12 meses por el precio de 10, sin instalación. Página Propia: un solo pago de $100, $300 o $700, en dos partes (50 % al empezar y 50 % al entregar), y ' + txt('la página, el código y el dominio quedan a su nombre', 'tu página, tu código y tu dominio quedan a tu nombre') + ' para siempre. En los dos casos el dominio se registra a nombre ' + txt('de su negocio', 'de tu negocio') + '. Entrega en 5, 10 o 20 días hábiles según el plan, y sin permanencia mínima.', c: WEBS },
+-    { k: ['catalogo', 'menu digital', 'bodegon', 'qr'], a: 'El catálogo de productos con precios y el menú digital con código QR vienen en las páginas web desde el plan Intermedio ($30 al mes, o Página Propia Intermedia de $300, un solo pago): precios en dólares y bolívares a la tasa BCV del día, y pedido por WhatsApp desde el catálogo.', c: WEBS },
+-    // ▲ cursos
+-    { k: ['finanzas con ia', 'curso', 'cursos', 'clases', 'aprender ia', 'profesor', 'cohorte', 'sabados', 'reservar', 'reservo', 'cupo', 'cupos', 'certificado', 'proxima cohorte', 'fechas', 'calendario', 'cuando empieza', 'taller', 'talleres'], a: function () {
++    { g: 1, k: ['hola', 'buenas', 'buenos dias', 'buenas tardes', 'buenas noches', 'saludos'], a: 'Hola, ¿en qué te ayudo? Puedo contarte de servicios y productos, precios, plazos, formas de pago, cursos y talleres.', c: VER_AMBOS },
++    { k: ['eres una ia', 'eres ia', 'eres un bot', 'eres humano', 'eres real', 'eres una persona', 'quien eres', 'que eres', 'robot', 'persona real'], a: 'Soy Luci, una asistente virtual: respondo al instante y a cualquier hora con respuestas que preparó el equipo de F&V. No soy una persona. Para algo más específico escríbenos por WhatsApp y te respondemos el mismo día de lunes a viernes.', c: ESCRIBIR },
++    { k: ['horario', 'responden', 'respuesta', 'atienden', 'atencion', 'abren', 'fin de semana', 'domingo'], a: function () { return HORARIO; }, c: ESCRIBIR },
++    { k: ['software', 'aplicacion', 'aplicaciones', 'app', 'apps'], a: 'Tenemos tres apps de software por mensualidad: Club (cuotas de socios), Condominio (recibos y gastos) y Gym (membresías y entrada con QR). Para empresas e instituciones (⬡) van desde $190/mes, según el tamaño, y para organizaciones pequeñas (▲) desde $89,99/mes. Si pagas 12 meses por adelantado tienes 30 % de descuento.', c: VER_SOFT },
++    { k: ['club', 'clubes', 'cuotas de socios', 'cuotas del club', 'junta directiva', 'asociacion deportiva'], a: 'Club es nuestro software para que los clubes cobren y controlen las cuotas de sus socios: cada socio ve en su teléfono cuánto debe y reporta su pago, la administración aprueba con un clic y la junta ve la morosidad en tiempo real. Va desde $89,99/mes para clubes pequeños y asociaciones (▲), y desde $190/mes para clubes sociales e instituciones (⬡). Te lo mostramos en una demo de 20 minutos.', c: { l: 'Ver Club', h: '/club' } },
++    { k: ['condominio', 'condominios', 'alicuota', 'alicuotas', 'edificio', 'edificios', 'propietarios', 'recibo de condominio'], a: 'Condominio es nuestro software para cobrar el condominio a tiempo y mostrar en qué se gasta cada dólar: cada propietario ve su recibo explicado por alícuota y los gastos con sus facturas, reporta su pago en 30 segundos y la junta o la administradora aprueba con un clic. Va desde $89,99/mes para un edificio (▲) y desde $190/mes para administradoras y conjuntos grandes (⬡).', c: { l: 'Ver Condominio', h: '/condominio' } },
++    { k: ['gym', 'gimnasio', 'gimnasios', 'membresia', 'membresias', 'miembros del gimnasio', 'entrada con qr'], a: 'Gym es nuestro software para cobrar las membresías de un gimnasio sin perseguir a nadie: cada miembro ve su vencimiento, entra con un código QR y reserva clases, y el dueño ve quién pagó, quién vino y cuánto entró. Va desde $89,99/mes para un gimnasio (▲) y desde $190/mes para cadenas con varias sedes (⬡).', c: { l: 'Ver Gym', h: '/gym' } },
++    { k: ['plan arranque', 'arranque', 'pack', 'paquete'], a: 'El Plan Arranque cuesta $39,99 al mes (por separado, $44,98): Presencia Catálogo + Caja Clara, para que te encuentren, te compren por WhatsApp y sepas cuánto ganas. Activo en 72 horas y cancelas cuando quieras. Pagando 12 meses por adelantado son $335,92 (30 % menos).', c: pedir('el Plan Arranque', '$39,99/mes', 'plan-arranque') },
++    { k: ['presencia', 'negocio visible', 'google maps', 'maps', 'ficha', 'verificacion', 'qr', 'pagina web', 'paginas web', 'sitio web', 'una web', 'tienda online', 'tienda', 'dominio', 'hosting', 'alojamiento', 'pagina propia', 'mi pagina'], a: 'Tu página web, de dos formas. Plan mensual: Básico $10, Intermedio $30 y Avanzado $70 al mes; el primer pago (mes más instalación) es de $20, $60 o $140, o pagas el año: 12 meses por el precio de 10, sin instalación. Página Propia: un solo pago de $100, $300 o $700, en dos partes (50 % al empezar y 50 % al entregar), y tu página, tu código y tu dominio quedan a tu nombre para siempre. En los dos casos el dominio se registra a nombre de tu negocio. Entrega en 5, 10 o 20 días hábiles según el plan, contados desde que nos envías tus textos y fotos, y sin permanencia mínima. En Página Propia el dominio va pagado el primer año, y pagas aparte, directo a cada proveedor: dominio .com, alojamiento, base de datos e IA si las usas.', c: { l: 'Ver las páginas web', h: '/triangular/paginas-web' } },
++    { k: ['catalogo', 'menu digital', 'demo', 'bodegon'], a: 'El catálogo de productos con precios y el menú digital con código QR vienen en las páginas web desde el plan Intermedio ($30 al mes, o Página Propia Intermedia de $300, un solo pago): precios en dólares y bolívares a la tasa BCV del día, actualizados solos, y pedido por WhatsApp desde el catálogo.', c: { l: 'Ver las páginas web', h: '/triangular/paginas-web' } },
++    { k: ['cobranza', 'app de cobranza', 'cobranza recurrente', 'mensualidades', 'cobrar mensualidades', 'cobrar cuotas', 'pasarela', 'pasarelas', 'pasarela de pago', 'pasarelas de pago', 'colegio', 'academia', 'alquileres', 'suscripciones'], a: 'Cobranza es nuestra app para cobrar lo recurrente de cualquier negocio: cuotas, mensualidades, membresías, alquileres o suscripciones. Tus clientes pagan por la pasarela de pago o reportan su Pago Móvil, la app les recuerda por WhatsApp y te dice quién debe, en dólares o bolívares con la tasa BCV. Se adapta a gimnasios, condominios, clubes, colegios y academias. El precio depende del tamaño de tu negocio: te lo decimos en la demo.', c: { l: 'Ver Cobranza', h: '/triangular/cobranza' } },
++    { k: ['caja clara', 'cuadre', 'cuanto gane', 'cuanto gano', 'cobrar', 'cuentas por cobrar', 'me deben', 'inventario', 'stock', 'cotizador', 'presupuesto'], a: 'Caja Clara tiene tres tamaños: Caja $14,99/mes (cuadre diario en Bs, $, Pago Móvil y USDT con tasa BCV automática, reporte semanal y 45 minutos de capacitación, 48 horas), Caja y cobros $29,99/mes (suma cuentas por cobrar con alertas, mensajes de cobro listos y cotizador en $ y Bs con PDF, 72 horas) y Administración completa $39,99/mes (suma inventario con entradas, salidas y mínimos, 72 horas).', c: pedir('Caja Clara, tamaño Caja', '$14,99/mes', 'caja-clara-caja') },
++    { g: 1, k: ['tablero', 'tableros'], a: 'Hay dos tableros. El Tablero Gerencial es para empresas e instituciones (⬡) y se hace a la medida: ventas, caja, cobranza y margen en un solo lugar, desde $600 (precio final después del diagnóstico). El Tablero Ejecutivo es para negocios pequeños (▲): tus números clave en una sola pantalla, desde $79,99/mes.', c: { l: 'Ver el Tablero Gerencial', h: '/servicios/tablero-gerencial' } },
++    { k: ['tablero ejecutivo', 'indicadores', 'dashboard'], a: 'El Tablero Ejecutivo muestra tus números clave (ventas, gastos, margen, cobros y lo más vendido) en una sola pantalla, desde el teléfono. Pyme $79,99/mes (1 fuente de datos, hasta 8 indicadores y reporte semanal por WhatsApp, 1 semana) y Pro $149,99/mes (hasta 3 fuentes, 15 indicadores y una reunión mensual de 30 minutos, 2 semanas).', c: pedir('el Tablero Ejecutivo, tamaño Pyme', '$79,99/mes', 'tablero-ejecutivo-pyme') },
++    { k: ['asistente ia', 'asistente', 'chatbot', 'bot de whatsapp', 'responder por whatsapp', 'automatico'], a: 'El Asistente IA de WhatsApp cuesta $119,99/mes, o $179,99/mes con Instagram, agenda de citas y datos de cada cliente. Responde precios, horarios y ubicación las 24 horas, toma pedidos o citas y te pasa lo difícil. Instalación incluida, permanencia mínima de 6 meses y entrega en 5 a 7 días. Está disponible desde noviembre de 2026.', c: pedir('el Asistente IA de WhatsApp, tamaño WhatsApp', '$119,99/mes', 'asistente-ia-whatsapp') },
++    { k: ['mis finanzas claras', 'finanzas personales', 'finanzas claras'], a: 'Mis Finanzas Claras cuesta $4,99 (pago único): tu hoja personal de cuentas en Bs, $ y USDT, lista para copiar.', c: pedir('Mis Finanzas Claras', '$4,99, pago único', 'mis-finanzas-claras') },
++    // PROVISIONAL: revisar con Ricardo (respuesta redactada el 21 dic 2026 al retirar servicios de la consultoría y el taller)
++    { k: ['taller', 'talleres', 'proximo taller', 'plata de tu negocio'], a: 'Para negocios pequeños (▲) el curso es Finanzas con IA: 3 sábados presenciales en Valencia, máximo 6 personas. Para empresas e instituciones (⬡) damos talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.', c: { l: 'Ver los cursos', h: '/triangular/cursos' } },
++    { k: ['finanzas con ia', 'curso', 'cursos', 'clases', 'aprender ia', 'profesor', 'cohorte', 'sabados', 'reservar', 'reservo', 'cupo', 'cupos', 'certificado', 'proxima cohorte', 'fechas', 'calendario', 'cuando empieza'], a: function () {
+         var s = 'Finanzas con IA son 3 sábados presenciales en Valencia, máximo 6 personas. ';
+         var cohortes = window.FV_EVENTOS && window.FV_EVENTOS.proximas ? window.FV_EVENTOS.proximas().filter(function (e) { return e.tipo === 'curso'; }) : [];
+         s += cohortes.length ? 'Próximas cohortes: ' + cohortes.map(function (e) { return e.texto; }).join('; ') + '. ' : sinFechas() + '. ';
+-        return s + 'Cuesta ' + ev('curso.precio', '$299,99') + ' en 3 cuotas (' + ev('curso.cuotas', '$100,00, $100,00 y $99,99') + ', una por sábado). Para equipos de empresas hay capacitación en su sede.'; },
++        return s + 'Cuesta ' + ev('curso.precio', '$299,99') + ' en 3 cuotas (' + ev('curso.cuotas', '$100,00, $100,00 y $99,99') + ', una por sábado).'; },
+       c: { l: 'Ver el curso', h: '/triangular/cursos/finanzas-con-ia' } },
+-    // descuentos, condiciones y plazos
+-    { k: ['descuento', 'descuentos', 'adelantado', 'por adelantado', '12 meses', 'pago anual', 'anual', 'promocion', 'oferta'], a: 'En Delta Logística y en las páginas web el pago anual es 12 meses por el precio de 10. Y quien llega recomendado por un cliente de F&V tiene 10 % de descuento en su primer pago.', c: TRIA },
++    { k: ['descuento', 'descuentos', 'adelantado', 'por adelantado', '12 meses', 'pago anual', 'anual', 'promocion', 'oferta'], a: 'Tienes 30 % de descuento si pagas 12 meses por adelantado en los planes mensuales y en las apps de software (por ejemplo, el Plan Arranque pasa de $39,99 al mes a $335,92 por el año). Y si llegas recomendado por un cliente de F&V, tienes 10 % de descuento en tu primer pago. En las páginas web es distinto: el pago anual es 12 meses por el precio de 10, sin instalación.', c: VER_PROD },
+     // ---- cómo se le paga a F&V ----
+     //
+     { k: ['pago', 'pagar', 'pagos', 'forma de pago', 'formas de pago', 'usdt', 'zinli', 'binance', 'efectivo', 'pago movil', 'transferencia', 'zelle', 'adelanto', 'cuotas', 'contado', 'anticipo'], a: txt('En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp.', 'En dólares, a la tasa BCV del día. Te damos las formas de pago por WhatsApp.'), c: ESCRIBIR },
+     //
+     // ---- fin de cómo se le paga ----
+-    { k: ['permanencia', 'cancelar', 'cancelo', 'cancelacion', 'pausa', 'pausan', 'contrato'], a: 'Delta Logística y los planes mensuales de páginas web no tienen permanencia: ' + txt('cancela cuando quiera', 'cancelas cuando quieras') + '. ' + txt('Si cancela', 'Si cancelas') + ' la página web, el dominio sigue siendo ' + txt('suyo', 'tuyo') + '.', c: LINEA },
+-    { k: ['garantia', 'devolucion', 'reembolso', 'no me gusta', 'no me sirve', 'devuelven', 'devolver'], a: 'En las páginas web la garantía es de 30 días: cualquier error del primer mes se corrige sin costo. En el curso Finanzas con IA, ' + txt('si cancela', 'si cancelas') + ' hasta 5 días antes del primer sábado, ' + txt('le devolvemos', 'te devolvemos') + ' el 100 % de lo pagado.', c: ESCRIBIR },
+-    { k: ['cuanto tarda', 'tarda', 'tardan', 'plazo', 'plazos', 'entrega', 'demora', 'cuando lo tengo', 'dias'], a: 'Las páginas web tardan 5, 10 o 20 días hábiles según el plan, contados desde que ' + txt('nos envía sus textos', 'nos envías tus textos') + ' y fotos. En una empresa el primer paso es el diagnóstico gratis de 30 minutos; el plazo del resto se da por escrito en la propuesta.', c: txt(DIAG, WEBS) },
+-    // ⬡ empresas
+-    { k: ['diagnostico', 'agendar', 'agenda', 'cita', 'llamada', 'reunion', 'videollamada', 'cuanto cuesta el diagnostico', 'que es el diagnostico'], a: 'El diagnóstico es gratis y dura 30 minutos: conversamos sobre ' + txt('su empresa y le decimos si podemos ayudarle', 'tu negocio y te decimos si podemos ayudarte') + ' y cómo. ' + txt('Elija el horario que le convenga', 'Elige el horario que te convenga') + ' en el calendario de Contacto.', c: DIAG },
+-    { k: ['consultoria', 'cuanto cuesta la consultoria', 'evaluacion', 'inteligencia de negocios', '6 lados', 'seis lados', 'asesor', 'asesores', 'asesoria', 'finanzas de mi empresa', 'finanzas de la empresa', 'kpi', 'kpis', 'indicadores', 'margenes', 'rentabilidad'], a: 'La Consultoría es para empresas e instituciones: el análisis de los 6 lados de la empresa, con plan de acción y sesión de trabajo con la gerencia. El precio depende del alcance: se da después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.', c: CONSULTORIA },
+-    { k: ['tablero', 'tableros', 'dashboard', 'conciliacion', 'agente de ia', 'reportes automaticos', 'automatizacion', 'automatizaciones', 'automatizar', 'chatbot', 'bot de whatsapp', 'asistente ia', 'asistente de whatsapp', 'crm', 'erp', 'odoo', 'dynamics', 'n8n', 'implementacion', 'sistema completo', 'desarrollo a medida', 'a la medida', 'empresa grande', 'empresas'], a: 'Para empresas e instituciones armamos tableros, automatizaciones y sistemas a la medida, siempre después del diagnóstico gratis de 30 minutos. Hacemos el ciclo completo: diagnóstico, arquitectura, implementación y soporte continuo, sin subcontratistas.', c: CONSULTORIA },
+-    { k: ['revision trimestral', 'trimestral', 'revision', 'seguimiento', 'soporte', 'soporte tecnico', 'acompanamiento', 'despues del', 'mantenimiento'], a: 'Después de la consultoría está la Revisión trimestral: cada tres meses revisamos los avances del plan y ajustamos el rumbo. Las páginas web por plan mensual incluyen cambios al mes.', c: pedir('Preguntar por WhatsApp', 'vi la Revisión trimestral en la web y quiero saber más.') },
+-    { k: ['capacitacion', 'capacitar', 'habilitacion', 'equipo', 'formacion', 'formacion para su equipo', 'formacion del equipo', 'formacion ejecutiva', 'programa ejecutivo', 'entre semana', 'masterclass', 'masterclasses', 'workshop', '1 a 1', 'uno a uno', 'clases privadas', 'curso privado', 'curso en la empresa', 'finanzas con ia en su sede', 'en sus oficinas', 'en su sede', 'dueno de empresa', 'ejecutivo', 'ejecutivos', 'directivo', 'directivos', 'gerente', 'gerentes', 'gerencia', 'presidente'], a: 'La Capacitación para empresas tiene formatos para el dueño, la gerencia y el equipo: Formación para su equipo y Finanzas con IA en su sede, Programa ejecutivo entre semana en nuestra oficina de Valencia, Formación ejecutiva 1 a 1 y Masterclass privada. El precio depende del formato y del grupo: se da por escrito después de conversar.', c: CAPACITACION },
+-    // qué me conviene
+-    { k: ['diferencia', 'hexagonal', 'triangular', 'tipo de negocio', 'cual me conviene', 'cual me corresponde', 'cual es para mi', 'que me recomiendan', 'que me recomiendas', 'que recomiendan', 'recomiendan', 'no se cual'], a: 'Hexagonal es para empresas e instituciones: más de 20 personas, varias sedes o junta directiva. Ahí están la Consultoría y la Capacitación. Triangular es para negocios donde decide el dueño: las apps de Delta, las páginas web y los cursos, con el precio publicado en su página.', c: LINEA },
+-    { g: 1, k: ['servicios', 'servicio', 'que servicios', 'productos', 'producto', 'que productos', 'tienen', 'ofrecen', 'que hacen', 'a que se dedican'], a: 'Para empresas e instituciones: Consultoría de los 6 lados y Capacitación. Para negocios pequeños: las apps de Delta (Logística, Cobranza, Cont App y Dist App), páginas web y el curso Finanzas con IA.', c: LINEA },
+-    { g: 1, k: ['empezar', 'primer paso', 'arrancar', 'como empiezo', 'dueno', 'duenos'], a: txt('Si tiene una empresa con áreas, sedes o junta directiva, empiece', 'Si tu empresa tiene áreas, sedes o junta directiva, empieza') + ' con el diagnóstico gratis de 30 minutos. Para un negocio pequeño, ' + txt('mire', 'mira') + ' Triangular: apps, páginas web y cursos con el precio publicado.', c: txt(DIAG, TRIA) },
+-    { g: 1, f: 0.3, k: ['precio', 'precios', 'cuanto cuesta', 'cuesta', 'costo', 'costos', 'tarifa', 'vale', 'cuanto', 'barato'], a: 'Delta Logística va desde $30 al mes y las páginas web desde $10 al mes o desde $100 en un solo pago. El precio de Cobranza depende del tamaño del negocio y se da en la demo. En la Consultoría y la Capacitación para empresas depende del alcance: se da por escrito y sin compromiso, después de conversar.', c: LINEA },
+-    // F&V
+-    { k: ['donde', 'ubicacion', 'direccion', 'oficina', 'valencia', 'carabobo', 'venezuela', 'fuera de'], a: 'Estamos en Valencia, Carabobo (Av. La Rosario, Edif. Torre Trébol, Urb. Lomas del Este) y atendemos negocios y empresas de toda Venezuela por WhatsApp y videollamada.', c: { l: 'Ver el mapa', h: '/contacto#mapa' } },
+-    { k: ['quien hace el trabajo', 'socios', 'fundador', 'fundadores', 'ricardo', 'cristhian', 'equipo de f', 'nosotros', 'subcontratan'], a: 'Los dos socios de F&V, Ricardo Freites y Cristhian Vargas, participan en cada proyecto. Sin subcontratistas.', c: { l: 'Conocer al equipo', h: '/nosotros' } },
+-    { k: ['privacidad', 'mis datos', 'datos seguros', 'confidencial', 'seguridad'], a: txt('Usted decide qué información comparte', 'Tú decides qué información compartes') + ', y la usamos solo para ' + txt('su caso', 'tu caso') + '. No vendemos, alquilamos ni compartimos información con terceros.', c: { l: 'Ver la política de privacidad', h: '/privacidad' } },
+-    { k: ['recomendado', 'recomendados', 'recomendacion', 'recomendar a', 'recomiendo a', 'recomiendas a', 'si te recomiendo', 'si los recomiendo', 'refiere', 'referir', 'referido', 'referidos', 'comision', 'comisiones', 'traer un cliente'], a: 'Quien llega recomendado recibe 10 % de descuento en su primer pago. A quien recomienda no le ofrecemos dinero ni porcentaje.', c: pedir('Quiero recomendar a alguien', 'quiero recomendar a alguien') },
+-    { k: ['caso', 'casos', 'clientes', 'testimonio', 'testimonios', 'resultados', 'referencias'], a: 'Las marcas con las que hemos trabajado están en el inicio. Para hablar de un caso parecido ' + txt('al suyo, escríbanos', 'al tuyo, escríbenos') + ' por WhatsApp.', c: ESCRIBIR },
+-    { g: 1, k: ['contacto', 'humano', 'persona', 'hablar', 'whatsapp', 'llamar', 'telefono', 'correo', 'email'], a: 'Con gusto. ' + txt('Escríbanos', 'Escríbenos') + ' por WhatsApp (+58 424 412 5386) y ' + txt('le respondemos el mismo día de lunes a viernes, o agende su', 'te respondemos el mismo día de lunes a viernes, o agenda tu') + ' diagnóstico gratis de 30 minutos.', c: ESCRIBIR },
+-    { k: ['hablar con un asesor', 'hablar con una persona', 'hablar con alguien'], a: 'Con gusto. ' + txt('Escríbanos por WhatsApp y le respondemos', 'Escríbenos por WhatsApp y te respondemos') + ' el mismo día de lunes a viernes.', c: ESCRIBIR },
+-    { g: 1, k: ['gracias', 'chao', 'adios', 'hasta luego', 'listo'], a: txt('Con gusto. Si le surge otra duda, aquí estoy.', 'Con gusto. Si te surge otra duda, aquí estoy.'), c: LINEA }
++    { k: ['permanencia', 'cancelar', 'cancelo', 'cancelacion', 'pausa', 'pausan', 'contrato'], a: 'Los planes mensuales los cancelas cuando quieras, salvo el Asistente IA de WhatsApp, que tiene permanencia mínima de 6 meses. Los planes mensuales de páginas web no tienen permanencia. Si no pagas la mensualidad, el servicio se pausa hasta que te pongas al día.', c: VER_PROD },
++    { k: ['garantia', 'devolucion', 'reembolso', 'no me gusta', 'no me sirve', 'devuelven', 'devolver'], a: 'En los productos para negocios pequeños (▲) aplica nuestra garantía: si tu producto no queda como lo prometimos, lo corregimos sin costo. Si aun así no te sirve, te devolvemos tu dinero. Los meses pagados por adelantado no se reembolsan, salvo lo que cubre la garantía. En las páginas web la garantía es de 30 días: cualquier error del primer mes se corrige sin costo.', c: VER_PROD },
++    { k: ['cuanto tarda', 'tarda', 'tardan', 'plazo', 'plazos', 'entrega', 'demora', 'cuando lo tengo', 'dias'], a: 'Plazos de los productos (▲): Plan Arranque activo en 72 horas; páginas web en 5, 10 o 20 días hábiles según el plan, contados desde que nos envías tus textos y fotos; Caja Clara 48 a 72 horas; Tablero Ejecutivo 1 a 2 semanas; Asistente IA 5 a 7 días (disponible desde noviembre de 2026). En los servicios para empresas e instituciones (⬡), el primer paso es un diagnóstico gratis de 30 minutos y la implementación va de 2 semanas a 3 meses según el proyecto.', c: VER_AMBOS },
++    { k: ['diagnostico', 'agendar', 'agenda', 'cita', 'llamada', 'reunion', 'videollamada'], a: function () { return PAGINA_HEX ? 'Hay dos pasos. El diagnóstico gratis de 30 minutos: conversamos sobre su empresa y le decimos si podemos ayudarle y cómo; elija el horario en el calendario de Contacto. Después viene la Consultoría: el análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia.' : 'El diagnóstico inicial de 30 minutos es gratis: elige el horario que te convenga en el calendario de la página de Contacto. Para empresas con estructura, después de ese diagnóstico viene la Consultoría: el análisis de los 6 lados de la empresa, con plan de acción.'; }, c: DIAG },
++    // PROVISIONAL: revisar con Ricardo (respuesta redactada el 21 dic 2026 al retirar servicios de la consultoría y el taller)
++    { k: ['cuanto cuesta el diagnostico', 'precio del diagnostico', 'que es el diagnostico', 'que incluye el diagnostico', 'se va la plata', 'plata de mi empresa', 'consultoria', 'cuanto cuesta la consultoria', 'evaluacion'], a: 'Para empresas e instituciones (⬡) el primer paso es el diagnóstico gratis de 30 minutos: conversamos sobre su empresa y le decimos si podemos ayudarle y cómo. Después viene la Consultoría: el análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia. El precio depende del alcance: se lo damos después del diagnóstico gratis, por escrito y sin compromiso.', c: { l: 'Ver la consultoría', h: '/hexagonal/consultoria' } },
++    { k: ['calculadora', 'calcular', 'margen', 'recargo'], a: 'Tenemos una calculadora gratis: pones tu costo y tu margen y te dice a cuánto vender en $ y en Bs con la tasa del día, y puedes descargar tu tabla de precios en PDF.', c: { l: 'Usar la calculadora', h: '/calculadora' } },
++    { k: ['tasa', 'bcv', 'bolivares', 'dolar', 'euro'], a: 'Usamos la tasa oficial del BCV (dólar o euro) del día. En las páginas web desde el plan Intermedio y en Caja Clara los precios en bolívares se actualizan solos con esa tasa. Para calcular tus propios precios usa la calculadora gratis.', c: { l: 'Usar la calculadora', h: '/calculadora' } },
++    { k: ['diferencia entre servicios y productos', 'servicios y productos', 'servicio o producto', 'producto o servicio', 'que es un servicio', 'que es un producto', 'diferencia', 'a la medida', 'precio fijo', 'tipo de negocio', 'cual me conviene', 'cual me corresponde', 'cual es para mi'], a: 'Servicio: el equipo de F&V trabaja con usted, en su empresa o con su equipo. Producto: listo para usar, con el mismo precio y la misma entrega para todos. Los servicios son para empresas e instituciones (⬡), donde decide una estructura, y casi todos se cotizan a la medida después del Diagnóstico. Los productos son sobre todo para negocios pequeños (▲), donde decide el dueño, con el precio publicado; el software y el Programa ejecutivo también tienen opciones para empresas e instituciones. ¿No sabes cuál? Menos de 20 personas: productos. Más de 20, varias sedes o junta directiva: servicios. Un negocio pequeño que factura mucho sigue siendo ▲, una empresa grande que pide algo pequeño es ⬡, y si tu organización crece, cambias de una a otra.', c: VER_AMBOS },
++    // PROVISIONAL: revisar con Ricardo (respuesta redactada el 21 dic 2026 al retirar servicios de la consultoría y el taller)
++    { g: 1, k: ['servicios', 'servicio', 'que servicios'], a: 'Los servicios son para empresas e instituciones (⬡): el equipo de F&V trabaja con usted, en su empresa o con su equipo. Hay cuatro grupos: Diagnóstico y consultoría (diagnóstico gratis de 30 minutos y consultoría de los 6 lados), Implementación y automatización (a medida, se cotiza después del diagnóstico), Formación (formación ejecutiva $960, formación para su equipo, masterclass privada) y Revisión trimestral (cada tres meses revisamos los avances del plan y ajustamos el rumbo).', c: { l: 'Ver Hexagonal', h: '/hexagonal' } },
++    { g: 1, k: ['productos', 'producto', 'que productos'], a: 'Los productos vienen listos para usar, con el mismo precio y la misma entrega para todos. Hay seis grupos: Software (Club, Condominio y Gym), Cursos y programas, Para empezar (Plan Arranque $39,99 al mes y Mis Finanzas Claras $4,99), Páginas web (plan mensual desde $10 al mes o Página Propia), Control y finanzas (Caja Clara y Tablero Ejecutivo) y Ventas y atención (Asistente IA de WhatsApp, desde $119,99 al mes).', c: VER_PROD },
++    { k: ['habilitacion', 'capacitacion', 'equipo', 'formacion para su equipo', 'formacion del equipo', 'capacitar'], a: 'Para empresas e instituciones (⬡): la Formación para su equipo es a medida, en las herramientas y sistemas de su empresa, y se cotiza según el equipo y el temario.', c: { l: 'Ver la capacitación', h: '/hexagonal/capacitacion' } },
++    { k: ['masterclass', 'masterclasses', 'workshop'], a: 'La Masterclass privada es IA aplicada al trabajo de su empresa, para hasta 8 personas, de 3 horas por sesión. Cuesta de $500 a $700 por sesión (⬡).', c: { l: 'Ver la masterclass privada', h: '/servicios/masterclass-privada' } },
++    { k: ['finanzas con ia en su sede', 'finanzas con ia en la empresa', 'curso en la empresa', 'en sus oficinas', 'en su sede'], a: 'Finanzas con IA en su sede (⬡) es el curso de conciliación de pagos con IA, dado en sus oficinas, en 2 sesiones. Cuesta $600 por grupo de hasta 6 personas.', c: { l: 'Ver Finanzas con IA en su sede', h: '/servicios/finanzas-ia-sede' } },
++    { k: ['sprint', 'conciliacion', 'agente de ia', 'tablero gerencial', 'reportes automaticos', 'reportes por whatsapp', 'automatizacion', 'automatizaciones', 'web corporativa'], a: 'Para empresas e instituciones (⬡) la implementación es a medida y se cotiza después del diagnóstico. Como referencia: Tablero Gerencial desde $600, Sprint de Automatización desde $800, Conciliación Automática desde $900, Web Corporativa + CRM desde $900 y Agente de IA a medida desde $1.000 más mensualidad; en todos, el precio final después del diagnóstico. Los reportes automáticos por WhatsApp también se cotizan a medida.', c: VER_IMPL },
++    { k: ['odoo', 'dynamics', 'erp', 'crm', 'n8n', 'implementacion', 'sistema completo', 'desarrollo a medida', 'empresa grande', 'empresas'], a: 'Para empresas e instituciones (⬡) el sistema completo es a medida, por fases y siempre después del diagnóstico. Como referencia: Odoo Community desde $2.000, Ecosistema de Automatización desde $2.500, Dynamics 365 Sales/Customer Service desde $3.000 más licencias y desarrollo a medida desde $3.000; en todos, el precio final después del diagnóstico.', c: VER_IMPL },
++    // PROVISIONAL: revisar con Ricardo (respuesta redactada el 21 dic 2026 al retirar servicios de la consultoría y el taller)
++    { k: ['revision trimestral', 'trimestral', 'revision', 'seguimiento', 'soporte', 'soporte tecnico', 'acompanamiento', 'despues del', 'mantenimiento'], a: 'Después de la consultoría (⬡) está la Revisión trimestral: cada tres meses revisamos los avances del plan y ajustamos el rumbo. Para que su equipo sepa usar lo nuevo, también damos capacitación en su sede.', c: { l: 'Escribir por WhatsApp', h: wa('Hola F&V, vi la Revisión trimestral en la web y quiero saber más.'), wa: true } },
++    // PROVISIONAL: revisar con Ricardo (respuesta redactada el 21 dic 2026 al retirar servicios de la consultoría y el taller)
++    { k: ['asesor', 'asesores', 'asesoria', 'finanzas de mi empresa', 'finanzas de la empresa', 'kpi', 'kpis', 'margenes', 'rentabilidad'], a: 'Para empresas e instituciones (⬡) la Consultoría analiza los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia. Después, cada tres meses revisamos los avances del plan y ajustamos el rumbo.', c: { l: 'Ver la consultoría', h: '/hexagonal/consultoria' } },
++    { k: ['programa ejecutivo', 'entre semana', 'martes', 'jueves', 'no puedo los sabados', 'sabados no', 'grupo pequeno'], a: 'El Programa ejecutivo entre semana (⬡) es para dueños y directivos: martes y jueves en la mañana, 10 horas (2 días de 5 horas) en nuestra oficina de Torre Trébol, en Valencia, con estacionamiento. Privado o en grupo pequeño, con refrigerio y diploma. $270 individual o $180 por persona en grupo de 2 a 4.', c: { l: 'Ver el programa', h: '/ejecutivos#programa-ejecutivo' } },
++    { k: ['formacion ejecutiva', '1 a 1', 'uno a uno', 'clases privadas', 'curso privado', 'mcp', 'api', 'apis'], a: 'La Formación ejecutiva 1 a 1 (⬡) son 8 sesiones de 4 horas de IA aplicada a finanzas y gestión: Claude, reportes, automatizaciones, MCP y APIs explicados para dueños. Cuesta $960.', c: interes('la Formación ejecutiva 1 a 1', '$960', 'formacion-ejecutiva') },
++    { k: ['dueno', 'duenos', 'dueno de empresa', 'ejecutivo', 'ejecutivos', 'directivo', 'directivos', 'gerente', 'gerentes', 'gerencia', 'presidente'], a: 'Para dueños y directivos de empresas (⬡) están el Programa ejecutivo entre semana (martes y jueves en la mañana, $270 individual o $180 por persona en grupo de 2 a 4) y la Formación ejecutiva 1 a 1 ($960).', c: { l: 'Ver la capacitación', h: '/hexagonal/capacitacion' } },
++    { k: ['donde', 'ubicacion', 'direccion', 'oficina', 'valencia', 'carabobo', 'venezuela', 'fuera de'], a: 'Estamos en Valencia, Carabobo (Av. La Rosario, Edif. Torre Trébol, Urb. Lomas del Este) y atendemos negocios y empresas de toda Venezuela por WhatsApp y videollamada. Los talleres y cursos son presenciales en Valencia.', c: { l: 'Ver el mapa', h: '/contacto#mapa' } },
++    { k: ['recomendado', 'recomendados', 'recomendacion', 'recomendar a', 'recomiendo a', 'recomiendas a', 'si te recomiendo', 'si los recomiendo', 'refiere', 'referir', 'referido', 'referidos', 'comision', 'comisiones', 'traer un cliente'], a: 'Si nos recomiendas a alguien, tu recomendado recibe 10 % de descuento en su primer pago. A quien recomienda no le ofrecemos dinero ni porcentaje.', c: { l: 'Quiero recomendar a alguien', h: wa('Hola F&V, quiero recomendar a alguien'), wa: true } },
++    { k: ['caso', 'casos', 'clientes', 'testimonio', 'testimonios', 'resultados', 'referencias'], a: 'Estamos documentando nuestros primeros casos. Si quieres ser uno de ellos, pregunta por el precio de lanzamiento.', c: { l: 'Ver casos', h: '/casos' } },
++    { g: 1, f: 0.3, k: ['precio', 'precios', 'cuanto cuesta', 'cuesta', 'costo', 'costos', 'tarifa', 'vale', 'cuanto', 'barato'], a: 'Los productos para negocios pequeños (▲) tienen el precio publicado, en dólares, desde $4,99, la mayoría por mes; pagas en bolívares a la tasa BCV del día. En los servicios para empresas e instituciones (⬡) se empieza con el diagnóstico gratis de 30 minutos; la consultoría y la implementación dependen del alcance y se cotizan después de ese diagnóstico, por escrito y sin compromiso. El software va desde $190/mes (⬡) y desde $89,99/mes (▲).', c: VER_AMBOS },
++    // PROVISIONAL: revisar con Ricardo (respuesta redactada el 21 dic 2026 al retirar servicios de la consultoría y el taller)
++    { g: 1, k: ['empezar', 'primer paso', 'arrancar', 'como empiezo', 'que me recomiendan', 'que me recomiendas', 'que recomiendan', 'recomiendan', 'no se cual', 'tienen', 'ofrecen'], a: 'Si tienes un negocio pequeño, mira Triangular (▲): apps, páginas web y cursos a precio fijo. Si tienes una empresa con áreas, sedes o junta directiva, empieza con el diagnóstico gratis de 30 minutos.', c: { l: 'Ver Triangular', h: '/triangular' } },
++    { g: 1, k: ['contacto', 'humano', 'persona', 'hablar', 'hablar con un asesor', 'hablar con alguien', 'whatsapp', 'llamar', 'telefono', 'correo', 'email'], a: 'Con gusto. Escríbenos por WhatsApp (+58 424 412 5386) y te respondemos el mismo día de lunes a viernes, o agenda tu diagnóstico gratis.', c: ESCRIBIR },
++    { g: 1, k: ['gracias', 'chao', 'adios', 'hasta luego', 'listo'], a: 'Con gusto. Si te surge otra duda, aquí estoy.', c: VER_AMBOS }
+   ];
+ 
+   function normalizar(t) { return ' ' + String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9$ ]+/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
+@@ -103,17 +118,19 @@
+ 
+   /* ---------- interfaz ---------- */
+   var path = RUTA;
+-  var QUICK_HEX = ['¿Qué es la consultoría?', '¿Dan capacitación?', '¿Cuánto cuesta?', '¿Dan soporte después?'];
+-  var QUICK_TRI = ['¿Qué es Delta?', '¿Cuánto cuesta una página web?', '¿Cómo pago?', '¿Cuándo es el próximo curso?'];
++  var QUICK_HEX = ['¿Qué es la consultoría?', '¿Hay formación entre semana?', '¿Qué es la revisión trimestral?', '¿Dan soporte después?'];
++  var QUICK_SOFT = ['¿Cuánto cuesta el software?', '¿Cómo pago?', '¿Hay descuento?'];
+   var QUICK = {
+-    '/triangular/delta/logistica': ['¿Cuánto cuesta Logística?', '¿Hay permanencia?', 'Quiero una demo', '¿Cómo pago?'],
+-    '/triangular/cobranza': ['¿Sirve para mi gimnasio?', '¿Cuánto cuesta Cobranza?', 'Quiero una demo', '¿Cómo pago?'],
++    '/productos': ['¿Qué incluye el Plan Arranque?', '¿Cómo pago?', '¿Puedo cancelar?', '¿Hay garantía?'],
++    '/servicios': QUICK_HEX,
++    '/ejecutivos': QUICK_HEX.slice(0, 3),
+     '/triangular/paginas-web': ['¿Cuánto cuesta una página web?', '¿Cuánto tarda?', '¿El dominio es mío?', '¿Qué es Página Propia?'],
+-    '/triangular/cursos/finanzas-con-ia': ['¿Cuándo empieza?', '¿Cuánto cuesta el curso?', '¿Cómo reservo mi cupo?'],
+-    '/triangular/cursos': ['¿Cuándo empieza?', '¿Cuánto cuesta el curso?', '¿Cómo reservo mi cupo?'],
++    '/triangular/cursos/finanzas-con-ia': ['¿Cuándo empieza?', '¿Cuánto cuesta?', '¿Cómo reservo mi cupo?'],
++    '/calculadora': ['¿Cómo se calcula el margen?', '¿De dónde sale la tasa?', '¿Cómo pago?'],
++    '/club': QUICK_SOFT, '/condominio': QUICK_SOFT, '/gym': QUICK_SOFT,
+     '/contacto': ['¿Cómo agendo el diagnóstico?', '¿En cuánto tiempo responden?', '¿Dónde están?']
+   };
+-  var quickReplies = QUICK[path] || (TRI ? QUICK_TRI : /^\/hexagonal/.test(path) ? QUICK_HEX : ['¿Qué servicios tienen?', '¿Qué es Delta?', '¿Cuál me conviene?', '¿Cómo pago?']);
++  var quickReplies = QUICK[path] || (/^\/(servicios|calculadora-roi)/.test(path) ? QUICK_HEX : /^\/productos/.test(path) ? QUICK['/productos'] : ['¿Cuánto cuesta?', '¿Qué diferencia hay entre servicios y productos?', '¿Cómo pago?', '¿Cuándo es el próximo curso?']);
+ 
+   var css = document.createElement('style');
+   css.textContent = '.luci-cta{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:8px 12px;border-radius:8px;font-family:"Space Grotesk",sans-serif;font-size:12.5px;font-weight:600;background:rgba(var(--acento-1-rgb),.12);border:1px solid rgba(var(--acento-1-rgb),.5);color:var(--acento-1);text-decoration:none;transition:background-color .18s cubic-bezier(.23,1,.32,1),transform .18s cubic-bezier(.23,1,.32,1)}.luci-cta:active{transform:scale(.97)}@media (hover:hover) and (pointer:fine){.luci-cta:hover{background:rgba(var(--acento-1-rgb),.22)}}' +
+@@ -126,7 +143,7 @@
+   toggle.setAttribute('aria-label', TEXTO_BOTON); toggle.setAttribute('title', TEXTO_BOTON); toggle.setAttribute('aria-expanded', 'false');
+   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Luci, asistente virtual de F&V');
+   messages.setAttribute('role', 'log'); messages.setAttribute('aria-live', 'polite');
+-  input.setAttribute('placeholder', txt('Escriba su pregunta...', 'Escribe tu pregunta...')); input.setAttribute('aria-label', txt('Escriba su pregunta para Luci', 'Escribe tu pregunta para Luci'));
++  input.setAttribute('placeholder', 'Escribe tu pregunta...'); input.setAttribute('aria-label', 'Escribe tu pregunta para Luci');
+   var sub = panel.querySelector('p.text-\\[11px\\]'); if (sub) sub.textContent = 'Asistente virtual · responde al instante';
+   // Globo «¿Dudas?» junto al avatar: aparece a los 5 s de cargar la página y se va 15 s después (a los 20 s). Si se abre el chat, se oculta de
+   // inmediato. Es decorativo (aria-hidden): el botón del avatar conserva su etiqueta completa. El avatar no se oculta nunca.
+@@ -180,7 +197,7 @@
+     setTimeout(function () {
+       t.remove(); respondiendo = false; if (enviar) enviar.disabled = false; messages.removeAttribute('aria-busy');
+       if (r) mensaje(typeof r.a === 'function' ? r.a() : r.a, 'bot', r.c);
+-      else mensaje('No tengo una respuesta preparada para eso todavía. ' + txt('Escríbanos por WhatsApp y una persona del equipo le responde', 'Escríbenos por WhatsApp y una persona del equipo te responde') + ' el mismo día de lunes a viernes.', 'bot', ESCRIBIR);
++      else mensaje('No tengo una respuesta preparada para eso todavía. Escríbenos por WhatsApp y una persona del equipo te responde el mismo día de lunes a viernes.', 'bot', ESCRIBIR);
+       opciones(quickReplies.slice(0, 3));
+       if (window.FV_EVENTOS && window.FV_EVENTOS.refrescar) window.FV_EVENTOS.refrescar();
+     }, 400 + Math.round(Math.random() * 300)); // 400 a 700 ms de "escribiendo…" antes de cada respuesta
+@@ -191,7 +208,7 @@
+     panel.classList.add('is-open'); toggle.setAttribute('aria-expanded', 'true'); ocultarGlobo();
+     if (!iniciado) {
+       iniciado = true;
+-      mensaje('Hola, soy Luci, la asistente virtual de F&V. Respondo al instante, las 24 horas. ' + txt('¿En qué le ayudo?', '¿En qué te ayudo?'), 'bot');
++      mensaje('Hola, soy Luci, la asistente virtual de F&V. Respondo al instante, las 24 horas. ¿En qué te ayudo?', 'bot');
+       opciones(quickReplies);
+     }
+     setTimeout(function () { input.focus(); }, 80);
+diff --git a/tests/buscador-luci.test.js b/tests/buscador-luci.test.js
+index a6cd0df..1a3e19f 100644
+--- a/tests/buscador-luci.test.js
++++ b/tests/buscador-luci.test.js
+@@ -180,7 +180,6 @@ ok(B.buscar('zzzzzz').length === 0 && /Sin resultados/.test(B.html()), 'sin resu
+ ok(B.buscar('PLAN  arranque')[0].url === '/productos/plan-arranque', 'mayúsculas y espacios dobles no importan');
+ 
+ // ---------- Luci ----------
+-// 23 dic 2026 (M1): Luci solo habla de lo publicado. Los precios se comparan con los de su propia página, no con data/catalogo.json.
+ function cargarLuci(ruta) {
+   const e = entorno(ruta, { eventos: EVENTOS });
+   ['luci-toggle', 'luci-panel', 'luci-close', 'luci-messages', 'luci-quick', 'luci-form', 'luci-input'].forEach(id => { e.ids[id] = nodo(id); });
+@@ -189,83 +188,88 @@ function cargarLuci(ruta) {
+   vm.runInContext(leer('assets/luci.js'), e.ctx, { filename: 'luci.js' });
+   return e.ventana.FV_LUCI;
+ }
+-const L = cargarLuci('/');               // «usted»
+-const LT = cargarLuci('/triangular');    // «tú»
+-const textoA = r => (typeof r.a === 'function' ? r.a() : r.a);
+-const waDe = c => decodeURIComponent(c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
+-const resp = (l, q) => { const r = l.buscar(q); return r ? { a: textoA(r), c: r.c } : null; };
+-const esWa = c => /^https:\/\/wa\.me\//.test(c.h);
+-// páginas ocultas (vercel.json) y la vieja /delta-app: ningún botón puede llevar ahí
+-const REDIR = JSON.parse(leer('vercel.json')).redirects.map(r => r.source.replace(/\/:.*$/, ''));
+-const oculta = u => REDIR.includes(u.split('#')[0]) || /^\/delta-app/.test(u);
+-const NO_VA = /auditor[ií]a|asesor[ií]a financiera|asesor financiero|\bOdoo\b|Dynamics|Caja Clara|Plan Arranque|Mis Finanzas Claras|Tablero (Ejecutivo|Gerencial)|Acompañamiento (Continuo|Estándar|Prioritario)|Director de IA|plata de tu negocio clara|\bPresencia Cat|\bplan Presencia|[⬡▲]|\$270|\$960/i;
+-[['usted', L], ['tú', LT]].forEach(([trato, l]) => {
+-  ok(l.respuestas.length >= 28, 'Luci tiene al menos 28 intenciones: ' + l.respuestas.length);
+-  l.respuestas.forEach((r, i) => {
+-    const a = textoA(r), donde = 'Luci (' + trato + ') #' + i + ' (' + r.k[0] + ')', todo = a + ' | ' + r.c.l + ' | ' + (esWa(r.c) ? waDe(r.c) : r.c.h);
+-    if (r.k[0] === 'pago') return; // cómo se le paga a F&V: se revisa aparte (M2)
+-    sinProhibido(todo, donde);
+-    ok(!NO_VA.test(todo), donde + ' no nombra lo retirado ni lo oculto: ' + (todo.match(NO_VA) || [''])[0]);
+-    ok(!/\b20 minutos\b/.test(a), donde + ': el diagnóstico gratis es de 30 minutos');
+-    if (esWa(r.c)) ok(/^Hola F&V/.test(waDe(r.c)), donde + ': el mensaje empieza con «Hola F&V»');
+-    else ok(!existe(r.c.h) && !oculta(r.c.h), donde + ' -> ' + r.c.h + ': ' + (existe(r.c.h) || 'página oculta'));
+-    ok(a.length <= 620, donde + ': respuesta corta (' + a.length + ')');
+-    if (trato === 'usted') ok(!/(^|[^\wáéíóúñ])(tú|tu|tus|te|ti|contigo)([^\wáéíóúñ]|$)/i.test(a), donde + ' trata de «usted»: ' + a);
+-    else ok(!/(^|[^\wáéíóúñ])usted([^\wáéíóúñ]|$)/i.test(a), donde + ' trata de «tú»: ' + a);
+-  });
+-});
+-// los precios que dice Luci están en la página de cada producto
+-const PRECIOS_EN = { logistica: 'triangular/delta/logistica.html', 'pagina web': 'triangular/paginas-web.html', catalogo: 'triangular/paginas-web.html' };
+-Object.keys(PRECIOS_EN).forEach(k => {
+-  const r = L.respuestas.find(x => x.k[0] === k), h = leer(PRECIOS_EN[k]);
+-  (textoA(r).match(/\$\d[\d.]*(,\d\d)?/g) || []).forEach(p => ok(h.includes(p), 'Luci «' + k + '»: ' + p + ' está en ' + PRECIOS_EN[k]));
++const L = cargarLuci('/');
++const LH = cargarLuci('/servicios');
++const LT = cargarLuci('/triangular');
++const resp = (l, q) => { const r = l.buscar(q); return r ? { r, a: typeof r.a === 'function' ? r.a() : r.a, c: r.c } : null; };
++const textoDe = r => r.a + ' | ' + r.c.l + ' | ' + r.c.h + ' | ' + decodeURIComponent(r.c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
++function urlLuci(c) { return /^https:\/\/wa\.me\//.test(c.h) ? null : c.h; }
++
++ok(L.respuestas.length >= 40, 'Luci tiene al menos 40 intenciones: ' + L.respuestas.length);
++L.respuestas.forEach((r, i) => {
++  const a = typeof r.a === 'function' ? r.a() : r.a;
++  const donde = 'Luci #' + i + ' (' + r.k[0] + ')';
++  sinProhibido(a + ' | ' + r.c.l + ' | ' + decodeURIComponent(r.c.h) + ' | ' + (r.c.p || ''), donde);
++  const u = urlLuci(r.c);
++  if (u) ok(!existe(u), donde + ' -> ' + u + ': ' + existe(u));
++  else { // mensajes de WhatsApp: empiezan con «Hola F&V» y llevan la forma, nunca el nombre de la línea
++    const m = decodeURIComponent(r.c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
++    ok(/^Hola F&V/.test(m), donde + ': el mensaje empieza con «Hola F&V»');
++    if (r.c.p) ok(/\((⬡|▲)(, [^)]+)?\)/.test(m), donde + ': el mensaje lleva la forma (⬡ o ▲): ' + m);
++  }
+ });
++
++// definiciones oficiales, descuentos y recomendados
++const dif = resp(L, '¿Qué diferencia hay entre servicios y productos?');
++ok(dif.a.indexOf('Servicio: el equipo de F&V trabaja con usted, en su empresa o con su equipo. Producto: listo para usar, con el mismo precio y la misma entrega para todos.') === 0, 'diferencia: definiciones oficiales');
+ const rec = resp(L, 'si te recomiendo a alguien, ¿qué pasa?');
+-ok(/recibe 10 % de descuento en su primer pago/.test(rec.a) && !/refiere y gana|comisi[oó]n|te llevas|ganas/i.test(rec.a), 'recomendados: 10 % en su primer pago y nada de dinero para quien recomienda');
++ok(/tu recomendado recibe 10 % de descuento en su primer pago/.test(rec.a), 'recomendados: 10 % de descuento en su primer pago');
++ok(!/refiere y gana|comisi[oó]n|te llevas|ganas/i.test(rec.a), 'recomendados: nada de dinero para quien recomienda');
++ok(/30 % de descuento si pagas 12 meses por adelantado/.test(resp(L, '¿hay descuento?').a), 'descuento: 30 % por 12 meses por adelantado');
++L.respuestas.forEach(r => ok(!/[uú]nico descuento/i.test(typeof r.a === 'function' ? r.a() : r.a), 'ninguna respuesta dice «único descuento»'));
++// el Asesor F&V desapareció: ninguna palabra clave viva lleva a su lógica
++['sesion clara', 'pack enfoque', 'asesor mensual', 'asesor pro', 'asesor fv'].forEach(k => L.respuestas.forEach(r => ok(r.k.indexOf(k) === -1, 'sin la palabra clave «' + k + '»')));
++
++// 21 dic 2026 (encargo de Ricardo, 7.1): Luci ya no nombra el Asesor financiero con IA, el Acompañamiento Estándar/Prioritario ni el Director de IA
++L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/Asesor financiero|asesoría financiera|Acompañamiento (Continuo|Estándar|Prioritario)|Director de IA/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin los servicios retirados de la consultoría'); });
+ ok(!/Asesor financiero|Acompañamiento Continuo|Director de IA/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]), 'contacto: el formulario no ofrece los servicios retirados');
++
++// 21 dic 2026 (7.2): Luci ya no ofrece el taller «La plata de tu negocio clara» (3 horas)
++L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/plata de tu negocio clara|taller de 3 horas|\$24,99/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin el taller de 3 horas'); });
+ ok(!/[Tt]aller/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]), 'contacto: el formulario no ofrece el taller');
+-ok(!/En qué se va la plata|\$270|un día presencial|30 días/.test(leer('contacto.html').replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')), 'contacto: sin el Diagnóstico de un día ni sus $270');
+ 
+-// preguntas típicas: respuesta y botón
++// revisión del 21 dic 2026: las respuestas reescritas no llevan a páginas ocultas y el diagnóstico gratis es de 30 minutos en todas
++const OCULTA = /^\/(servicios|productos|club|condominio|gym|casos|calculadora|calculadora-roi|ejecutivos)([\/#?]|$)/;
++['¿Qué servicios tienen?', 'soy dueño de una empresa', '¿Dan capacitación?', '¿Por dónde empiezo?', '¿Qué es la consultoría?', '¿Dan soporte después?'].forEach(q => { const r = resp(L, q); ok(r && !OCULTA.test(r.c.h), 'Luci «' + q + '» no enlaza a una página oculta (' + (r && r.c.h) + ')'); });
++L.respuestas.forEach((r, i) => { const a = typeof r.a === 'function' ? r.a() : r.a; ok(!/(diagn[oó]stico|llamada|consulta)[^.]{0,40}\b20 minutos\b/i.test(a), 'Luci #' + i + ' (' + r.k[0] + '): el diagnóstico gratis no es de 20 minutos'); });
++ok(/PAGINA_HEX = \/\^\\\/\(hexagonal\|/.test(leer('assets/luci.js')), 'Luci: /hexagonal cuenta como página Hexagonal');
++
++// 10 preguntas típicas (y algunas más): la respuesta, el botón y los precios
+ const P = [
+-  ['¿Qué es Delta?', '/triangular/delta', /Delta Logística.*Cobranza.*Cont App.*Dist App/],
+-  ['¿Cuándo está lista Delta?', 'wa', /No tengo una fecha.*WhatsApp/],
+-  ['¿Cuándo sale Cont App?', 'wa|/triangular/cont-app', /fecha/],
+-  ['¿Cuánto cuesta Logística?', '/triangular/delta/logistica', /\$30 al mes.*\$90.*\$210/],
+-  ['¿Tienen algo para mis camiones?', '/triangular/delta/logistica', /camiones/],
+-  ['¿Cuánto cuesta Cobranza?', '/triangular/cobranza', /depende del tamaño/],
+-  ['¿Sirve para mi gimnasio?', '/triangular/cobranza', /gimnasios/],
+-  ['quiero cobrar el condominio', '/triangular/cobranza', /condominios/],
+-  ['¿Qué es Dist App?', '/triangular/dist-app', /Próximamente/],
+-  ['quiero una demo', 'wa', /demo es gratis/],
+-  ['¿Cuánto cuesta una página web?', '/triangular/paginas-web', /Básico \$10, Intermedio \$30 y Avanzado \$70 al mes.*\$20, \$60 o \$140.*12 meses por el precio de 10.*Página Propia.*\$100, \$300 o \$700, en dos partes/],
+-  ['¿El dominio es mío?', '/triangular/paginas-web', /dominio se registra a nombre/],
+-  ['¿Qué es Página Propia?', '/triangular/paginas-web', /un solo pago.*para siempre/],
+-  ['¿Cuándo es el próximo curso?', '/triangular/cursos/finanzas-con-ia', /7, 14 y 21 de noviembre.*\$299,99/],
+-  ['¿Cómo reservo mi cupo?', '/triangular/cursos/finanzas-con-ia', /3 sábados/],
+-  ['¿Cuánto cuesta el Diagnóstico?', '/contacto#agenda', /gratis y dura 30 minutos/],
+-  ['¿Cómo agendo el diagnóstico?', '/contacto#agenda', /calendario de Contacto/],
+-  ['¿Qué es la consultoría?', '/hexagonal/consultoria', /6 lados.*por escrito y sin compromiso/],
+-  ['¿Dan capacitación?', '/hexagonal/capacitacion', /Formación para su equipo/],
+-  ['soy gerente de una empresa', '/hexagonal/capacitacion|/hexagonal/consultoria', /./],
+-  ['¿Implementan Odoo?', '/hexagonal/consultoria', /a la medida/],
++  ['¿Cuánto cuesta el Diagnóstico?', '/hexagonal/consultoria', /diagnóstico gratis de 30 minutos.*Consultoría.*6 lados/],
+   ['¿Qué es la revisión trimestral?', 'wa', /cada tres meses revisamos los avances del plan y ajustamos el rumbo/],
++  ['¿Cuánto cuesta la formación ejecutiva?', 'wa', /\$960/],
++  ['¿Cuánto cuesta el programa ejecutivo?', '/ejecutivos#programa-ejecutivo', /\$270 individual o \$180 por persona/],
++  ['¿Cuánto cuesta Club?', '/club', /\$89,99.*\$190|\$190.*\$89,99/],
++  ['¿Cuánto cuesta Condominio?', '/condominio', /\$89,99.*\$190/],
++  ['¿Cuánto cuesta Gym?', '/gym', /\$89,99.*\$190/],
++  ['¿Qué incluye el Plan Arranque?', 'wa', /\$39,99/],
++  ['¿Cuánto cuesta Caja Clara?', 'wa', /\$14,99.*\$29,99.*\$39,99/],
++  ['¿Cuánto cuesta el tablero ejecutivo?', 'wa', /\$79,99.*\$149,99/],
++  ['¿Cuánto cuesta el asistente de WhatsApp?', 'wa', /\$119,99.*\$179,99/],
++  ['¿Cuándo es el próximo taller?', '/triangular/cursos', /Finanzas con IA/],
++  ['¿Cuándo es el próximo curso?', '/triangular/cursos/finanzas-con-ia', /Finanzas con IA/],
++  ['¿Cuánto cuesta el curso de Finanzas con IA?', '/triangular/cursos/finanzas-con-ia', /\$299,99/],
++  ['¿Cuánto cuesta una página web?', '/triangular/paginas-web', /Básico \$10, Intermedio \$30 y Avanzado \$70 al mes.*\$20, \$60 o \$140.*12 meses por el precio de 10.*Página Propia.*\$100, \$300 o \$700, en dos partes/],
++  ['¿El dominio es mío?', '/triangular/paginas-web', /dominio se registra a nombre de tu negocio/],
++  ['¿Qué es Página Propia?', '/triangular/paginas-web', /un solo pago.*tu página, tu código y tu dominio quedan a tu nombre para siempre/],
++  ['¿Cuánto tarda?', '/hexagonal', /páginas web en 5, 10 o 20 días hábiles/],
++  ['¿Qué hace el tablero gerencial?', '/servicios#implementacion', /\$600/],
+   ['¿Dan soporte después?', 'wa', /Revisión trimestral/],
+-  ['¿Cuál me conviene?', '/hexagonal', /Hexagonal.*Triangular/],
+-  ['¿Qué servicios tienen?', '/hexagonal', /Consultoría.*Capacitación.*Delta.*páginas web/],
+-  ['¿Cuánto cuesta?', '/hexagonal', /\$30 al mes.*\$10 al mes.*\$100/],
+-  ['¿Cuánto tarda?', '/contacto#agenda', /5, 10 o 20 días hábiles/],
+-  ['¿Hay permanencia?', '/hexagonal', /no tienen permanencia/],
+-  ['¿Hay descuento?', '/triangular', /12 meses por el precio de 10/],
+-  ['¿Dónde están?', '/contacto#mapa', /Torre Trébol/],
+-  ['¿En cuánto tiempo responden?', 'wa', /lunes a viernes/],
+-  ['¿Cómo pago?', 'wa', /dólares/],
++  ['¿Qué hace un asesor?', '/hexagonal/consultoria', /Consultoría analiza los 6 lados de su empresa/],
++  ['¿Qué servicios tienen?', '/hexagonal', /Diagnóstico.*Implementación.*Formación.*Revisión trimestral/],
++  ['¿Qué productos tienen?', '/productos', /Software.*Cursos.*Para empezar.*Páginas web.*Control.*Ventas/],
+   ['quiero hablar con un asesor', 'wa', /WhatsApp/]
+ ];
+ P.forEach(([q, destino, re]) => {
+   const r = resp(L, q);
+-  ok(r && re.test(r.a), 'Luci «' + q + '»: ' + (r && r.a));
+-  ok(destino.split('|').some(d => (d === 'wa' ? esWa(r.c) : r.c.h === d)), 'Luci «' + q + '»: botón a ' + destino + ' (salió ' + r.c.h + ')');
++  ok(r, 'Luci responde «' + q + '»');
++  ok(re.test(r.a), 'Luci «' + q + '»: la respuesta trae los precios del catálogo (' + re + '): ' + r.a);
++  sinProhibido(textoDe(r), 'Luci «' + q + '»');
++  const u = urlLuci(r.c);
++  if (destino === 'wa') ok(!u, 'Luci «' + q + '»: botón de WhatsApp (' + r.c.h + ')');
++  else destino.split('|').forEach(d => d === 'wa' || ok(u === d || !u, 'Luci «' + q + '»: botón a ' + d + ' (salió ' + r.c.h + ')'));
++  if (u) ok(!existe(u), 'Luci «' + q + '» -> ' + u + ': ' + existe(u));
+ });
+ // 23 dic 2026 (M2): cómo se le paga a F&V: una sola frase en todo el sitio, sin lista de métodos
+ ok(resp(L, '¿Cómo pago?').a === 'En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp.', 'Luci «usted»: cómo se paga');
+@@ -273,8 +277,27 @@ ok(resp(LT, '¿Aceptan Zelle o Zinli?').a === 'En dólares, a la tasa BCV del d
+ ['contacto.html', 'hexagonal.html', 'ejecutivos.html', 'club.html'].forEach(f => ok(leer(f).includes('Le damos las formas de pago por WhatsApp.'), f + ': cómo se paga'));
+ ['triangular.html', 'triangular/delta/logistica.html', 'triangular/paginas-web.html', 'triangular/cursos/finanzas-con-ia.html', 'productos.html'].forEach(f => ok(leer(f).includes('Te damos las formas de pago por WhatsApp.'), f + ': cómo se paga'));
+ fs.readdirSync(RAIZ).filter(f => /\.html$/.test(f) && f !== 'terminos.html').forEach(f => ok(!/(Puedes? pagar|pagaderos|Pagas)[^<]{0,80}(Zinli|USDT|Zelle)/.test(leer(f)), f + ': sin lista de métodos para pagarle a F&V'));
+-// todos los atajos de cada página tienen respuesta
+-[...leer('assets/luci.js').match(/var QUICK_HEX[\s\S]*?var css/)[0].matchAll(/'([^'\/][^']{8,})'/g)].forEach(m => ok(L.buscar(m[1]), 'atajo «' + m[1] + '» con respuesta'));
++// 21 dic 2026 (7.3): el Diagnóstico de $270 («un día en su empresa», plan de 30 días) se reemplazó por el diagnóstico gratis de 30 minutos + la Consultoría
++L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/un día (presencial )?en su empresa|En qué se va la plata de su empresa|próximos 30 días|plan de (acción de )?30 días|Diagnóstico de \$270|\(\$270\)/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin el Diagnóstico de un día'); });
++ok(!/En qué se va la plata|\$270|un día presencial|30 días/.test(leer('contacto.html').replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')), 'contacto: sin el Diagnóstico de un día ni sus $270');
++ok(resp(L, '¿Qué es la consultoría?').c.h === '/hexagonal/consultoria', 'el atajo «¿Qué es la consultoría?» lleva a /hexagonal/consultoria');
++// «tablero» a secas nombra los dos, Hexagonal primero
++const tab = resp(L, 'tablero');
++ok(tab.a.indexOf('Tablero Gerencial') < tab.a.indexOf('Tablero Ejecutivo'), 'tablero: ⬡ antes que ▲');
++// registro: usted en lo Hexagonal, tú en lo Triangular
++['¿Qué es la revisión trimestral?', '¿Cuánto cuesta la formación ejecutiva?', '¿Cuánto cuesta el Diagnóstico?'].forEach(q => ok(!/\b(tu|tus|tienes|puedes|quieres)\b/i.test(resp(L, q).a), 'registro «usted»: ' + q));
++['¿Qué incluye el Plan Arranque?', '¿Cuánto cuesta Caja Clara?', '¿Cuánto cuesta el tablero ejecutivo?'].forEach(q => ok(!/\b(usted|su empresa|le entregamos)\b/i.test(resp(L, q).a), 'registro «tú»: ' + q));
++// botón de la consulta gratis según la página
++ok(resp(L, 'quiero agendar una cita').c.l === 'Agendar diagnóstico gratis' && resp(LH, 'quiero agendar una cita').c.l === 'Agendar consulta gratis de 30 min', 'consulta gratis: nombre según la página');
++// mensajes de WhatsApp del catálogo: los de Luci coinciden con los del catálogo (misma forma y mismo precio)
++const mensajes = items.map(i => i.wa.mensaje);
++[['¿Cuánto cuesta la formación ejecutiva?'], ['¿Qué incluye el Plan Arranque?'], ['quiero Mis Finanzas Claras']].forEach(([q]) => {
++  const r = resp(L, q), m = decodeURIComponent(r.c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
++  ok(mensajes.some(x => x.replace(/ ¿Podemos conversar\?| ¿Cómo pago\?/, '') === m.replace(/ ¿Podemos conversar\?| ¿Cómo pago\?/, '')), 'el mensaje de Luci «' + q + '» es el del catálogo: ' + m);
++});
++// las páginas que cargan Luci y el buscador existen; los atajos por página son útiles
++ok(/QUICK_HEX/.test(leer('assets/luci.js')) && !/'\/(cursos)'/.test(leer('assets/luci.js')), 'los atajos por página usan las rutas nuevas');
++ok(!/PAGINA_HEX = .*(asesoria-estrategica|despliegue|masterclasses|acompanamiento-continuo)/.test(leer('assets/luci.js')), 'PAGINA_HEX sin rutas viejas');
+ 
+ // ---------- Mapa del sitio de la lupa: líneas → Servicios / Productos → grupos que se abren y se cierran ----------
+ B.buscar('');
+diff --git a/tests/precios.test.js b/tests/precios.test.js
+index e1715a5..17367d4 100644
+--- a/tests/precios.test.js
++++ b/tests/precios.test.js
+@@ -56,7 +56,7 @@ MIXTAS.forEach(f => {
+ // ---------- 2) Asistentes y datos: Luci, buscador, eventos ----------
+ ['assets/luci.js', 'assets/search.js'].forEach(f => {
+   const js = leer(f);
+-  for (const k of js.match(TOKEN) || []) { const n = num(k); ok(esTri(n) || esHex(n) || [5].includes(n) || (f === 'assets/luci.js' && [30, 90, 210, 14, 6, 2].includes(n)), f + ' ' + k); } // 23 dic 2026 (M1): Luci da los precios de Delta Logística
++  for (const k of js.match(TOKEN) || []) { const n = num(k); ok(esTri(n) || esHex(n) || [5].includes(n), f + ' ' + k); }
+ });
+ (function eventos() {
+   const js = leer('assets/eventos.js');
+@@ -118,7 +118,7 @@ PAGINAS.forEach(f => {
+ ['assets/luci.js', 'assets/search.js', 'assets/eventos.js'].forEach(f => {
+   const js = leer(f);
+   PROHIBIDO.forEach(re => ok(!re.test(js), f + ' contiene un texto viejo: ' + re));
+-  if (f === 'assets/eventos.js') ok(!DELTA_RE.test(js), f + ' contiene un texto viejo: ' + DELTA_RE);
++  if (f !== 'assets/search.js') ok(!DELTA_RE.test(js), f + ' contiene un texto viejo: ' + DELTA_RE);
+ });
+ 
+ // ---------- 6) Oferta Hexagonal nueva (17 de octubre de 2026) ----------
+@@ -204,7 +204,7 @@ let desdeRevisados = 0;
+ PAGINAS.filter(f => !SOLO_SOFTWARE.includes(f)).forEach(f => {
+   const html = leer(f).replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/g, s => ' '.repeat(s.length)).replace(/<style[\s\S]*?<\/style>/g, s => ' '.repeat(s.length));
+   for (const m of html.matchAll(/desde (?:<[^>]+>\s*)?(\$\d[\d.]*(?:,\d+)?)([^<]{0,20})/gi)) {
+-    if (/\/\s*mes|al mes|por mes|mensual|en un solo pago/i.test(m[2]) || !esHex(num(m[1]))) continue;      // mensualidades de software y precios Triangulares
++    if (/\/\s*mes|al mes|por mes|mensual/i.test(m[2]) || !esHex(num(m[1]))) continue;      // mensualidades de software y precios Triangulares
+     if (html.lastIndexOf('application/ld+json', m.index) > html.lastIndexOf('</script>', m.index)) continue;   // JSON-LD: se revisa abajo
+     // /triangular: «desde $100» es la Página Propia (precios de /triangular/paginas-web, excepción decidida por Ricardo el 23 nov 2026)
+     if (f === 'triangular.html' && /página propia|páginas web/i.test(contenedor(html, m.index))) continue;
+@@ -216,7 +216,7 @@ PAGINAS.filter(f => !SOLO_SOFTWARE.includes(f)).forEach(f => {
+ [['index.html', s => (s.match(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/g) || []).join('\n')], ['assets/luci.js', s => s], ['assets/search.js', s => s]].forEach(([f, js]) => {
+   const codigo = js(leer(f));
+   for (const cadena of codigo.match(/'(?:[^'\\\n]|\\.)*'/g) || []) for (const m of cadena.matchAll(/desde (\$\d[\d.]*(?:,\d+)?)([^']{0,20})/gi)) {
+-    if (/\/\s*mes|al mes|por mes|mensual|en un solo pago/i.test(m[2]) || !esHex(num(m[1]))) continue;
++    if (/\/\s*mes|al mes|por mes|mensual/i.test(m[2]) || !esHex(num(m[1]))) continue;
+     desdeRevisados++;
+     const linea = codigo.split('\n').find(l => l.includes(cadena)) || cadena;
+     ok(linea.includes(FINAL_DIAG), f + ': «desde ' + m[1] + '» sin «' + FINAL_DIAG + '» en la misma respuesta');

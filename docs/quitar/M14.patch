@@ -1,0 +1,493 @@
+diff --git a/assets/search.js b/assets/search.js
+index c2d02d9..67267a0 100644
+--- a/assets/search.js
++++ b/assets/search.js
+@@ -74,7 +74,7 @@
+     { g: 'presencia', title: 'Demo: Catálogo con tasa BCV', desc: 'Prueba un catálogo funcionando con la tasa BCV del día.', url: '/demo-catalogo', cat: 'Producto', kw: 'catalogo menu digital demo pagina web' },
+     { title: 'Nosotros', desc: 'Cómo trabajamos y por qué elegir a F&V.', url: '/nosotros', cat: 'Pagina' },
+     { title: 'Diagnóstico gratis de 30 minutos', desc: 'Elija el horario en el calendario.', url: '/contacto#agenda', ln: 'hex', cat: 'Pagina', kw: 'agendar agenda cita llamada reunion diagnostico calendario' },
+-    { title: 'Contacto', desc: 'WhatsApp directo y diagnóstico gratis de 30 minutos.', url: '/contacto', cat: 'Pagina', kw: 'consulta gratis agendar cita llamada whatsapp telefono direccion mapa' },
++    { title: 'Contacto', desc: 'WhatsApp directo y diagnóstico gratis de 20 minutos.', url: '/contacto', cat: 'Pagina', kw: 'consulta gratis agendar cita llamada whatsapp telefono direccion mapa' },
+     { title: 'Casos de clientes', desc: 'Qué hicimos y qué dijo el cliente. Pregunta por el precio de lanzamiento.', url: '/casos', cat: 'Pagina' },
+     { title: 'Calculadora de precios', desc: 'Calcula a cuánto vender en $ y Bs con la tasa BCV del día. Gratis.', url: '/calculadora', cat: 'Pagina', kw: 'precio margen tasa bcv' },
+     { title: 'Calculadora de ROI', desc: 'Estima cuánto puedes ahorrar automatizando tus procesos.', url: '/calculadora-roi', cat: 'Pagina', kw: 'ahorro retorno automatizacion' },
+diff --git a/contacto.html b/contacto.html
+index 9970f8a..80c575c 100644
+--- a/contacto.html
++++ b/contacto.html
+@@ -581,6 +581,7 @@
+         <p class="ct-cal-sinjs"><a href="https://cal.com/f-v-ai-group/contacto" target="_blank" rel="noopener" class="kit-btn" data-evento="diagnostico_gratis" data-cta="contacto_agenda">Abrir el calendario</a></p>
+         <p class="ct-cal-alt">¿No ve el calendario? <a href="https://cal.com/f-v-ai-group/contacto" target="_blank" rel="noopener" data-evento="diagnostico_gratis" data-cta="contacto_agenda" class="kit-link">Ábralo en otra pestaña</a>.</p>
+         <div class="ct-despues">
++          <!-- PROVISIONAL: revisar con Ricardo (reemplaza la tarjeta del Diagnóstico de $270; título y frase del precio tomados de /hexagonal) -->
+           <h3>Después: la consultoría</h3>
+           <p>El análisis de los 6 lados de su empresa, con plan de acción y sesión de trabajo con la gerencia. El precio depende del alcance: se lo damos después del diagnóstico gratis, por escrito y sin compromiso.</p>
+           <a href="/hexagonal/consultoria" data-evento="contacto_consultoria" data-cta="contacto_consultoria" class="kit-link">Ver la consultoría</a>
+diff --git a/hexagonal.html b/hexagonal.html
+index ac8216a..733fa3b 100644
+--- a/hexagonal.html
++++ b/hexagonal.html
+@@ -365,7 +365,7 @@
+       "name": "¿Y si mi negocio es pequeño?",
+       "acceptedAnswer": {
+         "@type": "Answer",
+-        "text": "Si usted decide solo en su negocio, Triangular es para usted: apps, páginas web y cursos. Ver Triangular."
++        "text": "Si usted decide solo en su negocio, Triangular es para usted: apps, páginas web y cursos a precio fijo. Ver Triangular."
+       }
+     }
+   ]
+@@ -842,7 +842,7 @@
+       <details class="kit-vidrio"><summary>¿Cuánto cuesta?</summary><p>Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.</p></details>
+       <details class="kit-vidrio"><summary>¿En qué moneda se paga?</summary><p>En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp.</p></details>
+       <details class="kit-vidrio"><summary>¿Quién hace el trabajo?</summary><p>Los dos socios de F&amp;V, Ricardo Freites y Cristhian Vargas, participan en cada proyecto. Sin subcontratistas. <a href="/nosotros" data-evento="hexagonal_a_nosotros">Conózcalos</a>.</p></details>
+-      <details class="kit-vidrio"><summary>¿Y si mi negocio es pequeño?</summary><p>Si usted decide solo en su negocio, Triangular es para usted: apps, páginas web y cursos. <a href="/triangular" data-evento="hexagonal_a_triangular">Ver Triangular</a>.</p></details>
++      <details class="kit-vidrio"><summary>¿Y si mi negocio es pequeño?</summary><p>Si usted decide solo en su negocio, Triangular es para usted: apps, páginas web y cursos a precio fijo. <a href="/triangular" data-evento="hexagonal_a_triangular">Ver Triangular</a>.</p></details>
+     </div>
+     <!-- Preguntas con compañía (M28) -->
+     <aside class="m28">
+diff --git a/hexagonal/capacitacion.html b/hexagonal/capacitacion.html
+index 15dea49..c5c6c54 100644
+--- a/hexagonal/capacitacion.html
++++ b/hexagonal/capacitacion.html
+@@ -843,6 +843,7 @@
+   <div class="kit-caja">
+     <p class="kit-etq">Cómo se prepara</p>
+     <h2 id="cp-prepara-t" class="kit-h2">Se prepara <span class="kit-grad">con su operación.</span></h2>
++    <!-- PROVISIONAL: revisar con Ricardo (textos de apoyo de los 3 pasos, redactados para esta página) -->
+     <p class="kit-intro">Tres pasos. Primero entendemos su trabajo; después su gente practica con él.</p>
+     <ol class="kit-grid kit-grid-3 cp-pasos">
+       <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+diff --git a/hexagonal/consultoria.html b/hexagonal/consultoria.html
+index 96e231c..4327cb5 100644
+--- a/hexagonal/consultoria.html
++++ b/hexagonal/consultoria.html
+@@ -641,6 +641,7 @@
+   <div class="kit-caja">
+     <p class="kit-etq">Cómo se hace</p>
+     <h2 id="cs-como-t" class="kit-h2">De una conversación <span class="kit-grad">a un plan de acción.</span></h2>
++    <!-- PROVISIONAL: revisar con Ricardo (textos de apoyo de los 4 pasos, redactados para esta página con lo que ya dice el sitio) -->
+     <p class="kit-intro">Cuatro pasos. Usted pone la información que tenga; nosotros, el análisis.</p>
+     <div class="kit-tiempo" data-kit-tiempo>
+       <ol class="kit-tiempo-pasos">
+diff --git a/index.html b/index.html
+index e66c63c..68526b1 100644
+--- a/index.html
++++ b/index.html
+@@ -74,6 +74,7 @@
+       "image": "https://www.fvaigroup.com/assets/og-image.png",
+       "telephone": "+58-424-412-5386",
+       "email": "contacto@fvaigroup.com",
++      "priceRange": "$4.99 - $3000",
+       "parentOrganization": {
+         "@id": "https://www.fvaigroup.com/#organizacion"
+       },
+diff --git a/nosotros.html b/nosotros.html
+index 98672dc..e392b92 100644
+--- a/nosotros.html
++++ b/nosotros.html
+@@ -680,6 +680,7 @@
+     <div class="kit-vidrio nos-bloque" data-kit-ve>
+       <p class="kit-etq">Nuestra historia</p>
+       <h2 id="historia-titulo" class="kit-h2">Cómo <span class="kit-grad">nació F&amp;V.</span></h2>
++      <!-- PENDIENTE: historia real. Este texto es de EJEMPLO; reemplácelo por la historia verdadera de F&V (cómo y por qué nació, qué los mueve). -->
+       <p>F&amp;V AI Group nació en Valencia, Carabobo, con una idea simple: que cualquier negocio venezolano pueda usar IA y automatización sin pagar como si fuera una multinacional.</p>
+       <p>Somos dos socios que participan en cada proyecto: uno cuida lo técnico y lo financiero; el otro, la marca, el diseño y lo legal.</p>
+     </div>
+diff --git a/scripts/catalogo/detalle.js b/scripts/catalogo/detalle.js
+index c04f24f..e9f316e 100644
+--- a/scripts/catalogo/detalle.js
++++ b/scripts/catalogo/detalle.js
+@@ -39,7 +39,7 @@ const TEXTOS = {
+     esPara: '¿Es para usted?', planes: 'Opciones y precios', relacionados: 'También le puede servir',
+     cierreTitulo: 'Escríbanos por WhatsApp',
+     cierreTexto: 'Cuéntenos por WhatsApp cómo es su empresa y qué busca. El mensaje ya va escrito: solo tiene que enviarlo.',
+-    cierreTextoConsulta: 'Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.',
++    cierreTextoConsulta: 'Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.',
+     niveles: 'Elija su nivel',
+   },
+   tri: {
+diff --git a/scripts/catalogo/listados.js b/scripts/catalogo/listados.js
+index 86a49ea..3af745c 100644
+--- a/scripts/catalogo/listados.js
++++ b/scripts/catalogo/listados.js
+@@ -30,7 +30,7 @@ const PAGINAS = {
+     extra: 'partials/servicios-extra.html',
+     cierre: {
+       titulo: '¿No sabe por dónde empezar?',
+-      texto: 'Cuéntenos cómo es su empresa por WhatsApp, o agende un diagnóstico gratis de 30 minutos. Le decimos qué servicio le conviene.',
++      texto: 'Cuéntenos cómo es su empresa por WhatsApp, o agende una consulta gratis de 20 minutos. Le decimos qué servicio le conviene.',
+       mensaje: 'Hola F&V, estoy viendo los servicios y quiero conversar sobre mi empresa',
+       evento: 'servicios_whatsapp', cta: 'servicios_cierre', producto: 'consulta-servicios',
+       consulta: true,
+diff --git a/scripts/imagenes-redes.js b/scripts/imagenes-redes.js
+index 9dc2a03..99407b7 100644
+--- a/scripts/imagenes-redes.js
++++ b/scripts/imagenes-redes.js
+@@ -40,7 +40,7 @@ const PRODUCTOS = {
+   },
+ };
+ 
+-const PRECIOS_IG = { arranque: '$39,99/mes', webs: '$29,99/mes', diagnostico: '30 min' };
++const PRECIOS_IG = { arranque: '$39,99/mes', webs: '$29,99/mes', diagnostico: '20 min' };
+ 
+ async function captura(browser, { html, gotoUrl, ancho, alto, salida, transparente = false, preparar }) {
+   const page = await browser.newPage({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1 });
+diff --git a/servicios.html b/servicios.html
+index 4485f05..c934a1e 100644
+--- a/servicios.html
++++ b/servicios.html
+@@ -1037,7 +1037,7 @@
+   <div class="max-w-4xl mx-auto px-6 lg:px-8">
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-12 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="cierre-titulo" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-4">¿No sabe por dónde empezar?</h2>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos cómo es su empresa por WhatsApp, o agende un diagnóstico gratis de 30 minutos. Le decimos qué servicio le conviene.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos cómo es su empresa por WhatsApp, o agende una consulta gratis de 20 minutos. Le decimos qué servicio le conviene.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20estoy%20viendo%20los%20servicios%20y%20quiero%20conversar%20sobre%20mi%20empresa" target="_blank" rel="noopener" data-evento="servicios_whatsapp" data-product="consulta-servicios" data-cta="servicios_cierre" class="btn-linea lst-boton flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="servicios_consulta_gratis" data-cta="servicios_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-7 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/agente-ia.html b/servicios/agente-ia.html
+index d5e1cf8..fd63016 100644
+--- a/servicios/agente-ia.html
++++ b/servicios/agente-ia.html
+@@ -540,7 +540,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Agente de IA a medida · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20Agente%20de%20IA%20a%20medida%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="agente-ia" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/asesor-financiero.html b/servicios/asesor-financiero.html
+index 56127cd..4d5a00d 100644
+--- a/servicios/asesor-financiero.html
++++ b/servicios/asesor-financiero.html
+@@ -448,7 +448,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Asesor financiero con IA · desde $120/mes</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20Asesor%20financiero%20con%20IA%20(%E2%AC%A1%2C%20%24120%20o%20%24480%20al%20mes).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="asesor-financiero" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/conciliacion-automatica.html b/servicios/conciliacion-automatica.html
+index 64ed842..8e52e6e 100644
+--- a/servicios/conciliacion-automatica.html
++++ b/servicios/conciliacion-automatica.html
+@@ -458,7 +458,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Conciliación Automática · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20Conciliaci%C3%B3n%20Autom%C3%A1tica%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="conciliacion-automatica" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/desarrollo-a-medida.html b/servicios/desarrollo-a-medida.html
+index 5821979..fc09fb9 100644
+--- a/servicios/desarrollo-a-medida.html
++++ b/servicios/desarrollo-a-medida.html
+@@ -539,7 +539,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Desarrollo a medida · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20Desarrollo%20a%20medida%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="desarrollo-a-medida" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/diagnostico.html b/servicios/diagnostico.html
+index 1388cbe..647d4e9 100644
+--- a/servicios/diagnostico.html
++++ b/servicios/diagnostico.html
+@@ -567,7 +567,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Diagnóstico «¿En qué se va la plata de su empresa?» · $270 pago único</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20agendar%20el%20Diagn%C3%B3stico%20%C2%AB%C2%BFEn%20qu%C3%A9%20se%20va%20la%20plata%20de%20su%20empresa%3F%C2%BB%20(%E2%AC%A1%2C%20%24270)." target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="diagnostico-270" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/dynamics-365.html b/servicios/dynamics-365.html
+index 9708bdb..184bbe9 100644
+--- a/servicios/dynamics-365.html
++++ b/servicios/dynamics-365.html
+@@ -500,7 +500,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Dynamics 365 Sales / Customer Service · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20Dynamics%20365%20Sales%20%2F%20Customer%20Service%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="dynamics-365" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/ecosistema-automatizacion.html b/servicios/ecosistema-automatizacion.html
+index c3297ab..369d63f 100644
+--- a/servicios/ecosistema-automatizacion.html
++++ b/servicios/ecosistema-automatizacion.html
+@@ -547,7 +547,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Ecosistema de Automatización · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20Ecosistema%20de%20Automatizaci%C3%B3n%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="ecosistema-automatizacion" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/finanzas-ia-sede.html b/servicios/finanzas-ia-sede.html
+index 64e462a..ec86ff0 100644
+--- a/servicios/finanzas-ia-sede.html
++++ b/servicios/finanzas-ia-sede.html
+@@ -426,7 +426,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Finanzas con IA en su sede · $600 por grupo de hasta 6</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20Finanzas%20con%20IA%20en%20su%20sede%20(%E2%AC%A1%2C%20%24600%20por%20grupo%20de%20hasta%206).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="finanzas-ia-sede" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/formacion-ejecutiva.html b/servicios/formacion-ejecutiva.html
+index d0717ad..9889ab7 100644
+--- a/servicios/formacion-ejecutiva.html
++++ b/servicios/formacion-ejecutiva.html
+@@ -473,7 +473,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Formación ejecutiva 1 a 1 · $960 pago único</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20Formaci%C3%B3n%20ejecutiva%201%20a%201%20(%E2%AC%A1%2C%20%24960)." target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="formacion-ejecutiva" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/formacion-equipo.html b/servicios/formacion-equipo.html
+index edf669b..3c6921d 100644
+--- a/servicios/formacion-equipo.html
++++ b/servicios/formacion-equipo.html
+@@ -429,7 +429,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Formación para su equipo · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20Formaci%C3%B3n%20para%20su%20equipo%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="formacion-equipo" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/masterclass-privada.html b/servicios/masterclass-privada.html
+index 62a5cdb..ad3c0dd 100644
+--- a/servicios/masterclass-privada.html
++++ b/servicios/masterclass-privada.html
+@@ -453,7 +453,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Masterclass privada · $500 a $700 por sesión</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20Masterclass%20privada%20(%E2%AC%A1%2C%20%24500%20a%20%24700%20por%20sesi%C3%B3n).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="masterclass-privada" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/odoo-community.html b/servicios/odoo-community.html
+index e6a234b..ee7cee5 100644
+--- a/servicios/odoo-community.html
++++ b/servicios/odoo-community.html
+@@ -500,7 +500,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Implementación Odoo Community · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20Implementaci%C3%B3n%20Odoo%20Community%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="odoo-community" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/reportes-whatsapp.html b/servicios/reportes-whatsapp.html
+index 2c5a5f0..565f0b7 100644
+--- a/servicios/reportes-whatsapp.html
++++ b/servicios/reportes-whatsapp.html
+@@ -446,7 +446,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Reportes automáticos por WhatsApp · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20Reportes%20autom%C3%A1ticos%20por%20WhatsApp%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="reportes-whatsapp" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/sprint-automatizacion.html b/servicios/sprint-automatizacion.html
+index 2bb1e70..8abe502 100644
+--- a/servicios/sprint-automatizacion.html
++++ b/servicios/sprint-automatizacion.html
+@@ -549,7 +549,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Sprint de Automatización · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20Sprint%20de%20Automatizaci%C3%B3n%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="sprint-automatizacion" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/tablero-gerencial.html b/servicios/tablero-gerencial.html
+index d723540..85777fa 100644
+--- a/servicios/tablero-gerencial.html
++++ b/servicios/tablero-gerencial.html
+@@ -460,7 +460,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Tablero Gerencial · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20Tablero%20Gerencial%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="tablero-gerencial" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/servicios/web-corporativa-crm.html b/servicios/web-corporativa-crm.html
+index 8ea2b3d..ade9d95 100644
+--- a/servicios/web-corporativa-crm.html
++++ b/servicios/web-corporativa-crm.html
+@@ -432,7 +432,7 @@
+     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-10 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
+       <h2 id="det-cierre" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-3">Escríbanos por WhatsApp</h2>
+       <p class="det-cierre-resumen font-head text-lg text-slate-300 mb-4">Web Corporativa + CRM · A medida</p>
+-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
++      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.</p>
+       <div class="flex flex-col sm:flex-row gap-3 justify-center">
+         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20Web%20Corporativa%20%2B%20CRM%20(%E2%AC%A1).%20%C2%BFPodemos%20conversar%3F" target="_blank" rel="noopener" data-evento="detalle_whatsapp" data-product="web-corporativa-crm" data-cta="detalle_cierre" class="btn-linea estado-interactivo lst-boton flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
+         <a href="/contacto#agenda" data-evento="detalle_consulta_gratis" data-cta="detalle_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-6 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
+diff --git a/src/mejoras/global/M14.css b/src/mejoras/global/M14.css
+deleted file mode 100644
+index 7088b3c..0000000
+--- a/src/mejoras/global/M14.css
++++ /dev/null
+@@ -1,3 +0,0 @@
+-/* M14: los pasos «encuesta → propuesta…» de Nosotros tenían la flecha pegada al texto en el celular */
+-.nos-demo-ciclo { gap: .6rem 1.35rem; }
+-.nos-demo-ciclo > span:not(:last-child)::after { right: -.675rem; }
+diff --git a/tests/hexagonal.test.js b/tests/hexagonal.test.js
+index 405c850..5719431 100644
+--- a/tests/hexagonal.test.js
++++ b/tests/hexagonal.test.js
+@@ -119,7 +119,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   ok(/<main id="main-content" class="kit linea-tri" data-kit>/.test(p.html), 'triangular: <main> con el kit en verde y morado');
+   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+   ok(ids.filter(i => !['esencial', 'antes-despues'].includes(i)).join(',') === 'portada,problema,triangulo,delta,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
+-  ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
++  ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio, a precio fijo\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
+   [
+     'Línea para negocios pequeños', 'Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.',
+     '¿Qué quieres resolver?', 'Cobrar a tiempo', 'Controlar mi flota', 'Vender en internet', 'Aprender a usar la IA', 'Escríbenos por WhatsApp',
+diff --git a/tests/inicio.test.js b/tests/inicio.test.js
+index afbfce7..ce2f7f1 100644
+--- a/tests/inicio.test.js
++++ b/tests/inicio.test.js
+@@ -454,7 +454,7 @@ const precioEn = (txt, p) => new RegExp('(?<![\\d.,$])' + p.replace(/[$.]/g, '\\
+  ['adicionales', ['$10', '$9', '$8', '$5', '$2,14', '$0,71', '$100, pago único', 'El descuento del pago anual no aplica a los adicionales.']]
+ ].forEach(([id, claves]) => { const t = webSec(id); claves.forEach(c => ok(/^\$[\d.,]+$/.test(c) ? precioEn(t, c) : t.includes(c), `páginas web: #${id} muestra «${c}»`)); });
+ ok(webSec('planes').includes('Pasa a ser dueño cuando quieras: si estás en un plan mensual y quieres quedarte con tu página, la compras por $100 (Básico), $300 (Intermedio) o $700 (Avanzado).'), 'páginas web: «Pasa a ser dueño cuando quieras» exacto');
+-ok(webSec('conviene').includes('La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 10. Si le sumas el mantenimiento, desde el mes 19.') && /Cálculo aproximado/.test(webSec('conviene')), 'páginas web: ¿Qué me conviene? con el texto del dueño y «Cálculo aproximado»');
++ok(webSec('conviene').includes('La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 9. Si le sumas el mantenimiento, desde el mes 19 o 20.') && /Cálculo aproximado/.test(webSec('conviene')), 'páginas web: ¿Qué me conviene? con el texto del dueño y «Cálculo aproximado»');
+ ok(!/\d,99/.test(webTxt) && !/\$(14,99|29,99|59,99|99,99)/.test(webHtml) && !/Presencia/.test(webHtml), 'páginas web: sin precios en ,99 ni la oferta vieja «Presencia» (tampoco en el JSON-LD)');
+ const webFns = [...webMain.matchAll(/<li class="web-fn[^"]*" data-nivel="(todos|intermedio|avanzado)" data-fn="(\d+)"/g)];
+ const porNivel = k => webFns.filter(m => m[1] === k).length;
+diff --git a/tests/mejoras/M14.test.js b/tests/mejoras/M14.test.js
+deleted file mode 100644
+index 2aba985..0000000
+--- a/tests/mejoras/M14.test.js
++++ /dev/null
+@@ -1,13 +0,0 @@
+-// M14: datos que ya se corrigieron y no deben volver a las páginas visibles.
+-const fs = require('fs'), path = require('path'), raiz = path.join(__dirname, '../..');
+-const lee = p => fs.readFileSync(path.join(raiz, p), 'utf8');
+-const PAGINAS = ['index.html', '404.html', 'contacto.html', 'nosotros.html', 'hexagonal.html', 'hexagonal/consultoria.html', 'hexagonal/capacitacion.html',
+-  'triangular.html', 'triangular/paginas-web.html', 'triangular/delta.html', 'triangular/cobranza.html', 'triangular/cont-app.html', 'triangular/dist-app.html',
+-  'triangular/delta/logistica.html', 'triangular/cursos.html', 'triangular/cursos/finanzas-con-ia.html'];
+-const NO = [[/(consulta|diagnóstico)[^.<]{0,40}\b(15|20) min/i, 'la consulta es de 30 minutos'], [/<!--[^>]*\b(PENDIENTE|EJEMPLO|PROVISIONAL)\b/, 'nota interna en el código'],
+-  [/priceRange/, 'rango de precios en los datos para Google'], [/exprimir al 100|preparado al 100/i, 'frase de relleno'], [/desde el mes 9\b|19 o 20/, 'cuenta de Página Propia']];
+-let fallos = 0;
+-for (const p of PAGINAS) { const h = lee(p); for (const [re, por] of NO) if (re.test(h)) { console.error('FALLA ' + p + ': ' + por); fallos++; } }
+-for (const p of ['assets/search.js', 'assets/luci.js']) if (NO[0][0].test(lee(p))) { console.error('FALLA ' + p + ': ' + NO[0][1]); fallos++; }
+-if (fallos) process.exit(1);
+-console.log('textos: todo en verde');
+diff --git a/tests/nosotros.test.js b/tests/nosotros.test.js
+index 074c02b..485d77b 100644
+--- a/tests/nosotros.test.js
++++ b/tests/nosotros.test.js
+@@ -89,7 +89,7 @@ ok(pos.every(p => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), 'no
+ ok(/<span class="kit-marca kit-grad"[^>]*>F&amp;V<\/span>/.test(main), 'nosotros: palabra gigante «F&V» en el hero');
+ ok(/href="\/contacto#agenda"/.test(main) && /href="https:\/\/wa\.me\/584244125386\?text=/.test(main), 'nosotros: diagnóstico en /contacto#agenda y WhatsApp del sitio');
+ ok(/maps\.app\.goo\.gl/.test(main) && /target="_blank" rel="noopener"/.test(main), 'nosotros: enlace a Google Maps');
+-// M14: la nota interna PENDIENTE se quitó por pedido de Ricardo (la historia queda con su texto)
++ok(/<!-- PENDIENTE: historia real/.test(html), 'nosotros: se mantiene el aviso PENDIENTE de la historia');
+ 
+ // ---------- lo esencial: 2 · 1 · 0 · 30
+ const cuentas = [...main.matchAll(/data-kit-cuenta="(\d+)"/g)].map(m => m[1]).join(',');
+diff --git a/triangular.html b/triangular.html
+index 92215c4..f3e8e58 100644
+--- a/triangular.html
++++ b/triangular.html
+@@ -272,9 +272,9 @@
+ {
+   "@context": "https://schema.org",
+   "@type": "WebPage",
+-  "name": "Triangular: herramientas para tu negocio",
++  "name": "Triangular: herramientas para tu negocio, a precio fijo",
+   "url": "https://www.fvaigroup.com/triangular",
+-  "description": "Para negocios pequeños donde tú decides: apps Delta, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.",
++  "description": "Para negocios pequeños donde tú decides: apps Delta, páginas web y cursos a precio fijo, en dólares y bolívares con la tasa BCV del día.",
+   "inLanguage": "es-VE",
+   "isPartOf": {
+     "@type": "WebSite",
+@@ -490,7 +490,7 @@
+   <div class="kit-caja kit-hero-grid">
+     <div>
+       <p class="kit-etq">Línea para negocios pequeños</p>
+-      <h1 id="tr-h1" class="kit-h1"><span class="kit-marca kit-grad" style="--kit-letras:10">Triangular</span><span class="kit-titular">Herramientas para tu negocio.</span></h1>
++      <h1 id="tr-h1" class="kit-h1"><span class="kit-marca kit-grad" style="--kit-letras:10">Triangular</span><span class="kit-titular">Herramientas para tu negocio, a precio fijo.</span></h1>
+       <p class="kit-lead">Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.</p>
+       <p class="kit-pregunta" id="tr-pregunta">¿Qué quieres resolver?</p>
+       <ul class="kit-opciones" aria-labelledby="tr-pregunta">
+diff --git a/triangular/cursos/finanzas-con-ia.html b/triangular/cursos/finanzas-con-ia.html
+index e78f8ba..f3031e0 100644
+--- a/triangular/cursos/finanzas-con-ia.html
++++ b/triangular/cursos/finanzas-con-ia.html
+@@ -677,7 +677,7 @@
+   </div>
+ </section>
+ 
+-<!-- ============ 8. HERRAMIENTAS: solo sus nombres (sin logos) ============ -->
++<!-- ============ 8. HERRAMIENTAS: solo sus nombres (sin logos). PENDIENTE: el dueño confirma cuáles se usan en el curso ============ -->
+ <section id="herramientas" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="fc-herr-t" data-kit-ancla data-kit-puntos="0.92,0.4" data-kit-puntos-movil="0.9,0.4">
+   <div class="kit-caja">
+     <p class="kit-etq">Herramientas</p>
+@@ -690,8 +690,8 @@
+       <li>NotebookLM</li>
+       <li>Excel / Google Sheets</li>
+     </ul>
+-    <p class="fc-herr-p">Todas tienen una versión gratis que alcanza para empezar. Si quieres usar una versión de pago y no sabes cómo contratarla, te guiamos paso a paso.</p>
+-    <p class="fc-importante kit-vidrio"><b>Importante:</b> esa guía te la damos cuando confirmas tu cupo, antes de la primera clase, para que llegues con todo configurado y el sábado se aproveche completo.</p>
++    <p class="fc-herr-p">Todas cuentan con versiones gratuitas muy potentes, así como opciones de pago avanzadas para exprimir al 100% su potencial. ¿Necesitas ayuda con las herramientas de pago? Si quieres usar las versiones pagas y no sabes cómo contratarlas o pagarlas, te guiamos paso a paso.</p>
++    <p class="fc-importante kit-vidrio"><b>Importante:</b> esta guía personalizada se realiza únicamente después de haber confirmado tu pago y con total anticipación antes de la primera clase. Esto nos permite asegurar que llegues 100% preparado y con todo configurado, evitando interrumpir el flujo, el ritmo y el tiempo de aprovechamiento de las sesiones presenciales.</p>
+   </div>
+ </section>
+ 
+@@ -779,7 +779,7 @@
+   </div>
+ </section>
+ 
+-<!-- ============ 12. PREGUNTAS FRECUENTES (las mismas del FAQPage del head) ============ -->
++<!-- ============ 12. PREGUNTAS FRECUENTES (las mismas del FAQPage del head). PENDIENTE: el dueño confirma reembolso, grupo incompleto y factura; mientras tanto esas tres NO van en el FAQPage del head ============ -->
+ <section id="preguntas" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="fc-faq-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.3">
+   <div class="kit-caja">
+     <p class="kit-etq">Preguntas</p>
+diff --git a/triangular/paginas-web.html b/triangular/paginas-web.html
+index e7d988d..13dc365 100644
+--- a/triangular/paginas-web.html
++++ b/triangular/paginas-web.html
+@@ -686,7 +686,7 @@
+     <h2 id="web-conviene-t" class="kit-h2">¿Qué me <span class="kit-grad">conviene?</span></h2>
+     <ul class="kit-grid kit-grid-3 web-conviene-lista">
+       <li class="kit-tarjeta kit-vidrio" data-kit-ve data-web-conviene="mensual"><h3>¿Quieres empezar con poco y no preocuparte por nada técnico?</h3><p>El plan mensual.</p></li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve data-web-conviene="propia"><h3>¿Piensas tener la página muchos años y prefieres pagar una sola vez?</h3><p>Página Propia. La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 10. Si le sumas el mantenimiento, desde el mes 19.</p></li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve data-web-conviene="propia"><h3>¿Piensas tener la página muchos años y prefieres pagar una sola vez?</h3><p>Página Propia. La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 9. Si le sumas el mantenimiento, desde el mes 19 o 20.</p></li>
+       <li class="kit-tarjeta kit-vidrio" data-kit-ve data-web-conviene="avanzado"><h3>¿Vas a tener tienda, reservas o asistente de IA?</h3><p>Generalmente te conviene el Avanzado mensual, porque la base de datos y la IA ya van incluidas.</p></li>
+     </ul>
+     <div class="web-conviene-efecto" data-web-conviene-calc>

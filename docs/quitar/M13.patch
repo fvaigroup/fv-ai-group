@@ -1,0 +1,1423 @@
+diff --git a/404.html b/404.html
+index 076ec44..048e12c 100644
+--- a/404.html
++++ b/404.html
+@@ -281,7 +281,6 @@
+ <div id="mouse-spotlight"></div>
+ 
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -417,8 +416,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/assets/pausa.js b/assets/pausa.js
+deleted file mode 100644
+index c17ac79..0000000
+--- a/assets/pausa.js
++++ /dev/null
+@@ -1,39 +0,0 @@
+-/* M13: botón «Pausar movimiento» del pie, recordado entre páginas (localStorage «fv-pausa»).
+-   En pausa el sitio se comporta como si el equipo pidiera menos movimiento: matchMedia lo dice así a los demás scripts y las reglas CSS
+-   de prefers-reduced-motion se aplican. Va primero y sin defer (al inicio del encabezado, ~2 KB) para que los demás ya lo encuentren hecho.
+-   Si el equipo ya pide menos movimiento, el botón no hace falta y no se muestra. */
+-(function () {
+-  'use strict';
+-  var CLAVE = 'fv-pausa', R = 'prefers-reduced-motion', nada = function () {}, pausa, mq = window.matchMedia;
+-  try { pausa = localStorage.getItem(CLAVE) === '1'; } catch (e) { return; }
+-  function reglas(h) {
+-    try {
+-      [].forEach.call(h.cssRules, function (r) {
+-        if (r.media && r.media.mediaText.indexOf(R) > -1) {
+-          var t = r.media.mediaText;
+-          r.media.mediaText = /no-preference/.test(t) ? 'not all' : t.replace(/\(prefers-reduced-motion: *reduce\)/, '(min-width: 0px)');
+-        }
+-        if (r.cssRules && r.cssRules.length) reglas(r);
+-      });
+-    } catch (e) { /* hoja de otro dominio (fuentes) */ }
+-  }
+-  if (pausa) {
+-    document.documentElement.classList.add('fv-pausa');
+-    window.matchMedia = function (q) {
+-      if (q.indexOf(R) < 0) return mq.call(window, q);
+-      return { matches: !/no-preference/.test(q), media: q, addListener: nada, removeListener: nada, addEventListener: nada, removeEventListener: nada };
+-    };
+-    [].forEach.call(document.styleSheets, reglas);
+-  }
+-  document.addEventListener('DOMContentLoaded', function () {
+-    if (pausa) [].forEach.call(document.styleSheets, reglas);
+-    var b = document.getElementById('fv-pausar');
+-    if (!b || (!pausa && mq.call(window, '(' + R + ': reduce)').matches)) return;
+-    b.hidden = false;
+-    if (pausa) b.textContent = 'Reanudar movimiento';
+-    b.addEventListener('click', function () {
+-      if (pausa) localStorage.removeItem(CLAVE); else localStorage.setItem(CLAVE, '1');
+-      location.reload();
+-    });
+-  });
+-})();
+diff --git a/calculadora-roi.html b/calculadora-roi.html
+index dbbcf5b..2a93195 100644
+--- a/calculadora-roi.html
++++ b/calculadora-roi.html
+@@ -304,7 +304,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -547,8 +546,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/calculadora.html b/calculadora.html
+index a9b588c..3dea05b 100644
+--- a/calculadora.html
++++ b/calculadora.html
+@@ -286,7 +286,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -555,8 +554,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/casos.html b/casos.html
+index a021163..e0f1c8e 100644
+--- a/casos.html
++++ b/casos.html
+@@ -263,7 +263,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="nosotros" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -472,8 +471,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/club.html b/club.html
+index 612ce0d..390de82 100644
+--- a/club.html
++++ b/club.html
+@@ -592,7 +592,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -1133,8 +1132,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/condominio.html b/condominio.html
+index 8a351f8..8760c4b 100644
+--- a/condominio.html
++++ b/condominio.html
+@@ -574,7 +574,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -946,8 +945,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/contacto.html b/contacto.html
+index 9970f8a..b51b08c 100644
+--- a/contacto.html
++++ b/contacto.html
+@@ -402,7 +402,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="contacto" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -854,8 +853,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/ejecutivos.html b/ejecutivos.html
+index 6acd981..cc0db17 100644
+--- a/ejecutivos.html
++++ b/ejecutivos.html
+@@ -328,7 +328,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página para dueños de empresa y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -733,8 +732,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/gym.html b/gym.html
+index d7e652b..c0aa06a 100644
+--- a/gym.html
++++ b/gym.html
+@@ -574,7 +574,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -954,8 +953,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/hexagonal.html b/hexagonal.html
+index ac8216a..fc1c4a4 100644
+--- a/hexagonal.html
++++ b/hexagonal.html
+@@ -384,7 +384,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="hexagonal" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -601,32 +600,32 @@
+           <defs>
+             <linearGradient id="grad-hex" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="350" y2="310"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="1. Mercado y sector" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Mercado y sector" data-lado="0">
+             <line class="hit" x1="275" y1="50" x2="350" y2="180"/>
+             <line class="vis" x1="275" y1="50" x2="350" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="115" r="15"/><text x="312.5" y="115">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="2. Competencia" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Competencia" data-lado="1">
+             <line class="hit" x1="350" y1="180" x2="275" y2="310"/>
+             <line class="vis" x1="350" y1="180" x2="275" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="245" r="15"/><text x="312.5" y="245">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="3. Clientes y ventas" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Clientes y ventas" data-lado="2">
+             <line class="hit" x1="275" y1="310" x2="125" y2="310"/>
+             <line class="vis" x1="275" y1="310" x2="125" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="310" r="15"/><text x="200" y="310">3</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="4. Números y control" data-lado="3">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Números y control" data-lado="3">
+             <line class="hit" x1="125" y1="310" x2="50" y2="180"/>
+             <line class="vis" x1="125" y1="310" x2="50" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="245" r="15"/><text x="87.5" y="245">4</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="5. Procesos y tecnología" data-lado="4">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Procesos y tecnología" data-lado="4">
+             <line class="hit" x1="50" y1="180" x2="125" y2="50"/>
+             <line class="vis" x1="50" y1="180" x2="125" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="115" r="15"/><text x="87.5" y="115">5</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="6. Estrategia" data-lado="5">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Estrategia" data-lado="5">
+             <line class="hit" x1="125" y1="50" x2="275" y2="50"/>
+             <line class="vis" x1="125" y1="50" x2="275" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="50" r="15"/><text x="200" y="50">6</text></g>
+@@ -926,8 +925,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/hexagonal/capacitacion.html b/hexagonal/capacitacion.html
+index 15dea49..acaccb5 100644
+--- a/hexagonal/capacitacion.html
++++ b/hexagonal/capacitacion.html
+@@ -364,7 +364,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="hexagonal" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -961,8 +960,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/hexagonal/consultoria.html b/hexagonal/consultoria.html
+index 96e231c..8071abd 100644
+--- a/hexagonal/consultoria.html
++++ b/hexagonal/consultoria.html
+@@ -365,7 +365,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="hexagonal" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -686,12 +685,12 @@
+             <p>La IA lee, ordena y compara; nosotros validamos cada hallazgo antes de llevarlo al plan.</p>
+             <!-- lados:inicio forma="hex" clase="cs-lados-lista" (nombres de los lados: partials/figura-hex.html, los mismos del inicio) -->
+             <ul class="cs-lados-lista">
+-              <li>1. Mercado y sector</li>
+-              <li>2. Competencia</li>
+-              <li>3. Clientes y ventas</li>
+-              <li>4. Números y control</li>
+-              <li>5. Procesos y tecnología</li>
+-              <li>6. Estrategia</li>
++              <li>Mercado y sector</li>
++              <li>Competencia</li>
++              <li>Clientes y ventas</li>
++              <li>Números y control</li>
++              <li>Procesos y tecnología</li>
++              <li>Estrategia</li>
+             </ul>
+             <!-- lados:fin -->
+           </div>
+@@ -881,8 +880,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/index.html b/index.html
+index e66c63c..b3ecf96 100644
+--- a/index.html
++++ b/index.html
+@@ -178,7 +178,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="inicio" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -373,32 +372,32 @@
+           <defs>
+             <linearGradient id="grad-hex" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="350" y2="310"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="1. Mercado y sector" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Mercado y sector" data-lado="0">
+             <line class="hit" x1="275" y1="50" x2="350" y2="180"/>
+             <line class="vis" x1="275" y1="50" x2="350" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="115" r="15"/><text x="312.5" y="115">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="2. Competencia" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Competencia" data-lado="1">
+             <line class="hit" x1="350" y1="180" x2="275" y2="310"/>
+             <line class="vis" x1="350" y1="180" x2="275" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="245" r="15"/><text x="312.5" y="245">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="3. Clientes y ventas" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Clientes y ventas" data-lado="2">
+             <line class="hit" x1="275" y1="310" x2="125" y2="310"/>
+             <line class="vis" x1="275" y1="310" x2="125" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="310" r="15"/><text x="200" y="310">3</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="4. Números y control" data-lado="3">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Números y control" data-lado="3">
+             <line class="hit" x1="125" y1="310" x2="50" y2="180"/>
+             <line class="vis" x1="125" y1="310" x2="50" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="245" r="15"/><text x="87.5" y="245">4</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="5. Procesos y tecnología" data-lado="4">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Procesos y tecnología" data-lado="4">
+             <line class="hit" x1="50" y1="180" x2="125" y2="50"/>
+             <line class="vis" x1="50" y1="180" x2="125" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="115" r="15"/><text x="87.5" y="115">5</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="6. Estrategia" data-lado="5">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Estrategia" data-lado="5">
+             <line class="hit" x1="125" y1="50" x2="275" y2="50"/>
+             <line class="vis" x1="125" y1="50" x2="275" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="50" r="15"/><text x="200" y="50">6</text></g>
+@@ -485,17 +484,17 @@
+           <defs>
+             <linearGradient id="grad-tri" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="350" y2="300"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="1. Delta" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Delta" data-lado="0">
+             <line class="hit" x1="200" y1="40" x2="350" y2="300"/>
+             <line class="vis" x1="200" y1="40" x2="350" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="275" cy="170" r="15"/><text x="275" y="170">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="2. Páginas web" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Páginas web" data-lado="1">
+             <line class="hit" x1="350" y1="300" x2="50" y2="300"/>
+             <line class="vis" x1="350" y1="300" x2="50" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="300" r="15"/><text x="200" y="300">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="3. Cursos" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Cursos" data-lado="2">
+             <line class="hit" x1="50" y1="300" x2="200" y2="40"/>
+             <line class="vis" x1="50" y1="300" x2="200" y2="40" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="125" cy="170" r="15"/><text x="125" y="170">3</text></g>
+@@ -935,8 +934,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/nosotros.html b/nosotros.html
+index 98672dc..8da0027 100644
+--- a/nosotros.html
++++ b/nosotros.html
+@@ -319,7 +319,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="nosotros" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -797,8 +796,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/partials/figura-hex.html b/partials/figura-hex.html
+index 6205faa..855f62e 100644
+--- a/partials/figura-hex.html
++++ b/partials/figura-hex.html
+@@ -2,32 +2,32 @@
+           <defs>
+             <linearGradient id="grad-hex" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="350" y2="310"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="1. Mercado y sector" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Mercado y sector" data-lado="0">
+             <line class="hit" x1="275" y1="50" x2="350" y2="180"/>
+             <line class="vis" x1="275" y1="50" x2="350" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="115" r="15"/><text x="312.5" y="115">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="2. Competencia" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Competencia" data-lado="1">
+             <line class="hit" x1="350" y1="180" x2="275" y2="310"/>
+             <line class="vis" x1="350" y1="180" x2="275" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="245" r="15"/><text x="312.5" y="245">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="3. Clientes y ventas" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Clientes y ventas" data-lado="2">
+             <line class="hit" x1="275" y1="310" x2="125" y2="310"/>
+             <line class="vis" x1="275" y1="310" x2="125" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="310" r="15"/><text x="200" y="310">3</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="4. Números y control" data-lado="3">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Números y control" data-lado="3">
+             <line class="hit" x1="125" y1="310" x2="50" y2="180"/>
+             <line class="vis" x1="125" y1="310" x2="50" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="245" r="15"/><text x="87.5" y="245">4</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="5. Procesos y tecnología" data-lado="4">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Procesos y tecnología" data-lado="4">
+             <line class="hit" x1="50" y1="180" x2="125" y2="50"/>
+             <line class="vis" x1="50" y1="180" x2="125" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="115" r="15"/><text x="87.5" y="115">5</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="6. Estrategia" data-lado="5">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Estrategia" data-lado="5">
+             <line class="hit" x1="125" y1="50" x2="275" y2="50"/>
+             <line class="vis" x1="125" y1="50" x2="275" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="50" r="15"/><text x="200" y="50">6</text></g>
+diff --git a/partials/figura-tri.html b/partials/figura-tri.html
+index 475f5e3..e7a5c61 100644
+--- a/partials/figura-tri.html
++++ b/partials/figura-tri.html
+@@ -2,17 +2,17 @@
+           <defs>
+             <linearGradient id="grad-tri" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="350" y2="300"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="1. Delta" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Delta" data-lado="0">
+             <line class="hit" x1="200" y1="40" x2="350" y2="300"/>
+             <line class="vis" x1="200" y1="40" x2="350" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="275" cy="170" r="15"/><text x="275" y="170">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="2. Páginas web" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Páginas web" data-lado="1">
+             <line class="hit" x1="350" y1="300" x2="50" y2="300"/>
+             <line class="vis" x1="350" y1="300" x2="50" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="300" r="15"/><text x="200" y="300">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="3. Cursos" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Cursos" data-lado="2">
+             <line class="hit" x1="50" y1="300" x2="200" y2="40"/>
+             <line class="vis" x1="50" y1="300" x2="200" y2="40" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="125" cy="170" r="15"/><text x="125" y="170">3</text></g>
+diff --git a/partials/footer.html b/partials/footer.html
+index c4530e6..fbf9238 100644
+--- a/partials/footer.html
++++ b/partials/footer.html
+@@ -54,8 +54,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/partials/header.html b/partials/header.html
+index 3c4a52d..4a5b99b 100644
+--- a/partials/header.html
++++ b/partials/header.html
+@@ -1,4 +1,3 @@
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+diff --git a/privacidad.html b/privacidad.html
+index f5f658b..657c3e7 100644
+--- a/privacidad.html
++++ b/privacidad.html
+@@ -178,7 +178,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -358,8 +357,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/productos.html b/productos.html
+index af4fce1..4dec142 100644
+--- a/productos.html
++++ b/productos.html
+@@ -450,7 +450,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" wa="Hola F&V, vengo de la página de Productos y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -1221,8 +1220,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/productos/asistente-ia.html b/productos/asistente-ia.html
+index a0c8d2e..f25dc84 100644
+--- a/productos/asistente-ia.html
++++ b/productos/asistente-ia.html
+@@ -232,7 +232,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Asistente IA de WhatsApp y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -500,8 +499,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/productos/caja-clara.html b/productos/caja-clara.html
+index 866c4d6..2d1803a 100644
+--- a/productos/caja-clara.html
++++ b/productos/caja-clara.html
+@@ -232,7 +232,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Caja Clara y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -506,8 +505,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/productos/mis-finanzas-claras.html b/productos/mis-finanzas-claras.html
+index 0bb6bf5..d709a2d 100644
+--- a/productos/mis-finanzas-claras.html
++++ b/productos/mis-finanzas-claras.html
+@@ -232,7 +232,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Mis Finanzas Claras y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -413,8 +412,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/productos/plan-arranque.html b/productos/plan-arranque.html
+index 8455ef1..400e4e6 100644
+--- a/productos/plan-arranque.html
++++ b/productos/plan-arranque.html
+@@ -232,7 +232,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Plan Arranque y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -450,8 +449,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/productos/tablero-ejecutivo.html b/productos/tablero-ejecutivo.html
+index 6862893..9584a0c 100644
+--- a/productos/tablero-ejecutivo.html
++++ b/productos/tablero-ejecutivo.html
+@@ -232,7 +232,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Tablero Ejecutivo y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -490,8 +489,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/productos/taller-plata-clara.html b/productos/taller-plata-clara.html
+index eed3670..0776245 100644
+--- a/productos/taller-plata-clara.html
++++ b/productos/taller-plata-clara.html
+@@ -248,7 +248,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Taller «La plata de tu negocio clara» y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -518,8 +517,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios.html b/servicios.html
+index 4485f05..7646c64 100644
+--- a/servicios.html
++++ b/servicios.html
+@@ -455,7 +455,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" wa="Hola F&V, vengo de la página de Servicios y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -1106,8 +1105,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/acompanamiento.html b/servicios/acompanamiento.html
+index 19f705d..436bd74 100644
+--- a/servicios/acompanamiento.html
++++ b/servicios/acompanamiento.html
+@@ -250,7 +250,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Acompañamiento Continuo y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -560,8 +559,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/agente-ia.html b/servicios/agente-ia.html
+index d5e1cf8..28052f4 100644
+--- a/servicios/agente-ia.html
++++ b/servicios/agente-ia.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Agente de IA a medida y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -615,8 +614,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/asesor-financiero.html b/servicios/asesor-financiero.html
+index 56127cd..98dbedc 100644
+--- a/servicios/asesor-financiero.html
++++ b/servicios/asesor-financiero.html
+@@ -232,7 +232,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Asesor financiero con IA y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -527,8 +526,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/conciliacion-automatica.html b/servicios/conciliacion-automatica.html
+index 64ed842..a18980c 100644
+--- a/servicios/conciliacion-automatica.html
++++ b/servicios/conciliacion-automatica.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Conciliación Automática y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -533,8 +532,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/desarrollo-a-medida.html b/servicios/desarrollo-a-medida.html
+index 5821979..56e10d3 100644
+--- a/servicios/desarrollo-a-medida.html
++++ b/servicios/desarrollo-a-medida.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Desarrollo a medida y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -614,8 +613,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/diagnostico.html b/servicios/diagnostico.html
+index 1388cbe..565218c 100644
+--- a/servicios/diagnostico.html
++++ b/servicios/diagnostico.html
+@@ -280,7 +280,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Diagnóstico «¿En qué se va la plata de su empresa?» y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -642,8 +641,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/dynamics-365.html b/servicios/dynamics-365.html
+index 9708bdb..56b4113 100644
+--- a/servicios/dynamics-365.html
++++ b/servicios/dynamics-365.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Dynamics 365 Sales / Customer Service y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -575,8 +574,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/ecosistema-automatizacion.html b/servicios/ecosistema-automatizacion.html
+index c3297ab..0227c36 100644
+--- a/servicios/ecosistema-automatizacion.html
++++ b/servicios/ecosistema-automatizacion.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Ecosistema de Automatización y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -622,8 +621,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/finanzas-ia-sede.html b/servicios/finanzas-ia-sede.html
+index 64e462a..8861637 100644
+--- a/servicios/finanzas-ia-sede.html
++++ b/servicios/finanzas-ia-sede.html
+@@ -232,7 +232,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Finanzas con IA en su sede y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -501,8 +500,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/formacion-ejecutiva.html b/servicios/formacion-ejecutiva.html
+index d0717ad..b020d5f 100644
+--- a/servicios/formacion-ejecutiva.html
++++ b/servicios/formacion-ejecutiva.html
+@@ -256,7 +256,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Formación ejecutiva 1 a 1 y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -548,8 +547,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/formacion-equipo.html b/servicios/formacion-equipo.html
+index edf669b..12c4d29 100644
+--- a/servicios/formacion-equipo.html
++++ b/servicios/formacion-equipo.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Formación para su equipo y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -504,8 +503,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/masterclass-privada.html b/servicios/masterclass-privada.html
+index 62a5cdb..2c08a09 100644
+--- a/servicios/masterclass-privada.html
++++ b/servicios/masterclass-privada.html
+@@ -233,7 +233,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Masterclass privada y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -528,8 +527,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/odoo-community.html b/servicios/odoo-community.html
+index e6a234b..0923409 100644
+--- a/servicios/odoo-community.html
++++ b/servicios/odoo-community.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Implementación Odoo Community y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -575,8 +574,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/reportes-whatsapp.html b/servicios/reportes-whatsapp.html
+index 2c5a5f0..ffbf938 100644
+--- a/servicios/reportes-whatsapp.html
++++ b/servicios/reportes-whatsapp.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Reportes automáticos por WhatsApp y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -521,8 +520,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/sprint-automatizacion.html b/servicios/sprint-automatizacion.html
+index 2bb1e70..a6e33a6 100644
+--- a/servicios/sprint-automatizacion.html
++++ b/servicios/sprint-automatizacion.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Sprint de Automatización y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -624,8 +623,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/tablero-gerencial.html b/servicios/tablero-gerencial.html
+index d723540..d4bca2c 100644
+--- a/servicios/tablero-gerencial.html
++++ b/servicios/tablero-gerencial.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Tablero Gerencial y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -535,8 +534,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/servicios/web-corporativa-crm.html b/servicios/web-corporativa-crm.html
+index 8ea2b3d..18f1aac 100644
+--- a/servicios/web-corporativa-crm.html
++++ b/servicios/web-corporativa-crm.html
+@@ -226,7 +226,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Web Corporativa + CRM y tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -507,8 +506,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/terminos.html b/terminos.html
+index 28a9a6e..3266488 100644
+--- a/terminos.html
++++ b/terminos.html
+@@ -260,7 +260,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -834,8 +833,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/tests/consultoria.test.js b/tests/consultoria.test.js
+index 718e1ce..c5ecb3e 100644
+--- a/tests/consultoria.test.js
++++ b/tests/consultoria.test.js
+@@ -27,7 +27,7 @@ const css = leer('src/tailwind.css');
+ const bloque = (css.match(/\/\* ===== consultoria:base ===== \*\/([\s\S]*?)\/\* ===== \/consultoria:base ===== \*\//) || [])[1] || '';
+ 
+ // ---------- 1) los 6 lados: los del sitio (partials/figura-hex.html), en el mismo orden ----------
+-const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="\d\. ([^"]+)" data-lado="\d"/g)].map(m => m[1]);
++const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="([^"]+)" data-lado="\d"/g)].map(m => m[1]);
+ igual(C.LADOS.map(l => l.nombre), lados, 'los 6 lados con los nombres del sitio');
+ const NOMBRE = {}; C.LADOS.forEach(l => { NOMBRE[l.id] = l.nombre; });
+ 
+diff --git a/tests/hexagonal.test.js b/tests/hexagonal.test.js
+index 405c850..f4b5413 100644
+--- a/tests/hexagonal.test.js
++++ b/tests/hexagonal.test.js
+@@ -77,7 +77,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   const parcial = leer('partials/figura-hex.html').trim();
+   ok(p.main.includes(parcial) && /<!-- figura:inicio forma="hex"/.test(p.main), 'hexagonal: el hexágono es el mismo del inicio (partials/figura-hex.html)');
+   ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'].forEach((l, i) =>
+-    ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
++    ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+   ok(/abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
+   // scripts: solo los que usa, con defer y en orden; nada de fx*
+   ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
+@@ -157,7 +157,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   [/\bToque\b/, /\b[Ss]u negocio\b/, /\bSu página\b/].forEach(re => ok(!re.test(p.txt), 'triangular: el triángulo sin «usted» (' + re.source + ')'));
+   const inicioTri = plano(leer('index.html'));
+   ok(inicioTri.includes('Apps para su negocio:') && inicioTri.includes('Su página lista para vender'), 'inicio: el triángulo sigue en «usted», como se dictó');
+-  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
++  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+   ok(/abrir: 0/.test(js) && /alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js), 'triangular: lado 1 abierto; al tocar un lado baja a su sección');
+   ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
+   // scripts: solo los que usa
+diff --git a/tests/inicio.test.js b/tests/inicio.test.js
+index afbfce7..764ec8d 100644
+--- a/tests/inicio.test.js
++++ b/tests/inicio.test.js
+@@ -96,7 +96,7 @@ ok(texto(lineas).includes('DOS LÍNEAS · UNA FORMA DE TRABAJAR') && /Elija el c
+ const ESPERADOS = { hex: ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'], tri: ['Delta', 'Páginas web', 'Cursos'] };
+ figs.forEach(f => {
+   const lados = [...f.html.matchAll(/<g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-\w+" aria-label="([^"]+)" data-lado="(\d)">/g)].map(m => m[1]);
+-  ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k].map((x, i) => (i + 1) + '. ' + x)), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
++  ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
+   const lista = [...f.html.matchAll(/<button type="button" class="ini-lado-btn"[^>]*><span class="ini-lado-n" aria-hidden="true">\d<\/span><span>([^<]+)<\/span>/g)].map(m => decodificar(m[1]));
+   ok(JSON.stringify(lista) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: la lista de respaldo (sin JS y lectores de pantalla) trae los mismos lados`);
+   ok(/<linearGradient id="grad-\w+" gradientUnits="userSpaceOnUse" x1="\d+" y1="\d+" x2="\d+" y2="\d+">/.test(f.html), `${f.k}: el degradado es userSpaceOnUse con coordenadas absolutas (si no, los lados horizontales desaparecen)`);
+diff --git a/triangular.html b/triangular.html
+index 92215c4..b5efdbf 100644
+--- a/triangular.html
++++ b/triangular.html
+@@ -389,7 +389,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -585,17 +584,17 @@
+           <defs>
+             <linearGradient id="grad-tri" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="350" y2="300"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="1. Delta" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Delta" data-lado="0">
+             <line class="hit" x1="200" y1="40" x2="350" y2="300"/>
+             <line class="vis" x1="200" y1="40" x2="350" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="275" cy="170" r="15"/><text x="275" y="170">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="2. Páginas web" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Páginas web" data-lado="1">
+             <line class="hit" x1="350" y1="300" x2="50" y2="300"/>
+             <line class="vis" x1="350" y1="300" x2="50" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="300" r="15"/><text x="200" y="300">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="3. Cursos" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Cursos" data-lado="2">
+             <line class="hit" x1="50" y1="300" x2="200" y2="40"/>
+             <line class="vis" x1="50" y1="300" x2="200" y2="40" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="125" cy="170" r="15"/><text x="125" y="170">3</text></g>
+@@ -895,8 +894,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/triangular/cobranza.html b/triangular/cobranza.html
+index b7e07b9..bf10eda 100644
+--- a/triangular/cobranza.html
++++ b/triangular/cobranza.html
+@@ -372,7 +372,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -1250,8 +1249,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/triangular/cont-app.html b/triangular/cont-app.html
+index d7ed3e2..4884d57 100644
+--- a/triangular/cont-app.html
++++ b/triangular/cont-app.html
+@@ -330,7 +330,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -517,8 +516,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/triangular/cursos.html b/triangular/cursos.html
+index 4b8e8c2..87e5a21 100644
+--- a/triangular/cursos.html
++++ b/triangular/cursos.html
+@@ -338,7 +338,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -657,8 +656,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/triangular/cursos/finanzas-con-ia.html b/triangular/cursos/finanzas-con-ia.html
+index e78f8ba..b5116ca 100644
+--- a/triangular/cursos/finanzas-con-ia.html
++++ b/triangular/cursos/finanzas-con-ia.html
+@@ -360,7 +360,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -873,8 +872,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/triangular/delta.html b/triangular/delta.html
+index 3a6ed7b..11d0ec9 100644
+--- a/triangular/delta.html
++++ b/triangular/delta.html
+@@ -430,7 +430,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -915,8 +914,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/triangular/delta/logistica.html b/triangular/delta/logistica.html
+index ded2fb8..7c62428 100644
+--- a/triangular/delta/logistica.html
++++ b/triangular/delta/logistica.html
+@@ -327,7 +327,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -1172,8 +1171,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/triangular/dist-app.html b/triangular/dist-app.html
+index 6468f44..b8466dc 100644
+--- a/triangular/dist-app.html
++++ b/triangular/dist-app.html
+@@ -330,7 +330,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -517,8 +516,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
+diff --git a/triangular/paginas-web.html b/triangular/paginas-web.html
+index e7d988d..c2abf0a 100644
+--- a/triangular/paginas-web.html
++++ b/triangular/paginas-web.html
+@@ -469,7 +469,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<script src="/assets/pausa.js"></script>
+ <!-- mejora:inicio id="M33" pieza="fondo" -->
+ <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+ <!-- mejora:fin -->
+@@ -1101,8 +1100,7 @@
+ 
+     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
+       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
+-      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+-        <button type="button" id="fv-pausar" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
++      <div class="flex gap-6 text-sm text-slate-400">
+         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
+         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
+       </div>
