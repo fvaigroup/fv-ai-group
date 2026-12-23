@@ -1,0 +1,14 @@
+/* M6: Luci y «subir» sin tapar los botones. La lógica (.is-lejos) está al final de assets/luci.js.
+   En el celular Luci es más pequeña y va pegada al borde; las dos se esconden al bajar y vuelven al subir. */
+html #luci-widget, html #scroll-top { transition: opacity .25s ease, transform .25s ease, visibility 0s; }
+html #luci-widget.is-lejos, html #scroll-top.is-lejos { opacity: 0 !important; visibility: hidden; pointer-events: none; transform: translateY(1.25rem); transition: opacity .25s ease, transform .25s ease, visibility 0s .25s; }
+@media (max-width: 1023px) {
+  html #luci-widget { left: .5rem; bottom: .75rem; }
+  html #luci-widget #luci-toggle { width: 52px !important; height: 52px !important; }
+  html #scroll-top { right: .75rem; bottom: .75rem; }
+  html .ini-aviso { left: .75rem; bottom: 5rem; }
+}
+/* Los botones de las portadas vuelven a su sitio, alineados con el título (antes se corrían a la derecha para dejarle espacio a Luci) */
+html :is(.kit-hero .kit-botones, .kit-hero .kit-pregunta, .cs-opciones, .cp-opciones, .dl-hero-txt > .kit-opciones, .dl-hero-txt > .kit-botones, .dl-hero-txt > .kit-pregunta, .fc-hero .fc-cuando, .cs-mapa-wa, .cp-cierre-btn, .cp .kit-calc .kit-botones) { padding-left: 0; }
+html .cp-res-wa .kit-btn { margin-left: 0; }
+@media (prefers-reduced-motion: reduce) { html #luci-widget, html #scroll-top, html #luci-widget.is-lejos, html #scroll-top.is-lejos { transition: none; transform: none; } }

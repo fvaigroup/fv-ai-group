@@ -136,7 +136,8 @@
   var tMostrar = null, tOcultar = null, globoCerrado = false;
   function ocultarGlobo() { globoCerrado = true; clearTimeout(tMostrar); clearTimeout(tOcultar); pill.classList.remove('is-visible'); }
   // Globo «¿Dudas?» ARRIBA del icono: sale en cuanto carga la página y se va a los 5 s (cambio del 17 nov 2026)
-  function armarGlobo() { if (globoCerrado) return; pill.classList.add('is-visible'); tOcultar = setTimeout(ocultarGlobo, 5000); }
+  function yaSalio() { try { if (sessionStorage.getItem('fv-luci-globo')) return true; sessionStorage.setItem('fv-luci-globo', '1'); } catch (e) {} return false; } // M6: una sola vez por visita
+  function armarGlobo() { if (globoCerrado || yaSalio()) return; pill.classList.add('is-visible'); tOcultar = setTimeout(ocultarGlobo, 5000); }
   if (document.readyState === 'complete') armarGlobo(); else window.addEventListener('load', armarGlobo); // el reloj arranca al terminar de cargar la página
   window.addEventListener('pagehide', ocultarGlobo); // limpieza de los temporizadores al salir de la página
 
@@ -200,5 +201,42 @@
   closeBtn.addEventListener('click', cerrar);
   panel.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
   form.addEventListener('submit', function (e) { e.preventDefault(); var v = input.value.trim(); if (!v) return; input.value = ''; preguntar(v); });
+  /* ---------- M6: Luci y «subir» no tapan nada ----------
+     En el celular y la tableta (< 1024 px) se esconden al bajar y vuelven al subir. En cualquier ancho, si el sitio que ocupan tiene debajo un botón,
+     un enlace o un campo, esperan escondidas hasta que quede libre. Con el chat abierto o el foco del teclado puesto, no se esconden. */
+  (function () {
+    var w = toggle.parentNode, sube = document.getElementById('scroll-top');
+    if (!document.elementsFromPoint || !window.requestAnimationFrame) return;
+    var yPrev = window.scrollY, baja = false, tFin = 0, chico = window.matchMedia('(max-width: 1023px)');
+    var TOCABLE = 'a[href], label, button, input, select, textarea, summary, [role="slider"], [role="button"]';
+    function pisa(el, objetivo) {
+      var r = objetivo.getBoundingClientRect(), xs = [r.left + 3, (r.left + r.right) / 2, r.right - 3], ys = [r.top + 3, (r.top + r.bottom) / 2, r.bottom - 3];
+      var que = window.scrollY < 80 ? TOCABLE + ', main p, main li, main h1, main h2' : TOCABLE; // en la portada tampoco tapa texto
+      for (var i = 0; i < 9; i++) {
+        var pila = document.elementsFromPoint(xs[i % 3], ys[(i / 3) | 0]);
+        for (var j = 0; j < pila.length; j++) if (!el.contains(pila[j]) && !(w.contains(pila[j])) && pila[j].closest(que)) return true;
+      }
+      return false;
+    }
+    function revisar() {
+      var abierto = panel.classList.contains('is-open') || w.contains(document.activeElement);
+      var oculta = chico.matches && baja;
+      w.classList.toggle('is-lejos', !abierto && (oculta || pisa(w, toggle)));
+      if (!w.classList.contains('is-lejos') && pill.classList.contains('is-visible') && pisa(w, pill)) ocultarGlobo();
+      if (sube) sube.classList.toggle('is-lejos', document.activeElement !== sube && (oculta || pisa(sube, sube)));
+    }
+    window.addEventListener('scroll', function () {
+      var y = window.scrollY;
+      if (Math.abs(y - yPrev) > 6) {
+        var antes = baja; baja = y > yPrev && y > 80; yPrev = y;
+        if (antes !== baja && chico.matches) revisar();
+      }
+      clearTimeout(tFin); tFin = setTimeout(revisar, 140); // al terminar de moverse se mira qué hay debajo
+    }, { passive: true });
+    window.addEventListener('resize', function () { clearTimeout(tFin); tFin = setTimeout(revisar, 140); }, { passive: true });
+    w.addEventListener('focusin', revisar);
+    window.addEventListener('load', revisar);
+    revisar();
+  })();
   window.FV_LUCI = { buscar: buscar, abrir: abrir, respuestas: RESPUESTAS };
 })();
