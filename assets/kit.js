@@ -283,4 +283,17 @@
   }
   window.KIT.paralaje = paralaje;
   [].forEach.call(raiz.querySelectorAll('[data-paralaje]'), function (el) { paralaje(el); });
+
+  // ---------- avance: [data-avance] recibe --p de 0 a 1 mientras cruza la pantalla (láminas que se separan, escáner…). Sin JS o con movimiento
+  // reducido queda en 1, el estado final. data-avance="0.8,0.3": empieza cuando su borde superior va por el 80 % de la pantalla y termina al 30 %. ----------
+  var av = [].slice.call(raiz.querySelectorAll('[data-avance]')).map(function (el) { var q = (el.getAttribute('data-avance') || '').split(','); return { el: el, a: +q[0] || 0.85, b: +q[1] || 0.25, v: false }; });
+  if (av.length && !reducir && 'IntersectionObserver' in window) {
+    var avanzar = porCuadro(function () {
+      var h = window.innerHeight, L = av.filter(function (o) { return o.v; }), T = L.map(function (o) { return o.el.getBoundingClientRect().top; });
+      L.forEach(function (o, k) { o.el.style.setProperty('--p', Math.max(0, Math.min(1, (h * o.a - T[k]) / (h * (o.a - o.b)))).toFixed(3)); });
+    });
+    var ao = new IntersectionObserver(function (es) { es.forEach(function (e) { av.forEach(function (o) { if (o.el === e.target) { o.v = e.isIntersecting; if (!o.v && e.boundingClientRect.top > 0) o.el.style.setProperty('--p', 0); } }); }); avanzar(); }, { rootMargin: '60px 0px' });
+    av.forEach(function (o) { ao.observe(o.el); });
+    addEventListener('scroll', avanzar, { passive: true });
+  }
 })();
