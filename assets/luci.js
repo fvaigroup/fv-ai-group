@@ -120,7 +120,7 @@
     '.luci-wrap{max-width:85%}.luci-wrap .luci-bubble-bot{max-width:100%}#luci-pill{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#0D0E12;border:1px solid rgba(0,255,255,.35);color:#fff;font:600 12.5px "Space Grotesk",sans-serif;padding:9px 14px;min-height:44px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.5);cursor:pointer;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility 0s linear .3s}#luci-pill.is-visible{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s ease}@media (prefers-reduced-motion:reduce){#luci-pill,#luci-pill.is-visible{transition:none}}';
   css.textContent += '#luci-toggle{width:68px!important;height:68px!important;background:none!important;box-shadow:none!important;animation:none!important;border-radius:0!important}@media(min-width:768px){#luci-toggle{width:80px!important;height:80px!important}}#luci-toggle img{width:100%!important;height:100%!important;object-fit:contain}#luci-pill{left:0;top:auto;bottom:calc(100% + 4px);transform:none}';
   // El icono es la luciérnaga en PNG (con fondo transparente)
-  var imgToggle = toggle.querySelector('img'); if (imgToggle) { imgToggle.src = '/assets/logo-mark-hex.png'; imgToggle.removeAttribute('loading'); }
+  var imgToggle = toggle.querySelector('img'); if (imgToggle) { imgToggle.src = '/assets/logo-mark-hex.webp'; imgToggle.removeAttribute('loading'); }
   document.head.appendChild(css);
 
   toggle.setAttribute('aria-label', TEXTO_BOTON); toggle.setAttribute('title', TEXTO_BOTON); toggle.setAttribute('aria-expanded', 'false');
