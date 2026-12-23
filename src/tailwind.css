@@ -5387,6 +5387,8 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 /* ---- Portada: la palabra gigante cabe a 320 px (CONSULTORÍA, 11 letras); el mínimo del kit (2.2rem) desbordaría la columna de 272 px ---- */
 .cs-marca { font-size: clamp(1.9rem, calc(128cqi / var(--kit-letras, 8)), 6.5rem); }
 @media (max-width: 639px) { .cs-opciones { grid-template-columns: 1fr; } .cs-opciones .kit-opcion { text-align: left; } }
+/* celular: la pregunta y sus opciones van en la misma columna que los botones de la portada (.kit-hero .kit-botones), a la derecha de Luci, que no las tapa al cargar (22 dic 2026) */
+@media (max-width: 767px) { .cs-hero .kit-pregunta, .cs-opciones { padding-left: 4.5rem; } }
 @media (max-width: 767px) { .cs-hero .kit-botones { padding-left: 5.5rem; } } /* el kit deja 4–4.5rem y Luci (68 px desde 24 px) roza el botón */
 /* Maqueta: documentos sueltos (paso 0) que se ordenan en el informe (1), los 6 lados (2), el hallazgo (3) y su acción (4).
    Sin data-paso (sin JS) o con reduced-motion (paso final): todo en orden. Alto fijo: el texto de cada opción no mueve la página. */
@@ -5512,6 +5514,8 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 /* ---- Portada: CAPACITACIÓN (12 letras) cabe a 320 px sin cortarse; el mínimo del kit (2.2rem) desbordaría la columna de 272 px ---- */
 .cp-marca { font-size: clamp(1.65rem, calc(122cqi / var(--kit-letras, 8)), 6.5rem); }
 @media (max-width: 639px) { .cp-opciones { grid-template-columns: 1fr; } .cp-opciones .kit-opcion { text-align: left; } }
+/* celular: la pregunta y sus opciones van en la misma columna que los botones de la portada (.kit-hero .kit-botones), a la derecha de Luci, que no las tapa al cargar (22 dic 2026) */
+@media (max-width: 767px) { .cp-hero .kit-pregunta, .cp-opciones { padding-left: 4.5rem; } }
 @media (max-width: 767px) { .cp-hero .kit-botones { padding-left: 5.5rem; } } /* Luci (abajo a la izquierda) no tapa los botones */
 /* Maqueta: una persona le pide algo a la IA (paso 1, se escribe), la IA lee (2), llega el resultado (3) y la persona lo revisa (4).
    Sin data-paso (sin JS) o con reduced-motion (paso final): todo a la vista. Altos reservados: cambiar de opción no mueve la página. */
