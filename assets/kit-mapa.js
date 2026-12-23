@@ -83,7 +83,8 @@
     };
     caja.classList.add('kit-mapa-js');
     ultimo = res ? res.textContent : null;
-    pintar(); // el navegador puede restaurar casillas marcadas al volver atrás
+    pintar();
+    window.addEventListener('pageshow', pintar); // al volver atrás, el navegador restaura las casillas marcadas después de cargar este archivo
   });
   KIT.mapa = function (caja) {
     return (caja && caja._kitMapa) || { marcadas: function () { return []; }, objetivos: function () { return []; }, limpiar: function () {} };

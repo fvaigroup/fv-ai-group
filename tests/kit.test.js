@@ -31,6 +31,7 @@ ok(MAPA.frase(['A'], 6, { vacio: 'x', varios: '{n}/{total}' }) === '1/6', 'sin p
 const js = leer('assets/kit-mapa.js');
 ok(!/gtag|KIT\.evento|sendBeacon|fetch\(|XMLHttpRequest|localStorage|sessionStorage|cookie/.test(js.replace(/\/\*[\s\S]*?\*\//g, '')), 'kit-mapa no envía ni guarda la selección');
 ok(/querySelectorAll\('\[data-kit-mapa\]'\)/.test(js), 'kit-mapa solo actúa dentro de [data-kit-mapa]');
+ok(/addEventListener\('pageshow', pintar\)/.test(js), 'kit-mapa vuelve a pintar al volver atrás (casillas restauradas por el navegador)');
 const css = leer('src/tailwind.css');
 ['kit:mapa', 'kit:copiar', 'kit:tabla'].forEach(b => ok(css.includes('/* ===== ' + b + ' ===== */') && css.includes('/* ===== /' + b + ' ===== */'), 'bloque CSS ' + b));
 
