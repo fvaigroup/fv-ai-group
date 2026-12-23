@@ -77,7 +77,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   const parcial = leer('partials/figura-hex.html').trim();
   ok(p.main.includes(parcial) && /<!-- figura:inicio forma="hex"/.test(p.main), 'hexagonal: el hexágono es el mismo del inicio (partials/figura-hex.html)');
   ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'].forEach((l, i) =>
-    ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+    ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
   ok(/abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
   // scripts: solo los que usa, con defer y en orden; nada de fx*
   ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].reduce((prev, k) => {
@@ -157,7 +157,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   [/\bToque\b/, /\b[Ss]u negocio\b/, /\bSu página\b/].forEach(re => ok(!re.test(p.txt), 'triangular: el triángulo sin «usted» (' + re.source + ')'));
   const inicioTri = plano(leer('index.html'));
   ok(inicioTri.includes('Apps para su negocio:') && inicioTri.includes('Su página lista para vender'), 'inicio: el triángulo sigue en «usted», como se dictó');
-  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
   ok(/abrir: 0/.test(js) && /alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js), 'triangular: lado 1 abierto; al tocar un lado baja a su sección');
   ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
   // scripts: solo los que usa

@@ -27,7 +27,7 @@ const css = leer('src/tailwind.css');
 const bloque = (css.match(/\/\* ===== consultoria:base ===== \*\/([\s\S]*?)\/\* ===== \/consultoria:base ===== \*\//) || [])[1] || '';
 
 // ---------- 1) los 6 lados: los del sitio (partials/figura-hex.html), en el mismo orden ----------
-const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="([^"]+)" data-lado="\d"/g)].map(m => m[1]);
+const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="\d\. ([^"]+)" data-lado="\d"/g)].map(m => m[1]);
 igual(C.LADOS.map(l => l.nombre), lados, 'los 6 lados con los nombres del sitio');
 const NOMBRE = {}; C.LADOS.forEach(l => { NOMBRE[l.id] = l.nombre; });
 

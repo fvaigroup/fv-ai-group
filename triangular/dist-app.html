@@ -273,6 +273,7 @@
 
 <!-- ============ HEADER ============ -->
 <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+<script src="/assets/pausa.js" defer></script>
 <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex justify-between items-center h-[76px]">
@@ -408,7 +409,8 @@
 
     <div class="mt-14 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-4">
       <p class="text-slate-400 text-sm">&copy; 2026 F&V AI Group S.A. Todos los derechos reservados.</p>
-      <div class="flex gap-6 text-sm text-slate-400">
+      <div class="flex flex-wrap justify-center gap-x-6 text-sm text-slate-400">
+        <button type="button" id="fv-pausar" aria-pressed="false" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]" hidden>Pausar movimiento</button>
         <a href="/privacidad" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Políticas de privacidad</a>
         <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
       </div>

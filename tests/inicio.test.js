@@ -96,7 +96,7 @@ ok(texto(lineas).includes('DOS LÍNEAS · UNA FORMA DE TRABAJAR') && /Elija el c
 const ESPERADOS = { hex: ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'], tri: ['Delta', 'Páginas web', 'Cursos'] };
 figs.forEach(f => {
   const lados = [...f.html.matchAll(/<g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-\w+" aria-label="([^"]+)" data-lado="(\d)">/g)].map(m => m[1]);
-  ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
+  ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k].map((x, i) => (i + 1) + '. ' + x)), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
   const lista = [...f.html.matchAll(/<button type="button" class="ini-lado-btn"[^>]*><span class="ini-lado-n" aria-hidden="true">\d<\/span><span>([^<]+)<\/span>/g)].map(m => decodificar(m[1]));
   ok(JSON.stringify(lista) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: la lista de respaldo (sin JS y lectores de pantalla) trae los mismos lados`);
   ok(/<linearGradient id="grad-\w+" gradientUnits="userSpaceOnUse" x1="\d+" y1="\d+" x2="\d+" y2="\d+">/.test(f.html), `${f.k}: el degradado es userSpaceOnUse con coordenadas absolutas (si no, los lados horizontales desaparecen)`);
