@@ -2,6 +2,8 @@
    [data-kit-pestanas] contiene [role=tablist] con botones [role=tab][aria-controls] y los paneles [role=tabpanel].
    Con JS: solo el panel elegido queda visible; flechas, Inicio y Fin mueven el foco y eligen (activación automática).
    Al elegir emite «kit:pestana» (detail = { id }) en el contenedor y gtag(data-evento del contenedor, { pestana }).
+   data-kit-evento en vez de data-evento (23 dic 2026): el mismo evento, enviado una sola vez y solo al cambiar de pestaña. Con data-evento,
+   assets/medicion.js también lo envía con cualquier clic dentro del contenedor (las páginas que ya lo usan siguen igual).
    API (22 dic 2026, para que otra pieza de la página abra una pestaña; p. ej. el selector de la portada abre el lado que le corresponde):
      KIT.pestanas(caja).elegir(x, usuario)  x = índice, id del botón o su data-pestana. usuario = false (por defecto): sin evento de
                                             medición ni animación de entrada (lo eligió la página, no el visitante). No mueve el foco.
@@ -15,7 +17,7 @@
     var tabs = [].slice.call(caja.querySelectorAll('[role="tab"]'));
     if (!tabs.length) return;
     var paneles = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-    var ev = caja.getAttribute('data-evento');
+    var ev = caja.getAttribute('data-kit-evento') || caja.getAttribute('data-evento');
     caja.classList.add('kit-pestanas-js');
     function elegir(i, usuario) {
       tabs.forEach(function (t, j) {

@@ -39,6 +39,7 @@ const css = leer('src/tailwind.css');
 const cop = leer('assets/kit-copiar.js').replace(/\/\*[\s\S]*?\*\//g, '');
 ok(/b\.hidden = false/.test(cop) && /\.kit-copiar\[hidden\] \{ display: none; \}/.test(css), 'kit-copiar: oculto sin JS');
 ok(!/gtag|KIT\.evento/.test(cop), 'kit-copiar: no envía el texto a analítica');
+ok(/getAttribute\('data-kit-evento'\) \|\| caja\.getAttribute\('data-evento'\)/.test(leer('assets/kit-pestanas.js')), 'kit-pestanas: data-kit-evento opcional; sin él, el data-evento de siempre');
 // kit-escena: «una sola maqueta en movimiento» solo con el atributo en <main> (las páginas que no lo ponen no cambian)
 const esc = leer('assets/kit-escena.js');
 ok(/hasAttribute\('data-kit-una-escena'\)/.test(esc) && /if \(una\) sueltas\.push\(\{ c: c, r: 0 \}\); else c\.encender\(\);/.test(esc), 'kit-escena: coordinador opt-in');

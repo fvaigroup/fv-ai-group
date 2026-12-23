@@ -122,7 +122,7 @@ El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js`
 ### 3.10 Pestañas que abre otra pieza de la página (kit, 22 dic 2026)
 - **Qué es:** las pestañas de `kit-pestanas.js` se pueden elegir desde el JS de la página, no solo con clic o teclado. Ejemplo: en /hexagonal/consultoria la preocupación elegida en la portada abre primero el lado del hexágono que le corresponde en «Así se ve un hallazgo».
 - **Cómo:** `KIT.pestanas(caja).elegir(x, usuario)` con `x` = índice, `id` del botón o su `data-pestana`; `usuario` en `false` (por defecto) no manda el evento de medición ni anima la entrada, y no mueve el foco. `KIT.pestanas(caja).actual()` devuelve la pestaña elegida. Típico: dentro de `KIT.alCambiar(function (id) { KIT.pestanas(caja).elegir(LADO[id]); })`.
-- **Marcado:** el mismo de siempre (`[data-kit-pestanas][data-evento]`, `[role=tablist]`, `button[role=tab][aria-controls][data-pestana]`, `[role=tabpanel]`).
+- **Marcado:** el mismo de siempre (`[data-kit-pestanas][data-evento]`, `[role=tablist]`, `button[role=tab][aria-controls][data-pestana]`, `[role=tabpanel]`). En páginas nuevas, `data-kit-evento` en vez de `data-evento`: así el evento sale una sola vez, al cambiar de pestaña (con `data-evento` también lo envía `medicion.js` con cualquier clic dentro del contenedor).
 - **Cuándo NO:** para cambiar la pestaña mientras el visitante la está leyendo (solo al cambiar una opción de más arriba), ni para rotarlas solas.
 
 ### 3.11 Casillas que encienden objetivos (`kit-mapa`, 22 dic 2026)
