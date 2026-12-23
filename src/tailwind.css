@@ -878,7 +878,6 @@ h2.ini-h2 { font-family: 'Plus Jakarta Sans', 'PJS Respaldo', 'Geist', sans-seri
 
 @media (prefers-reduced-motion: reduce) { .ini-prog > i { transition: none; }   }
 
-.ini-delta-logo { flex: none; width: 104px; height: auto; filter: drop-shadow(0 0 14px rgba(168, 85, 247, .45)); }
 .ini-grad-tri { background-image: linear-gradient(90deg, #4ade80, #c4b5fd 55%, #a855f7); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
 .ini-delta-texto { margin: .375rem 0 0; max-width: 38rem; font-size: 1.0625rem; line-height: 1.55; color: #cbd5e1; }
 
@@ -5348,12 +5347,6 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 @media (min-width: 900px) { .ini-delta-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 3rem; } }
 /* 22 dic 2026 (revisión, «la home más corta»): en la tableta, texto y ventana lado a lado (antes uno debajo del otro) */
 @media (min-width: 640px) and (max-width: 899px) { .ini-delta-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 1.5rem; } .ini-delta-ven .dl-ven-cuerpo { grid-template-columns: minmax(0, 1fr); } .ini-delta-ven .dl-ven-menu { display: none; } }
-/* Logo del triángulo siempre visible (23 dic 2026, pedido de Ricardo): 104 px y brillo morado como en main (regla .ini-delta-logo del bloque del inicio);
-   en el celular encima del texto y desde 640 px a la izquierda de la etiqueta y el título. La imagen (677 x 369) trae aire transparente: el triángulo
-   ocupa de x 180 a 503 y de y 37 a 315, o sea ~28 px de aire a cada lado a este tamaño; los márgenes negativos lo compensan. */
-.ini-delta-logo { display: block; margin: -5px 0 .25rem -28px; }
-.ini-delta-logo.img-cargando { background: none; } /* sin el recuadro gris de carga: con el margen negativo taparía el título */
-@media (min-width: 640px) { .ini-delta-marca { display: flex; align-items: center; gap: 1.25rem; margin-bottom: .75rem; } .ini-delta-marca .ini-delta-logo { margin: 0 -27px 0 -28px; } .ini-delta-marca .kit-h2 { margin-bottom: 0; } }
 .ini-delta .kit-h2 { margin: .9rem 0 .75rem; }
 .ini-delta-texto { max-width: 36rem; margin: 0 0 .6rem; color: #e2e8f0; font-size: 1.0625rem; line-height: 1.6; }
 .ini-delta-pronto { color: #cbd5e1; font-size: .9375rem; }
