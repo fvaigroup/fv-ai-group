@@ -98,7 +98,17 @@ ok(combos === 48, 'las 48 combinaciones');
 ok(C.recomendar({ personas: 'seis', lugar: 'sede', busca: 'conciliar' }).formato === 'finanzas', '2 a 6, sede, conciliar → Finanzas con IA');
 ok(C.recomendar({ personas: 'ocho', lugar: 'sede', busca: 'conciliar' }).formato === 'equipo', '7 u 8 no caben en Finanzas con IA → Formación para su equipo');
 ok(C.recomendar({ personas: 'mas', lugar: 'oficina', busca: 'intro' }).formato === 'equipo' && !C.recomendar({ personas: 'mas', lugar: 'oficina', busca: 'intro' }).exacto, 'más de 8 en la oficina: nada encaja → Formación para su equipo');
-ok(C.recomendar({ personas: 'uno', lugar: 'oficina', busca: 'dominar' }).formato === 'uno', 'solo yo, dominar → 1 a 1');
+// 23 dic 2026: antes daba el 1 a 1; el Programa ejecutivo es el único con lugar publicado en la oficina y no salía nunca como principal
+const enOficina = C.recomendar({ personas: 'uno', lugar: 'oficina', busca: 'dominar' });
+ok(enOficina.formato === 'ejecutivo' && enOficina.alterna === 'uno' && /El lugar se acuerda con usted\./.test(enOficina.alternaPorque), 'solo yo, en la oficina, dominar → Programa ejecutivo, y de alternativa el 1 a 1');
+ok(['sede', 'igual'].every(l => C.recomendar({ personas: 'uno', lugar: l, busca: 'dominar' }).formato === 'uno'), 'solo yo, dominar, en su empresa o me da igual → 1 a 1');
+const principales = new Set();
+P.personas.forEach(p => P.lugar.forEach(l => P.busca.forEach(b => {
+  const q = C.recomendar({ personas: p.id, lugar: l.id, busca: b.id });
+  principales.add(q.formato);
+  if (['uno', 'masterclass'].includes(q.formato)) ok(/el lugar se acuerda con usted/.test(q.porque) === (l.id !== 'igual'), [p.id, l.id, b.id] + ': dice que el lugar se acuerda si pidió uno');
+})));
+igual([...principales].sort(), C.FORMATOS.map(f => f.id).sort(), 'los cinco formatos salen como recomendación principal en alguna combinación');
 ok(C.recomendar({ personas: 'uno', lugar: 'sede', busca: 'dominar' }).alterna === 'ejecutivo', '…y de alternativa el Programa ejecutivo (dice dónde es)');
 ok(C.recomendar({ personas: 'ocho', lugar: 'igual', busca: 'intro' }).formato === 'masterclass', '7 u 8, intro → Masterclass');
 igual(C.recomendar({ personas: 'uno' }), { completo: false, exacto: false, formato: null, alterna: null, porque: '', alternaPorque: '' }, 'incompleto: no recomienda');

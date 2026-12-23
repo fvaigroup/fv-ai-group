@@ -76,7 +76,8 @@
     var uno = r.personas === 'uno';
     return {
       intro: ['masterclass'],
-      dominar: uno ? ['uno', 'ejecutivo'] : ['equipo'],
+      // en nuestra oficina, el Programa ejecutivo es el único con ese lugar publicado: va primero (23 dic 2026)
+      dominar: !uno ? ['equipo'] : r.lugar === 'oficina' ? ['ejecutivo', 'uno'] : ['uno', 'ejecutivo'],
       conciliar: ['finanzas'],
       medida: uno ? ['uno'] : ['equipo']
     }[r.busca] || [];
@@ -115,6 +116,9 @@
     return null;
   }
 
+  // El 1 a 1 y la Masterclass no publican lugar: si la persona pidió uno, se le dice que se acuerda
+  function porAcordar(id, lugar) { return lugar !== 'igual' && (id === 'uno' || id === 'masterclass'); }
+
   // r = { personas, lugar, busca } (ids de PREGUNTAS). Devuelve { completo, exacto, formato, alterna, porque, alternaPorque }.
   // Respeta los límites: el formato recomendado siempre admite esas personas y ese lugar, salvo cuando nada encaja exacto:
   // entonces es «Formación para su equipo» (exacto = false) y la frase lo dice. La alternativa admite el lugar; si el grupo es más
@@ -127,7 +131,7 @@
     preferidos(r).some(function (id) { if (cabe(POR_ID[id], r)) { formato = id; return true; } return false; });
     var exacto = !!formato;
     var porque;
-    if (exacto) porque = PORQUE[formato];
+    if (exacto) porque = porAcordar(formato, r.lugar) ? PORQUE[formato].replace(/\.$/, '; el lugar se acuerda con usted.') : PORQUE[formato];
     else {
       formato = 'equipo';
       porque = r.lugar === 'oficina'
@@ -146,6 +150,7 @@
       }
       var p = parte(f, r);
       if (p === null) return false;
+      if (porAcordar(id, r.lugar)) nota = ' El lugar se acuerda con usted.';
       alterna = id;
       alternaPorque = 'También le puede servir ' + conArt(id) + ', ' + ALT[id] + p + nota;
       return true;
