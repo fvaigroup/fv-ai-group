@@ -164,6 +164,11 @@ ok(/<a href="#formato" class="kit-btn"[^>]*>Ver qué formato me sirve<\/a>/.test
 });
 ok(/data-kit-pestanas data-kit-evento="capacitacion_consulta"/.test(main), 'pestañas medidas con el kit, un solo envío por cambio (23 dic 2026: antes data-evento, que medicion.js enviaba otra vez)');
 ok(/data-kit-antes/.test(main), 'comparador antes y después del kit');
+// 23 dic 2026: cada resultado de ejemplo cumple lo que pide su petición
+const pet = a => plano((main.match(new RegExp('id="cp-pet-' + a + '">([^<]+)<')) || [])[1] || '');
+ok(/el cliente más atrasado\. Entrégueme el resultado en una lista/.test(pet('adm')) && (js.match(/Recordatorio para /g) || []).length === 1, 'Administración: pide y recibe un recordatorio, en lista');
+ok(/para el primero de la lista/.test(pet('ven')) && (js.match(/Mensaje para /g) || []).length === 1, 'Ventas: pide y recibe un mensaje');
+ok(/un responsable sugerido para cada una/.test(pet('ger')) && (js.match(/\(responde [A-Z]/g) || []).length === 3, 'Gerencia: cada decisión con su responsable');
 const FAQ = [
   ['¿Hay que saber de tecnología?', 'No. Se explica sin palabras técnicas y con ejemplos de su empresa.'],
   ['¿Mis datos quedan seguros?', null],

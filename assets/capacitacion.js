@@ -240,7 +240,7 @@
     },
     ger: {
       vaga: ['Resumen de la empresa:', 'La empresa tiene varias áreas.', 'Es importante revisar los números.', 'Se recomienda mejorar la comunicación.'],
-      buena: ['Puntos para la reunión de gerencia del lunes:', 'Mejoró: ventas de la zona centro.', 'Empeoró: cobros con más de 30 días.', 'Compras: dos proveedores subieron sus tiempos de entrega.', 'Decisiones: quién llama a los clientes atrasados, a qué proveedor se le pide otra cotización y qué se revisa el próximo lunes.']
+      buena: ['Puntos para la reunión de gerencia del lunes:', 'Mejoró: ventas de la zona centro.', 'Empeoró: cobros con más de 30 días.', 'Compras: dos proveedores subieron sus tiempos de entrega.', 'Decisiones: llamar a los clientes atrasados (responde Administración), pedir otra cotización a esos proveedores (responde Compras) y revisar el avance el próximo lunes (responde Gerencia).']
     }
   };
   $$('[data-cp-res]').forEach(function (caja) {
