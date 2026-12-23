@@ -5499,11 +5499,11 @@ html:not(.kit-js) .cs .kit-tiempo-pant { display: none; } /* sin JS las pantalla
   .cs-doc, .cs-doc::after, .cs-seg i, .cs-leyenda li::before { transition: none; }
 }
 /* ---- Rendimiento (22 dic 2026): las secciones de más abajo no se maquetan ni pintan hasta acercarse a la pantalla (content-visibility).
-   El alto reservado es el medido a 375 y a 1280 px; «auto» recuerda el real en cuanto la sección se pinta: la barra y la luciérnaga casi no se mueven.
+   El alto reservado es el del contenido, sin el padding de la sección (que se suma aparte), medido a 375 y a 1280 px; «auto» recuerda el real en cuanto la sección se pinta: la barra y la luciérnaga casi no se mueven.
    Para quitarlo, borrar estas líneas. ---- */
 .cs > section:not(#portada) { content-visibility: auto; contain-intrinsic-block-size: auto var(--cv, 900px); }
-.cs > #esencial { --cv: 967px; } .cs > #hallazgo { --cv: 1807px; } .cs > #a-la-mano { --cv: 1415px; } .cs > #como-se-hace { --cv: 2665px; } .cs > #ia-y-nosotros { --cv: 1138px; } .cs > #despues { --cv: 961px; } .cs > #preguntas { --cv: 701px; } .cs > #cierre { --cv: 609px; }
-@media (min-width: 768px) { .cs > #esencial { --cv: 452px; } .cs > #hallazgo { --cv: 1146px; } .cs > #a-la-mano { --cv: 897px; } .cs > #como-se-hace { --cv: 2383px; } .cs > #ia-y-nosotros { --cv: 745px; } .cs > #despues { --cv: 668px; } .cs > #preguntas { --cv: 723px; } .cs > #cierre { --cv: 479px; } }
+.cs > #esencial { --cv: 804px; } .cs > #hallazgo { --cv: 1613px; } .cs > #a-la-mano { --cv: 1221px; } .cs > #como-se-hace { --cv: 2557px; } .cs > #ia-y-nosotros { --cv: 944px; } .cs > #despues { --cv: 800px; } .cs > #preguntas { --cv: 540px; } .cs > #cierre { --cv: 401px; }
+@media (min-width: 768px) { .cs > #esencial { --cv: 227px; } .cs > #hallazgo { --cv: 921px; } .cs > #a-la-mano { --cv: 672px; } .cs > #como-se-hace { --cv: 2158px; } .cs > #ia-y-nosotros { --cv: 520px; } .cs > #despues { --cv: 443px; } .cs > #preguntas { --cv: 498px; } .cs > #cierre { --cv: 287px; } }
 /* ===== /consultoria:base ===== */
 
 /* ===== capacitacion:base ===== */
