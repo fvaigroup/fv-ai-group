@@ -1,0 +1,13 @@
+/* M25: la línea de tiempo de Cobranza, un tercio más corta, y el fondo cuenta lo que pasa: verde mientras se cobra, morado en la mora y
+   verde otra vez cuando el pago entra. Dos capas quietas que se funden (solo cambia la opacidad). Los pasos apagados se leen mejor. */
+@media (min-width: 1024px) {
+  .cob-tiempo.is-fijo .cob-tiempo-pista { height: 213vh; }
+  .cob-tiempo.is-fijo .cob-tiempo-fijo::before, .cob-tiempo.is-fijo .cob-tiempo-fijo::after { content: ""; position: absolute; z-index: -1; inset: -12vh 0; pointer-events: none; transition: opacity .8s ease;
+    background: radial-gradient(ellipse 46% 50% at 72% 50%, rgba(74, 222, 128, .34), rgba(74, 222, 128, .08) 55%, transparent), radial-gradient(ellipse 34% 44% at 14% 50%, rgba(74, 222, 128, .2), transparent); }
+  .cob-tiempo.is-fijo .cob-tiempo-fijo::after { opacity: 0; background: radial-gradient(ellipse 46% 50% at 72% 50%, rgba(168, 85, 247, .42), rgba(168, 85, 247, .1) 55%, transparent), radial-gradient(ellipse 34% 44% at 14% 50%, rgba(168, 85, 247, .26), transparent); }
+  .cob-tiempo.is-fijo:has(.cob-tiempo-hito-mora.is-activo) .cob-tiempo-fijo::before { opacity: 0; }
+  .cob-tiempo.is-fijo:has(.cob-tiempo-hito-mora.is-activo) .cob-tiempo-fijo::after { opacity: 1; }
+  .cob-tiempo.is-fijo .cob-tiempo-hito h3, .cob-tiempo.is-fijo .cob-tiempo-hito > p { color: #aebacb; }
+  .cob-tiempo.is-fijo .cob-tiempo-hito.is-activo h3 { color: #fff; } .cob-tiempo.is-fijo .cob-tiempo-hito.is-activo > p:not(.cob-tiempo-cuando) { color: #e2e8f0; }
+}
+@media (prefers-reduced-motion: reduce) { .cob-tiempo-fijo::before, .cob-tiempo-fijo::after { transition: none !important; } }
