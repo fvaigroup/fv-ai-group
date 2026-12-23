@@ -5346,9 +5346,14 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .kit-sec.ini-sep { overflow: visible; } /* el hexágono del separador queda a medias sobre el borde (estas secciones no tienen malla que recortar) */
 .ini-delta-caja { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 900px) { .ini-delta-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 3rem; } }
-/* 22 dic 2026 (revisión, «la home más corta»): en la tableta, texto y ventana lado a lado (antes uno debajo del otro); logo más chico */
+/* 22 dic 2026 (revisión, «la home más corta»): en la tableta, texto y ventana lado a lado (antes uno debajo del otro) */
 @media (min-width: 640px) and (max-width: 899px) { .ini-delta-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 20rem); gap: 1.5rem; } .ini-delta-ven .dl-ven-cuerpo { grid-template-columns: minmax(0, 1fr); } .ini-delta-ven .dl-ven-menu { display: none; } }
-.ini-delta-logo { display: block; width: 5.5rem; height: auto; margin-bottom: .75rem; }
+/* Logo del triángulo siempre visible (23 dic 2026, pedido de Ricardo): 104 px y brillo morado como en main (regla .ini-delta-logo del bloque del inicio);
+   en el celular encima del texto y desde 640 px a la izquierda de la etiqueta y el título. La imagen (677 x 369) trae aire transparente: el triángulo
+   ocupa de x 180 a 503 y de y 37 a 315, o sea ~28 px de aire a cada lado a este tamaño; los márgenes negativos lo compensan. */
+.ini-delta-logo { display: block; margin: -5px 0 .25rem -28px; }
+.ini-delta-logo.img-cargando { background: none; } /* sin el recuadro gris de carga: con el margen negativo taparía el título */
+@media (min-width: 640px) { .ini-delta-marca { display: flex; align-items: center; gap: 1.25rem; margin-bottom: .75rem; } .ini-delta-marca .ini-delta-logo { margin: 0 -27px 0 -28px; } .ini-delta-marca .kit-h2 { margin-bottom: 0; } }
 .ini-delta .kit-h2 { margin: .9rem 0 .75rem; }
 .ini-delta-texto { max-width: 36rem; margin: 0 0 .6rem; color: #e2e8f0; font-size: 1.0625rem; line-height: 1.6; }
 .ini-delta-pronto { color: #cbd5e1; font-size: .9375rem; }
@@ -5356,8 +5361,8 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .ini-delta-ven { justify-self: center; width: min(100%, 26rem); }
 .ini-delta-ven .dl-ven-cuerpo { height: auto; }
 .ini-delta-ven .dl-mosaico b { font-size: .8125rem; }
-@media (max-width: 639px) { /* en el celular la ventana es solo el mosaico (el menú repite las cuatro apps) y sin el logo: la sección no se alarga */
-  .ini-delta-ven .dl-ven-cuerpo { grid-template-columns: minmax(0, 1fr); } .ini-delta-ven .dl-ven-menu, .ini-delta-logo { display: none; }
+@media (max-width: 639px) { /* en el celular la ventana es solo el mosaico (el menú repite las cuatro apps): la sección no se alarga */
+  .ini-delta-ven .dl-ven-cuerpo { grid-template-columns: minmax(0, 1fr); } .ini-delta-ven .dl-ven-menu { display: none; }
   .ini-delta-caja { gap: 1.5rem; } .ini-delta .kit-botones { margin-top: 1rem; }
 }
 /* ventana más baja: sin el rótulo «Inicio» (la barra ya dice «Delta») y mosaicos más compactos */
@@ -5368,7 +5373,7 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .ini-delta-ven .dl-ven-barra { padding: .55rem .9rem; }
 .ini-delta[data-elegida="hex"] { padding: 2.5rem 0; }
 .ini-delta[data-elegida="hex"] .ini-delta-caja { grid-template-columns: minmax(0, 1fr); }
-.ini-delta[data-elegida="hex"] .ini-delta-ven, .ini-delta[data-elegida="hex"] .ini-delta-logo { display: none; }
+.ini-delta[data-elegida="hex"] .ini-delta-ven { display: none; }
 
 /* #faq: acordeón del kit; cada pregunta con el vidrio del kit pero sin desenfoque (más liviano) y sin efecto hover (pedido de Ricardo) */
 .ini-faq .kit-faq > details { border: 1px solid rgba(255, 255, 255, .13); border-radius: var(--k-radio); background: linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03)); }
