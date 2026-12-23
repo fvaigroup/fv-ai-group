@@ -5513,11 +5513,24 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .cp-pants { display: grid; }
 .cp-pant { grid-area: 1 / 1; min-width: 0; }
 .cp-pant[hidden] { display: block; visibility: hidden; }
+/* El texto lo escribe el JS: se reserva el alto ya escrito (medido de 320 a 1920 px) para que la portada no salte al cargar (CLS) */
+.kit-js .cp-pants { min-height: 338px; }
+@media (max-width: 479px) { .kit-js .cp-pants { min-height: 357px; } }
+@media (max-width: 429px) { .kit-js .cp-pants { min-height: 374px; } }
+@media (max-width: 411px) { .kit-js .cp-pants { min-height: 392px; } }
+@media (max-width: 389px) { .kit-js .cp-pants { min-height: 414px; } }
+@media (max-width: 374px) { .kit-js .cp-pants { min-height: 466px; } }
+@media (max-width: 359px) { .kit-js .cp-pants { min-height: 485px; } }
+@media (min-width: 1024px) and (max-width: 1099px) { .kit-js .cp-pants { min-height: 357px; } }
 .cp-msg { margin: 0 0 .7rem; padding: .75rem .9rem; border-radius: 1rem; }
 .cp-msg-de { display: block; margin: 0 0 .3rem; font: 700 .6875rem/1.2 'Space Grotesk', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
 .cp-msg-yo { margin-left: 1.5rem; border: 1px solid rgba(var(--k2), .45); background: rgba(var(--k2), .1); border-bottom-right-radius: .3rem; }
 .cp-msg-yo .cp-msg-de { color: var(--k-claro-2); }
 .cp-pide { display: block; color: #fff; font: 500 .875rem/1.35 'Geist', sans-serif; }
+/* el pedido se escribe letra a letra: su alto queda reservado (las líneas del más largo) para que escribirlo no mueva lo de abajo */
+.kit-js .cp-pide { min-height: 2.7em; }
+@media (max-width: 479px) { .kit-js .cp-pide { min-height: 4.05em; } }
+@media (max-width: 359px) { .kit-js .cp-pide { min-height: 5.4em; } }
 .cp-lee { display: flex; align-items: center; gap: .55rem; margin: 0 0 .7rem; color: #94a3b8; font: 600 .75rem/1.3 'Space Grotesk', sans-serif; }
 .cp-lee-p { display: inline-flex; gap: .2rem; }
 .cp-lee-p i { width: .4rem; height: .4rem; border-radius: 50%; background: rgb(var(--k1)); opacity: .5; }
