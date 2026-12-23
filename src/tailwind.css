@@ -5493,6 +5493,12 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 @media (prefers-reduced-motion: reduce) {
   .cs-doc, .cs-doc::after, .cs-seg i, .cs-leyenda li::before { transition: none; }
 }
+/* ---- Rendimiento (22 dic 2026): las secciones de más abajo no se maquetan ni pintan hasta acercarse a la pantalla (content-visibility).
+   El alto reservado es el medido a 375 y a 1280 px; «auto» recuerda el real en cuanto la sección se pinta: la barra y la luciérnaga casi no se mueven.
+   Para quitarlo, borrar estas líneas. ---- */
+.cs > section:not(#portada) { content-visibility: auto; contain-intrinsic-block-size: auto var(--cv, 900px); }
+.cs > #esencial { --cv: 967px; } .cs > #hallazgo { --cv: 1807px; } .cs > #a-la-mano { --cv: 1415px; } .cs > #como-se-hace { --cv: 2665px; } .cs > #ia-y-nosotros { --cv: 1138px; } .cs > #despues { --cv: 961px; } .cs > #preguntas { --cv: 701px; } .cs > #cierre { --cv: 609px; }
+@media (min-width: 768px) { .cs > #esencial { --cv: 452px; } .cs > #hallazgo { --cv: 1146px; } .cs > #a-la-mano { --cv: 897px; } .cs > #como-se-hace { --cv: 2383px; } .cs > #ia-y-nosotros { --cv: 745px; } .cs > #despues { --cv: 668px; } .cs > #preguntas { --cv: 723px; } .cs > #cierre { --cv: 479px; } }
 /* ===== /consultoria:base ===== */
 
 /* ===== capacitacion:base ===== */
@@ -5634,6 +5640,12 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 @media (prefers-reduced-motion: reduce) {
   .cp-maq[data-paso="2"] .cp-lee-p i { animation: none; }
 }
+/* ---- Rendimiento (22 dic 2026): las secciones de más abajo no se maquetan ni pintan hasta acercarse a la pantalla (content-visibility).
+   El alto reservado es el medido a 375 y a 1280 px; «auto» recuerda el real en cuanto la sección se pinta: la barra y la luciérnaga casi no se mueven.
+   Para quitarlo, borrar estas líneas. ---- */
+.cp > section:not(#portada) { content-visibility: auto; contain-intrinsic-block-size: auto var(--cv, 900px); }
+.cp > #esencial { --cv: 944px; } .cp > #formato { --cv: 1604px; } .cp > #formatos { --cv: 2518px; } .cp > #consulta { --cv: 2031px; } .cp > #antes-despues { --cv: 1119px; } .cp > #calculadora { --cv: 1160px; } .cp > #como-se-prepara { --cv: 1290px; } .cp > #preguntas { --cv: 686px; } .cp > #cierre { --cv: 690px; }
+@media (min-width: 768px) { .cp > #esencial { --cv: 456px; } .cp > #formato { --cv: 841px; } .cp > #formatos { --cv: 970px; } .cp > #consulta { --cv: 1200px; } .cp > #antes-despues { --cv: 995px; } .cp > #calculadora { --cv: 806px; } .cp > #como-se-prepara { --cv: 727px; } .cp > #preguntas { --cv: 723px; } .cp > #cierre { --cv: 571px; } }
 /* ===== /capacitacion:base ===== */
 
 /* ===== finanzas-con-ia:base ===== */
