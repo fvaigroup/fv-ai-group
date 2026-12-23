@@ -544,8 +544,17 @@ ok(/<span class="ini-ps-rotulo">Ejemplo ilustrativo<\/span>/.test(manifiesto), '
 ok(!/logo-mark-hex\.png/.test(main) && !/logo-mark-hex\.png/.test(js), // 23 dic 2026: la figura del resultado del diagnóstico (figura() en inicio.js) usa la versión WebP
    'revisión: el inicio usa la luciérnaga en WebP y el sello del cierre un aro pequeño (256 px)');
 // 6 dic 2026, pedido de Ricardo: la estela del cursor se quitó (antes esta prueba cuidaba que se detuviera al alcanzar al mouse)
-// 22 dic 2026 (encargo de Ricardo, limpieza): las partículas del hero y la constelación se quitaron (antes esta prueba cuidaba que se detuvieran fuera de pantalla)
-ok(!/<canvas\b/.test(main) && !/requestAnimationFrame/.test(html), 'revisión: sin lienzos de partículas ni bucles de animación en el HTML');
+// 22 dic 2026 (encargo de Ricardo, limpieza): se quitaron los lienzos viejos (partículas del hero y constelación propia).
+// 23 dic 2026 (pedido de Ricardo): vuelve la constelación de fondo de la portada, con el efecto del kit. Antes esta prueba prohibía todo <canvas>; ahora
+// permite solo ese, y sigue prohibiendo los lienzos viejos y los bucles escritos en el HTML.
+{
+  const lienzos = main.match(/<canvas\b[^>]*>/g) || [], portadaCv = sec('inicio');
+  const deHex = (fs.readFileSync(path.join(RAIZ, 'hexagonal.html'), 'utf8').match(/<canvas\b[^>]*>/) || [''])[0];
+  ok(lienzos.length === 1 && /data-kit-constelacion data-kit-colores="0,255,255\|255,140,0" aria-hidden="true"/.test(lienzos[0]) && portadaCv.includes(lienzos[0]) && !/requestAnimationFrame/.test(html), 'constelación: una sola, dentro de #inicio, decorativa y sin bucles en el HTML');
+  ok(lienzos[0] === deHex && ['index.html', 'hexagonal.html'].every(f => (fs.readFileSync(path.join(RAIZ, f), 'utf8').match(/<script defer src="\/assets\/kit-constelacion\.js"><\/script>/g) || []).length === 1), 'constelación: el mismo lienzo y el mismo archivo que /hexagonal');
+  ok(html.indexOf('/assets/kit.js"') < html.indexOf('/assets/kit-constelacion.js"') && portadaCv.indexOf('class="kit-mesh') < portadaCv.indexOf('<canvas') && portadaCv.indexOf('<canvas') < portadaCv.indexOf('class="ini-hero"'), 'constelación: carga después de kit.js y va detrás del hexágono, el texto y los logos');
+  ok(/\.kit-constelacion \{ position: absolute; inset: 0; z-index: 0;[^}]*pointer-events: none;/.test(cssTw) && !/\.ini-[^{}]*\.kit-constelacion/.test(cssTw), 'constelación: no recibe clics y el inicio no cambia su opacidad ni su tamaño');
+}
 ok(fs.readdirSync(RAIZ).every(f => !/^_prueba-ini-.*\.html$/.test(f)), 'rediseño: no quedan páginas de prueba _prueba-ini-*.html en la raíz');
 // 22 dic 2026 (encargo de Ricardo, limpieza): los tres efectos (antes un archivo de < 16 KB cada uno) viven en inicio-efectos.js: < 24 KB entre todos
 ok(Buffer.byteLength(js) < 25 * 1024 && Buffer.byteLength(efJsTxt) < 24 * 1024 && efectosIni.every(k => Buffer.byteLength(efJs[k]) < 16 * 1024), 'rediseño: inicio.js < 25 KB, inicio-efectos.js < 24 KB y cada parte < 16 KB');
@@ -565,6 +574,7 @@ ok(!/ini-hr[-"\s]/.test(htmlSinComentarios) && !/\.ini-hr[-\s{]/.test(cssTw) && 
 // 21 dic 2026, pedido de Ricardo: también se quitan las 7 chispas que salían de la luciérnaga
 ok(/<div class="ini-hexcapa" data-paralaje="[\d.]+"><img [^>]*class="ini-hexmarca"><\/div>/.test(portada) && !/ini-chispa/.test(html + cssTw) && !/Ejemplo ilustrativo|BCV|WhatsApp/.test(texto(portada.slice(0, portada.indexOf('hero-copy')))), '21 dic: la luciérnaga de la portada ya no suelta chispas y no quedan tarjetas');
 // 4. nada sigue al mouse: sin mousemove/pointermove ni coordenadas del cursor, salvo el arrastre del comparador de #caos-tablero
+// y (23 dic 2026, excepción pedida por Ricardo) la constelación de la portada, que vive en assets/kit-constelacion.js: aquí no entra ningún otro archivo.
 ok(!/mousemove|pointermove|clientX|clientY|mouseAttract|mouse-spotlight|trail-cyan|trail-orange|firefly-trail/.test(htmlSinComentarios), '6 dic: el HTML del inicio no tiene spotlight, estela del cursor ni partículas atraídas por el mouse');
 // 22 dic 2026 (encargo de Ricardo): el comparador ahora es assets/kit-antes.js (la excepción de inicio-caos.js queda mientras el archivo exista; no se carga)
 archivosIni.filter(f => f !== 'inicio-caos.js').forEach(f => ok(!/mousemove|pointermove|clientX|clientY|\.translate\s*=|rotateX|rotateY/.test(sinComentariosJs(jsIni[f])), `6 dic: ${f} no mueve nada según la posición del cursor`));

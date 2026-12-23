@@ -9,7 +9,7 @@
      4) guía del recorrido (riel con un hexágono por sección, >= 1360 x 640 px)
      5) Luci y «volver arriba» se apartan mientras se ve el pie (assets/luci.js no se toca)
    El botón de subir, la barra de progreso y la barra de carga son de assets/kit-marco.js.
-   En el inicio nada sigue al mouse (6 dic 2026, pedido de Ricardo). Sin JS se lee todo. Con prefers-reduced-motion: estado final, sin animar.
+   En el inicio nada sigue al mouse (6 dic 2026, pedido de Ricardo), salvo la constelación de la portada (kit-constelacion.js, 23 dic 2026). Sin JS se lee todo. Con prefers-reduced-motion: estado final, sin animar.
    No guarda datos ni llama a servidores. CSS en los bloques inicio:lineas, inicio:manifiesto e inicio:guia de src/tailwind.css. */
 (function () {
   'use strict';

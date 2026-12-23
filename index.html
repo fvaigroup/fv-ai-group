@@ -230,8 +230,11 @@
 <!-- ============ 1. PORTADA (marca madre: cian y naranja) ============ -->
 <section id="inicio" class="ini-portada ini-sec relative pb-14 lg:pb-20 overflow-hidden" aria-labelledby="hero-title" data-ini-pausa>
   <!-- 6 dic 2026 (ronda 2), pedido de Ricardo: sin la mancha de luz del medio; quedan la cian de arriba a la izquierda y la naranja de abajo a la derecha.
-       22 dic 2026 (encargo de Ricardo): la malla es la del kit (.kit-mesh, versión liviana sin desenfoque) y se quitaron las partículas del hero (el lienzo del hexágono). -->
+       22 dic 2026 (encargo de Ricardo): la malla es la del kit (.kit-mesh, versión liviana sin desenfoque) y se quitaron las partículas viejas del hero (el lienzo del hexágono).
+       23 dic 2026 (pedido de Ricardo): vuelve la constelación de fondo, con el efecto del kit (kit-constelacion.js, el mismo de /hexagonal). Reacciona al mouse:
+       es la ÚNICA excepción, pedida por Ricardo, a «en el inicio nada sigue al mouse». Va detrás de todo y no recibe clics. -->
   <div class="kit-mesh kit-mesh-liviana" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.16"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.08"></span><span class="kit-velo"></span></div>
+  <canvas class="kit-constelacion" data-kit-constelacion data-kit-colores="0,255,255|255,140,0" aria-hidden="true"></canvas>
   <div class="ini-hero">
     <!-- Hexágono y luciérnaga: cada uno en su capa de paralaje (velocidades distintas = profundidad). En celular van arriba del texto. -->
     <div class="ini-hexescena" aria-hidden="true">
@@ -948,6 +951,7 @@
 
 
 <script defer src="/assets/kit.js"></script>
+<script defer src="/assets/kit-constelacion.js"></script>
 <script defer src="/assets/kit-escena.js"></script>
 <script defer src="/assets/kit-antes.js"></script>
 <script defer src="/assets/kit-tiempo.js"></script>

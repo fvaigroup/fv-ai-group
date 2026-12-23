@@ -10,7 +10,7 @@
   var WA = 'https://wa.me/584244125386?text=';
   var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* En el inicio nada sigue al mouse (6 dic 2026, pedido de Ricardo). */
+  /* Nada sigue al mouse (6 dic 2026), salvo la constelación de la portada (23 dic). */
 
   function evento(nombre, datos) {
     if (window.KIT && window.KIT.evento) { window.KIT.evento(nombre, datos || {}); return; }

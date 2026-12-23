@@ -956,7 +956,7 @@ a.ini-aviso-link:focus-visible, .ini-aviso-x:focus-visible { outline: 2px solid 
 .ini-aviso-x { flex: none; width: 44px; min-height: 44px; border: 0; border-radius: 0 1rem 1rem 0; background: transparent; color: #cbd5e1; font-size: 1.5rem; line-height: 1; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) { .ini-aviso { transition: none; transform: none; } }
 
-/* D. Linterna del cursor: quitada el 6 dic 2026 (pedido de Ricardo: en el inicio nada sigue al mouse). assets/linterna.js ya no se carga. */
+/* D. Linterna del cursor: quitada el 6 dic 2026 (pedido de Ricardo: en el inicio nada sigue al mouse; desde el 23 dic 2026, salvo la constelación de la portada). assets/linterna.js ya no se carga. */
 
 /* Barrita de los títulos de detalle en la línea Hexagonal: cian -> blanco -> naranja (sin verde en el medio) */
 .linea-hex .det-h2::before { background: linear-gradient(90deg, #00FFFF, #FFFFFF, #FF8C00); }
