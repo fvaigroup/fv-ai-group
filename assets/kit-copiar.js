@@ -4,7 +4,8 @@
      data-kit-copiar="#selector"  copia el texto de ese elemento (o su value si es input o textarea); data-kit-copiar-texto="…" copia ese texto.
      data-copiado="Copiado ✓"     rótulo mientras confirma (2,2 s); data-anuncio="Petición copiada." lo que oye el lector de pantalla.
    El botón viene con hidden (sin JS no se ve: el texto sigue ahí para seleccionarlo a mano). Confirmación visible (.is-copiado + rótulo) y
-   anunciada en una región aria-live propia. Si el portapapeles falla, selecciona el texto y avisa que lo copie a mano.
+   anunciada en una región aria-live propia. Si el portapapeles falla, selecciona el texto y avisa que lo copie a mano, a la vista
+   (rótulo «Texto seleccionado: cópielo», 5 s; se cambia con data-fallo="…") y en la región aria-live.
    Medición: la de siempre, data-evento en el botón (la envía assets/medicion.js); esta pieza no manda nada. Evento DOM «kit:copiado». */
 (function () {
   'use strict';
@@ -52,6 +53,9 @@
         try { b.dispatchEvent(new CustomEvent('kit:copiado', { bubbles: true })); } catch (e) {}
       }, function () {
         seleccionar(fuente);
+        if (etq) etq.textContent = b.getAttribute('data-fallo') || 'Texto seleccionado: cópielo';
+        clearTimeout(tm);
+        tm = setTimeout(function () { if (etq) etq.textContent = original; }, 5000);
         decir('No se pudo copiar. El texto quedó seleccionado: cópielo con su teclado o manteniéndolo presionado.');
       });
     });
