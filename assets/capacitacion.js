@@ -38,6 +38,8 @@
   FORMATOS.forEach(function (f) { POR_ID[f.id] = f; });
   function conArt(id) { var f = POR_ID[id]; return f.art + ' ' + f.nombre; }
 
+  function deArt(id) { return ('de ' + conArt(id)).replace(/^de el /, 'del '); }
+
   // «Encuentre su formato»: tres preguntas (las del encargo). hasta = personas como máximo de esa respuesta (Infinity = más de 8).
   var PREGUNTAS = {
     personas: [
@@ -178,7 +180,7 @@
     return { personas: p, horas: h, mes: Math.round(p * h * 52 / 12) };
   }
 
-  var API = { FORMATOS: FORMATOS, PREGUNTAS: PREGUNTAS, BASE_WA: BASE_WA, LIM: LIM, cabe: cabe, recomendar: recomendar, mensaje: mensaje, mensajeFormato: mensajeFormato, horasMes: horasMes };
+  var API = { FORMATOS: FORMATOS, PREGUNTAS: PREGUNTAS, BASE_WA: BASE_WA, LIM: LIM, cabe: cabe, recomendar: recomendar, mensaje: mensaje, mensajeFormato: mensajeFormato, deArt: deArt, horasMes: horasMes };
   if (typeof module !== 'undefined' && module.exports) { module.exports = API; return; }
 
   // ---------- página ----------
@@ -302,7 +304,7 @@
     if (!cierre) return;
     var r = recomendar(resp), d = KIT.datos();
     var txt, msj;
-    if (r.completo) { txt = 'Pedir información de ' + conArt(r.formato); msj = mensaje(resp); }
+    if (r.completo) { txt = 'Pedir información ' + deArt(r.formato); msj = mensaje(resp); }
     else { txt = (d && d.k && d.k.cierre) || 'Pregunte por WhatsApp'; msj = (d && d.wa) || BASE_WA; }
     if (cierre.textContent !== txt) cierre.textContent = txt;
     cierre.href = KIT.wa(msj);

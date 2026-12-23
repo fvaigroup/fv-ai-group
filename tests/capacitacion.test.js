@@ -115,6 +115,8 @@ igual(C.recomendar({ personas: 'uno' }), { completo: false, exacto: false, forma
 ok(C.mensaje({}) === C.BASE_WA && C.BASE_WA === 'Hola F&V, quiero información sobre capacitación para mi empresa.', 'mensaje base de siempre');
 ok(C.mensajeFormato('zzz') === C.BASE_WA, 'formato desconocido → mensaje base');
 
+igual(C.FORMATOS.map(f => C.deArt(f.id)), ['de la Formación ejecutiva 1 a 1', 'de la Formación para su equipo', 'de la Masterclass privada', 'del curso Finanzas con IA en su sede', 'del Programa ejecutivo entre semana'], 'botón del cierre: «del», no «de el»');
+
 // ---------- 3) la calculadora: personas × horas × 52 ÷ 12, solo las horas de hoy ----------
 ok(C.horasMes(5, 6).mes === 130, '5 personas × 6 horas = 130 h al mes');
 ok(C.horasMes(1, 0).mes === 0 && C.horasMes(10, 10).mes === 433 && C.horasMes(20, 6).mes === 520, 'otros valores');
