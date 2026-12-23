@@ -5385,7 +5385,7 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 @media (max-width: 767px) { .cs .kit-mancha { animation: none; } }
 .cs-mas { margin: 1.5rem 0 0; }
 /* ---- Portada: la palabra gigante cabe a 320 px (CONSULTORÍA, 11 letras); el mínimo del kit (2.2rem) desbordaría la columna de 272 px ---- */
-.cs-marca { font-size: clamp(1.9rem, calc(128cqi / var(--kit-letras, 8)), 6.5rem); }
+.cs-marca { font-size: clamp(1.9rem, calc(128cqi / var(--kit-letras, 8)), 6.5rem); padding-top: .22em; margin-top: -.22em; } /* aire arriba: el degradado (background-clip) no pinta fuera de la caja y cortaba la tilde de la Í */
 @media (max-width: 639px) { .cs-opciones { grid-template-columns: 1fr; } .cs-opciones .kit-opcion { text-align: left; } }
 /* celular: la pregunta y sus opciones van en la misma columna que los botones de la portada (.kit-hero .kit-botones), a la derecha de Luci, que no las tapa al cargar (22 dic 2026) */
 @media (max-width: 767px) { .cs-hero .kit-pregunta, .cs-opciones { padding-left: 4.5rem; } }
