@@ -3,7 +3,7 @@
 // nombran esa familia. Lo demás queda igual y en el mismo orden. Corre al final del build y escribe assets/css/p/<página>.css (no se sube a git).
 const fs = require('fs'), path = require('path');
 const RAIZ = path.resolve(__dirname, '..');
-const FAMILIAS = ['log', 'cob', 'ini', 'web', 'dl', 'fc', 'ct', 'cs', 'cp', 'cu', 'nos', 'det', 'tr', 'hx', 'trm', 'nhm', 'lst', 'trw'];
+const FAMILIAS = ['log', 'cob', 'ini', 'web', 'dl', 'fc', 'ct', 'cs', 'cp', 'cu', 'nos', 'det', 'tr', 'hx', 'trm', 'nhm', 'lst', 'trw', 'ap', 'ca', 'da', 'm23', 'm24', 'm28', 'm31'];
 const leer = f => fs.readFileSync(path.join(RAIZ, f), 'utf8');
 
 // [{ cabeza, cuerpo }] de un CSS minificado; cuerpo null = regla sin bloque (@charset…)

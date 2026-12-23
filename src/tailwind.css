@@ -5743,3 +5743,18 @@ html:not(.kit-js) .fc-calc-sinjs { padding: 1.25rem 1.4rem; color: #e2e8f0; line
   .fc-maq .fc-fila[data-kit-n], .fc-seg, .fc-seg-una { transition: none; }
 }
 /* ===== /finanzas-con-ia:base ===== */
+
+/* ===== paginas-de-app:base ===== */
+/* Lo común a /triangular/cont-app y /triangular/dist-app (23 dic 2026): lista de lo que hace cada tarjeta en miniatura. Prefijo ap-.
+   --p va de 0 a 1 una sola vez al cargar (escena de la portada): .ap-escena. Sin JS o con movimiento reducido queda en 1. */
+@property --p { syntax: "<number>"; inherits: true; initial-value: 1; }
+.ap-escena { --p: 1; position: relative; width: min(100%, 34rem); margin: 0 auto; }
+@media (prefers-reduced-motion: no-preference) { .ap-escena { animation: ap-avance 5s .5s cubic-bezier(.45, .05, .35, 1) both; } }
+@keyframes ap-avance { from { --p: 0; } to { --p: 1; } }
+.ap-mini { display: grid; gap: .5rem; align-content: center; min-height: 9.5rem; margin: 0 0 1.25rem; padding: 1rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .09); background: rgba(5, 7, 11, .55); }
+.kit .ap-mini p { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin: 0; padding: .55rem .75rem; border-radius: .7rem; background: rgba(255, 255, 255, .06); color: #e2e8f0; font-size: .8125rem; line-height: 1.3; }
+.ap-barra { display: grid; grid-template-columns: 4.6rem 1fr; align-items: center; gap: .6rem; color: #cbd5e1; font-size: .75rem; }
+.ap-barra i { display: block; height: .7rem; width: var(--w); border-radius: 9px; background: linear-gradient(90deg, #4ade80, #c4b5fd, #a855f7); }
+.ap-barra-2 i { background: rgba(255, 255, 255, .22); }
+.ap-quien li { list-style: none; }
+.ap-pronto { display: inline-flex; margin: 0 0 0 .6rem; }
