@@ -35,6 +35,7 @@
 //      la simula) y la anota en fecha="…"; --check regenera con la fecha anotada, así no falla solo porque pasó un día;
 //   3b) se rellenan el encabezado y el pie compartidos;
 //   4) se genera sitemap.xml (scripts/catalogo/sitemap.js): catálogo + páginas estáticas vivas; con --check se compara.
+//   0) antes que nada, cada <!-- mejora:inicio --> recibe su versión nueva o anterior según data/mejoras.json (scripts/mejoras.js).
 //   Las páginas generadas llevan un comentario «no editar a mano»: el build las reescribe.
 const fs = require('fs');
 const path = require('path');
@@ -42,6 +43,7 @@ const { generarPaginas } = require('./catalogo/generar');
 const { reemplazarMarcadores } = require('./catalogo/tarjetas');
 const sitemap = require('./catalogo/sitemap');
 const { insertarCursosJsonLd } = require('./eventos-jsonld');
+const { insertarMejoras } = require('./mejoras');
 
 const RAIZ = path.resolve(__dirname, '..');
 const PARCIALES = path.join(RAIZ, 'partials');
@@ -182,7 +184,7 @@ function listaPie(cat, tipo) {
 
 // ---------------------------------------------------------------- render
 function leerParcial(nombre) {
-  return fs.readFileSync(path.join(PARCIALES, nombre), 'utf8').replace(/\r\n/g, '\n').replace(/\n+$/, '');
+  return insertarMejoras(fs.readFileSync(path.join(PARCIALES, nombre), 'utf8').replace(/\r\n/g, '\n').replace(/\n+$/, ''), 'partials/' + nombre);
 }
 
 function rellenar(plantilla, valores, origen) {
@@ -313,6 +315,7 @@ function insertarLados(html, archivo) {
 function procesarPagina(html, opciones) {
   opciones = opciones || {};
   const cat = opciones.catalogo || cargarCatalogo();
+  html = insertarMejoras(html.replace(/\r\n/g, '\n'), opciones.archivo); // versión nueva o anterior de cada pieza (data/mejoras.json)
   let conTarjetas = insertarLados(insertarFiguras(reemplazarMarcadores(html.replace(/\r\n/g, '\n'), cat, opciones.archivo), opciones.archivo), opciones.archivo);
   conTarjetas = insertarCursosJsonLd(conTarjetas, { archivo: opciones.archivo, check: opciones.check, hoy: opciones.hoy });
   return insertar(conTarjetas, { catalogo: cat, archivo: opciones.archivo });
