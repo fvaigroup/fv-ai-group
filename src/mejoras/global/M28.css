@@ -1,0 +1,10 @@
+/* M28: preguntas con compañía. Al lado de las preguntas (debajo, en celular y tableta) una tarjeta con WhatsApp y el mensaje listo. Sin desenfoque. */
+.m28 { position: relative; margin: 1.5rem 0 0; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, .16); border-top-color: rgba(255, 255, 255, .34); border-radius: 1.25rem; background: radial-gradient(ellipse 80% 70% at 100% 0, rgba(var(--k1, 0, 255, 255), .16), transparent), radial-gradient(ellipse 80% 70% at 0 100%, rgba(var(--k2, 255, 140, 0), .14), transparent), linear-gradient(160deg, rgba(38, 45, 60, .95), rgba(17, 21, 31, .95)); box-shadow: 0 18px 40px rgba(0, 0, 0, .35); }
+.m28 h3 { margin: 0; color: #fff; font: 700 1.2rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; } .m28 p { margin: .5rem 0 1.1rem; color: #cbd5e1; line-height: 1.5; }
+.m28 .kit-btn-sec { width: 100%; }
+@media (min-width: 1024px) {
+  .kit-sec:has(.m28) { overflow: clip; }
+  .kit-caja:has(> .m28) { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; column-gap: 3rem; justify-items: start; }
+  .kit-caja:has(> .m28) > * { grid-column: 1; } .kit-caja > :is(.kit-faq, .web-faqs) { width: 100%; }
+  .kit-caja > .m28 { grid-column: 2; grid-row: 3; align-self: start; position: sticky; top: 7rem; margin: 0; }
+}
