@@ -267,9 +267,16 @@
       c.el.style.transform = 'translate3d(0,' + (-d * c.v).toFixed(1) + 'px,0)';
     });
   });
+  // M19: tres velocidades para todo el sitio. Fondo: las manchas. Medio: maquetas (data-paralaje positivo). Frente: piezas flotantes (negativo).
+  // En el celular no hay paralaje. El inicio conserva las de su hexágono.
+  var VEL = { fondo: 0.2, medio: 0.05, frente: -0.14 }, SIN_PARALAJE = window.matchMedia('(max-width: 767px)').matches, delInicio = !/linea-(hex|tri)/.test(raiz.className);
+  function velocidad(el) {
+    var n = parseFloat(el.getAttribute('data-paralaje')) || 0;
+    return delInicio || !n ? n : el.classList.contains('kit-mancha') ? VEL.fondo : n > 0 ? VEL.medio : VEL.frente;
+  }
   function paralaje(el, v) {
-    if (reducir || !el) return;
-    if (v == null) v = parseFloat(el.getAttribute('data-paralaje')) || 0;
+    if (reducir || !el || SIN_PARALAJE) return;
+    if (v == null) v = velocidad(el);
     capas.push({ el: el, v: v, sec: el.closest('section') || raiz, malla: el.closest('.kit-mesh') });
     if (!escuchando) { escuchando = true; addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar, { passive: true }); }
     pintar();

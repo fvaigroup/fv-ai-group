@@ -1,0 +1,6 @@
+/* M19: la pieza de vidrio al frente de cada portada. Va más rápido que la maqueta al bajar (assets/kit.js, VEL). Solo en computadora. */
+.kit-frente { display: none; }
+@media (min-width: 1024px) {
+  .kit-frente { position: absolute; z-index: 5; left: -4.5rem; bottom: -.25rem; display: grid; gap: .15rem; margin: 0; padding: .9rem 1.2rem; color: #cbd5e1; font-size: .8125rem; line-height: 1.35; pointer-events: none; }
+  .kit-frente b { color: #fff; font: 700 1rem/1.2 'Space Grotesk', sans-serif; }
+}
