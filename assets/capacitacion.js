@@ -310,7 +310,7 @@
 
   // ---- Selector «¿A quién quiere formar?» ----
   var maq = $('[data-cp-maq]');
-  var listo = false;
+  var listo = false, recalcular = null;
   KIT.alCambiar(function (id) {
     if (listo && maq) KIT.escena(maq).reiniciar();
     if (listo && id === 'yo' && rec && !resp.personas) {
@@ -322,6 +322,12 @@
   KIT.selector({ opciones: O, inicial: 'base', evento: 'capacitacion_quien' });
   listo = true;
   pintarRec(false);
+
+  // Al volver atrás, el navegador restaura las respuestas después de cargar este archivo: la recomendación y la calculadora las siguen
+  window.addEventListener('pageshow', function () {
+    if (rec) { leerResp(); pintarRec(false); }
+    if (recalcular) recalcular(false);
+  });
 
   // La petición se escribe letra por letra cuando la maqueta llega al paso 1 (con reduced-motion ya está escrita)
   if (maq && !KIT.reducir) {
@@ -360,5 +366,6 @@
     };
     [inP, inH].forEach(function (i) { i.addEventListener('input', function () { calcular(true); }); });
     calcular(false);
+    recalcular = calcular;
   }
 })();

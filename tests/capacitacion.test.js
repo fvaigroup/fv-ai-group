@@ -114,6 +114,8 @@ ok(/Cuenta solo las horas que se van hoy\. No es una promesa de cuánto se ahorr
 const calcSec = plano((main.match(/<section id="calculadora"[\s\S]*?<\/section>/) || [''])[0]);
 ok(!/ahorr(a|o|ará|aría)\s+\d|recupera|\d+ ?%/i.test(calcSec), 'la calculadora no muestra ahorros ni porcentajes');
 
+ok(/addEventListener\('pageshow'/.test(jsCodigo), 'al volver atrás, la recomendación y la calculadora siguen las respuestas restauradas');
+
 // ---------- 4) analítica: solo eventos genéricos, el formato y nada personal ----------
 const eventos = [...jsCodigo.matchAll(/KIT\.evento\('([^']+)'(?:,\s*(\{[^}]*\}))?\)/g)].map(m => [m[1], (m[2] || '').replace(/\s/g, '')]);
 igual(eventos, [['capacitacion_formato', '{formato:r.formato}'], ['capacitacion_calculadora', '']], 'a analítica: el formato recomendado y la calculadora sin datos');
