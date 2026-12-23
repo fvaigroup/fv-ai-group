@@ -207,4 +207,16 @@ ok(/href="\/hexagonal\/consultoria"/.test(hx) && /href="\/hexagonal\/capacitacio
 // anclas internas que existen
 [cs, cp].forEach(p => [...p.main.matchAll(/href="#([^"]+)"/g)].forEach(m => ok(new RegExp('id="' + m[1] + '"').test(p.html), p.slug + ': el ancla #' + m[1] + ' existe')));
 
+// ---------- 8) rendimiento y Luci (ajustes del commit 4, 22 dic 2026) ----------
+const css = leer('src/tailwind.css');
+[[cs, 'cs', 'consultoria'], [cp, 'cp', 'capacitacion']].forEach(([p, c, b]) => {
+  const bloque = (css.match(new RegExp('/\\* ===== ' + b + ':base ===== \\*/([\\s\\S]*?)/\\* ===== /' + b + ':base ===== \\*/')) || [])[1] || '';
+  ok(bloque.includes('.' + c + ' > section:not(#portada) { content-visibility: auto; contain-intrinsic-block-size: auto var(--cv, 900px); }'), p.slug + ': las secciones de abajo con content-visibility (la portada no)');
+  const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]).filter(id => id !== 'portada');
+  ids.forEach(id => ok(new RegExp('\\.' + c + ' > #' + id + ' \\{ --cv: \\d+px; \\}[\\s\\S]*@media \\(min-width: 768px\\) \\{[^\\n]*\\.' + c + ' > #' + id + ' \\{ --cv: \\d+px; \\}').test(bloque), p.slug + ': alto reservado de #' + id + ' en el celular y en escritorio'));
+  ok(/<svg class="kit-vuelo" data-kit-vuelo data-kit-vuelo-diferido /.test(p.main), p.slug + ': la luciérnaga arranca con el primer gesto');
+  ok(bloque.includes('@media (max-width: 767px) { .' + c + '-hero .kit-pregunta, .' + c + '-opciones { padding-left: 4.5rem; } }'), p.slug + ': en el celular la pregunta de la portada va a la derecha de Luci');
+});
+ok(/svg\.hasAttribute\('data-kit-vuelo-diferido'\)\) \{ primero\(\); return; \}/.test(leer('assets/kit-vuelo.js')), 'kit-vuelo: sin el atributo arma al cargar, como antes');
+
 console.log('hexagonal-sub: ' + n + ' comprobaciones correctas');
