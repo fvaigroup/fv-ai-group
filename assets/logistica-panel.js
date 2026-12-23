@@ -182,7 +182,7 @@
     env.innerHTML = h;
     env.hidden = false;
     resp.hidden = true;
-    resp.style.display = 'none'; // .log-grid fija display:grid, que ganaría al atributo hidden
+    resp.style.display = 'none'; // .kit-grid fija display:grid, que ganaría al atributo hidden
 
     function q(s) { return env.querySelector(s); }
     function qa(s) { return [].slice.call(env.querySelectorAll(s)); }

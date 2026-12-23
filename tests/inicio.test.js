@@ -376,11 +376,17 @@ const cobMain = cob.slice(cob.indexOf('<main'), cob.indexOf('</main>'));
 const cobJs = fs.readFileSync(path.join(RAIZ, 'assets/cobranza.js'), 'utf8');
 ok(!fs.existsSync(path.join(RAIZ, 'triangular/delta-app.html')) && JSON.parse(fs.readFileSync(path.join(RAIZ, 'vercel.json'), 'utf8')).redirects.some(r => r.source === '/triangular/delta-app' && r.destination === '/triangular/cobranza' && r.permanent), 'cobranza: /triangular/delta-app redirige (301) a /triangular/cobranza');
 ok(!/\$\s?\d|\d\s?\$|USD\s?\d|Bs\.?\s?\d/.test(texto(cobMain)), 'cobranza: la página no muestra precios');
-ok(/class="linea-tri cob"/.test(cobMain) && /<span class="cob-marca cob-grad">Cobranza<\/span>/.test(cobMain) && /pasarelas de pago/i.test(texto(cobMain)), 'cobranza: línea Triangular, la app se llama Cobranza y habla de pasarelas de pago');
+ok(/class="kit linea-tri cob"/.test(cobMain) && /<span class="cob-marca kit-grad">Cobranza<\/span>/.test(cobMain) && /pasarelas de pago/i.test(texto(cobMain)), 'cobranza: línea Triangular, la app se llama Cobranza y habla de pasarelas de pago');
 ['negocio', 'gimnasio', 'condominio', 'club', 'colegio'].forEach(k => ok(cobMain.includes(`data-cob-sector="${k}"`) && cobMain.includes(`data-cob-panel="${k}"`) && cobJs.includes(`${k}: {`), `cobranza: el sector «${k}» tiene botón, panel y textos`));
 ok((cobMain.match(/role="tabpanel"[^>]*tabindex="0"/g) || []).length === 5 && /ArrowRight/.test(cobJs), 'cobranza: pestañas accesibles con teclado y paneles enfocables');
-ok(/data-paralaje/.test(cobMain) && /cob-mesh/.test(cobMain) && /cob-vidrio/.test(cobMain) && /prefers-reduced-motion: reduce/.test(cobJs), 'cobranza: malla de degradados, vidrio y paralaje (sin paralaje con reduced-motion)');
+ok(/data-paralaje/.test(cobMain) && /kit-mesh/.test(cobMain) && /kit-vidrio/.test(cobMain) && /KIT\.reducir/.test(cobJs), 'cobranza: malla de degradados, vidrio y paralaje (sin paralaje con reduced-motion)');
 ok(/<script defer src="\/assets\/cobranza\.js"><\/script>/.test(cob) && /font-family:'Plus Jakarta Sans'/.test(cob), 'cobranza: carga su JS con defer y la fuente de los títulos');
+
+// Un solo motor (M36): las tres apps cargan assets/kit.js antes de su archivo de datos y ya no repiten el núcleo
+['triangular/cobranza.html|cobranza', 'triangular/delta/logistica.html|logistica', 'triangular/paginas-web.html|paginas-web'].forEach(x => {
+  const [pag, js] = x.split('|'), h = fs.readFileSync(path.join(RAIZ, pag), 'utf8');
+  ok(h.indexOf('src="/assets/kit.js"') > -1 && h.indexOf('src="/assets/kit.js"') < h.indexOf(`src="/assets/${js}.js"`) && !/new IntersectionObserver|requestAnimationFrame\(/.test(fs.readFileSync(path.join(RAIZ, `assets/${js}.js`), 'utf8')), `${js}: usa el motor del kit y no trae uno propio`);
+});
 
 // Funciones dinámicas de Cobranza: cada una en su sección, con su JS (después del núcleo) y sin animar con reduced-motion
 const cobFunciones = { hero: 'data-cob-hero', panel: 'id="panel"', antes: 'id="antes-despues"', chat: 'id="como-funciona"', tiempo: 'id="linea-tiempo"', consola: 'id="pasarelas"', flujo: 'id="flujo"', calc: 'id="calculadora"' };
@@ -390,7 +396,7 @@ Object.entries(cobFunciones).forEach(([k, marca]) => {
   ok(cobMain.includes(marca) && js && cob.indexOf(`src="/assets/cobranza-${k}.js"`) > cob.indexOf('src="/assets/cobranza.js"') && /COB\.reducir|prefers-reduced-motion/.test(js), `cobranza: la función «${k}» tiene su sección, su JS cargado tras el núcleo y respeta reduced-motion`);
 });
 ok(cob.indexOf('src="/assets/bcv.js"') > -1 && cob.indexOf('src="/assets/bcv.js"') < cob.indexOf('src="/assets/cobranza.js"') && /window\.COB\s*=/.test(cobJs), 'cobranza: bcv.js se carga antes del núcleo y el núcleo expone window.COB');
-ok(!/<section id="linea-tiempo"[^>]*class="[^"]*cob-sec\b/.test(cobMain), 'cobranza: la línea de tiempo no usa .cob-sec (su overflow hidden rompe el sticky)');
+ok(!/<section id="linea-tiempo"[^>]*class="[^"]*kit-sec(?![\w-])/.test(cobMain), 'cobranza: la línea de tiempo no usa .kit-sec (su overflow hidden rompe el sticky)');
 ok(/Ejemplo ilustrativo/.test(texto(cobMain)) && (texto(cobMain).match(/Ejemplo ilustrativo/g) || []).length >= 6, 'cobranza: las maquetas con datos de ejemplo dicen «Ejemplo ilustrativo»');
 
 // /triangular/delta/logistica (app Delta Logística, línea Triangular): precios exactos del dueño, las 42 funciones con su plan,
@@ -400,7 +406,7 @@ const logMain = logHtml.slice(logHtml.indexOf('<main'), logHtml.indexOf('</main>
 const logTxt = texto(logMain);
 const logJs = fs.readFileSync(path.join(RAIZ, 'assets/logistica.js'), 'utf8');
 const vercelRed = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vercel.json'), 'utf8')).redirects;
-ok(/class="linea-tri log"/.test(logMain) && /<span class="log-marca log-grad">Logística<\/span>/.test(logMain) && /Cuánto te deja cada viaje\./.test(logTxt), 'logística: línea Triangular, H1 «Logística» y la frase «Cuánto te deja cada viaje.»');
+ok(/class="kit linea-tri log"/.test(logMain) && /<span class="log-marca kit-grad">Logística<\/span>/.test(logMain) && /Cuánto te deja cada viaje\./.test(logTxt), 'logística: línea Triangular, H1 «Logística» y la frase «Cuánto te deja cada viaje.»');
 ok(!/próximamente|avísame|cuando esté list/i.test(texto(logHtml)) && !/pr%C3%B3ximamente|av%C3%ADsame/i.test(logHtml), 'logística: no dice «Próximamente» ni «avísame cuando esté listo» (tampoco en los mensajes de WhatsApp)');
 ['$30', '$90', '$210', '$14', '$6', '$2', '$300', '$900', '$2.100', '$25', '$75', '$175'].forEach(p => ok(new RegExp('(?<![\\d.,$])' + p.replace(/[$.]/g, '\\$&') + '(?![\\d.,])').test(logTxt), `logística: la tabla muestra el precio ${p}`));
 ok(!/\d,99/.test(logTxt), 'logística: los precios no se pasan a ,99');
@@ -421,8 +427,8 @@ logEfectos.forEach(k => {
 });
 ok(logHtml.indexOf('src="/assets/bcv.js"') > -1 && logHtml.indexOf('src="/assets/bcv.js"') < logHtml.indexOf('src="/assets/logistica.js"') && /window\.LOG\s*=/.test(logJs), 'logística: bcv.js se carga antes del núcleo y el núcleo expone window.LOG');
 ok((logTxt.match(/Ejemplo ilustrativo/g) || []).length >= 7, 'logística: las maquetas con datos de ejemplo dicen «Ejemplo ilustrativo»');
-ok(/data-paralaje/.test(logMain) && /log-mesh/.test(logMain) && /log-vidrio/.test(logMain) && /prefers-reduced-motion: reduce/.test(logJs), 'logística: malla de degradados, vidrio y paralaje (sin paralaje con reduced-motion)');
-ok(!/<section id="viaje"[^>]*class="[^"]*\blog-sec(?![\w-])/.test(logMain), 'logística: #viaje no usa .log-sec (su overflow hidden rompe el sticky)');
+ok(/data-paralaje/.test(logMain) && /kit-mesh/.test(logMain) && /kit-vidrio/.test(logMain) && /KIT\.reducir/.test(logJs), 'logística: malla de degradados, vidrio y paralaje (sin paralaje con reduced-motion)');
+ok(!/<section id="viaje"[^>]*class="[^"]*\bkit-sec(?![\w-])/.test(logMain), 'logística: #viaje no usa .kit-sec (su overflow hidden rompe el sticky)');
 ok(/wa\.me\/584244125386\?text=Hola%20F%26V%2C%20quiero%20saber%20de%20Delta%20Log%C3%ADstica/.test(logMain) && ['B%C3%A1sico', 'Intermedio', 'Avanzado'].every(p => logMain.includes('me%20interesa%20Log%C3%ADstica%2C%20plan%20' + p)) && /href="\/triangular\/delta"/.test(logMain), 'logística: WhatsApp general y por plan, y enlace a todas las apps de Delta');
 ok(!fs.existsSync(path.join(RAIZ, 'triangular/flet-app.html')) && vercelRed.some(r => r.source === '/triangular/flet-app' && r.destination === '/triangular/delta/logistica' && r.permanent), 'logística: /triangular/flet-app redirige (301) a /triangular/delta/logistica');
 ok(/node tests\/logistica\.test\.js/.test(JSON.parse(fs.readFileSync(path.join(RAIZ, 'package.json'), 'utf8')).scripts.test), 'logística: la prueba de la calculadora corre en npm test');
@@ -435,8 +441,8 @@ const webMain = webHtml.slice(webHtml.indexOf('<main'), webHtml.indexOf('</main>
 const webTxt = texto(webMain);
 const webSec = id => { const i = webMain.search(new RegExp('<section id="' + id + '"')); return i < 0 ? '' : texto(webMain.slice(i, webMain.indexOf('</section>', i))); };
 const webJs = fs.readFileSync(path.join(RAIZ, 'assets/paginas-web.js'), 'utf8');
-ok(/<main id="main-content" class="linea-tri web" data-web>/.test(webHtml), 'páginas web: <main> de la línea Triangular con data-web');
-ok(/<h1[^>]*>Tu página web, <span class="web-grad">lista para vender\.<\/span><\/h1>/.test(webMain) && webTxt.includes('Tu página web, lista para vender.'), 'páginas web: título «Tu página web, lista para vender.»');
+ok(/<main id="main-content" class="kit linea-tri web" data-kit data-kit-malla-fija data-web>/.test(webHtml), 'páginas web: <main> de la línea Triangular con data-web');
+ok(/<h1[^>]*>Tu página web, <span class="kit-grad">lista para vender\.<\/span><\/h1>/.test(webMain) && webTxt.includes('Tu página web, lista para vender.'), 'páginas web: título «Tu página web, lista para vender.»');
 ok(webTxt.includes('Diseño a la medida, precios en dólares y bolívares, pedidos por WhatsApp y todo lo que tu negocio necesita para que te encuentren en Google. Pagas al mes, o pagas una vez y es tuya para siempre.'), 'páginas web: subtítulo exacto');
 ok(/href="#planes"[^>]*>Ver planes</.test(webMain) && />Escríbenos por WhatsApp</.test(webMain), 'páginas web: botones «Ver planes» y «Escríbenos por WhatsApp»');
 ['inicio-web', 'formas', 'planes', 'propia', 'conviene', 'funciones', 'adicionales', 'proceso', 'preguntas', 'cierre'].forEach(id => ok(new RegExp('<section id="' + id + '"').test(webMain), `páginas web: sección #${id}`));
@@ -486,7 +492,7 @@ webEfectos.forEach(k => {
 });
 ok(posScript('bcv') > -1 && posScript('bcv') < posScript('paginas-web') && /window\.WEB\s*=/.test(webJs), 'páginas web: bcv.js se carga antes del núcleo y el núcleo expone window.WEB');
 ok(webEfectos.every(k => new RegExp(`<script defer src="/assets/paginas-web-${k}\\.js"></script>`).test(webHtml)), 'páginas web: los 5 efectos se cargan con defer');
-ok(/class="web-mesh/.test(webMain) && /web-vidrio/.test(webMain) && /data-paralaje="/.test(webMain) && /prefers-reduced-motion/.test(cssTw.slice(cssTw.indexOf('/* ===== paginas-web:base ===== */'))) && /matchMedia\([^)]*prefers-reduced-motion/.test(webJs), 'páginas web: malla (web-mesh), vidrio (web-vidrio), paralaje y prefers-reduced-motion en CSS y JS');
+ok(/class="kit-mesh/.test(webMain) && /kit-vidrio/.test(webMain) && /data-paralaje="/.test(webMain) && /prefers-reduced-motion/.test(cssTw.slice(cssTw.indexOf('/* ===== paginas-web:base ===== */'))) && /KIT\.reducir/.test(webJs), 'páginas web: malla (kit-mesh), vidrio (kit-vidrio), paralaje y prefers-reduced-motion en CSS y JS');
 ok((webTxt.match(/Ejemplo ilustrativo/g) || []).length >= 1, 'páginas web: la maqueta del hero dice «Ejemplo ilustrativo»');
 ok(/node tests\/paginas-web\.test\.js/.test(JSON.parse(fs.readFileSync(path.join(RAIZ, 'package.json'), 'utf8')).scripts.test), 'páginas web: la prueba de la calculadora corre en npm test');
 ok(fs.readdirSync(path.join(RAIZ, 'triangular')).every(f => !/^_prueba/.test(f)), 'páginas web: no quedan páginas de prueba _prueba-*.html');

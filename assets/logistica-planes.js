@@ -97,7 +97,7 @@
     resN.className = 'log-planes-n';
     var resT = document.createElement('span');
     var resLink = document.createElement('a');
-    resLink.className = 'log-link log-planes-link';
+    resLink.className = 'kit-link log-planes-link';
     resLink.href = '#precios';
     resLink.textContent = 'Ver su precio';
     resLink.addEventListener('click', function () { if (actual) marcarPrecios(actual); });

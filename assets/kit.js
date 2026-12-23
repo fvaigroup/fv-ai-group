@@ -1,5 +1,5 @@
-/* Kit compartido de /hexagonal, /triangular y /nosotros: núcleo window.KIT. Generaliza el núcleo de las páginas de referencia
-   (window.COB de assets/cobranza.js y window.LOG de assets/logistica.js; patrones en docs/patrones-ui-ux.md). Los textos y datos
+/* Kit compartido: núcleo window.KIT, el único motor del sitio (M36). Cobranza, Logística y Páginas web lo usan desde sus propios archivos
+   (window.COB, window.LOG y window.WEB: solo datos y selectores; patrones en docs/patrones-ui-ux.md). Los textos y datos
    de cada página llegan por configuración desde su propio archivo (assets/hexagonal.js, triangular.js, nosotros.js); los colores
    salen de las variables CSS de la línea (--acento-1-rgb, --acento-2-rgb, --k-grad, --k-claro; CSS en los bloques kit:<clave>).
    Cada efecto vive en assets/kit-<clave>.js y se carga con defer DESPUÉS de este y ANTES del archivo de la página:
@@ -24,6 +24,7 @@
      KIT.ejemplos(dic)             datos de ejemplo de la página: llena cada [data-ej="clave"] (dentro de maquetas «Ejemplo ilustrativo»)
      KIT.selector(cfg)             selector que personaliza la página (ver abajo); KIT.sel(), KIT.datos(), KIT.alCambiar(fn)
      KIT.evento(nombre, datos)     gtag si está cargado
+     KIT.paralaje(el, v?)          registra una capa creada por un efecto (v = fracción; por defecto su data-paralaje)
      KIT.pestanas(caja)            (kit-pestanas) .elegir(x) / .actual(): elegir una pestaña desde el JS de la página
      KIT.mapa(caja)                (kit-mapa) casillas que encienden objetivos: .marcadas() / .objetivos() / .limpiar(); evento DOM «kit:mapa»
    Selector: cfg = { opciones: { id: { k: {clave: texto}, listas: {clave: [textos]}, ej: {clave: texto}, wa: 'mensaje' } }, inicial, evento }
@@ -241,22 +242,51 @@
     [].forEach.call(raiz.querySelectorAll('.kit-mesh'), function (m) { mo.observe(m); });
   }
 
-  // ---------- paralaje ----------
-  if (reducir) return;
-  var capas = [].slice.call(raiz.querySelectorAll('[data-paralaje]')).map(function (el) {
-    return { el: el, v: parseFloat(el.getAttribute('data-paralaje')) || 0, sec: el.closest('section') || raiz };
-  });
-  if (!capas.length) return;
+  // ---------- malla fija en secciones altas (más de 2 pantallas), solo con <main data-kit-malla-fija>: la malla pasa a un bloque sticky de 100vh ----------
+  // Si no, en una sección de miles de píxeles las manchas quedan arriba y abajo y nunca se ven, pero siguen animándose.
+  if (raiz.hasAttribute('data-kit-malla-fija')) {
+    var mallas = [].slice.call(raiz.querySelectorAll('.kit-sec > .kit-mesh'));
+    var clipDeOrigen = mallas.map(function (m) { return m.parentNode.classList.contains('kit-sec-clip'); });
+    var fijarMallas = function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var altos = mallas.map(function (m) { return m.parentNode.offsetHeight; }); // primero se lee todo…
+      mallas.forEach(function (m, i) { // …y después se escribe
+        var fija = altos[i] > vh * 2;
+        m.classList.toggle('kit-mesh-fija', fija);
+        m.parentNode.classList.toggle('kit-sec-clip', fija || clipDeOrigen[i]); // overflow:clip para que el sticky funcione
+      });
+    };
+    fijarMallas();
+    addEventListener('resize', porCuadro(fijarMallas), { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fijarMallas);
+  }
+
+  // ---------- paralaje: cada capa se mueve respecto al centro de su sección (o de su malla, si es fija) ----------
+  // Primero se leen todos los rectángulos (uno por sección) y después se escriben todos los transform.
+  var capas = [], escuchando = false, acotar = raiz.hasAttribute('data-kit-malla-fija');
   var pintar = porCuadro(function () {
-    var vh = window.innerHeight;
-    capas.forEach(function (c) {
-      var r = c.sec.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
+    var vh = window.innerHeight, refs = [], cajas = [];
+    var rects = capas.map(function (c) {
+      if (!c.el.isConnected) return null;
+      var ref = c.malla && c.malla.classList.contains('kit-mesh-fija') ? c.malla : c.sec, j = refs.indexOf(ref);
+      if (j === -1) { j = refs.push(ref) - 1; cajas.push(ref.getBoundingClientRect()); }
+      return cajas[j];
+    });
+    capas.forEach(function (c, i) {
+      var r = rects[i];
+      if (!r || r.bottom < -200 || r.top > vh + 200) return;
       var d = (r.top + r.height / 2) - vh / 2;
+      if (acotar) d = Math.max(-vh, Math.min(vh, d));
       c.el.style.transform = 'translate3d(0,' + (-d * c.v).toFixed(1) + 'px,0)';
     });
   });
-  addEventListener('scroll', pintar, { passive: true });
-  addEventListener('resize', pintar, { passive: true });
-  pintar();
+  function paralaje(el, v) {
+    if (reducir || !el) return;
+    if (v == null) v = parseFloat(el.getAttribute('data-paralaje')) || 0;
+    capas.push({ el: el, v: v, sec: el.closest('section') || raiz, malla: el.closest('.kit-mesh') });
+    if (!escuchando) { escuchando = true; addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar, { passive: true }); }
+    pintar();
+  }
+  window.KIT.paralaje = paralaje;
+  [].forEach.call(raiz.querySelectorAll('[data-paralaje]'), function (el) { paralaje(el); });
 })();

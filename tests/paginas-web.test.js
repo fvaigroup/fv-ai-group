@@ -12,15 +12,17 @@ function ok(c, m) { n++; if (!c) { console.error('✗ ' + m); process.exitCode =
 // ---------- núcleo window.WEB en un sandbox
 const nada = () => {};
 const lista = () => [];
-const raiz = { querySelectorAll: lista, querySelector: () => null, closest: () => null };
+const raiz = { hasAttribute: () => false, querySelectorAll: lista, querySelector: () => null, closest: () => null };
 const sandbox = {
-  document: { querySelector: s => (s === '[data-web]' ? raiz : null), documentElement: { classList: { add: nada } } },
+  document: { querySelector: s => (s === '[data-web]' || s === '[data-kit]' ? raiz : null), documentElement: { classList: { add: nada } } },
   matchMedia: () => ({ matches: false }),
   addEventListener: nada,
   setTimeout, clearTimeout
 };
 sandbox.window = sandbox;
-vm.runInNewContext(fs.readFileSync(path.join(__dirname, '../assets/paginas-web.js'), 'utf8'), sandbox);
+vm.createContext(sandbox);
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/kit.js'), 'utf8'), sandbox); // el motor común (M36)
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../assets/paginas-web.js'), 'utf8'), sandbox);
 const WEB = sandbox.WEB;
 ok(WEB && typeof WEB.mensualAl === 'function', 'el núcleo expone window.WEB');
 

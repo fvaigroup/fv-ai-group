@@ -23,9 +23,9 @@
     var celProd = '<div class="web-hero-cel-prod"><i class="web-hero-foto"></i><span><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></span></div>';
     capa.innerHTML =
       '<div class="web-hero-arma" data-web-hero-arma data-hero-fase="7" aria-hidden="true">' +
-        '<p class="web-hero-estado web-vidrio"><span class="web-hero-estado-t">▲ <span data-hero-paso>Página lista</span></span><span class="web-hero-barras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>' +
+        '<p class="web-hero-estado kit-vidrio"><span class="web-hero-estado-t">▲ <span data-hero-paso>Página lista</span></span><span class="web-hero-barras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>' +
         '<div class="web-hero-marco">' +
-          '<div class="web-nav web-vidrio web-hero-nav">' +
+          '<div class="web-nav kit-vidrio web-hero-nav">' +
             '<div class="web-nav-barra"><span class="web-nav-puntos"><i></i><i></i><i></i></span><span class="web-nav-url"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17 10V8A5 5 0 0 0 7 8v2H5v12h14V10zm-8 0V8a3 3 0 0 1 6 0v2z"/></svg><span class="web-hero-url" data-hero-url>tunegocio.com</span></span></div>' +
             '<div class="web-hero-pag">' +
               '<div class="web-hero-cab"><span class="web-hero-logo" data-hero-ini>T</span><span class="web-hero-marca" data-hero-nombre>Tu negocio</span><span class="web-hero-menu"><i></i><i></i><i></i></span></div>' +
@@ -48,7 +48,7 @@
           '</div>' +
         '</div>' +
         '<div class="web-hero-g-capa" data-paralaje="-0.05">' +
-          '<div class="web-nav-google web-vidrio web-hero-google"><span class="web-nav-g">G</span><span><b><span data-hero-nombre>Tu negocio</span> · <span data-hero-ciudad>Valencia</span></b><small data-hero-url>tunegocio.com</small></span></div>' +
+          '<div class="web-nav-google kit-vidrio web-hero-google"><span class="web-nav-g">G</span><span><b><span data-hero-nombre>Tu negocio</span> · <span data-hero-ciudad>Valencia</span></b><small data-hero-url>tunegocio.com</small></span></div>' +
         '</div>' +
       '</div>';
   }

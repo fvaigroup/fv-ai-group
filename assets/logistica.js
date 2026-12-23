@@ -1,5 +1,5 @@
-/* /triangular/delta/logistica — núcleo de la página (window.LOG): selector de flota, aparición al bajar, cifras que
-   cuentan, paralaje y utilidades para los efectos (assets/logistica-<clave>.js, cargados con defer DESPUÉS de este).
+/* /triangular/delta/logistica — datos y selector de flota (window.LOG) para los efectos (assets/logistica-<clave>.js, cargados con
+   defer DESPUÉS de este). El motor (aparición al bajar, cifras, paralaje, tecleo, tasa BCV) es assets/kit.js, que se carga antes (M36).
    Sin JS la página muestra todo su contenido (las seis flotas en lista y el respaldo estático de cada maqueta).
    Con prefers-reduced-motion: cambia la flota igual, pero sin paralaje, sin conteos y sin animaciones.
 
@@ -22,18 +22,15 @@
      LOG.bs(n)                   "Bs 1.234,56"
      LOG.contar(el, hasta, ms, fmt?, desde?)  cuenta de «desde» (0) a «hasta» en ms; fmt(v) da el texto (entero por defecto).
                                    Con reduced-motion escribe el valor final al instante. Devuelve una función para cancelar.
-   Marcado que entiende el núcleo:
-     [data-log-ve]               aparece al entrar en pantalla (clase .is-in)
-     [data-log-cuenta="37"]      cifra que cuenta al verse (opcional data-log-desde="0"); el HTML ya trae el valor final
-     [data-paralaje="0.2"]       se desplaza a esa fracción del scroll respecto al centro de su <section> (no con reduced-motion)
+   Marcado propio (el común, [data-kit-ve], [data-kit-cuenta] y [data-paralaje], es del kit):
      #flota [data-log-flota]     radios del selector de flota; [data-log-flota-escena] con [data-log-flota-sil],
                                    [data-log-flota-nombre] y [data-log-flota-texto] muestra la elegida */
 (function () {
   'use strict';
   var raiz = document.querySelector('[data-log]');
-  if (!raiz) return;
-  document.documentElement.classList.add('log-js');
-  var reducir = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var KIT = window.KIT;
+  if (!raiz || !KIT) return;
+  var reducir = KIT.reducir;
   var SVGNS = 'http://www.w3.org/2000/svg';
 
   var FLOTAS = [
@@ -49,66 +46,6 @@
     return null;
   }
 
-  // ---------- formatos ----------
-  function miles(n, dec) {
-    n = Number(n) || 0;
-    var neg = n < 0; n = Math.abs(n);
-    if (dec == null) dec = Math.round(n * 100) % 100 === 0 ? 0 : 2;
-    var s = n.toFixed(dec), p = s.split('.');
-    var ent = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    return (neg ? '-' : '') + ent + (dec ? ',' + p[1] : '');
-  }
-  function num(n) { var s = miles(n); return s.charAt(0) === '-' ? '-$' + s.slice(1) : '$' + s; }
-  function bs(n) { return 'Bs ' + miles(n, 2); }
-
-  var raf = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
-  function suave(t) { return 1 - Math.pow(1 - t, 3); }
-  function contar(el, hasta, ms, fmt, desde) {
-    if (!el) return function () {};
-    fmt = fmt || function (v) { return String(Math.round(v)); };
-    desde = desde || 0;
-    if (reducir) { el.textContent = fmt(hasta); return function () {}; }
-    var vivo = true, t0 = null, ultimo = fmt(desde);
-    el.textContent = ultimo;
-    function paso(t) {
-      if (!vivo) return;
-      if (t0 === null) t0 = t;
-      var p = Math.min(1, (t - t0) / (ms || 1200));
-      var s = fmt(desde + (hasta - desde) * suave(p));
-      if (s !== ultimo) { el.textContent = s; ultimo = s; }
-      if (p < 1) raf(paso);
-    }
-    raf(paso);
-    return function () { vivo = false; };
-  }
-  function alVer(el, fn, umbral) {
-    if (!el) return;
-    if (!('IntersectionObserver' in window)) { fn(); return; }
-    var o = new IntersectionObserver(function (es) {
-      if (es[0].isIntersecting) { o.disconnect(); fn(); }
-    }, { threshold: umbral == null ? 0.3 : umbral });
-    o.observe(el);
-  }
-  function teclear(el, texto, ms, listo) {
-    var vivo = true, i = 0;
-    if (reducir) { el.textContent = texto; if (listo) listo(); return function () {}; }
-    el.textContent = '';
-    (function paso() {
-      if (!vivo) return;
-      i++;
-      el.textContent = texto.slice(0, i);
-      if (i < texto.length) setTimeout(paso, (ms || 28) + Math.random() * 30);
-      else if (listo) listo();
-    })();
-    return function () { vivo = false; };
-  }
-  function tasa(fn) {
-    var intentos = 0;
-    (function esperar() {
-      if (window.FV_BCV) { window.FV_BCV.onChange(function (st) { if (st && st.rate) fn({ rate: st.rate, fecha: st.fecha, live: st.live }); }); return; }
-      if (++intentos < 40) setTimeout(esperar, 250);
-    })();
-  }
   function silueta(clave, clase) {
     var d = datosFlota(clave) || FLOTAS[1];
     var svg = document.createElementNS(SVGNS, 'svg');
@@ -149,7 +86,7 @@
     if (!cambio) return;
     oyentes.forEach(function (fn) { try { fn(clave, d); } catch (e) {} });
     try { raiz.dispatchEvent(new CustomEvent('log:flota', { detail: { clave: clave, datos: d } })); } catch (e) {}
-    if (origen && window.gtag) { try { gtag('event', 'logistica_flota', { flota: clave }); } catch (e) {} }
+    if (origen) KIT.evento('logistica_flota', { flota: clave });
   }
   radios.forEach(function (r, i) {
     r.addEventListener('click', function () { ponerFlota(r.getAttribute('data-log-flota'), true); });
@@ -190,61 +127,12 @@
     ponerFlota: function (clave) { ponerFlota(clave, false); },
     alCambiar: function (fn) { if (typeof fn === 'function') oyentes.push(fn); },
     silueta: silueta,
-    alVer: alVer,
-    teclear: teclear,
-    tasa: tasa,
-    num: num,
-    miles: miles,
-    bs: bs,
-    contar: contar
+    alVer: KIT.alVer,
+    teclear: KIT.teclear,
+    tasa: KIT.tasa,
+    num: KIT.num,
+    miles: KIT.miles,
+    bs: KIT.bs,
+    contar: KIT.contar
   };
-
-  // ---------- aparición suave al entrar en pantalla ----------
-  var ves = [].slice.call(raiz.querySelectorAll('[data-log-ve]'));
-  if (reducir || !('IntersectionObserver' in window)) ves.forEach(function (el) { el.classList.add('is-in'); });
-  else {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    ves.forEach(function (el) { io.observe(el); });
-  }
-
-  // ---------- cifras que cuentan (el HTML ya trae el valor final) ----------
-  [].forEach.call(raiz.querySelectorAll('[data-log-cuenta]'), function (n) {
-    var hasta = parseFloat(n.getAttribute('data-log-cuenta'));
-    var desde = parseFloat(n.getAttribute('data-log-desde')) || 0;
-    if (isNaN(hasta) || reducir || !('IntersectionObserver' in window)) return;
-    n.textContent = String(desde);
-    alVer((n.closest && n.closest('li')) || n, function () { contar(n, hasta, Math.abs(hasta - desde) > 9 ? 1400 : 900, null, desde); }, 0.5);
-  });
-
-  // ---------- las manchas de la malla (animación infinita con blur) se pausan fuera de pantalla ----------
-  if (!reducir && 'IntersectionObserver' in window) {
-    var mo = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { e.target.classList.toggle('is-pausa', !e.isIntersecting); });
-    }, { rootMargin: '150px 0px' });
-    [].forEach.call(raiz.querySelectorAll('.log-mesh'), function (m) { mo.observe(m); });
-  }
-
-  // ---------- paralaje: cada [data-paralaje] se mueve respecto al centro de su sección ----------
-  if (reducir) return;
-  var capas = [].slice.call(raiz.querySelectorAll('[data-paralaje]')).map(function (el) {
-    return { el: el, v: parseFloat(el.getAttribute('data-paralaje')) || 0, sec: el.closest('section') || raiz };
-  });
-  if (!capas.length) return;
-  var pendiente = false;
-  function pintar() {
-    pendiente = false;
-    var vh = window.innerHeight;
-    capas.forEach(function (c) {
-      var r = c.sec.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      var d = (r.top + r.height / 2) - vh / 2;
-      c.el.style.transform = 'translate3d(0,' + (-d * c.v).toFixed(1) + 'px,0)';
-    });
-  }
-  function pedir() { if (!pendiente) { pendiente = true; raf(pintar); } }
-  addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', pedir, { passive: true });
-  pintar();
 })();

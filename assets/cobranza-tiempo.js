@@ -1,5 +1,5 @@
 /* /triangular/cobranza: línea de tiempo «Así se cobra solo» (#linea-tiempo).
-   Celular, reduced-motion o sin sticky posible: lista normal (aparece con data-cob-ve del núcleo); aquí solo se cambian textos por sector.
+   Celular, reduced-motion o sin sticky posible: lista normal (aparece con data-kit-ve del núcleo); aquí solo se cambian textos por sector.
    Escritorio (≥1024 px y ≥640 px de alto): pone .is-fijo, copia las tarjetas al teléfono y, al bajar, llena el riel y marca el hito activo. */
 (function () {
   'use strict';
@@ -102,7 +102,7 @@
     hitos.forEach(function (li) {
       var t = li.querySelector('.cob-tiempo-tarjeta');
       var c = t ? t.cloneNode(true) : document.createElement('div');
-      c.classList.remove('cob-vidrio');
+      c.classList.remove('kit-vidrio');
       c.classList.add('cob-tiempo-tarjeta', 'cob-tiempo-capa');
       pantalla.appendChild(c);
       capas.push(c);

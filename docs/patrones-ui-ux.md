@@ -4,7 +4,7 @@ Referencias: **/triangular/cobranza** (`triangular/cobranza.html`, `assets/cobra
 
 Revisado en el código y en el navegador a 375, 768 y 1280 px (21 dic 2026). Lo que hace buenas a estas dos páginas: **demuestran en vez de describir**. El visitante elige su caso, toca, arrastra, calcula y ve el producto funcionando con datos de ejemplo.
 
-El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js` + `assets/kit-<efecto>.js`, CSS en los bloques `kit:<clave>`). Lo usan /hexagonal, /triangular, /nosotros y el inicio (desde el 22 dic 2026; piezas propias de la home en los bloques `inicio:*`). Las dos referencias no se tocaron.
+El motor es uno solo desde el 23 dic 2026 (M36): `window.KIT` (`assets/kit.js` + `assets/kit-<efecto>.js`, CSS en los bloques `kit:<clave>`). /triangular/cobranza, /triangular/delta/logistica y /triangular/paginas-web ya no traen copia propia: `window.COB`, `window.LOG` y `window.WEB` solo guardan sus datos y selectores, sus piezas comunes usan `.kit-*` y `[data-kit-ve]`, y lo que hacen distinto está en el bloque `apps:base`. Donde este documento diga `.cob-`, `.log-` o `.web-` seguido de sec, caja, mesh, mancha, velo, vidrio, etq, h2, intro, btn, link, nota, botones, grid o tarjeta, léase `.kit-`.
 
 ---
 
