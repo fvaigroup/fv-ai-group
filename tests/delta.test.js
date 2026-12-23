@@ -52,7 +52,8 @@ ok(!/\busted\b/i.test(txt), 'trato de «tú»');
 ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:5">Delta<\/span><span class="kit-titular">Todas las apps de tu negocio, hechas para trabajar juntas\.<\/span><\/h1>/.test(main), 'un solo H1 con DELTA y el titular');
 ok(txt.includes('Delta es la familia de apps de F&V AI Group. Empiezas con la que tu negocio necesita hoy y sumas otra cuando crezca.'), 'conserva el párrafo de portada');
 const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-ok(ids.join(',') === 'portada,esencial,problema,apps,antes-despues,arma,como-empiezas,preguntas,cierre', 'secciones en orden (' + ids.join(',') + ')');
+// capas (M20) y antes-despues (M27) dependen de su interruptor en data/mejoras.json
+ok(ids.filter(i => !['capas', 'antes-despues'].includes(i)).join(',') === 'portada,esencial,problema,apps,arma,como-empiezas,preguntas,cierre', 'secciones en orden (' + ids.join(',') + ')');
 ok(['cobranza', 'logistica', 'cont-app', 'dist-app'].every(i => main.includes('<article id="' + i + '"')), 'un bloque por app');
 ok((main.match(/data-kit-sel="/g) || []).length === 4 && (main.match(/data-kit-sel-panel="/g) || []).length === 5, 'selector de 4 opciones (+ inicio sin elegir)');
 ['Los cobros del mes', 'Los viajes de mis camiones', 'Las facturas y cuentas', 'Los pedidos y el almacén', '¿Qué llevas hoy en cuaderno o Excel?'].forEach(t => ok(txt.includes(t), 'selector: «' + t + '»'));
