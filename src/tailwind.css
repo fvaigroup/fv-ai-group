@@ -5628,6 +5628,8 @@ html:not(.kit-js) .cs .kit-tiempo-pant { display: none; } /* sin JS las pantalla
 .cp-dia-a .cp-dia-f { border: 1px dashed rgba(255, 255, 255, .2); background: rgba(255, 255, 255, .03); }
 .cp-dia-a .cp-dia-f b { color: #cbd5e1; }
 .cp-dia-d .cp-dia-f { border: 1px solid rgba(var(--k1), .3); background: rgba(var(--k1), .07); }
+/* La capa de arriba necesita fondo opaco: el de .kit-antes-caos (kit) es una declaración inválida y el navegador la descarta; aquí las dos capas llevan texto en el mismo sitio */
+.cp .kit-antes-caos { background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .03) 0 1px, transparent 1px 28px), #0b0c10; }
 .cp-dia-pie { margin: .3rem 0 0; color: var(--k-claro); font: 600 .8125rem/1.4 'Space Grotesk', sans-serif; }
 .cp-caos-nota { right: 8%; bottom: 7%; max-width: 12rem; }
 @media (max-width: 639px) { .cp-dia-f { grid-template-columns: 2.8rem minmax(0, 1fr); } .cp-dia-f .kit-pill { grid-column: 2; justify-self: start; } .cp-caos-nota { right: 5%; bottom: 3%; } }
