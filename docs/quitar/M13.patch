@@ -1,12 +1,12 @@
 diff --git a/404.html b/404.html
-index 076ec44..048e12c 100644
+index dd35b14..048e12c 100644
 --- a/404.html
 +++ b/404.html
 @@ -281,7 +281,6 @@
  <div id="mouse-spotlight"></div>
  
  <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -22,13 +22,13 @@ index 076ec44..048e12c 100644
        </div>
 diff --git a/assets/pausa.js b/assets/pausa.js
 deleted file mode 100644
-index c17ac79..0000000
+index 58ef634..0000000
 --- a/assets/pausa.js
 +++ /dev/null
 @@ -1,39 +0,0 @@
 -/* M13: botón «Pausar movimiento» del pie, recordado entre páginas (localStorage «fv-pausa»).
 -   En pausa el sitio se comporta como si el equipo pidiera menos movimiento: matchMedia lo dice así a los demás scripts y las reglas CSS
--   de prefers-reduced-motion se aplican. Va primero y sin defer (al inicio del encabezado, ~2 KB) para que los demás ya lo encuentren hecho.
+-   de prefers-reduced-motion se aplican. Va primero (defer, al inicio del encabezado: no frena la página) para que los demás ya lo encuentren hecho.
 -   Si el equipo ya pide menos movimiento, el botón no hace falta y no se muestra. */
 -(function () {
 -  'use strict';
@@ -66,14 +66,14 @@ index c17ac79..0000000
 -  });
 -})();
 diff --git a/calculadora-roi.html b/calculadora-roi.html
-index dbbcf5b..2a93195 100644
+index fc4612b..2a93195 100644
 --- a/calculadora-roi.html
 +++ b/calculadora-roi.html
 @@ -304,7 +304,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -88,14 +88,14 @@ index dbbcf5b..2a93195 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/calculadora.html b/calculadora.html
-index a9b588c..3dea05b 100644
+index 4feb1fb..3dea05b 100644
 --- a/calculadora.html
 +++ b/calculadora.html
 @@ -286,7 +286,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -110,14 +110,14 @@ index a9b588c..3dea05b 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/casos.html b/casos.html
-index a021163..e0f1c8e 100644
+index bc98fed..e0f1c8e 100644
 --- a/casos.html
 +++ b/casos.html
 @@ -263,7 +263,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="nosotros" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -132,14 +132,14 @@ index a021163..e0f1c8e 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/club.html b/club.html
-index 612ce0d..390de82 100644
+index 8cee93a..390de82 100644
 --- a/club.html
 +++ b/club.html
 @@ -592,7 +592,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -154,14 +154,14 @@ index 612ce0d..390de82 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/condominio.html b/condominio.html
-index 8a351f8..8760c4b 100644
+index 4f35b5d..8760c4b 100644
 --- a/condominio.html
 +++ b/condominio.html
 @@ -574,7 +574,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -176,14 +176,14 @@ index 8a351f8..8760c4b 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/contacto.html b/contacto.html
-index 9970f8a..b51b08c 100644
+index 003cadb..b51b08c 100644
 --- a/contacto.html
 +++ b/contacto.html
 @@ -402,7 +402,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="contacto" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -198,14 +198,14 @@ index 9970f8a..b51b08c 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/ejecutivos.html b/ejecutivos.html
-index 6acd981..cc0db17 100644
+index 595a193..cc0db17 100644
 --- a/ejecutivos.html
 +++ b/ejecutivos.html
 @@ -328,7 +328,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página para dueños de empresa y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -220,14 +220,14 @@ index 6acd981..cc0db17 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/gym.html b/gym.html
-index d7e652b..c0aa06a 100644
+index a6577aa..c0aa06a 100644
 --- a/gym.html
 +++ b/gym.html
 @@ -574,7 +574,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -242,14 +242,14 @@ index d7e652b..c0aa06a 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/hexagonal.html b/hexagonal.html
-index ac8216a..fc1c4a4 100644
+index 2b82d5b..fc1c4a4 100644
 --- a/hexagonal.html
 +++ b/hexagonal.html
 @@ -384,7 +384,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="hexagonal" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -303,14 +303,14 @@ index ac8216a..fc1c4a4 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/hexagonal/capacitacion.html b/hexagonal/capacitacion.html
-index 15dea49..acaccb5 100644
+index e15e293..acaccb5 100644
 --- a/hexagonal/capacitacion.html
 +++ b/hexagonal/capacitacion.html
 @@ -364,7 +364,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="hexagonal" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -325,14 +325,14 @@ index 15dea49..acaccb5 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/hexagonal/consultoria.html b/hexagonal/consultoria.html
-index 96e231c..8071abd 100644
+index ea31fbc..8071abd 100644
 --- a/hexagonal/consultoria.html
 +++ b/hexagonal/consultoria.html
 @@ -365,7 +365,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="hexagonal" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -366,14 +366,14 @@ index 96e231c..8071abd 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/index.html b/index.html
-index e66c63c..b3ecf96 100644
+index d8a8c9a..b3ecf96 100644
 --- a/index.html
 +++ b/index.html
 @@ -178,7 +178,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="inicio" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -448,14 +448,14 @@ index e66c63c..b3ecf96 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/nosotros.html b/nosotros.html
-index 98672dc..8da0027 100644
+index 44117dc..8da0027 100644
 --- a/nosotros.html
 +++ b/nosotros.html
 @@ -319,7 +319,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="nosotros" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -552,23 +552,23 @@ index c4530e6..fbf9238 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/partials/header.html b/partials/header.html
-index 3c4a52d..4a5b99b 100644
+index c3ae59d..4a5b99b 100644
 --- a/partials/header.html
 +++ b/partials/header.html
 @@ -1,4 +1,3 @@
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <!-- mejora:fin -->
  <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
 diff --git a/privacidad.html b/privacidad.html
-index f5f658b..657c3e7 100644
+index 222e5f4..657c3e7 100644
 --- a/privacidad.html
 +++ b/privacidad.html
 @@ -178,7 +178,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -583,14 +583,14 @@ index f5f658b..657c3e7 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/productos.html b/productos.html
-index af4fce1..4dec142 100644
+index 3c6e9db..4dec142 100644
 --- a/productos.html
 +++ b/productos.html
 @@ -450,7 +450,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" wa="Hola F&V, vengo de la página de Productos y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -605,14 +605,14 @@ index af4fce1..4dec142 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/productos/asistente-ia.html b/productos/asistente-ia.html
-index a0c8d2e..f25dc84 100644
+index fdfcc9f..f25dc84 100644
 --- a/productos/asistente-ia.html
 +++ b/productos/asistente-ia.html
 @@ -232,7 +232,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Asistente IA de WhatsApp y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -627,14 +627,14 @@ index a0c8d2e..f25dc84 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/productos/caja-clara.html b/productos/caja-clara.html
-index 866c4d6..2d1803a 100644
+index ad0ae43..2d1803a 100644
 --- a/productos/caja-clara.html
 +++ b/productos/caja-clara.html
 @@ -232,7 +232,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Caja Clara y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -649,14 +649,14 @@ index 866c4d6..2d1803a 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/productos/mis-finanzas-claras.html b/productos/mis-finanzas-claras.html
-index 0bb6bf5..d709a2d 100644
+index c0f28c8..d709a2d 100644
 --- a/productos/mis-finanzas-claras.html
 +++ b/productos/mis-finanzas-claras.html
 @@ -232,7 +232,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Mis Finanzas Claras y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -671,14 +671,14 @@ index 0bb6bf5..d709a2d 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/productos/plan-arranque.html b/productos/plan-arranque.html
-index 8455ef1..400e4e6 100644
+index dd6f661..400e4e6 100644
 --- a/productos/plan-arranque.html
 +++ b/productos/plan-arranque.html
 @@ -232,7 +232,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Plan Arranque y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -693,14 +693,14 @@ index 8455ef1..400e4e6 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/productos/tablero-ejecutivo.html b/productos/tablero-ejecutivo.html
-index 6862893..9584a0c 100644
+index f19cdb1..9584a0c 100644
 --- a/productos/tablero-ejecutivo.html
 +++ b/productos/tablero-ejecutivo.html
 @@ -232,7 +232,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Tablero Ejecutivo y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -715,14 +715,14 @@ index 6862893..9584a0c 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/productos/taller-plata-clara.html b/productos/taller-plata-clara.html
-index eed3670..0776245 100644
+index cf02ad0..0776245 100644
 --- a/productos/taller-plata-clara.html
 +++ b/productos/taller-plata-clara.html
 @@ -248,7 +248,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Taller «La plata de tu negocio clara» y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -737,14 +737,14 @@ index eed3670..0776245 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios.html b/servicios.html
-index 4485f05..7646c64 100644
+index 8009081..7646c64 100644
 --- a/servicios.html
 +++ b/servicios.html
 @@ -455,7 +455,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" wa="Hola F&V, vengo de la página de Servicios y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -759,14 +759,14 @@ index 4485f05..7646c64 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/acompanamiento.html b/servicios/acompanamiento.html
-index 19f705d..436bd74 100644
+index a2cef6a..436bd74 100644
 --- a/servicios/acompanamiento.html
 +++ b/servicios/acompanamiento.html
 @@ -250,7 +250,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Acompañamiento Continuo y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -781,14 +781,14 @@ index 19f705d..436bd74 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/agente-ia.html b/servicios/agente-ia.html
-index d5e1cf8..28052f4 100644
+index a304c26..28052f4 100644
 --- a/servicios/agente-ia.html
 +++ b/servicios/agente-ia.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Agente de IA a medida y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -803,14 +803,14 @@ index d5e1cf8..28052f4 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/asesor-financiero.html b/servicios/asesor-financiero.html
-index 56127cd..98dbedc 100644
+index 7cdc812..98dbedc 100644
 --- a/servicios/asesor-financiero.html
 +++ b/servicios/asesor-financiero.html
 @@ -232,7 +232,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Asesor financiero con IA y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -825,14 +825,14 @@ index 56127cd..98dbedc 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/conciliacion-automatica.html b/servicios/conciliacion-automatica.html
-index 64ed842..a18980c 100644
+index 11a955c..a18980c 100644
 --- a/servicios/conciliacion-automatica.html
 +++ b/servicios/conciliacion-automatica.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Conciliación Automática y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -847,14 +847,14 @@ index 64ed842..a18980c 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/desarrollo-a-medida.html b/servicios/desarrollo-a-medida.html
-index 5821979..56e10d3 100644
+index 6c215f2..56e10d3 100644
 --- a/servicios/desarrollo-a-medida.html
 +++ b/servicios/desarrollo-a-medida.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Desarrollo a medida y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -869,14 +869,14 @@ index 5821979..56e10d3 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/diagnostico.html b/servicios/diagnostico.html
-index 1388cbe..565218c 100644
+index 7c03c73..565218c 100644
 --- a/servicios/diagnostico.html
 +++ b/servicios/diagnostico.html
 @@ -280,7 +280,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Diagnóstico «¿En qué se va la plata de su empresa?» y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -891,14 +891,14 @@ index 1388cbe..565218c 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/dynamics-365.html b/servicios/dynamics-365.html
-index 9708bdb..56b4113 100644
+index 84e384f..56b4113 100644
 --- a/servicios/dynamics-365.html
 +++ b/servicios/dynamics-365.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Dynamics 365 Sales / Customer Service y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -913,14 +913,14 @@ index 9708bdb..56b4113 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/ecosistema-automatizacion.html b/servicios/ecosistema-automatizacion.html
-index c3297ab..0227c36 100644
+index 6c721a4..0227c36 100644
 --- a/servicios/ecosistema-automatizacion.html
 +++ b/servicios/ecosistema-automatizacion.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Ecosistema de Automatización y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -935,14 +935,14 @@ index c3297ab..0227c36 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/finanzas-ia-sede.html b/servicios/finanzas-ia-sede.html
-index 64e462a..8861637 100644
+index 1656679..8861637 100644
 --- a/servicios/finanzas-ia-sede.html
 +++ b/servicios/finanzas-ia-sede.html
 @@ -232,7 +232,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Finanzas con IA en su sede y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -957,14 +957,14 @@ index 64e462a..8861637 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/formacion-ejecutiva.html b/servicios/formacion-ejecutiva.html
-index d0717ad..b020d5f 100644
+index 52eb0ba..b020d5f 100644
 --- a/servicios/formacion-ejecutiva.html
 +++ b/servicios/formacion-ejecutiva.html
 @@ -256,7 +256,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Formación ejecutiva 1 a 1 y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -979,14 +979,14 @@ index d0717ad..b020d5f 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/formacion-equipo.html b/servicios/formacion-equipo.html
-index edf669b..12c4d29 100644
+index 48bcc1a..12c4d29 100644
 --- a/servicios/formacion-equipo.html
 +++ b/servicios/formacion-equipo.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Formación para su equipo y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1001,14 +1001,14 @@ index edf669b..12c4d29 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/masterclass-privada.html b/servicios/masterclass-privada.html
-index 62a5cdb..2c08a09 100644
+index f769f13..2c08a09 100644
 --- a/servicios/masterclass-privada.html
 +++ b/servicios/masterclass-privada.html
 @@ -233,7 +233,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Masterclass privada y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1023,14 +1023,14 @@ index 62a5cdb..2c08a09 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/odoo-community.html b/servicios/odoo-community.html
-index e6a234b..0923409 100644
+index 3ed9c51..0923409 100644
 --- a/servicios/odoo-community.html
 +++ b/servicios/odoo-community.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Implementación Odoo Community y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1045,14 +1045,14 @@ index e6a234b..0923409 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/reportes-whatsapp.html b/servicios/reportes-whatsapp.html
-index 2c5a5f0..ffbf938 100644
+index 025f946..ffbf938 100644
 --- a/servicios/reportes-whatsapp.html
 +++ b/servicios/reportes-whatsapp.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Reportes automáticos por WhatsApp y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1067,14 +1067,14 @@ index 2c5a5f0..ffbf938 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/sprint-automatizacion.html b/servicios/sprint-automatizacion.html
-index 2bb1e70..a6e33a6 100644
+index 3f88264..a6e33a6 100644
 --- a/servicios/sprint-automatizacion.html
 +++ b/servicios/sprint-automatizacion.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Sprint de Automatización y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1089,14 +1089,14 @@ index 2bb1e70..a6e33a6 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/tablero-gerencial.html b/servicios/tablero-gerencial.html
-index d723540..d4bca2c 100644
+index a354cbf..d4bca2c 100644
 --- a/servicios/tablero-gerencial.html
 +++ b/servicios/tablero-gerencial.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Tablero Gerencial y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1111,14 +1111,14 @@ index d723540..d4bca2c 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/servicios/web-corporativa-crm.html b/servicios/web-corporativa-crm.html
-index 8ea2b3d..18f1aac 100644
+index 8385fd8..18f1aac 100644
 --- a/servicios/web-corporativa-crm.html
 +++ b/servicios/web-corporativa-crm.html
 @@ -226,7 +226,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Web Corporativa + CRM y tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1133,14 +1133,14 @@ index 8ea2b3d..18f1aac 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/terminos.html b/terminos.html
-index 28a9a6e..3266488 100644
+index fdea454..3266488 100644
 --- a/terminos.html
 +++ b/terminos.html
 @@ -260,7 +260,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1203,14 +1203,14 @@ index afbfce7..764ec8d 100644
    ok(JSON.stringify(lista) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: la lista de respaldo (sin JS y lectores de pantalla) trae los mismos lados`);
    ok(/<linearGradient id="grad-\w+" gradientUnits="userSpaceOnUse" x1="\d+" y1="\d+" x2="\d+" y2="\d+">/.test(f.html), `${f.k}: el degradado es userSpaceOnUse con coordenadas absolutas (si no, los lados horizontales desaparecen)`);
 diff --git a/triangular.html b/triangular.html
-index 92215c4..b5efdbf 100644
+index 2f4e33d..f232c3e 100644
 --- a/triangular.html
 +++ b/triangular.html
 @@ -389,7 +389,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1246,14 +1246,14 @@ index 92215c4..b5efdbf 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/triangular/cobranza.html b/triangular/cobranza.html
-index b7e07b9..bf10eda 100644
+index c6c5f68..bf10eda 100644
 --- a/triangular/cobranza.html
 +++ b/triangular/cobranza.html
 @@ -372,7 +372,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1268,14 +1268,14 @@ index b7e07b9..bf10eda 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/triangular/cont-app.html b/triangular/cont-app.html
-index d7ed3e2..4884d57 100644
+index 6746e85..4884d57 100644
 --- a/triangular/cont-app.html
 +++ b/triangular/cont-app.html
 @@ -330,7 +330,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1290,14 +1290,14 @@ index d7ed3e2..4884d57 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/triangular/cursos.html b/triangular/cursos.html
-index 4b8e8c2..87e5a21 100644
+index 8f15094..87e5a21 100644
 --- a/triangular/cursos.html
 +++ b/triangular/cursos.html
 @@ -338,7 +338,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1312,14 +1312,14 @@ index 4b8e8c2..87e5a21 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/triangular/cursos/finanzas-con-ia.html b/triangular/cursos/finanzas-con-ia.html
-index e78f8ba..b5116ca 100644
+index f0627e9..b5116ca 100644
 --- a/triangular/cursos/finanzas-con-ia.html
 +++ b/triangular/cursos/finanzas-con-ia.html
 @@ -360,7 +360,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1334,14 +1334,14 @@ index e78f8ba..b5116ca 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/triangular/delta.html b/triangular/delta.html
-index 3a6ed7b..11d0ec9 100644
+index 4b9d5c4..11d0ec9 100644
 --- a/triangular/delta.html
 +++ b/triangular/delta.html
 @@ -430,7 +430,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1356,14 +1356,14 @@ index 3a6ed7b..11d0ec9 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/triangular/delta/logistica.html b/triangular/delta/logistica.html
-index ded2fb8..7c62428 100644
+index 9d2e820..7c62428 100644
 --- a/triangular/delta/logistica.html
 +++ b/triangular/delta/logistica.html
 @@ -327,7 +327,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1378,14 +1378,14 @@ index ded2fb8..7c62428 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/triangular/dist-app.html b/triangular/dist-app.html
-index 6468f44..b8466dc 100644
+index b14bf72..b8466dc 100644
 --- a/triangular/dist-app.html
 +++ b/triangular/dist-app.html
 @@ -330,7 +330,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
@@ -1400,14 +1400,14 @@ index 6468f44..b8466dc 100644
          <a href="/terminos" class="link-underline hover:text-slate-300 transition-colors inline-flex items-center justify-center min-h-[44px] min-w-[44px]">Términos y Condiciones</a>
        </div>
 diff --git a/triangular/paginas-web.html b/triangular/paginas-web.html
-index e7d988d..c2abf0a 100644
+index 72b6e85..c2abf0a 100644
 --- a/triangular/paginas-web.html
 +++ b/triangular/paginas-web.html
 @@ -469,7 +469,6 @@
  
  <!-- ============ HEADER ============ -->
  <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
--<script src="/assets/pausa.js"></script>
+-<script src="/assets/pausa.js" defer></script>
  <!-- mejora:inicio id="M33" pieza="fondo" -->
  <div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
  <!-- mejora:fin -->
