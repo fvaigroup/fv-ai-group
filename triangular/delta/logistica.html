@@ -516,111 +516,8 @@
   </div>
 </section>
 
-<!-- ============ ANTES Y DESPUÉS (efecto: assets/logistica-antes.js) ============ -->
-<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="log-antes-t">
-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true">
-    <span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span>
-    <span class="kit-mancha kit-mancha-3" data-paralaje="0.2"></span>
-  </div>
-  <div class="kit-caja">
-    <p class="kit-etq">Antes y después</p>
-    <h2 id="log-antes-t" class="kit-h2">Se acaba el <span class="kit-grad">«¿ya saliste?»</span> por WhatsApp.</h2>
-    <p class="kit-intro">Así se lleva hoy una flota a punta de mensajes, fotos sueltas y recibos en papel, y así se ve el mismo viaje con Logística.</p>
-<!-- log:antes:inicio -->
-    <div class="log-dos" id="log-antes-desc" data-log-antes>
-      <div class="kit-tarjeta kit-vidrio" data-kit-ve>
-        <p class="log-caja-t">Antes</p>
-        <ul class="log-lista log-mal">
-          <li>Preguntarle al chofer por WhatsApp si ya salió, si ya entregó, si ya llegó.</li>
-          <li>Las fotos de la carga y de la nota de entrega, perdidas en el chat.</li>
-          <li>Los gastos del viaje en recibos de papel que llegan días después, o no llegan.</li>
-          <li>No saber cuánto dejó de verdad cada viaje, cada camión ni cada cliente.</li>
-        </ul>
-      </div>
-      <div class="kit-tarjeta kit-vidrio" data-kit-ve>
-        <p class="log-caja-t">Con Logística</p>
-        <ul class="log-lista log-bien">
-          <li>El chofer toca «Salí», «Entregué» y «Llegué»: queda la hora exacta de cada paso.</li>
-          <li>Las fotos quedan unidas al viaje sin que nadie las ordene.</li>
-          <li>Los gastos se cargan desde la vía, con foto del recibo y en el momento.</li>
-          <li>La ganancia de cada viaje: la tarifa menos combustible, peajes, viáticos y pago al fletero.</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="log-antes-env" data-log-antes-env hidden>
-      <div class="log-antes-marco kit-vidrio" data-log-antes-marco>
-        <input type="range" class="log-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y con Logística" aria-describedby="log-antes-desc" aria-valuetext="Se ve 50 % de antes y 50 % con Logística" data-log-antes-rango>
-
-        <!-- Capa de abajo: con Logística (tablero ordenado). Las cifras las escribe assets/logistica-antes.js -->
-        <div class="log-antes-capa log-antes-despues" aria-hidden="true">
-          <p class="log-antes-etq log-antes-etq-d">Con Logística</p>
-          <div class="log-antes-cab">
-            <span class="log-antes-ini">TT</span>
-            <div><p class="log-antes-org">Tu Transporte</p><p class="log-antes-sub">Tablero de viajes · <span data-log-antes-flota>Camión 350</span></p></div>
-          </div>
-          <ul class="log-antes-estados">
-            <li><small>Programado</small><b data-log-antes-m="c0"></b></li>
-            <li><small>En ruta</small><b data-log-antes-m="c1"></b></li>
-            <li><small>Entregado</small><b data-log-antes-m="c2"></b></li>
-            <li class="log-antes-cobrado"><small>Cobrado</small><b data-log-antes-m="c3"></b></li>
-          </ul>
-          <div class="log-antes-cuerpo">
-            <ul class="log-antes-viajes">
-              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Valencia → Caracas</b><small>Salí 6:42 · Entregué 10:15</small></span><span class="log-antes-pill log-antes-pill-ok">Entregado</span></li>
-              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Maracay → Barquisimeto</b><small>Salí 8:05 · foto de la carga</small></span><span class="log-antes-pill log-antes-pill-ruta">En ruta</span></li>
-              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Puerto Cabello → Valencia</b><small>Mañana 5:30</small></span><span class="log-antes-pill">Programado</span></li>
-            </ul>
-            <div class="log-antes-gan">
-              <p class="log-antes-gan-t">Valencia → Caracas</p>
-              <ul class="log-antes-gastos">
-                <li><span>Tarifa</span><b data-log-antes-m="tarifa"></b></li>
-                <li><span>Combustible <i class="log-antes-foto">foto</i></span><b data-log-antes-m="comb"></b></li>
-                <li><span>Peajes <i class="log-antes-foto">foto</i></span><b data-log-antes-m="peaje"></b></li>
-                <li><span>Viáticos <i class="log-antes-foto">foto</i></span><b data-log-antes-m="viat"></b></li>
-              </ul>
-              <p class="log-antes-res"><span>Ganancia del viaje</span><b data-log-antes-gan></b></p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Capa de arriba: antes (caos), recortada con clip-path hasta la barra -->
-        <div class="log-antes-capa log-antes-caos" aria-hidden="true">
-          <p class="log-antes-etq log-antes-etq-a">Antes</p>
-          <div class="log-antes-chat">
-            <p class="log-antes-chat-cab"><b>Choferes</b><span class="log-antes-sinleer" data-log-antes-m="sinleer"></span></p>
-            <p class="log-antes-burbuja log-antes-sale">¿ya saliste?<small>6:15</small></p>
-            <p class="log-antes-burbuja">ya voy<small>7:02</small></p>
-            <p class="log-antes-burbuja log-antes-sale">¿dónde vas?<small>9:30</small></p>
-            <p class="log-antes-burbuja log-antes-sale">mándame la foto del recibo<small>11:48</small></p>
-            <p class="log-antes-burbuja log-antes-escribe"><span></span><span></span><span></span></p>
-          </div>
-          <div class="log-antes-cuaderno">
-            <p class="log-antes-cuad-t">Viajes de la semana</p>
-            <p>Valencia–Ccs <s data-log-antes-m="n1a"></s> <span data-log-antes-m="n1b"></span></p>
-            <p>gasoil <s data-log-antes-m="n2a"></s> <span data-log-antes-m="n2b"></span> ¿?</p>
-            <p>peaje <span data-log-antes-m="n3"></span></p>
-            <p>¿le pagué al fletero?</p>
-            <p class="log-antes-cuad-tot">queda: <s data-log-antes-m="n4a"></s> <span data-log-antes-m="n4b"></span></p>
-          </div>
-          <div class="log-antes-recibo log-antes-recibo-1"><b>PEAJE</b><i></i><span data-log-antes-m="r1"></span></div>
-          <div class="log-antes-recibo log-antes-recibo-2"><b>GASOIL</b><i></i><i></i><span data-log-antes-m="r2"></span></div>
-          <div class="log-antes-recibo log-antes-recibo-3"><b>COMIDA</b><i></i><span>ilegible</span></div>
-          <p class="log-antes-nota">¿cuánto dejó ese viaje?</p>
-        </div>
-
-        <!-- Barra y perilla (decorativas: el control real es el input de arriba) -->
-        <div class="log-antes-mango" aria-hidden="true">
-          <span class="log-antes-linea"></span>
-          <span class="log-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-        </div>
-      </div>
-      <p class="log-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
-    </div>
-<!-- log:antes:fin -->
-    <p class="kit-aviso-ej">Ejemplo ilustrativo.</p>
-  </div>
-</section>
+<!-- mejora:inicio id="M27" pieza="logistica-comparador" -->
+<!-- mejora:fin -->
 
 <!-- ============ TABLERO DE VIAJES (efecto: assets/logistica-tablero.js) ============ -->
 <section id="tablero" class="kit-sec scroll-mt-28" aria-labelledby="log-tablero-t">
@@ -1543,7 +1440,8 @@
 <script defer src="/assets/kit.js"></script>
 <script defer src="/assets/logistica.js"></script>
 <script defer src="/assets/logistica-hero.js"></script>
-<script defer src="/assets/logistica-antes.js"></script>
+<!-- mejora:inicio id="M27" pieza="logistica-js" -->
+<!-- mejora:fin -->
 <script defer src="/assets/logistica-tablero.js"></script>
 <script defer src="/assets/logistica-viaje.js"></script>
 <script defer src="/assets/logistica-ganancia.js"></script>

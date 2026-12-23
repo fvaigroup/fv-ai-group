@@ -52,8 +52,8 @@ ok(!/\busted\b/i.test(txt), 'trato de «tú»');
 ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:5">Delta<\/span><span class="kit-titular">Todas las apps de tu negocio, hechas para trabajar juntas\.<\/span><\/h1>/.test(main), 'un solo H1 con DELTA y el titular');
 ok(txt.includes('Delta es la familia de apps de F&V AI Group. Empiezas con la que tu negocio necesita hoy y sumas otra cuando crezca.'), 'conserva el párrafo de portada');
 const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-// capas (M20) y antes-despues (M27) dependen de su interruptor en data/mejoras.json
-ok(ids.filter(i => !['capas', 'antes-despues'].includes(i)).join(',') === 'portada,esencial,problema,apps,arma,como-empiezas,preguntas,cierre', 'secciones en orden (' + ids.join(',') + ')');
+// capas (M20), esencial y antes-despues (M27) dependen de su interruptor en data/mejoras.json
+ok(ids.filter(i => !['capas', 'esencial', 'antes-despues'].includes(i)).join(',') === 'portada,problema,apps,arma,como-empiezas,preguntas,cierre', 'secciones en orden (' + ids.join(',') + ')');
 ok(['cobranza', 'logistica', 'cont-app', 'dist-app'].every(i => main.includes('<article id="' + i + '"')), 'un bloque por app');
 ok((main.match(/data-kit-sel="/g) || []).length === 4 && (main.match(/data-kit-sel-panel="/g) || []).length === 5, 'selector de 4 opciones (+ inicio sin elegir)');
 ['Los cobros del mes', 'Los viajes de mis camiones', 'Las facturas y cuentas', 'Los pedidos y el almacén', '¿Qué llevas hoy en cuaderno o Excel?'].forEach(t => ok(txt.includes(t), 'selector: «' + t + '»'));
@@ -81,7 +81,7 @@ ok(/wa: 'Hola F&V, quiero saber de Cont App'/.test(js) && /wa: 'Hola F&V, quiero
 
 // Precios: los del HTML son los de la fuente; ningún otro monto en el HTML
 for (const m of main.matchAll(/data-dl-precio="([BIA])">\$(\d+)</g)) ok(+m[2] === PLANES.find(p => p.k === m[1]).base, 'precio ' + m[1] + ' del HTML = fuente');
-ok(/data-kit-cuenta="(\d+)"[^>]*aria-hidden="true">\1<\/span><span class="kit-cifra-u" aria-hidden="true">al mes/.test(main) && main.includes('data-kit-cuenta="' + PLANES[0].base + '"'), 'cifra «desde $… al mes» = Básico de la fuente');
+ok(require('../scripts/mejoras').leerInterruptores().M27 || /data-kit-cuenta="(\d+)"[^>]*aria-hidden="true">\1<\/span><span class="kit-cifra-u" aria-hidden="true">al mes/.test(main) && main.includes('data-kit-cuenta="' + PLANES[0].base + '"'), 'cifra «desde $… al mes» = Básico de la fuente');
 const montos = [...new Set(txt.match(/\$\d+/g) || [])];
 ok(montos.every(x => PLANES.some(p => usd(p.base) === x)), 'solo precios de Logística en el HTML (' + montos.join(',') + ')');
 ok(/window\.LOG_PLANES = API/.test(leer('assets/logistica-calc.js')), 'logistica-calc.js expone sus precios a otras páginas');
@@ -107,7 +107,7 @@ ok(!/data-ej="[^"]+">[^<\s]/.test(main), 'el HTML no trae datos de ejemplo (los 
 // Rendimiento y kit: solo los efectos que se usan, con defer y en orden; nada de JS en línea en el body
 const cuerpo = html.slice(html.indexOf('<body'));
 ok(!/<script>(?!\s*<\/script>)/.test(cuerpo.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), 'sin JS en línea en el body');
-['kit', 'kit-vuelo', 'kit-escena', 'kit-antes', 'logistica-calc', 'delta'].reduce((prev, k) => {
+['kit', 'kit-vuelo', 'kit-escena', 'kit-antes', 'logistica-calc', 'delta'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
   const i = html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
   ok(i > prev, 'carga assets/' + k + '.js con defer y en orden'); return i;
 }, -1);

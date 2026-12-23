@@ -42,7 +42,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(!VERDE_MORADO.test(p.main) && !VERDE_MORADO.test(bloque('hexagonal:base') + bloque('hexagonal:lados')) && !VERDE_MORADO.test(leer('assets/hexagonal.js')), 'hexagonal: sin verde ni morado');
   ok(/<main id="main-content" class="kit linea-hex" data-kit>/.test(p.html), 'hexagonal: <main> con el kit en cian y naranja');
   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-  ok(ids.join(',') === 'portada,esencial,problema,antes-despues,lados,como-trabajamos,plan,calculadora,servicios,preguntas,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
+  ok(ids.filter(i => i !== 'antes-despues').join(',') === 'portada,esencial,problema,lados,como-trabajamos,plan,calculadora,servicios,preguntas,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
   ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:9">Hexagonal<\/span><span class="kit-titular">Su empresa vista desde 6 lados\.<\/span><\/h1>/.test(p.main), 'hexagonal: un solo H1 con «HEXAGONAL» y el titular');
   [
     'Línea para empresas e instituciones', 'Consultoría estratégica con inteligencia artificial para empresas e instituciones con varias áreas, sedes o junta directiva.',
@@ -70,7 +70,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   // maquetas: rotuladas, ocultas a lectores y sin JS
   ok((p.main.match(/Ejemplo ilustrativo/g) || []).length >= 2, 'hexagonal: maquetas con «Ejemplo ilustrativo»');
   ok(/class="kit-maq hxm kit-maqueta"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="kit-maq hxm/.test(p.main) || /hxm[^"]*"[^>]*aria-hidden="true"/.test(p.main), 'hexagonal: la maqueta de portada con aria-hidden');
-  ok(/<input[^>]*type="range"[^>]*data-kit-antes-rango|data-kit-antes-rango[^>]*type="range"/.test(p.main) && /class="kit-dos/.test(p.main), 'hexagonal: comparador con input range y respaldo sin JS');
+  ok(require('../scripts/mejoras').leerInterruptores().M27 || /<input[^>]*type="range"[^>]*data-kit-antes-rango|data-kit-antes-rango[^>]*type="range"/.test(p.main) && /class="kit-dos/.test(p.main), 'hexagonal: comparador con input range y respaldo sin JS');
   ok(/data-kit-tiempo/.test(p.main) && /kit-tiempo-doc/.test(p.main), 'hexagonal: línea de tiempo sobre un documento (no un teléfono)');
   ok(/data-kit-tablero\b/.test(p.main) && /data-kit-tablero-resp/.test(p.main), 'hexagonal: tablero del plan con respaldo legible');
   // hexágono: el mismo del inicio
@@ -80,7 +80,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
     ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
   ok(/abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
   // scripts: solo los que usa, con defer y en orden; nada de fx*
-  ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].reduce((prev, k) => {
+  ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
     ok(i > prev, 'hexagonal: carga assets/' + k + '.js (con defer y en orden)');
     return i;
@@ -118,7 +118,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(!CIAN_NARANJA.test(p.main) && !CIAN_NARANJA.test(bloque('triangular:base')) && !CIAN_NARANJA.test(js), 'triangular: sin cian ni naranja' + (CIAN_NARANJA.test(p.main) ? ' → «' + p.main.match(CIAN_NARANJA)[0] + '»' : ''));
   ok(/<main id="main-content" class="kit linea-tri" data-kit>/.test(p.html), 'triangular: <main> con el kit en verde y morado');
   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-  ok(ids.join(',') === 'portada,esencial,problema,triangulo,delta,antes-despues,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
+  ok(ids.filter(i => !['esencial', 'antes-despues'].includes(i)).join(',') === 'portada,problema,triangulo,delta,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
   ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
   [
     'Línea para negocios pequeños', 'Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.',
@@ -150,7 +150,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(/\.tr-app\[hidden\] \{ display: none; \}/.test(bloque('triangular:base')) && /\.trm-pant\[hidden\] \{ display: none; \}/.test(bloque('triangular:base')), 'triangular: paneles ocultos de verdad');
   // maquetas rotuladas y comparador con input range
   ok((p.main.match(/[Ee]jemplo ilustrativo/g) || []).length >= 3, 'triangular: maquetas con «Ejemplo ilustrativo»');
-  ok(/<input[^>]*type="range"[^>]*data-kit-antes-rango/.test(p.main) && /class="kit-dos/.test(p.main), 'triangular: comparador con input range y respaldo sin JS');
+  ok(require('../scripts/mejoras').leerInterruptores().M27 || /<input[^>]*type="range"[^>]*data-kit-antes-rango/.test(p.main) && /class="kit-dos/.test(p.main), 'triangular: comparador con input range y respaldo sin JS');
   ['data-evento', 'data-cta', 'data-product'].forEach(a => ok((p.main.match(new RegExp(a + '="', 'g')) || []).length >= 3, 'triangular: botones con ' + a));
   // triángulo: el mismo del inicio, en «tú»
   ok(/<!-- figura:inicio forma="tri" trato="tu" eventos="triangular"/.test(p.main) && /<article id="fig-tri"/.test(p.main), 'triangular: el triángulo del inicio con trato="tu"');
@@ -161,7 +161,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(/abrir: 0/.test(js) && /alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js), 'triangular: lado 1 abierto; al tocar un lado baja a su sección');
   ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
   // scripts: solo los que usa
-  ['bcv', 'kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-pestanas', 'kit-antes', 'figuras', 'triangular', 'triangular-calc'].reduce((prev, k) => {
+  ['bcv', 'kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-pestanas', 'kit-antes', 'figuras', 'triangular', 'triangular-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
     ok(i > prev, 'triangular: carga assets/' + k + '.js (con defer y en orden)');
     return i;

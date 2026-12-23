@@ -142,14 +142,14 @@ ok(/<a [^>]*data-cp-rec-wa/.test(main) && !/<a [^>]*data-cp-rec-wa[^>]*data-kit-
 
 // ---------- 5) estructura y textos que fija el encargo ----------
 const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-igual(ids, ['portada', 'esencial', 'formato', 'formatos', 'consulta', 'antes-despues', 'calculadora', 'como-se-prepara', 'preguntas', 'cierre'], 'las 10 secciones en el orden del encargo');
+igual(ids, ['portada', ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['esencial']), 'formato', 'formatos', 'consulta', 'antes-despues', 'calculadora', 'como-se-prepara', 'preguntas', 'cierre'], 'las 10 secciones en el orden del encargo');
 ok(/<main id="main-content" class="kit linea-hex cp" data-kit data-kit-una-escena>/.test(html), '<main> con el kit, cian y naranja y una sola maqueta en movimiento');
 ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad cp-marca" style="--kit-letras:12">Capacitación<\/span><span class="kit-titular">Su equipo aprende IA con su propio trabajo\.<\/span><\/h1>/.test(main), 'un solo H1: CAPACITACIÓN + titular');
 igual([...main.matchAll(/data-kit-sel="([^"]+)" aria-pressed="(true|false)">([^<]+)</g)].map(m => [m[1], m[2], m[3]]), [['yo', 'false', 'A mí'], ['directivos', 'false', 'A mis directivos'], ['equipo', 'false', 'A mi equipo']], 'selector «¿A quién quiere formar?»: las 3 opciones, ninguna elegida');
 ok((main.match(/data-kit-sel-panel="(base|yo|directivos|equipo)"/g) || []).length === 4, 'una pantalla de la maqueta por opción (y la de inicio)');
 [
   'Formación en IA para empresas', '¿A quién quiere formar?', 'Ver qué formato me sirve', 'Escribir por WhatsApp',
-  'formatos', 'desde', 'Su sede o nuestra oficina', 'propias herramientas',
+  'formatos', ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['desde', 'Su sede o nuestra oficina']), 'propias herramientas',
   'Pruebe una consulta', 'Administración', 'Ventas', 'Operaciones', 'Gerencia',
   'No ponga datos confidenciales en una herramienta de IA sin revisar antes su configuración.',
   'Esta página no se conecta a ninguna IA.',

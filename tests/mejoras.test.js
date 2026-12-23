@@ -23,7 +23,7 @@ fuentes.forEach(([f, h]) => {
   ok(nueva !== antes, `${f}: la versión nueva y la anterior son distintas`);
   ok(M.insertarMejoras(antes, f, todas(true)) === nueva && M.insertarMejoras(nueva, f, todas(false)) === antes, `${f}: se puede ir y volver sin pérdidas`);
   [nueva, antes].forEach(x => {
-    const ids = [...x.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+    const ids = [...x.replace(/<!--[\s\S]*?-->/g, '').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
     ok(new Set(ids).size === ids.length, `${f}: sin id repetidos (${ids.filter((v, i) => ids.indexOf(v) !== i).join(', ')})`);
     [...x.matchAll(/<script[^>]+src="(\/assets\/[^"]+)"/g)].forEach(m => ok(fs.existsSync(path.join(RAIZ, m[1])), `${f}: existe ${m[1]}`));
   });

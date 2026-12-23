@@ -1,0 +1,14 @@
+.m27{position:relative;display:grid;margin:2.75rem 0 0;padding:0;list-style:none;isolation:isolate}
+.m27 li{--l:calc(1 - var(--p,1));padding:1.35rem 1.4rem;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(48,58,76,.92),rgba(18,23,33,.94));opacity:calc(.55 + var(--p,1)*.45)}
+.m27 b{display:block;color:#fff;font:700 1.15rem/1.3 'Plus Jakarta Sans','Geist',sans-serif}.m27 span{display:block;margin-top:.35rem;color:#cbd5e1}
+.m27::before{content:"";position:absolute;z-index:-1;inset:-45% -10%;background:radial-gradient(ellipse 24% 50% at 24% 50%,rgba(0,255,255,.3),transparent),radial-gradient(ellipse 24% 50% at 76% 50%,rgba(255,140,0,.28),transparent);opacity:var(--p,1)}
+.m27-1{border-radius:1.2rem 1.2rem 0 0;transform:translate(calc(var(--l)*-3%),calc(var(--l)*-1rem)) rotate(calc(var(--l)*-2deg))}.m27-2{border-top:0!important;transform:translateX(calc(var(--l)*3%)) rotate(calc(var(--l)*1.5deg))}.m27-3{border-top:0!important;border-radius:0 0 1.2rem 1.2rem;transform:translate(calc(var(--l)*-2%),calc(var(--l)*1rem)) rotate(calc(var(--l)*-1.5deg))}
+.m27::after{content:"";height:3px;margin-top:1rem;border-radius:3px;background:linear-gradient(90deg,#00FFFF,#fff,#FF8C00);transform:scaleX(var(--p,1));transform-origin:0 50%}
+.m27-pie{margin:1rem 0 0;color:#fff;font:700 1.05rem/1.4 'Space Grotesk',sans-serif}
+@media (min-width:768px){
+  .m27{grid-template-columns:repeat(3,1fr)}.m27::after{grid-column:1/-1}.m27 li{min-height:8.5rem;padding:1.6rem 1.7rem}
+  .m27-1{border-radius:1.2rem 0 0 1.2rem;transform:translate(calc(var(--l)*-1.5rem),calc(var(--l)*-1.4rem)) rotate(calc(var(--l)*-4deg))}
+  .m27-2{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;transform:translateY(calc(var(--l)*1.8rem)) rotate(calc(var(--l)*3deg))}
+  .m27-3{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;border-radius:0 1.2rem 1.2rem 0;transform:translate(calc(var(--l)*1.5rem),calc(var(--l)*-1rem)) rotate(calc(var(--l)*5deg))}
+}
+@media (prefers-reduced-motion:reduce){.m27 li,.m27::after,.m27::before{transform:none!important;opacity:1!important}}

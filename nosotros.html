@@ -608,47 +608,23 @@
   </div>
 </section>
 
-<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
-<section id="antes-despues" class="kit-sec scroll-mt-28" aria-labelledby="nos-antes-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.5">
-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+<!-- mejora:inicio id="M27" pieza="nosotros-comparador" -->
+<!-- ============ UN SOLO EQUIPO (M27): tres láminas sueltas que se alinean al bajar. Sin JS: ya alineadas ============ -->
+<style>.m27{position:relative;display:grid;margin:2.75rem 0 0;padding:0;list-style:none;isolation:isolate}.m27 li{--l:calc(1 - var(--p,1));padding:1.35rem 1.4rem;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(48,58,76,.92),rgba(18,23,33,.94));opacity:calc(.55 + var(--p,1)*.45)}.m27 b{display:block;color:#fff;font:700 1.15rem/1.3 'Plus Jakarta Sans','Geist',sans-serif}.m27 span{display:block;margin-top:.35rem;color:#cbd5e1}.m27::before{content:"";position:absolute;z-index:-1;inset:-45% -10%;background:radial-gradient(ellipse 24% 50% at 24% 50%,rgba(0,255,255,.3),transparent),radial-gradient(ellipse 24% 50% at 76% 50%,rgba(255,140,0,.28),transparent);opacity:var(--p,1)}.m27-1{border-radius:1.2rem 1.2rem 0 0;transform:translate(calc(var(--l)*-3%),calc(var(--l)*-1rem)) rotate(calc(var(--l)*-2deg))}.m27-2{border-top:0!important;transform:translateX(calc(var(--l)*3%)) rotate(calc(var(--l)*1.5deg))}.m27-3{border-top:0!important;border-radius:0 0 1.2rem 1.2rem;transform:translate(calc(var(--l)*-2%),calc(var(--l)*1rem)) rotate(calc(var(--l)*-1.5deg))}.m27::after{content:"";height:3px;margin-top:1rem;border-radius:3px;background:linear-gradient(90deg,#00FFFF,#fff,#FF8C00);transform:scaleX(var(--p,1));transform-origin:0 50%}.m27-pie{margin:1rem 0 0;color:#fff;font:700 1.05rem/1.4 'Space Grotesk',sans-serif}@media (min-width:768px){.m27{grid-template-columns:repeat(3,1fr)}.m27::after{grid-column:1/-1}.m27 li{min-height:8.5rem;padding:1.6rem 1.7rem}.m27-1{border-radius:1.2rem 0 0 1.2rem;transform:translate(calc(var(--l)*-1.5rem),calc(var(--l)*-1.4rem)) rotate(calc(var(--l)*-4deg))}.m27-2{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;transform:translateY(calc(var(--l)*1.8rem)) rotate(calc(var(--l)*3deg))}.m27-3{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;border-radius:0 1.2rem 1.2rem 0;transform:translate(calc(var(--l)*1.5rem),calc(var(--l)*-1rem)) rotate(calc(var(--l)*5deg))}}@media (prefers-reduced-motion:reduce){.m27 li,.m27::after,.m27::before{transform:none!important;opacity:1!important}}</style>
+<section id="un-equipo" class="kit-sec scroll-mt-28" aria-labelledby="nos-equipo-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.1">
   <div class="kit-caja">
-    <p class="kit-etq">Antes y después</p>
-    <h2 id="nos-antes-t" class="kit-h2">Varios proveedores <span class="kit-grad">o un solo equipo.</span></h2>
-    <p class="kit-intro">Cuando cada parte la hace alguien distinto, nadie responde por el todo. Arrastre y compare.</p>
-    <div data-kit-antes-env data-kit-ve>
-      <div class="kit-dos">
-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con varios proveedores</h3><ul class="kit-mal"><li>Uno hace el diseño, otro el software y otro la automatización.</li><li>Cada uno culpa al otro cuando algo falla.</li><li>Después de entregar, nadie responde.</li></ul></div>
-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con un solo equipo</h3><ul class="kit-bien"><li>Los dos socios de F&amp;V en cada etapa.</li><li>Un solo responsable por el resultado.</li><li>Soporte continuo después de entregar.</li></ul></div>
-      </div>
-      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="la opción con varios proveedores" data-despues="con un solo equipo" hidden>
-        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar con varios proveedores y con un solo equipo" data-kit-antes-rango>
-        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
-          <p class="kit-antes-etq kit-antes-etq-d">Un solo equipo</p>
-          <div class="kit-orden">
-            <div class="kit-orden-cab"><span class="kit-ini">FV</span><div><p class="kit-maq-t">Proyecto de <span data-ej="cliente"></span></p><p class="kit-maq-s">Un solo equipo</p></div></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b>Diagnóstico y arquitectura</b><small>Ricardo y Cristhian</small></span><span class="kit-pill">Listo</span></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b>Implementación</b><small>Ricardo y Cristhian</small></span><span class="kit-pill">Listo</span></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b>Soporte continuo</b><small>Ricardo y Cristhian</small></span><span class="kit-pill kit-pill-2">Siempre</span></div>
-          </div>
-        </div>
-        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
-          <p class="kit-antes-etq kit-antes-etq-a">Varios proveedores</p>
-          <div class="kit-caos-pieza kit-caos-hoja nos-caos-1"><b data-ej="prov1"></b><span>Diseño <i>entregado</i></span><span>Soporte <i>no incluido</i></span></div>
-          <div class="kit-caos-pieza kit-caos-hoja nos-caos-2"><b data-ej="prov2"></b><span>Software <i>atrasado</i></span><span>Integración <i>¿?</i></span></div>
-          <div class="kit-caos-pieza kit-caos-chat nos-caos-3"><b data-ej="prov3"></b>Eso no es nuestra parte.</div>
-          <div class="kit-caos-pieza kit-caos-chat nos-caos-4"><b data-ej="prov1"></b>Habría que preguntarle al programador.</div>
-          <div class="kit-caos-pieza kit-caos-nota nos-caos-5">¿Quién responde?</div>
-        </div>
-        <div class="kit-antes-mango" aria-hidden="true">
-          <span class="kit-antes-linea"></span>
-          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-        </div>
-      </div>
-      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
-    </div>
-    <p class="kit-aviso-ej">Ejemplo ilustrativo con nombres ficticios.</p>
+    <p class="kit-etq">Un solo equipo</p>
+    <h2 id="nos-equipo-t" class="kit-h2">Varios proveedores <span class="kit-grad">o un solo equipo.</span></h2>
+    <p class="kit-intro">Cuando cada parte la hace alguien distinto, nadie responde por el todo. Con nosotros, los dos socios están en cada etapa.</p>
+    <ol class="m27" data-avance="0.85,0.4">
+      <li class="m27-1"><b>Diagnóstico y arquitectura</b><span>Ricardo y Cristhian</span></li>
+      <li class="m27-2"><b>Implementación</b><span>Ricardo y Cristhian</span></li>
+      <li class="m27-3"><b>Soporte continuo</b><span>Ricardo y Cristhian</span></li>
+    </ol>
+    <p class="m27-pie">Un solo responsable por el resultado.</p>
   </div>
 </section>
+<!-- mejora:fin -->
 
 <!-- ============ ¿POR QUÉ F&V?: las 4 razones, cada una con una animación pequeña que la demuestra.
      [data-kit-escena-grupo]: corren una detrás de otra (nunca dos a la vez). Sin JS o con reduced-motion: el estado final. ============ -->
@@ -986,7 +962,8 @@
 <script defer src="/assets/kit-escena.js"></script>
 <script defer src="/assets/kit-volteo.js"></script>
 <script defer src="/assets/kit-tiempo.js"></script>
-<script defer src="/assets/kit-antes.js"></script>
+<!-- mejora:inicio id="M27" pieza="nosotros-js" -->
+<!-- mejora:fin -->
 <script defer src="/assets/nosotros.js"></script>
 <script defer src="/assets/luci.js"></script>
 <script defer src="/assets/medicion.js"></script>

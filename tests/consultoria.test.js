@@ -91,12 +91,12 @@ ok(/data-kit-pestanas data-kit-evento="consultoria_hallazgo"/.test(main), 'pesta
 
 // ---------- 5) estructura y textos que fija el encargo ----------
 const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-igual(ids, ['portada', 'esencial', 'hallazgo', 'a-la-mano', 'como-se-hace', 'ia-y-nosotros', 'despues', 'preguntas', 'cierre'], 'las 9 secciones en el orden del encargo');
+igual(ids, ['portada', ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['esencial']), 'hallazgo', 'a-la-mano', 'como-se-hace', 'ia-y-nosotros', 'despues', 'preguntas', 'cierre'], 'las 9 secciones en el orden del encargo');
 ok(/<main id="main-content" class="kit linea-hex cs" data-kit data-kit-una-escena>/.test(html), '<main> con el kit, cian y naranja, sin hex-legible y una sola maqueta en movimiento');
 ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad cs-marca" style="--kit-letras:11">Consultoría<\/span><span class="kit-titular">Su empresa desde 6 lados, para decidir con datos\.<\/span><\/h1>/.test(main), 'un solo H1: CONSULTORÍA + titular');
 [
   'Consultoría para empresas e instituciones', '¿Qué le preocupa más hoy?', 'Agende su diagnóstico gratis de 30 min', 'Escribir por WhatsApp',
-  '6 lados', '1 plan de acción', '1 sesión de trabajo', '30 minutos', 'Diagnóstico gratis',
+  ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['6 lados', '1 plan de acción', '1 sesión de trabajo']), '30 minutos', 'Diagnóstico gratis',
   'Así se ve un hallazgo.', 'Qué pasa', 'Qué está en juego', 'Qué hacer', 'Quién responde', 'Para cuándo',
   '¿Qué tiene a la mano?', 'Nada es obligatorio. Empezamos con lo que tenga.',
   'Conversamos', 'Reunimos la información', 'Analizamos los 6 lados', 'Le presentamos el plan',

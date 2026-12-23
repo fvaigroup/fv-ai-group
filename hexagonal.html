@@ -579,48 +579,8 @@
   </div>
 </section>
 
-<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
-<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="hx-antes-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.1,0.5">
-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
-  <div class="kit-caja">
-    <p class="kit-etq">Antes y después</p>
-    <h2 id="hx-antes-t" class="kit-h2">Arrastre y vea <span class="kit-grad">la diferencia.</span></h2>
-    <p class="kit-intro">Así se ve gerenciar con hojas de cálculo que se contradicen, chats y reportes que llegan tarde, y así se ve la misma <span data-k="org">empresa</span> con un plan.</p>
-    <div data-kit-antes-env data-kit-ve>
-      <div class="kit-dos">
-        <div class="kit-vidrio"><h3 class="kit-caja-t">Antes</h3><ul class="kit-mal"><li>Hojas de cálculo de cada área con cifras distintas.</li><li>Las decisiones se discuten por chat.</li><li>El reporte del mes llega cuando ya no sirve para decidir.</li></ul></div>
-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con un plan</h3><ul class="kit-bien"><li>Un plan de acción con prioridades.</li><li>Un responsable para cada tarea.</li><li>Metas medibles que se revisan cada tres meses.</li></ul></div>
-      </div>
-      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="antes" data-despues="con un plan" hidden>
-        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y con un plan" data-kit-antes-rango>
-        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
-          <p class="kit-antes-etq kit-antes-etq-d">Con un plan</p>
-          <div class="kit-orden">
-            <div class="kit-orden-cab"><span class="kit-ini" data-ej="ini"></span><div><p class="kit-maq-t">Plan de acción</p><p class="kit-maq-s" data-ej="org"></p></div></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b data-ej="p1"></b><small data-ej="r1"></small></span><span class="kit-pill" data-ej="m1"></span></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b data-ej="p2"></b><small data-ej="r2"></small></span><span class="kit-pill" data-ej="m2"></span></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b data-ej="p3"></b><small data-ej="r3"></small></span><span class="kit-pill" data-ej="m3"></span></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b>Revisión trimestral</b><small>Avances medidos y rumbo ajustado</small></span><span class="kit-pill kit-pill-2">Cada 3 meses</span></div>
-          </div>
-        </div>
-        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
-          <p class="kit-antes-etq kit-antes-etq-a">Antes</p>
-          <div class="kit-caos-pieza kit-caos-hoja hx-caos-1"><b data-ej="hoja1"></b><span>Total del mes <i data-ej="tot1"></i></span><span>Por cobrar <i>¿?</i></span></div>
-          <div class="kit-caos-pieza kit-caos-hoja hx-caos-2"><b data-ej="hoja2"></b><span>Total del mes <i data-ej="tot2"></i></span><span>Por cobrar <i>#¡REF!</i></span></div>
-          <div class="kit-caos-pieza kit-caos-chat hx-caos-3"><b data-ej="chat"></b>¿Cuál de los dos números es el bueno?</div>
-          <div class="kit-caos-pieza kit-caos-chat hx-caos-4"><b data-ej="chat"></b>El reporte del mes llega el 18.</div>
-          <div class="kit-caos-pieza kit-caos-nota hx-caos-5">¿Quién se encarga?</div>
-        </div>
-        <div class="kit-antes-mango" aria-hidden="true">
-          <span class="kit-antes-linea"></span>
-          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-        </div>
-      </div>
-      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
-    </div>
-    <p class="kit-aviso-ej">Ejemplo ilustrativo con datos ficticios.</p>
-  </div>
-</section>
+<!-- mejora:inicio id="M27" pieza="hexagonal-comparador" -->
+<!-- mejora:fin -->
 
 <!-- ============ LOS 6 LADOS: el hexágono del inicio (partials/figura-hex.html) + una maqueta pequeña por lado en el panel (assets/hexagonal.js) ============ -->
 <section id="lados" class="kit-sec scroll-mt-28" aria-labelledby="lados-titulo" data-kit-ancla data-kit-puntos="0.94,0.35" data-kit-puntos-movil="0.9,0.5">
@@ -1118,7 +1078,8 @@
 <script defer src="/assets/kit-vuelo.js"></script>
 <script defer src="/assets/kit-constelacion.js"></script>
 <script defer src="/assets/kit-escena.js"></script>
-<script defer src="/assets/kit-antes.js"></script>
+<!-- mejora:inicio id="M27" pieza="hexagonal-js" -->
+<!-- mejora:fin -->
 <script defer src="/assets/kit-tiempo.js"></script>
 <script defer src="/assets/kit-tablero.js"></script>
 <script defer src="/assets/figuras.js"></script>

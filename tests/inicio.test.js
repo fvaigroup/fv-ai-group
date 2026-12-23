@@ -422,6 +422,7 @@ const logEfectos = ['hero', 'antes', 'tablero', 'viaje', 'ganancia', 'ruta', 'pa
 logEfectos.forEach(k => {
   const ruta = path.join(RAIZ, `assets/logistica-${k}.js`);
   const js = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : '';
+  if (k === 'antes' && require('../scripts/mejoras').leerInterruptores().M27) return; // comparador apagado por M27
   ok(js && logHtml.includes(`<!-- log:${k}:inicio -->`) && logHtml.indexOf(`src="/assets/logistica-${k}.js"`) > logHtml.indexOf('src="/assets/logistica.js"') && /\b(?:LOG|L)\.reducir\b|prefers-reduced-motion/.test(js), `logística: el efecto «${k}» tiene su punto de montaje, su JS cargado tras el núcleo y respeta reduced-motion`);
   ok(cssTw.includes(`/* ===== logistica:${k} ===== */`) && cssTw.includes(`/* ===== /logistica:${k} ===== */`), `logística: el CSS del efecto «${k}» va en su bloque`);
 });
