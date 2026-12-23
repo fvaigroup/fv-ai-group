@@ -21,6 +21,7 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('kit-js')</script>
 <title>App para distribuidoras: Dist App | F&amp;V AI Group</title>
 <meta name="description" content="Dist App: pedidos con el precio del día, varios almacenes, mercancía en consignación y cobranza por WhatsApp. Próximamente.">
 <link rel="canonical" href="https://www.fvaigroup.com/triangular/dist-app">
@@ -44,6 +45,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9TR_V.woff2" crossorigin>
+<style>@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:block;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9Qx_VIKg.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:block;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9TR_V.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>/* Space Grotesk y Geist (Google Fonts), incluidas en la página y precargadas: sin pedir CSS aparte y sin saltos de diseño */
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:block;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:block;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -373,31 +378,79 @@
 <div id="scroll-progress"></div>
 
 
-<main id="main-content" class="linea-tri">
+<main id="main-content" class="kit linea-tri" data-kit>
 
-<!-- ============ PRODUCTO ============ -->
-<section class="relative pt-40 pb-24 overflow-hidden border-b border-white/5">
-  <div class="absolute inset-0 grain opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_0%,transparent_65%)]"></div>
-  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-fv-triPurple/10 rounded-full blur-[140px] pointer-events-none translate-x-1/4 -translate-y-1/3" aria-hidden="true"></div>
-  <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
-    <p class="mb-5"><span class="tri-etq tri-etq-pronto">Próximamente</span></p>
-    <h1 class="font-sans text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight mb-5 text-balance">Dist App</h1>
-    <p class="text-xl sm:text-2xl text-slate-300 leading-relaxed max-w-2xl mb-12">Pedidos, almacenes y cobranza de tu distribuidora.</p>
+<!-- ============ PORTADA ============ -->
+<section id="portada" class="kit-hero" aria-labelledby="ap-h1">
+  <div class="kit-mesh" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.18"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.1"></span><span class="kit-velo"></span></div>
+  <div class="kit-caja kit-hero-grid">
+    <div>
+      <p class="kit-etq">Próximamente</p>
+      <h1 id="ap-h1" class="kit-h1"><span class="kit-marca kit-grad" style="--kit-letras:8">Dist App</span><span class="kit-titular">Pedidos, almacenes y cobranza de tu distribuidora.</span></h1>
+      <p class="kit-lead">Tus vendedores toman el pedido con el precio del día. Baja del almacén, queda por cobrar y ves tu margen real.</p>
+      <div class="kit-botones">
+        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20saber%20de%20Dist%20App" target="_blank" rel="noopener" data-evento="triangular_dist_app_whatsapp" data-cta="triangular_producto" data-product="dist-app" class="kit-btn">Avísame cuando esté listo</a>
+        <a href="/triangular/delta" data-evento="triangular_dist_app_volver" class="kit-link">Ver las apps de Delta</a>
+      </div>
+    </div>
+    <div class="kit-escena-col">
+      <div class="ap-escena da-esc" role="img" aria-label="Un pedido entra, bajan dos cajas del almacén y la venta queda por cobrar">
+        <div class="da-capa da-c1"><b>Pedido</b><span>Bodega Ejemplo · 2 cajas</span><em>Precio del día</em></div>
+        <div class="da-capa da-c2"><b>Almacén</b><span class="da-cajas"><i></i><i></i><i></i><i></i><i></i><i></i><i class="sale"></i><i class="sale"></i></span></div>
+        <div class="da-capa da-c3"><b>Por cobrar</b><span>Bodega Ejemplo</span><em>Recordatorio por WhatsApp</em></div>
+      </div>
+      <p class="kit-aviso-ej">Ejemplo ilustrativo. Dist App todavía no está disponible.</p>
+    </div>
+  </div>
+</section>
 
-    <h2 class="font-sans text-xl sm:text-2xl font-semibold text-white mb-6 tracking-tight">Qué hace</h2>
-    <ul class="space-y-4 mb-10">
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Tus vendedores toman el pedido con el precio del día.</li>
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Controla varios almacenes.</li>
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Mercancía en consignación, con su liquidación.</li>
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Cobra a tus clientes por WhatsApp.</li>
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Ve tu margen real.</li>
+<!-- ============ QUÉ HACE ============ -->
+<section id="que-hace" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="ap-hace-t">
+  <div class="kit-caja">
+    <p class="kit-etq">Qué hace</p>
+    <h2 id="ap-hace-t" class="kit-h2">Tu mercancía, <span class="kit-grad">siempre a la vista.</span></h2>
+    <p class="kit-intro">Desde que entra al almacén hasta que te la pagan.</p>
+    <ul class="kit-grid kit-grid-3">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <div class="ap-mini" aria-hidden="true"><span class="ap-barra">Principal<i style="--w:86%"></i></span><span class="ap-barra">Sucursal<i style="--w:52%"></i></span><span class="ap-barra">Camión<i style="--w:28%"></i></span></div>
+        <h3>Controla varios almacenes</h3>
+        <p>Qué queda y dónde está, sin contar a mano.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <div class="ap-mini" aria-hidden="true"><p>Entregado en consignación<span class="kit-pill kit-pill-2">10 cajas</span></p><p>Vendido por el cliente<span class="kit-pill">7 cajas</span></p><p>Por liquidar<span class="kit-pill">7 cajas</span></p></div>
+        <h3>Mercancía en consignación</h3>
+        <p>Con su liquidación: lo que se vendió se cobra y lo demás sigue siendo tuyo.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <div class="ap-mini" aria-hidden="true"><p>Factura vence hoy<span class="kit-pill kit-pill-2">Recordado</span></p><p>Pago recibido<span class="kit-pill">✓</span></p><p>Margen del pedido<span class="kit-pill">A la vista</span></p></div>
+        <h3>Cobra a tus clientes por WhatsApp</h3>
+        <p>Y ve tu margen real en cada venta.</p>
+      </li>
     </ul>
+    <p class="kit-aviso-ej">Ejemplos ilustrativos con datos ficticios.</p>
+  </div>
+</section>
 
-    <p class="text-lg text-slate-300 mb-10"><span class="font-head text-sm uppercase tracking-wider text-slate-400">Para quién es</span><br>Para distribuidoras.</p>
+<!-- ============ PARA QUIÉN ============ -->
+<section id="para-quien" class="kit-sec scroll-mt-28" aria-labelledby="ap-quien-t">
+  <div class="kit-caja">
+    <p class="kit-etq">Para quién es</p>
+    <h2 id="ap-quien-t" class="kit-h2">Para distribuidoras <span class="kit-grad">y su equipo de ventas.</span></h2>
+    <ul class="kit-grid kit-grid-2">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve><h3>Dueños de distribuidora</h3><p>Ves pedidos, existencias, cuentas por cobrar y margen en un solo lugar.</p></li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve><h3>Vendedores en la calle</h3><p>Toman el pedido con el precio del día, sin llamar a la oficina.</p></li>
+    </ul>
+  </div>
+</section>
 
-    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20saber%20de%20Dist%20App" target="_blank" rel="noopener" data-evento="triangular_dist_app_whatsapp" data-cta="triangular_producto" data-product="dist-app" class="btn-linea estado-interactivo inline-flex justify-center items-center min-h-[52px] px-7 py-3.5 font-head font-semibold rounded-xl">Avísame cuando esté listo</a>
-      <a href="/triangular#productos" data-evento="triangular_dist_app_volver" class="tri-volver">Ver todos los productos</a>
+<!-- ============ CIERRE ============ -->
+<section id="cierre" class="kit-cierre" aria-labelledby="ap-cierre-t">
+  <div class="kit-mesh" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.14"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.22"></span></div>
+  <div class="kit-caja">
+    <h2 id="ap-cierre-t" class="kit-h2">¿Quieres ser de los primeros <span class="kit-grad">en usarla?</span></h2>
+    <p class="kit-intro">Escríbenos y te avisamos por WhatsApp.</p>
+    <div class="kit-botones kit-botones-centro">
+      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20saber%20de%20Dist%20App" target="_blank" rel="noopener" data-evento="triangular_dist_app_whatsapp" data-cta="dist_app_cierre" data-product="dist-app" class="kit-btn">Avísame cuando esté listo</a>
     </div>
   </div>
 </section>
@@ -730,6 +783,7 @@
 </script>
 <script defer src="/assets/eventos.js"></script>
 <script defer src="/assets/estados.js"></script>
+<script defer src="/assets/kit.js"></script>
 <script defer src="/assets/luci.js"></script>
 <script defer src="/assets/medicion.js"></script>
 <script defer src="/assets/search.js"></script>
