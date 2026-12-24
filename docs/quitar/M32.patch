@@ -1,0 +1,119 @@
+diff --git a/assets/prisma.js b/assets/prisma.js
+deleted file mode 100644
+index a02d383..0000000
+--- a/assets/prisma.js
++++ /dev/null
+@@ -1,36 +0,0 @@
+-/* M32 · /hexagonal, #lados: el prisma de los 6 lados. Se carga antes de figuras.js, que sigue eligiendo el lado y escribiendo la tarjeta.
+-   En computadora: seis caras de vidrio; la elegida se levanta y la luz se mueve hacia ella. En celular y tableta: la lista de seis botones.
+-   Sin JavaScript queda el hexágono de siempre con su lista. */
+-(function () {
+-  'use strict';
+-  var art = document.querySelector('#fig-hex.m32'); if (!art) return;
+-  var PREG = {
+-    mercado: '¿Su mercado está creciendo o se está encogiendo?', competencia: '¿Por qué un cliente le compra a otro y no a usted?',
+-    clientes: '¿Qué clientes le dejan más y cuáles le cuestan?', numeros: '¿Cuánto le queda de verdad al cerrar el mes?',
+-    procesos: '¿Qué trabajo se repite a mano todas las semanas?', estrategia: '¿Cuál es el siguiente paso y quién lo lleva?'
+-  };
+-  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x) e.textContent = x; return e; }
+-  var svg = art.querySelector('.ini-svg'), tarjeta = art.querySelector('[data-tarjeta]'), lis = [].slice.call(art.querySelectorAll('.ini-lado'));
+-  var esc = el('div', 'm32-esc'), luz = el('i', 'm32-luz'), rueda = el('div', 'm32-rueda');
+-  rueda.setAttribute('role', 'group'); rueda.setAttribute('aria-label', svg.getAttribute('aria-label')); luz.setAttribute('aria-hidden', 'true');
+-  var centro = el('span', 'm32-centro', 'Su empresa'); centro.setAttribute('aria-hidden', 'true'); rueda.appendChild(centro);
+-  var caras = lis.map(function (li, i) {
+-    var b = li.querySelector('.ini-lado-btn'), c = el('button', 'm32-cara'), a = (i * 60 - 30) * Math.PI / 180;
+-    c.type = 'button'; c.setAttribute('aria-pressed', 'false'); c.setAttribute('aria-controls', tarjeta.id);
+-    c.style.setProperty('--x', Math.cos(a).toFixed(3)); c.style.setProperty('--y', Math.sin(a).toFixed(3)); c.style.setProperty('--i', i);
+-    c.appendChild(el('span', '', b.textContent.replace(/^\s*\d+/, '').trim()));
+-    c.addEventListener('click', function () { b.click(); });
+-    rueda.appendChild(c); return c;
+-  });
+-  esc.appendChild(luz); esc.appendChild(rueda); svg.parentNode.replaceChild(esc, svg);
+-  // figuras.js marca el lado elegido y reescribe la tarjeta: aquí se copia el estado a las caras y se agrega la pregunta que responde
+-  new MutationObserver(function () {
+-    var nombre = tarjeta.querySelector('.ini-tarj-nombre'); if (!nombre || tarjeta.querySelector('.m32-preg')) return;
+-    lis.forEach(function (li, i) {
+-      var si = li.querySelector('.ini-lado-btn').getAttribute('aria-pressed') === 'true';
+-      caras[i].setAttribute('aria-pressed', String(si)); if (!si) return;
+-      esc.style.setProperty('--tx', caras[i].style.getPropertyValue('--x')); esc.style.setProperty('--ty', caras[i].style.getPropertyValue('--y'));
+-      nombre.insertAdjacentElement('afterend', el('p', 'm32-preg', PREG[li.getAttribute('data-area')]));
+-    });
+-  }).observe(tarjeta, { childList: true });
+-})();
+diff --git a/hexagonal.html b/hexagonal.html
+index 9ef829e..e15b604 100644
+--- a/hexagonal.html
++++ b/hexagonal.html
+@@ -591,11 +591,7 @@
+     <p class="kit-etq">Los 6 lados</p>
+     <h2 id="lados-titulo" class="kit-h2">Qué analizamos en <span class="kit-grad">su empresa.</span></h2>
+     <p class="kit-intro">Toque cada lado y vea un ejemplo de lo que encontramos en él.</p>
+-    <!-- mejora:inicio id="M32" pieza="prisma" -->
+-    <!-- El prisma de los 6 lados (M32): assets/prisma.js cambia el dibujo por seis caras de vidrio; la lista y los textos son los mismos -->
+-    <style>.m32-esc{display:none}.m32-preg{margin:.5rem 0 .6rem;color:#fff;font:600 1.15rem/1.4 'Plus Jakarta Sans','Geist',sans-serif}.m32 .ini-tarjeta{border-color:rgba(255,255,255,.22);border-top-color:rgba(255,255,255,.45);background:linear-gradient(150deg,rgba(0,255,255,.16),rgba(255,255,255,.06) 50%,rgba(255,140,0,.13))}@media (min-width:1024px){.m32.ini-fig .ini-lados{display:none}.m32.ini-fig{align-items:center;grid-template-rows:auto auto}.m32-esc{--r:9.7rem;display:block;position:relative;grid-column:1;grid-row:1/span 2;height:31rem;perspective:1200px}.m32-luz{position:absolute;left:50%;top:50%;width:26rem;height:26rem;margin:-13rem;border-radius:50%;background:radial-gradient(circle,rgba(0,255,255,.5),rgba(255,255,255,.16) 32%,rgba(255,140,0,.22) 52%,transparent 70%);transform:translate(calc(var(--tx,0)*9rem),calc(var(--ty,0)*9rem));transition:transform .8s cubic-bezier(.23,1,.32,1)}.m32-rueda{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform:rotateX(calc(16deg - var(--ty,0)*9deg)) rotateY(calc(var(--tx,0)*12deg));transition:transform .8s cubic-bezier(.23,1,.32,1)}.m32-cara,.m32-centro{position:absolute;left:50%;top:50%;width:10.4rem;height:9rem;margin:-4.5rem 0 0 -5.2rem;padding:0;border:0;background:none;color:#fff;font:700 .975rem/1.2 'Space Grotesk',sans-serif;text-align:center}.m32-cara{pointer-events:auto;cursor:pointer;transform-style:preserve-3d;transform:translate3d(calc(var(--x)*var(--r)),calc(var(--y)*var(--r)),4px);transition:transform .55s cubic-bezier(.23,1,.32,1)}.m32-cara span,.m32-cara::before,.m32-cara::after,.m32-centro{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}.m32-cara::before,.m32-cara::after{content:"";position:absolute;inset:0}.m32-cara::before{background:linear-gradient(140deg,#0d4a55,#161c28 55%,#4a2b06);transform:translateZ(-22px)}.m32-cara::after{background:linear-gradient(140deg,rgba(255,255,255,.75),rgba(255,255,255,.18) 45%,rgba(255,255,255,.4))}.m32-cara span{position:absolute;z-index:1;inset:2px;display:grid;place-items:center;padding:0 1.5rem;background:linear-gradient(145deg,rgba(74,92,116,.95),rgba(28,35,50,.95) 60%,rgba(48,56,74,.95));transition:color .3s}.m32-centro{display:grid;place-items:center;padding:0 1.6rem;color:#cbd5e1;background:rgba(5,7,11,.55);transform:translateZ(-22px)}.m32-cara:hover{transform:translate3d(calc(var(--x)*var(--r)),calc(var(--y)*var(--r)),18px)}.m32-cara[aria-pressed="true"]{z-index:2;transform:translate3d(calc(var(--x)*var(--r)*1.07),calc(var(--y)*var(--r)*1.07),64px)}.m32-cara[aria-pressed="true"] span{color:#05070B;background:linear-gradient(120deg,#8ffcff,#fff 50%,#ffc37d)}.m32-cara:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:1rem}}@media (max-width: 0) and (prefers-reduced-motion:reduce){.m32-luz,.m32-rueda,.m32-cara{transition:none}}</style>
+-    <script defer src="/assets/prisma.js"></script>
+-    <article id="fig-hex" class="ini-fig fig-grande kit-vidrio linea-hex m32" data-linea="hex" data-nombre-linea="LÍNEA HEXAGONAL" data-para="Empresas e instituciones" aria-labelledby="lados-titulo">
++    <article id="fig-hex" class="ini-fig fig-grande kit-vidrio linea-hex" data-linea="hex" data-nombre-linea="LÍNEA HEXAGONAL" data-para="Empresas e instituciones" aria-labelledby="lados-titulo">
+       <!-- figura:inicio forma="hex" (lados y textos: partials/figura-hex.html, los mismos del inicio) -->
+         <svg class="ini-svg ini-svg-hex" viewBox="0 0 400 360" role="group" aria-label="Hexágono con las seis áreas que analizamos en su empresa">
+           <defs>
+@@ -674,7 +670,6 @@
+         </ul>
+       <!-- figura:fin -->
+     </article>
+-    <!-- mejora:fin -->
+   </div>
+ </section>
+ 
+diff --git a/partials/mejoras/M32-prisma-antes.html b/partials/mejoras/M32-prisma-antes.html
+deleted file mode 100644
+index be0d54c..0000000
+--- a/partials/mejoras/M32-prisma-antes.html
++++ /dev/null
+@@ -1,4 +0,0 @@
+-    <article id="fig-hex" class="ini-fig fig-grande kit-vidrio linea-hex" data-linea="hex" data-nombre-linea="LÍNEA HEXAGONAL" data-para="Empresas e instituciones" aria-labelledby="lados-titulo">
+-      <!-- figura:inicio forma="hex" (lados y textos: partials/figura-hex.html, los mismos del inicio) -->
+-      <!-- figura:fin -->
+-    </article>
+diff --git a/partials/mejoras/M32-prisma.html b/partials/mejoras/M32-prisma.html
+deleted file mode 100644
+index fcce60d..0000000
+--- a/partials/mejoras/M32-prisma.html
++++ /dev/null
+@@ -1,7 +0,0 @@
+-    <!-- El prisma de los 6 lados (M32): assets/prisma.js cambia el dibujo por seis caras de vidrio; la lista y los textos son los mismos -->
+-    {{css:M32.css}}
+-    <script defer src="/assets/prisma.js"></script>
+-    <article id="fig-hex" class="ini-fig fig-grande kit-vidrio linea-hex m32" data-linea="hex" data-nombre-linea="LÍNEA HEXAGONAL" data-para="Empresas e instituciones" aria-labelledby="lados-titulo">
+-      <!-- figura:inicio forma="hex" (lados y textos: partials/figura-hex.html, los mismos del inicio) -->
+-      <!-- figura:fin -->
+-    </article>
+diff --git a/src/mejoras/M32.css b/src/mejoras/M32.css
+deleted file mode 100644
+index cd19cd3..0000000
+--- a/src/mejoras/M32.css
++++ /dev/null
+@@ -1,23 +0,0 @@
+-.m32-esc{display:none}
+-.m32-preg{margin:.5rem 0 .6rem;color:#fff;font:600 1.15rem/1.4 'Plus Jakarta Sans','Geist',sans-serif}
+-.m32 .ini-tarjeta{border-color:rgba(255,255,255,.22);border-top-color:rgba(255,255,255,.45);background:linear-gradient(150deg,rgba(0,255,255,.16),rgba(255,255,255,.06) 50%,rgba(255,140,0,.13))}
+-@media (min-width:1024px){
+-  .m32.ini-fig .ini-lados{display:none}
+-  .m32.ini-fig{align-items:center;grid-template-rows:auto auto}
+-  .m32-esc{--r:9.7rem;display:block;position:relative;grid-column:1;grid-row:1/span 2;height:31rem;perspective:1200px}
+-  .m32-luz{position:absolute;left:50%;top:50%;width:26rem;height:26rem;margin:-13rem;border-radius:50%;background:radial-gradient(circle,rgba(0,255,255,.5),rgba(255,255,255,.16) 32%,rgba(255,140,0,.22) 52%,transparent 70%);transform:translate(calc(var(--tx,0)*9rem),calc(var(--ty,0)*9rem));transition:transform .8s cubic-bezier(.23,1,.32,1)}
+-  .m32-rueda{position:absolute;inset:0;pointer-events:none;transform-style:preserve-3d;transform:rotateX(calc(16deg - var(--ty,0)*9deg)) rotateY(calc(var(--tx,0)*12deg));transition:transform .8s cubic-bezier(.23,1,.32,1)}
+-  .m32-cara,.m32-centro{position:absolute;left:50%;top:50%;width:10.4rem;height:9rem;margin:-4.5rem 0 0 -5.2rem;padding:0;border:0;background:none;color:#fff;font:700 .975rem/1.2 'Space Grotesk',sans-serif;text-align:center}
+-  .m32-cara{pointer-events:auto;cursor:pointer;transform-style:preserve-3d;transform:translate3d(calc(var(--x)*var(--r)),calc(var(--y)*var(--r)),4px);transition:transform .55s cubic-bezier(.23,1,.32,1)}
+-  .m32-cara span,.m32-cara::before,.m32-cara::after,.m32-centro{clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+-  .m32-cara::before,.m32-cara::after{content:"";position:absolute;inset:0}
+-  .m32-cara::before{background:linear-gradient(140deg,#0d4a55,#161c28 55%,#4a2b06);transform:translateZ(-22px)}
+-  .m32-cara::after{background:linear-gradient(140deg,rgba(255,255,255,.75),rgba(255,255,255,.18) 45%,rgba(255,255,255,.4))}
+-  .m32-cara span{position:absolute;z-index:1;inset:2px;display:grid;place-items:center;padding:0 1.5rem;background:linear-gradient(145deg,rgba(74,92,116,.95),rgba(28,35,50,.95) 60%,rgba(48,56,74,.95));transition:color .3s}
+-  .m32-centro{display:grid;place-items:center;padding:0 1.6rem;color:#cbd5e1;background:rgba(5,7,11,.55);transform:translateZ(-22px)}
+-  .m32-cara:hover{transform:translate3d(calc(var(--x)*var(--r)),calc(var(--y)*var(--r)),18px)}
+-  .m32-cara[aria-pressed="true"]{z-index:2;transform:translate3d(calc(var(--x)*var(--r)*1.07),calc(var(--y)*var(--r)*1.07),64px)}
+-  .m32-cara[aria-pressed="true"] span{color:#05070B;background:linear-gradient(120deg,#8ffcff,#fff 50%,#ffc37d)}
+-  .m32-cara:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:1rem}
+-}
+-@media (prefers-reduced-motion:reduce){.m32-luz,.m32-rueda,.m32-cara{transition:none}}
