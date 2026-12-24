@@ -1,0 +1,764 @@
+diff --git a/404.html b/404.html
+index 1592880..2bcbd23 100644
+--- a/404.html
++++ b/404.html
+@@ -282,9 +282,6 @@
+ <div id="mouse-spotlight"></div>
+ 
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/calculadora-roi.html b/calculadora-roi.html
+index 2bc7983..5df5292 100644
+--- a/calculadora-roi.html
++++ b/calculadora-roi.html
+@@ -305,9 +305,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/calculadora.html b/calculadora.html
+index 1eafb52..945e406 100644
+--- a/calculadora.html
++++ b/calculadora.html
+@@ -287,9 +287,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/casos.html b/casos.html
+index eaccd47..1541227 100644
+--- a/casos.html
++++ b/casos.html
+@@ -264,9 +264,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="nosotros" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/club.html b/club.html
+index bfea47a..7947909 100644
+--- a/club.html
++++ b/club.html
+@@ -593,9 +593,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/condominio.html b/condominio.html
+index f6af666..12c34ac 100644
+--- a/condominio.html
++++ b/condominio.html
+@@ -575,9 +575,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/contacto.html b/contacto.html
+index 018c8fc..dbf167e 100644
+--- a/contacto.html
++++ b/contacto.html
+@@ -403,9 +403,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="contacto" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/ejecutivos.html b/ejecutivos.html
+index 29c4dd8..9504afe 100644
+--- a/ejecutivos.html
++++ b/ejecutivos.html
+@@ -329,9 +329,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página para dueños de empresa y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/gym.html b/gym.html
+index f9b376b..cb3223c 100644
+--- a/gym.html
++++ b/gym.html
+@@ -575,9 +575,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/hexagonal.html b/hexagonal.html
+index 9ef829e..a483bfa 100644
+--- a/hexagonal.html
++++ b/hexagonal.html
+@@ -385,9 +385,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="hexagonal" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/hexagonal/capacitacion.html b/hexagonal/capacitacion.html
+index 5dadfd3..ce07679 100644
+--- a/hexagonal/capacitacion.html
++++ b/hexagonal/capacitacion.html
+@@ -365,9 +365,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="hexagonal" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/hexagonal/consultoria.html b/hexagonal/consultoria.html
+index 0ef58be..f49dabf 100644
+--- a/hexagonal/consultoria.html
++++ b/hexagonal/consultoria.html
+@@ -366,9 +366,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="hexagonal" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/index.html b/index.html
+index e4e57b6..b0dfb04 100644
+--- a/index.html
++++ b/index.html
+@@ -179,9 +179,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="inicio" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+@@ -763,7 +760,7 @@
+ <!-- ============ DELTA (familia de apps ▲; texto de /triangular/delta). 22 dic 2026 (encargo de Ricardo): una ventana pequeña con las cuatro apps
+      (Cont App y Dist App «Próximamente») y un solo botón. Si eligió «gerencia o junta» (data-elegida="hex") la ventana se oculta y queda el texto,
+      que ya nombra las cuatro apps y cuáles no están disponibles: no se pierde información. ============ -->
+-<section id="delta-app" class="m33-gira ini-delta ini-k kit-sec kit-linea-tri linea-tri ini-sep scroll-mt-28" aria-labelledby="delta-titulo" data-elegida="">
++<section id="delta-app" class="ini-delta ini-k kit-sec kit-linea-tri linea-tri ini-sep scroll-mt-28" aria-labelledby="delta-titulo" data-elegida="">
+   <div class="kit-caja ini-delta-caja">
+     <div class="ini-delta-txt" data-kit-ve>
+       <p class="kit-etq">Línea Triangular</p>
+diff --git a/nosotros.html b/nosotros.html
+index a53598f..94a92d3 100644
+--- a/nosotros.html
++++ b/nosotros.html
+@@ -320,9 +320,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="nosotros" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/partials/header.html b/partials/header.html
+index 4a5b99b..5692bac 100644
+--- a/partials/header.html
++++ b/partials/header.html
+@@ -1,5 +1,3 @@
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/partials/mejoras/M33-fondo.html b/partials/mejoras/M33-fondo.html
+deleted file mode 100644
+index 60c8fc2..0000000
+--- a/partials/mejoras/M33-fondo.html
++++ /dev/null
+@@ -1 +0,0 @@
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+diff --git a/privacidad.html b/privacidad.html
+index 12653fc..d4b63f9 100644
+--- a/privacidad.html
++++ b/privacidad.html
+@@ -179,9 +179,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/productos.html b/productos.html
+index 96fa14b..3ef0eda 100644
+--- a/productos.html
++++ b/productos.html
+@@ -451,9 +451,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" wa="Hola F&V, vengo de la página de Productos y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/productos/asistente-ia.html b/productos/asistente-ia.html
+index 9807fed..c291159 100644
+--- a/productos/asistente-ia.html
++++ b/productos/asistente-ia.html
+@@ -233,9 +233,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Asistente IA de WhatsApp y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/productos/caja-clara.html b/productos/caja-clara.html
+index c555da2..cfcdedc 100644
+--- a/productos/caja-clara.html
++++ b/productos/caja-clara.html
+@@ -233,9 +233,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Caja Clara y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/productos/mis-finanzas-claras.html b/productos/mis-finanzas-claras.html
+index 5313ab0..95ff53f 100644
+--- a/productos/mis-finanzas-claras.html
++++ b/productos/mis-finanzas-claras.html
+@@ -233,9 +233,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Mis Finanzas Claras y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/productos/plan-arranque.html b/productos/plan-arranque.html
+index 8fe992d..2c2f359 100644
+--- a/productos/plan-arranque.html
++++ b/productos/plan-arranque.html
+@@ -233,9 +233,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Plan Arranque y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/productos/tablero-ejecutivo.html b/productos/tablero-ejecutivo.html
+index f3f9f7f..9832af6 100644
+--- a/productos/tablero-ejecutivo.html
++++ b/productos/tablero-ejecutivo.html
+@@ -233,9 +233,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Tablero Ejecutivo y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/productos/taller-plata-clara.html b/productos/taller-plata-clara.html
+index fd75865..9c95c04 100644
+--- a/productos/taller-plata-clara.html
++++ b/productos/taller-plata-clara.html
+@@ -249,9 +249,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="productos" hijo="si" wa="Hola F&V, vengo de la página de Taller «La plata de tu negocio clara» y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios.html b/servicios.html
+index d36f334..70b27ab 100644
+--- a/servicios.html
++++ b/servicios.html
+@@ -456,9 +456,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" wa="Hola F&V, vengo de la página de Servicios y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/acompanamiento.html b/servicios/acompanamiento.html
+index 6890e08..1805b72 100644
+--- a/servicios/acompanamiento.html
++++ b/servicios/acompanamiento.html
+@@ -251,9 +251,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Acompañamiento Continuo y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/agente-ia.html b/servicios/agente-ia.html
+index 0897e2f..2c81954 100644
+--- a/servicios/agente-ia.html
++++ b/servicios/agente-ia.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Agente de IA a medida y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/asesor-financiero.html b/servicios/asesor-financiero.html
+index 59ebc24..781297a 100644
+--- a/servicios/asesor-financiero.html
++++ b/servicios/asesor-financiero.html
+@@ -233,9 +233,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Asesor financiero con IA y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/conciliacion-automatica.html b/servicios/conciliacion-automatica.html
+index 04b3db9..9d14f2a 100644
+--- a/servicios/conciliacion-automatica.html
++++ b/servicios/conciliacion-automatica.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Conciliación Automática y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/desarrollo-a-medida.html b/servicios/desarrollo-a-medida.html
+index a820bbf..90b664d 100644
+--- a/servicios/desarrollo-a-medida.html
++++ b/servicios/desarrollo-a-medida.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Desarrollo a medida y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/diagnostico.html b/servicios/diagnostico.html
+index b42ce49..f60b042 100644
+--- a/servicios/diagnostico.html
++++ b/servicios/diagnostico.html
+@@ -281,9 +281,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Diagnóstico «¿En qué se va la plata de su empresa?» y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/dynamics-365.html b/servicios/dynamics-365.html
+index c0be537..862e6c7 100644
+--- a/servicios/dynamics-365.html
++++ b/servicios/dynamics-365.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Dynamics 365 Sales / Customer Service y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/ecosistema-automatizacion.html b/servicios/ecosistema-automatizacion.html
+index 6ce4075..3a4dda6 100644
+--- a/servicios/ecosistema-automatizacion.html
++++ b/servicios/ecosistema-automatizacion.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Ecosistema de Automatización y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/finanzas-ia-sede.html b/servicios/finanzas-ia-sede.html
+index 9112b72..f0ae23f 100644
+--- a/servicios/finanzas-ia-sede.html
++++ b/servicios/finanzas-ia-sede.html
+@@ -233,9 +233,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Finanzas con IA en su sede y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/formacion-ejecutiva.html b/servicios/formacion-ejecutiva.html
+index 2497bfa..1810bf5 100644
+--- a/servicios/formacion-ejecutiva.html
++++ b/servicios/formacion-ejecutiva.html
+@@ -257,9 +257,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Formación ejecutiva 1 a 1 y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/formacion-equipo.html b/servicios/formacion-equipo.html
+index d81e5a7..55642a7 100644
+--- a/servicios/formacion-equipo.html
++++ b/servicios/formacion-equipo.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Formación para su equipo y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/masterclass-privada.html b/servicios/masterclass-privada.html
+index ba9267e..0e837fb 100644
+--- a/servicios/masterclass-privada.html
++++ b/servicios/masterclass-privada.html
+@@ -234,9 +234,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Masterclass privada y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/odoo-community.html b/servicios/odoo-community.html
+index 81ed75c..8792db6 100644
+--- a/servicios/odoo-community.html
++++ b/servicios/odoo-community.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Implementación Odoo Community y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/reportes-whatsapp.html b/servicios/reportes-whatsapp.html
+index ff5c23e..a47db6a 100644
+--- a/servicios/reportes-whatsapp.html
++++ b/servicios/reportes-whatsapp.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Reportes automáticos por WhatsApp y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/sprint-automatizacion.html b/servicios/sprint-automatizacion.html
+index 3a22842..7044f79 100644
+--- a/servicios/sprint-automatizacion.html
++++ b/servicios/sprint-automatizacion.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Sprint de Automatización y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/tablero-gerencial.html b/servicios/tablero-gerencial.html
+index 397bfd9..5d3288f 100644
+--- a/servicios/tablero-gerencial.html
++++ b/servicios/tablero-gerencial.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Tablero Gerencial y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/servicios/web-corporativa-crm.html b/servicios/web-corporativa-crm.html
+index 809501a..d060f4c 100644
+--- a/servicios/web-corporativa-crm.html
++++ b/servicios/web-corporativa-crm.html
+@@ -227,9 +227,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="servicios" hijo="si" wa="Hola F&V, vengo de la página de Web Corporativa + CRM y tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/src/mejoras/global/M33.css b/src/mejoras/global/M33.css
+deleted file mode 100644
+index 8d2e7c3..0000000
+--- a/src/mejoras/global/M33.css
++++ /dev/null
+@@ -1,32 +0,0 @@
+-/* M33: una malla continua. Un solo fondo por página, detrás de todo, que se mueve y cambia de fuerza al bajar (lo mueve el navegador con el scroll, sin JavaScript).
+-   En el inicio vira a verde y morado mientras se ve el bloque de Delta. En celular y tableta es un fondo quieto que baja con la página.
+-   Reemplaza la malla de cada sección (.kit-mesh), que solo se conserva en las portadas de celular. */
+-html:root { background: #05070B; } body, body.bg-fv-black, main#main-content { background: transparent; }
+-.m33 { display: none; }
+-main:is(.linea-hex, .linea-tri, .ini-pagina, #main-content) > section > .kit-mesh { display: none; }
+-.kit-sec-alt { background: transparent; } main > section:is(.kit-sec, .kit-sec-libre, .kit-hero, .cob-hero, .log-hero, .web-hero, .cob-tiempo, .cob-sec) { border-bottom-color: transparent; }
+-.cob-tiempo { background: none; }
+-@media (max-width: 1023.98px) {
+-  main > section:is(.kit-hero, .cob-hero, .log-hero, .web-hero, .ini-portada):first-of-type > .kit-mesh { display: block; }
+-  body { --m1: 0, 255, 255; --m2: 255, 140, 0; background: radial-gradient(ellipse 75% 24rem at 0 34%, rgba(var(--m1), .15), transparent), radial-gradient(ellipse 75% 24rem at 100% 78%, rgba(var(--m2), .14), transparent) 0 0 / 100% 105rem; }
+-  body.bg-fv-black { background-color: transparent; background-image: radial-gradient(ellipse 75% 24rem at 0 34%, rgba(var(--m1), .15), transparent), radial-gradient(ellipse 75% 24rem at 100% 78%, rgba(var(--m2), .14), transparent); background-size: 100% 105rem; }
+-  body:has(main.linea-tri) { --m1: 74, 222, 128; --m2: 168, 85, 247; }
+-}
+-@media (min-width: 1024px) {
+-  .m33 { --m1: 0, 255, 255; --m2: 255, 140, 0; display: block; position: fixed; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+-  body:has(main.linea-tri) .m33, .m33-tri { --m1: 74, 222, 128; --m2: 168, 85, 247; }
+-  .m33 div { position: absolute; inset: 0; } .m33-tri { opacity: 0; }
+-  .m33 i { position: absolute; width: 62vw; height: 62vw; border-radius: 50%; will-change: transform; }
+-  .m33 i:first-child { left: -24vw; top: -18vw; background: radial-gradient(circle, rgba(var(--m1), .3), rgba(var(--m1), .1) 40%, transparent 68%); }
+-  .m33 i:last-child { right: -26vw; top: -6vw; background: radial-gradient(circle, rgba(var(--m2), .3), rgba(var(--m2), .1) 40%, transparent 68%); }
+-  @supports (animation-timeline: scroll()) {
+-    .m33 i { animation: m33-a linear both; animation-timeline: scroll(root); } .m33 i:last-child { animation-name: m33-b; }
+-    body:has(.m33-gira) { timeline-scope: --m33; } .m33-gira { view-timeline: --m33; }
+-    body:has(.m33-gira) .m33-tri { animation: m33-ver linear both; animation-timeline: --m33; } body:has(.m33-gira) .m33-hex { animation: m33-ocultar linear both; animation-timeline: --m33; }
+-  }
+-}
+-@keyframes m33-a { 20% { transform: translate(14vw, 30vh); } 40% { transform: translate(64vw, 8vh); } 60% { transform: translate(40vw, 46vh); } 80% { transform: translate(-4vw, 20vh); } 100% { transform: translate(10vw, 44vh); } }
+-@keyframes m33-b { 20% { transform: translate(-6vw, 24vh); } 40% { transform: translate(-58vw, 40vh); } 60% { transform: translate(-70vw, 0); } 80% { transform: translate(-10vw, 34vh); } 100% { transform: translate(-6vw, 6vh); } }
+-@keyframes m33-ver { 0%, 100% { opacity: 0; } 35%, 65% { opacity: 1; } }
+-@keyframes m33-ocultar { 0%, 100% { opacity: 1; } 35%, 65% { opacity: 0; } }
+-@media (prefers-reduced-motion: reduce) { .m33 i, .m33 div { animation: none !important; } }
+diff --git a/terminos.html b/terminos.html
+index d22ed6d..df51af8 100644
+--- a/terminos.html
++++ b/terminos.html
+@@ -261,9 +261,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="ninguno" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular.html b/triangular.html
+index c77046b..b957b7f 100644
+--- a/triangular.html
++++ b/triangular.html
+@@ -390,9 +390,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular/cobranza.html b/triangular/cobranza.html
+index 48e3221..dc4faf2 100644
+--- a/triangular/cobranza.html
++++ b/triangular/cobranza.html
+@@ -373,9 +373,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular/cont-app.html b/triangular/cont-app.html
+index 67713b0..e3188c3 100644
+--- a/triangular/cont-app.html
++++ b/triangular/cont-app.html
+@@ -331,9 +331,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular/cursos.html b/triangular/cursos.html
+index cb4b428..7820490 100644
+--- a/triangular/cursos.html
++++ b/triangular/cursos.html
+@@ -339,9 +339,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular/cursos/finanzas-con-ia.html b/triangular/cursos/finanzas-con-ia.html
+index 7b50138..23c59c3 100644
+--- a/triangular/cursos/finanzas-con-ia.html
++++ b/triangular/cursos/finanzas-con-ia.html
+@@ -361,9 +361,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular/delta.html b/triangular/delta.html
+index 7b42aa0..6aaa19e 100644
+--- a/triangular/delta.html
++++ b/triangular/delta.html
+@@ -431,9 +431,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular/delta/logistica.html b/triangular/delta/logistica.html
+index 32ba9e5..a241aa6 100644
+--- a/triangular/delta/logistica.html
++++ b/triangular/delta/logistica.html
+@@ -328,9 +328,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular/dist-app.html b/triangular/dist-app.html
+index f8e87c7..f9bc1da 100644
+--- a/triangular/dist-app.html
++++ b/triangular/dist-app.html
+@@ -331,9 +331,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">
+diff --git a/triangular/paginas-web.html b/triangular/paginas-web.html
+index 6d61d5a..eb4f31d 100644
+--- a/triangular/paginas-web.html
++++ b/triangular/paginas-web.html
+@@ -470,9 +470,6 @@
+ 
+ <!-- ============ HEADER ============ -->
+ <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+-<!-- mejora:inicio id="M33" pieza="fondo" -->
+-<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+-<!-- mejora:fin -->
+ <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
+   <div class="max-w-7xl mx-auto px-6 lg:px-8">
+     <div class="flex justify-between items-center h-[76px]">

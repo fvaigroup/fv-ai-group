@@ -219,14 +219,13 @@
 
   aplicar(nivel, false);
 
-  // la primera vez que se ve, la cifra cuenta desde 0 y la barra se llena
+  // la primera vez que se ve, la cifra entra con un desenfoque y la barra se llena
   if (!W.reducir) {
     raizCtl.classList.add('web-funciones-espera');
-    numEl.textContent = '0';
     W.alVer(raizCtl, function () {
       visto = true;
       raizCtl.classList.remove('web-funciones-espera');
-      cancelar = W.contar(numEl, mostrado, 1200, null, 0);
+      cancelar = W.contar(numEl, mostrado);
     }, 0.4);
   } else visto = true;
 })();

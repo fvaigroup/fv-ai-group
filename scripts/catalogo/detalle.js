@@ -39,7 +39,7 @@ const TEXTOS = {
     esPara: '¿Es para usted?', planes: 'Opciones y precios', relacionados: 'También le puede servir',
     cierreTitulo: 'Escríbanos por WhatsApp',
     cierreTexto: 'Cuéntenos por WhatsApp cómo es su empresa y qué busca. El mensaje ya va escrito: solo tiene que enviarlo.',
-    cierreTextoConsulta: 'Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende una consulta gratis de 20 minutos. El mensaje ya va escrito: solo tiene que enviarlo.',
+    cierreTextoConsulta: 'Cuéntenos por WhatsApp cómo es su empresa y qué busca, o agende un diagnóstico gratis de 30 minutos. El mensaje ya va escrito: solo tiene que enviarlo.',
     niveles: 'Elija su nivel',
   },
   tri: {

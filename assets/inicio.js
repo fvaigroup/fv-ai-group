@@ -8,7 +8,7 @@
   var raiz = document.documentElement;
   raiz.classList.add('ini-js');
   var WA = 'https://wa.me/584244125386?text=';
-  var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reducido = fvReducir();
 
   /* Nada sigue al mouse (6 dic 2026), salvo la constelación de la portada (23 dic). */
 
@@ -328,9 +328,9 @@
       return !apagado && !abierto && !pieVisible && mostrados < MAX_AVISOS
         && !(pastilla && pastilla.classList.contains('is-visible'))
         && !(panel && panel.classList.contains('is-open'))
-        && !widgetLuci.classList.contains('avoid-footer');
+        && !widgetLuci.classList.contains('avoid-footer') && !widgetLuci.classList.contains('is-lejos');
     }
-    // el globo no sale encima de figuras, enlaces, botones, campos ni preguntas: si los taparía, se reintenta cada segundo.
+    // el globo no tapa figuras, enlaces, botones, campos ni preguntas: se reintenta cada segundo.
     var EVITAR = 'a[href], button, input, select, textarea, summary, svg, [role="slider"], .ini-fig, img';
     function libre(id) {
       var sec = document.getElementById(id); if (!sec) return true;

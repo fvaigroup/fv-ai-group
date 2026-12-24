@@ -293,7 +293,7 @@ if (extra.productos) {
   // El inicio vuelve a tener preguntas frecuentes (30 oct 2026), sin montos ni descuentos: eso lo comprueba tests/inicio.test.js
   // 21 dic 2026: «¿Cuánto cuesta?» publicaba $30 (Delta) y $10 (páginas web).
   // 22 dic 2026 (encargo de Ricardo): la home no muestra precios de F&V; las preguntas frecuentes van sin montos
-  const faqIni = (inicio.match(/<section id="faq"[\s\S]*?<\/section>/) || [''])[0];
+  const faqIni = (inicio.match(/<section id="faq"[\s\S]*?<\/section>/) || [''])[0].replace(/href="[^"]*"/g, ''); // sin contar las direcciones de los enlaces (el mensaje de WhatsApp lleva %20)
   ok(!/%|descuento/i.test(faqIni) && !/\$\d/.test(faqIni), 'index.html: las preguntas frecuentes no mencionan descuentos, porcentajes ni precios');
 }
 ok(!/[uú]nico descuento|solo descuento/i.test(fs.readFileSync(path.join(RAIZ, 'data/catalogo.json'), 'utf8')), 'data/catalogo.json: ninguna frase dice «único descuento»');

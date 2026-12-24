@@ -70,7 +70,7 @@
   }
 
   /* ---------- marcado ---------- */
-  var caja = el('div', { 'class': 'web-conviene-calc web-vidrio' });
+  var caja = el('div', { 'class': 'web-conviene-calc kit-vidrio' });
   var cab = el('div', { 'class': 'web-conviene-cab' });
   cab.appendChild(el('h3', { 'class': 'web-caja-t', id: uid + '-t' }, 'Haz la cuenta'));
   cab.appendChild(el('p', { 'class': 'web-conviene-rotulo' }, 'Cálculo aproximado: sin adicionales ni pago anual.'));

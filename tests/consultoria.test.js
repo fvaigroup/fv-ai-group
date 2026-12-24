@@ -27,7 +27,7 @@ const css = leer('src/tailwind.css');
 const bloque = (css.match(/\/\* ===== consultoria:base ===== \*\/([\s\S]*?)\/\* ===== \/consultoria:base ===== \*\//) || [])[1] || '';
 
 // ---------- 1) los 6 lados: los del sitio (partials/figura-hex.html), en el mismo orden ----------
-const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="([^"]+)" data-lado="\d"/g)].map(m => m[1]);
+const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="\d\. ([^"]+)" data-lado="\d"/g)].map(m => m[1]);
 igual(C.LADOS.map(l => l.nombre), lados, 'los 6 lados con los nombres del sitio');
 const NOMBRE = {}; C.LADOS.forEach(l => { NOMBRE[l.id] = l.nombre; });
 
@@ -91,12 +91,12 @@ ok(/data-kit-pestanas data-kit-evento="consultoria_hallazgo"/.test(main), 'pesta
 
 // ---------- 5) estructura y textos que fija el encargo ----------
 const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-igual(ids, ['portada', 'esencial', 'hallazgo', 'a-la-mano', 'como-se-hace', 'ia-y-nosotros', 'despues', 'preguntas', 'cierre'], 'las 9 secciones en el orden del encargo');
+igual(ids, ['portada', ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['esencial']), 'hallazgo', 'a-la-mano', 'como-se-hace', 'ia-y-nosotros', 'despues', 'preguntas', 'cierre'], 'las 9 secciones en el orden del encargo');
 ok(/<main id="main-content" class="kit linea-hex cs" data-kit data-kit-una-escena>/.test(html), '<main> con el kit, cian y naranja, sin hex-legible y una sola maqueta en movimiento');
 ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad cs-marca" style="--kit-letras:11">Consultoría<\/span><span class="kit-titular">Su empresa desde 6 lados, para decidir con datos\.<\/span><\/h1>/.test(main), 'un solo H1: CONSULTORÍA + titular');
 [
   'Consultoría para empresas e instituciones', '¿Qué le preocupa más hoy?', 'Agende su diagnóstico gratis de 30 min', 'Escribir por WhatsApp',
-  '6 lados', '1 plan de acción', '1 sesión de trabajo', '30 minutos', 'Diagnóstico gratis',
+  ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['6 lados', '1 plan de acción', '1 sesión de trabajo']), '30 minutos', 'Diagnóstico gratis',
   'Así se ve un hallazgo.', 'Qué pasa', 'Qué está en juego', 'Qué hacer', 'Quién responde', 'Para cuándo',
   '¿Qué tiene a la mano?', 'Nada es obligatorio. Empezamos con lo que tenga.',
   'Conversamos', 'Reunimos la información', 'Analizamos los 6 lados', 'Le presentamos el plan',
@@ -106,7 +106,7 @@ ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad
 ].forEach(t => ok(txt.includes(t), 'texto «' + t + '»'));
 const FAQ = [
   ['¿Cuánto cuesta?', 'Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.'],
-  ['¿Quién hace el trabajo?', 'Los dos socios de F&V, Ricardo Freitas y Cristhian Vargas, participan en cada proyecto. Sin subcontratistas. Conózcalos .'],
+  ['¿Quién hace el trabajo?', 'Los dos socios de F&V, Ricardo Freites y Cristhian Vargas, participan en cada proyecto. Sin subcontratistas. Conózcalos .'],
   ['¿Qué pasa si mis datos están incompletos?', 'Trabajamos con lo que tenga y le decimos con claridad qué no se pudo analizar.'],
   ['¿Reemplaza a mi contador?', 'No. Leemos y explicamos sus números para decidir mejor. Certificar estados financieros le corresponde a su contador público.'],
   ['¿Ustedes también implementan?', 'Sí. Hacemos el ciclo completo: diagnóstico, arquitectura, implementación y soporte continuo, todo resuelto por nosotros, sin subcontratistas. Y nos quedamos después de la implementación para que funcione.']

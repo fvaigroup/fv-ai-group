@@ -1,0 +1,19 @@
+/* M31: agendar con más ganas. El calendario va en un marco de vidrio, con un calendario de vidrio mientras carga, y al lado los tres pasos que siguen. */
+.ct-cal { height: 656px; padding: 8px; border-color: rgba(255, 255, 255, .22); border-top-color: rgba(255, 255, 255, .45); border-radius: 1.4rem; background: linear-gradient(150deg, rgba(0, 255, 255, .22), rgba(255, 255, 255, .08) 45%, rgba(255, 140, 0, .2)); box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.ct-cal iframe { border-radius: 1rem; }
+#cal-skeleton { inset: 8px; border-radius: 1rem; background: linear-gradient(160deg, #26303f, #10151f 70%); } #cal-skeleton .skeleton { background: rgba(255, 255, 255, .12); }
+.m31 { order: 2; align-self: start; padding: 1.5rem; border: 1px solid rgba(255, 255, 255, .16); border-top-color: rgba(255, 255, 255, .34); border-radius: 1.4rem; background: linear-gradient(160deg, rgba(38, 45, 60, .94), rgba(17, 21, 31, .94)); }
+.m31 h2 { margin: 0 0 1.25rem; color: #fff; font: 700 1.25rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; }
+.m31-pasos { position: relative; display: grid; gap: 1.4rem; margin: 0; padding: 0; list-style: none; }
+.m31-pasos::before, .m31-pasos::after { content: ""; position: absolute; left: 1.2rem; top: 1.2rem; bottom: 3rem; width: 2px; border-radius: 2px; background: rgba(255, 255, 255, .14); }
+.m31-pasos::after { background: linear-gradient(#00FFFF, #FFFFFF 50%, #FF8C00); transform: scaleY(var(--p, 1)); transform-origin: 50% 0; }
+.m31-pasos li { --luz: clamp(0, (var(--p, 1) - var(--i, 0)) * 6, 1); position: relative; z-index: 1; display: flex; gap: 1rem; } .m31-pasos li:nth-child(2) { --i: .35; } .m31-pasos li:nth-child(3) { --i: .75; }
+.m31-n { position: relative; flex: none; display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border: 1px solid rgba(255, 255, 255, .35); border-radius: 50%; background: #1b2230; color: #fff; font: 800 1.05rem/1 'Space Grotesk', sans-serif; }
+.m31-n::before { content: ""; position: absolute; inset: -1px; border-radius: 50%; border: 2px solid #00FFFF; box-shadow: 0 0 18px rgba(0, 255, 255, .5); opacity: var(--luz); } .m31-pasos li:nth-child(2) .m31-n::before { border-color: #fff; box-shadow: 0 0 18px rgba(255, 255, 255, .4); } .m31-pasos li:nth-child(3) .m31-n::before { border-color: #FF8C00; box-shadow: 0 0 18px rgba(255, 140, 0, .5); }
+.m31-pasos h3 { margin: .15rem 0 .3rem; color: #fff; font: 700 1.05rem/1.3 'Plus Jakarta Sans', 'Geist', sans-serif; } .m31-pasos p { margin: 0; color: #cbd5e1; line-height: 1.5; }
+.ct-puertas > #agenda { order: 1; } .ct-puertas > #negocios { order: 3; } .ct-puertas[data-primera="negocios"] > #negocios { order: 1; } .ct-puertas[data-primera="negocios"] > #agenda { order: 3; }
+@media (min-width: 1024px) {
+  .ct-puertas-sec { overflow: clip; } .ct-puertas { grid-template-rows: auto 1fr; }
+  .ct-puertas > #agenda { grid-area: 1 / 1 / 3 / 2; } .ct-puertas > #negocios { grid-area: 1 / 2; } .ct-puertas > .m31 { grid-area: 2 / 2; position: sticky; top: 7rem; }
+  .ct-puertas[data-primera="negocios"] > #agenda { grid-area: 1 / 2 / 3 / 3; } .ct-puertas[data-primera="negocios"] > #negocios { grid-area: 1 / 1; } .ct-puertas[data-primera="negocios"] > .m31 { grid-area: 2 / 1; }
+}

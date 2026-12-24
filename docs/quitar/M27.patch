@@ -1,0 +1,1350 @@
+diff --git a/hexagonal.html b/hexagonal.html
+index 9ef829e..f8fd9dc 100644
+--- a/hexagonal.html
++++ b/hexagonal.html
+@@ -582,8 +582,48 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="hexagonal-comparador" -->
+-<!-- mejora:fin -->
++<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
++<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="hx-antes-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.1,0.5">
++  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
++  <div class="kit-caja">
++    <p class="kit-etq">Antes y después</p>
++    <h2 id="hx-antes-t" class="kit-h2">Arrastre y vea <span class="kit-grad">la diferencia.</span></h2>
++    <p class="kit-intro">Así se ve gerenciar con hojas de cálculo que se contradicen, chats y reportes que llegan tarde, y así se ve la misma <span data-k="org">empresa</span> con un plan.</p>
++    <div data-kit-antes-env data-kit-ve>
++      <div class="kit-dos">
++        <div class="kit-vidrio"><h3 class="kit-caja-t">Antes</h3><ul class="kit-mal"><li>Hojas de cálculo de cada área con cifras distintas.</li><li>Las decisiones se discuten por chat.</li><li>El reporte del mes llega cuando ya no sirve para decidir.</li></ul></div>
++        <div class="kit-vidrio"><h3 class="kit-caja-t">Con un plan</h3><ul class="kit-bien"><li>Un plan de acción con prioridades.</li><li>Un responsable para cada tarea.</li><li>Metas medibles que se revisan cada tres meses.</li></ul></div>
++      </div>
++      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="antes" data-despues="con un plan" hidden>
++        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y con un plan" data-kit-antes-rango>
++        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-d">Con un plan</p>
++          <div class="kit-orden">
++            <div class="kit-orden-cab"><span class="kit-ini" data-ej="ini"></span><div><p class="kit-maq-t">Plan de acción</p><p class="kit-maq-s" data-ej="org"></p></div></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b data-ej="p1"></b><small data-ej="r1"></small></span><span class="kit-pill" data-ej="m1"></span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b data-ej="p2"></b><small data-ej="r2"></small></span><span class="kit-pill" data-ej="m2"></span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b data-ej="p3"></b><small data-ej="r3"></small></span><span class="kit-pill" data-ej="m3"></span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b>Revisión trimestral</b><small>Avances medidos y rumbo ajustado</small></span><span class="kit-pill kit-pill-2">Cada 3 meses</span></div>
++          </div>
++        </div>
++        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-a">Antes</p>
++          <div class="kit-caos-pieza kit-caos-hoja hx-caos-1"><b data-ej="hoja1"></b><span>Total del mes <i data-ej="tot1"></i></span><span>Por cobrar <i>¿?</i></span></div>
++          <div class="kit-caos-pieza kit-caos-hoja hx-caos-2"><b data-ej="hoja2"></b><span>Total del mes <i data-ej="tot2"></i></span><span>Por cobrar <i>#¡REF!</i></span></div>
++          <div class="kit-caos-pieza kit-caos-chat hx-caos-3"><b data-ej="chat"></b>¿Cuál de los dos números es el bueno?</div>
++          <div class="kit-caos-pieza kit-caos-chat hx-caos-4"><b data-ej="chat"></b>El reporte del mes llega el 18.</div>
++          <div class="kit-caos-pieza kit-caos-nota hx-caos-5">¿Quién se encarga?</div>
++        </div>
++        <div class="kit-antes-mango" aria-hidden="true">
++          <span class="kit-antes-linea"></span>
++          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
++        </div>
++      </div>
++      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
++    </div>
++    <p class="kit-aviso-ej">Ejemplo ilustrativo con datos ficticios.</p>
++  </div>
++</section>
+ 
+ <!-- ============ LOS 6 LADOS: el hexágono del inicio (partials/figura-hex.html) + una maqueta pequeña por lado en el panel (assets/hexagonal.js) ============ -->
+ <section id="lados" class="kit-sec scroll-mt-28" aria-labelledby="lados-titulo" data-kit-ancla data-kit-puntos="0.94,0.35" data-kit-puntos-movil="0.9,0.5">
+@@ -1095,8 +1135,7 @@
+ <script defer src="/assets/kit-vuelo.js"></script>
+ <script defer src="/assets/kit-constelacion.js"></script>
+ <script defer src="/assets/kit-escena.js"></script>
+-<!-- mejora:inicio id="M27" pieza="hexagonal-js" -->
+-<!-- mejora:fin -->
++<script defer src="/assets/kit-antes.js"></script>
+ <script defer src="/assets/kit-tiempo.js"></script>
+ <script defer src="/assets/kit-tablero.js"></script>
+ <script defer src="/assets/figuras.js"></script>
+diff --git a/hexagonal/capacitacion.html b/hexagonal/capacitacion.html
+index 5dadfd3..f9f6b58 100644
+--- a/hexagonal/capacitacion.html
++++ b/hexagonal/capacitacion.html
+@@ -550,8 +550,30 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="capacitacion-cifras" -->
+-<!-- mejora:fin -->
++<!-- ============ 2. LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final) ============ -->
++<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="cp-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
++  <div class="kit-caja">
++    <h2 id="cp-esencial-t" class="sr-only">Lo esencial de la capacitación</h2>
++    <ul class="kit-grid kit-grid-4">
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="5" aria-hidden="true">5</span><span class="kit-cifra-u" aria-hidden="true">formatos</span><span class="sr-only">5 formatos</span></p>
++        <h3>Para cada necesidad</h3><p>De una sesión de 3 horas a 8 sesiones de 4 horas.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-u" aria-hidden="true">desde</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">persona</span><span class="sr-only">Desde 1 persona</span></p>
++        <h3>Usted o su equipo</h3><p>Solo usted y el instructor, o su equipo completo.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad cp-cifra-txt">Su sede</span><span class="kit-cifra-u">o nuestra oficina</span></p>
++        <h3>Donde le quede mejor</h3><p>En su empresa, o en nuestra oficina de Torre Trébol, Valencia.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad cp-cifra-txt">Sus</span><span class="kit-cifra-u">propias herramientas</span></p>
++        <h3>Con su propio trabajo</h3><p>Su gente practica con los sistemas y las tareas de todos los días.</p>
++      </li>
++    </ul>
++  </div>
++</section>
+ 
+ <!-- ============ 3. ENCUENTRE SU FORMATO: tres preguntas → un formato y una alternativa, con el porqué (CP.recomendar en assets/capacitacion.js,
+      probado con todas las combinaciones). Respeta los límites de cada formato; si nada encaja exacto, «Formación para su equipo».
+diff --git a/hexagonal/consultoria.html b/hexagonal/consultoria.html
+index 0ef58be..df962c7 100644
+--- a/hexagonal/consultoria.html
++++ b/hexagonal/consultoria.html
+@@ -510,8 +510,30 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="consultoria-cifras" -->
+-<!-- mejora:fin -->
++<!-- ============ 2. LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final) ============ -->
++<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="cs-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
++  <div class="kit-caja">
++    <h2 id="cs-esencial-t" class="sr-only">Lo esencial de la consultoría</h2>
++    <ul class="kit-grid kit-grid-4">
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="6" aria-hidden="true">6</span><span class="kit-cifra-u" aria-hidden="true">lados</span><span class="sr-only">6 lados</span></p>
++        <h3>Analizados en su empresa</h3><p>Mercado, competencia, clientes, números, procesos y estrategia.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">plan de acción</span><span class="sr-only">1 plan de acción</span></p>
++        <h3>Con responsables</h3><p>Qué hacer primero, quién responde y para cuándo.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">sesión de trabajo</span><span class="sr-only">1 sesión de trabajo</span></p>
++        <h3>Con la gerencia</h3><p>Para presentar el plan y acordar las prioridades con su equipo directivo.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="30" aria-hidden="true">30</span><span class="kit-cifra-u" aria-hidden="true">minutos</span><span class="sr-only">30 minutos</span></p>
++        <h3>Diagnóstico gratis</h3><p>Para entender su empresa y decirle si podemos ayudarle.</p>
++      </li>
++    </ul>
++  </div>
++</section>
+ 
+ <!-- ============ 3. ASÍ SE VE UN HALLAZGO (sección principal): ficha de 5 partes, una pestaña por lado (assets/kit-pestanas.js).
+      La preocupación elegida en la portada abre primero su lado (KIT.pestanas(caja).elegir, sin evento). Las fichas las llena el JS (ejemplo
+diff --git a/nosotros.html b/nosotros.html
+index a53598f..62ac278 100644
+--- a/nosotros.html
++++ b/nosotros.html
+@@ -611,23 +611,47 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="nosotros-comparador" -->
+-<!-- ============ UN SOLO EQUIPO (M27): tres láminas sueltas que se alinean al bajar. Sin JS: ya alineadas ============ -->
+-<style>.m27{position:relative;display:grid;margin:2.75rem 0 0;padding:0;list-style:none;isolation:isolate}.m27 li{--l:calc(1 - var(--p,1));padding:1.35rem 1.4rem;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(48,58,76,.92),rgba(18,23,33,.94));opacity:calc(.55 + var(--p,1)*.45)}.m27 b{display:block;color:#fff;font:700 1.15rem/1.3 'Plus Jakarta Sans','Geist',sans-serif}.m27 span{display:block;margin-top:.35rem;color:#cbd5e1}.m27::before{content:"";position:absolute;z-index:-1;inset:-45% -10%;background:radial-gradient(ellipse 24% 50% at 24% 50%,rgba(0,255,255,.3),transparent),radial-gradient(ellipse 24% 50% at 76% 50%,rgba(255,140,0,.28),transparent);opacity:var(--p,1)}.m27-1{border-radius:1.2rem 1.2rem 0 0;transform:translate(calc(var(--l)*-3%),calc(var(--l)*-1rem)) rotate(calc(var(--l)*-2deg))}.m27-2{border-top:0!important;transform:translateX(calc(var(--l)*3%)) rotate(calc(var(--l)*1.5deg))}.m27-3{border-top:0!important;border-radius:0 0 1.2rem 1.2rem;transform:translate(calc(var(--l)*-2%),calc(var(--l)*1rem)) rotate(calc(var(--l)*-1.5deg))}.m27::after{content:"";height:3px;margin-top:1rem;border-radius:3px;background:linear-gradient(90deg,#00FFFF,#fff,#FF8C00);transform:scaleX(var(--p,1));transform-origin:0 50%}.m27-pie{margin:1rem 0 0;color:#fff;font:700 1.05rem/1.4 'Space Grotesk',sans-serif}@media (min-width:768px){.m27{grid-template-columns:repeat(3,1fr)}.m27::after{grid-column:1/-1}.m27 li{min-height:8.5rem;padding:1.6rem 1.7rem}.m27-1{border-radius:1.2rem 0 0 1.2rem;transform:translate(calc(var(--l)*-1.5rem),calc(var(--l)*-1.4rem)) rotate(calc(var(--l)*-4deg))}.m27-2{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;transform:translateY(calc(var(--l)*1.8rem)) rotate(calc(var(--l)*3deg))}.m27-3{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;border-radius:0 1.2rem 1.2rem 0;transform:translate(calc(var(--l)*1.5rem),calc(var(--l)*-1rem)) rotate(calc(var(--l)*5deg))}}@media (max-width: 0) and (prefers-reduced-motion:reduce){.m27 li,.m27::after,.m27::before{transform:none!important;opacity:1!important}}</style>
+-<section id="un-equipo" class="kit-sec scroll-mt-28" aria-labelledby="nos-equipo-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.1">
++<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
++<section id="antes-despues" class="kit-sec scroll-mt-28" aria-labelledby="nos-antes-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.5">
++  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+   <div class="kit-caja">
+-    <p class="kit-etq">Un solo equipo</p>
+-    <h2 id="nos-equipo-t" class="kit-h2">Varios proveedores <span class="kit-grad">o un solo equipo.</span></h2>
+-    <p class="kit-intro">Cuando cada parte la hace alguien distinto, nadie responde por el todo. Con nosotros, los dos socios están en cada etapa.</p>
+-    <ol class="m27" data-avance="0.85,0.4">
+-      <li class="m27-1"><b>Diagnóstico y arquitectura</b><span>Ricardo y Cristhian</span></li>
+-      <li class="m27-2"><b>Implementación</b><span>Ricardo y Cristhian</span></li>
+-      <li class="m27-3"><b>Soporte continuo</b><span>Ricardo y Cristhian</span></li>
+-    </ol>
+-    <p class="m27-pie">Un solo responsable por el resultado.</p>
++    <p class="kit-etq">Antes y después</p>
++    <h2 id="nos-antes-t" class="kit-h2">Varios proveedores <span class="kit-grad">o un solo equipo.</span></h2>
++    <p class="kit-intro">Cuando cada parte la hace alguien distinto, nadie responde por el todo. Arrastre y compare.</p>
++    <div data-kit-antes-env data-kit-ve>
++      <div class="kit-dos">
++        <div class="kit-vidrio"><h3 class="kit-caja-t">Con varios proveedores</h3><ul class="kit-mal"><li>Uno hace el diseño, otro el software y otro la automatización.</li><li>Cada uno culpa al otro cuando algo falla.</li><li>Después de entregar, nadie responde.</li></ul></div>
++        <div class="kit-vidrio"><h3 class="kit-caja-t">Con un solo equipo</h3><ul class="kit-bien"><li>Los dos socios de F&amp;V en cada etapa.</li><li>Un solo responsable por el resultado.</li><li>Soporte continuo después de entregar.</li></ul></div>
++      </div>
++      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="la opción con varios proveedores" data-despues="con un solo equipo" hidden>
++        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar con varios proveedores y con un solo equipo" data-kit-antes-rango>
++        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-d">Un solo equipo</p>
++          <div class="kit-orden">
++            <div class="kit-orden-cab"><span class="kit-ini">FV</span><div><p class="kit-maq-t">Proyecto de <span data-ej="cliente"></span></p><p class="kit-maq-s">Un solo equipo</p></div></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b>Diagnóstico y arquitectura</b><small>Ricardo y Cristhian</small></span><span class="kit-pill">Listo</span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b>Implementación</b><small>Ricardo y Cristhian</small></span><span class="kit-pill">Listo</span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b>Soporte continuo</b><small>Ricardo y Cristhian</small></span><span class="kit-pill kit-pill-2">Siempre</span></div>
++          </div>
++        </div>
++        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-a">Varios proveedores</p>
++          <div class="kit-caos-pieza kit-caos-hoja nos-caos-1"><b data-ej="prov1"></b><span>Diseño <i>entregado</i></span><span>Soporte <i>no incluido</i></span></div>
++          <div class="kit-caos-pieza kit-caos-hoja nos-caos-2"><b data-ej="prov2"></b><span>Software <i>atrasado</i></span><span>Integración <i>¿?</i></span></div>
++          <div class="kit-caos-pieza kit-caos-chat nos-caos-3"><b data-ej="prov3"></b>Eso no es nuestra parte.</div>
++          <div class="kit-caos-pieza kit-caos-chat nos-caos-4"><b data-ej="prov1"></b>Habría que preguntarle al programador.</div>
++          <div class="kit-caos-pieza kit-caos-nota nos-caos-5">¿Quién responde?</div>
++        </div>
++        <div class="kit-antes-mango" aria-hidden="true">
++          <span class="kit-antes-linea"></span>
++          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
++        </div>
++      </div>
++      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
++    </div>
++    <p class="kit-aviso-ej">Ejemplo ilustrativo con nombres ficticios.</p>
+   </div>
+ </section>
+-<!-- mejora:fin -->
+ 
+ <!-- ============ ¿POR QUÉ F&V?: las 4 razones, cada una con una animación pequeña que la demuestra.
+      [data-kit-escena-grupo]: corren una detrás de otra (nunca dos a la vez). Sin JS o con reduced-motion: el estado final. ============ -->
+@@ -968,8 +992,7 @@
+ <script defer src="/assets/kit-escena.js"></script>
+ <script defer src="/assets/kit-volteo.js"></script>
+ <script defer src="/assets/kit-tiempo.js"></script>
+-<!-- mejora:inicio id="M27" pieza="nosotros-js" -->
+-<!-- mejora:fin -->
++<script defer src="/assets/kit-antes.js"></script>
+ <script defer src="/assets/nosotros.js"></script>
+ <script defer src="/assets/luci.js"></script>
+ <script defer src="/assets/medicion.js"></script>
+diff --git a/partials/mejoras/M27-capacitacion-cifras-antes.html b/partials/mejoras/M27-capacitacion-cifras-antes.html
+deleted file mode 100644
+index e939e9b..0000000
+--- a/partials/mejoras/M27-capacitacion-cifras-antes.html
++++ /dev/null
+@@ -1,24 +0,0 @@
+-<!-- ============ 2. LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final) ============ -->
+-<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="cp-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
+-  <div class="kit-caja">
+-    <h2 id="cp-esencial-t" class="sr-only">Lo esencial de la capacitación</h2>
+-    <ul class="kit-grid kit-grid-4">
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="5" aria-hidden="true">5</span><span class="kit-cifra-u" aria-hidden="true">formatos</span><span class="sr-only">5 formatos</span></p>
+-        <h3>Para cada necesidad</h3><p>De una sesión de 3 horas a 8 sesiones de 4 horas.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-u" aria-hidden="true">desde</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">persona</span><span class="sr-only">Desde 1 persona</span></p>
+-        <h3>Usted o su equipo</h3><p>Solo usted y el instructor, o su equipo completo.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad cp-cifra-txt">Su sede</span><span class="kit-cifra-u">o nuestra oficina</span></p>
+-        <h3>Donde le quede mejor</h3><p>En su empresa, o en nuestra oficina de Torre Trébol, Valencia.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad cp-cifra-txt">Sus</span><span class="kit-cifra-u">propias herramientas</span></p>
+-        <h3>Con su propio trabajo</h3><p>Su gente practica con los sistemas y las tareas de todos los días.</p>
+-      </li>
+-    </ul>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-consultoria-cifras-antes.html b/partials/mejoras/M27-consultoria-cifras-antes.html
+deleted file mode 100644
+index 04ccf31..0000000
+--- a/partials/mejoras/M27-consultoria-cifras-antes.html
++++ /dev/null
+@@ -1,24 +0,0 @@
+-<!-- ============ 2. LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final) ============ -->
+-<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="cs-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
+-  <div class="kit-caja">
+-    <h2 id="cs-esencial-t" class="sr-only">Lo esencial de la consultoría</h2>
+-    <ul class="kit-grid kit-grid-4">
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="6" aria-hidden="true">6</span><span class="kit-cifra-u" aria-hidden="true">lados</span><span class="sr-only">6 lados</span></p>
+-        <h3>Analizados en su empresa</h3><p>Mercado, competencia, clientes, números, procesos y estrategia.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">plan de acción</span><span class="sr-only">1 plan de acción</span></p>
+-        <h3>Con responsables</h3><p>Qué hacer primero, quién responde y para cuándo.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="1" aria-hidden="true">1</span><span class="kit-cifra-u" aria-hidden="true">sesión de trabajo</span><span class="sr-only">1 sesión de trabajo</span></p>
+-        <h3>Con la gerencia</h3><p>Para presentar el plan y acordar las prioridades con su equipo directivo.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="30" aria-hidden="true">30</span><span class="kit-cifra-u" aria-hidden="true">minutos</span><span class="sr-only">30 minutos</span></p>
+-        <h3>Diagnóstico gratis</h3><p>Para entender su empresa y decirle si podemos ayudarle.</p>
+-      </li>
+-    </ul>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-delta-cifras-antes.html b/partials/mejoras/M27-delta-cifras-antes.html
+deleted file mode 100644
+index ff4ea43..0000000
+--- a/partials/mejoras/M27-delta-cifras-antes.html
++++ /dev/null
+@@ -1,24 +0,0 @@
+-<!-- ============ LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final). El $30 es el Básico de assets/logistica-calc.js ============ -->
+-<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="dl-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
+-  <div class="kit-caja">
+-    <h2 id="dl-esencial-t" class="sr-only">Lo esencial de Delta</h2>
+-    <ul class="kit-grid kit-grid-4">
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="4" aria-hidden="true">4</span><span class="kit-cifra-u" aria-hidden="true">apps</span><span class="sr-only">4 apps</span></p>
+-        <h3>Una para cada parte</h3><p>Cobranza, Delta Logística, Cont App y Dist App.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="2" aria-hidden="true">2</span><span class="kit-cifra-u" aria-hidden="true">monedas</span><span class="sr-only">2 monedas</span></p>
+-        <h3>Bolívares y dólares</h3><p>Con la tasa BCV del día.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="dl-pre kit-grad" aria-hidden="true">$</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="30" aria-hidden="true">30</span><span class="kit-cifra-u" aria-hidden="true">al mes</span><span class="sr-only">Desde <span data-dl-precio="B">$30</span> al mes</span></p>
+-        <h3>Delta Logística</h3><p>Desde <span data-dl-precio="B">$30</span> al mes, según cuántos camiones tengas.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="12" aria-hidden="true">12</span><span class="kit-cifra-u" aria-hidden="true">meses</span><span class="sr-only">12 meses por el precio de 10</span></p>
+-        <h3>Por el precio de 10</h3><p>Si pagas el año de Delta Logística.</p>
+-      </li>
+-    </ul>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-delta-comparador-antes.html b/partials/mejoras/M27-delta-comparador-antes.html
+deleted file mode 100644
+index 3b55c14..0000000
+--- a/partials/mejoras/M27-delta-comparador-antes.html
++++ /dev/null
+@@ -1,41 +0,0 @@
+-<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
+-<section id="antes-despues" class="kit-sec scroll-mt-28" aria-labelledby="dl-antes-t" data-kit-ancla data-kit-puntos="0.94,0.3" data-kit-puntos-movil="0.9,0.5">
+-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+-  <div class="kit-caja">
+-    <p class="kit-etq">Antes y después</p>
+-    <h2 id="dl-antes-t" class="kit-h2">Cuatro cuadernos, <span class="kit-grad">cuatro apps en orden.</span></h2>
+-    <p class="kit-intro">Lo que hoy vive en cuadernos, hojas de Excel y chats sueltos, y las mismas cuatro áreas ordenadas en Delta.</p>
+-    <div data-kit-antes-env data-kit-ve>
+-      <div class="kit-dos">
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">Antes</h3><ul class="kit-mal"><li>Los cobros, en un cuaderno.</li><li>Los viajes, en una hoja de Excel sin los gastos.</li><li>Las facturas, en fotos perdidas en el chat.</li><li>Los pedidos, en notas sueltas y sin saber qué queda en el almacén.</li></ul></div>
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">En Delta</h3><ul class="kit-bien"><li>Cobranza: quién pagó y quién debe.</li><li>Delta Logística: cuánto te deja cada viaje.</li><li>Cont App (próximamente): tus facturas, registradas.</li><li>Dist App (próximamente): pedidos, almacén y margen.</li></ul></div>
+-      </div>
+-      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="antes" data-despues="en Delta" hidden>
+-        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y en Delta" data-kit-antes-rango>
+-        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-d">En Delta</p>
+-          <div class="kit-orden">
+-            <div class="kit-orden-cab"><span class="kit-ini">▲</span><div><p class="kit-maq-t">Delta</p><p class="kit-maq-s">Tu negocio, por áreas</p></div></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b>Cobranza</b><small>Quién pagó y quién debe</small></span><span class="kit-pill">Pide tu demo</span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b>Delta Logística</b><small>Cuánto te deja cada viaje</small></span><span class="kit-pill">Pide tu demo</span></div>
+-            <div class="kit-orden-fila dl-orden-pronto"><span class="kit-orden-p">…</span><span><b>Cont App</b><small>Tus facturas, registradas</small></span><span class="kit-pill kit-pill-2">Próximamente</span></div>
+-            <div class="kit-orden-fila dl-orden-pronto"><span class="kit-orden-p">…</span><span><b>Dist App</b><small>Pedidos, almacén y margen</small></span><span class="kit-pill kit-pill-2">Próximamente</span></div>
+-          </div>
+-        </div>
+-        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-a">Antes</p>
+-          <div class="kit-caos-pieza dl-caos dl-cuaderno dl-caos-1"><b>Cobros de diciembre</b><span>José → debe 2 meses</span><span>Ana pagó ¿15 o 20?</span><span class="dl-tacha">María</span></div>
+-          <div class="kit-caos-pieza dl-caos kit-caos-hoja dl-caos-2"><b>viajes.xlsx</b><span>Viaje 12 <i>¿gasoil?</i></span><span>Viaje 13 <i>¿peajes?</i></span></div>
+-          <div class="kit-caos-pieza dl-caos kit-caos-chat dl-caos-3"><b>Proveedor</b>Te mando la foto de la factura.</div>
+-          <div class="kit-caos-pieza dl-caos kit-caos-nota dl-caos-4">¿Cuántas cajas quedan?</div>
+-        </div>
+-        <div class="kit-antes-mango" aria-hidden="true">
+-          <span class="kit-antes-linea"></span>
+-          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+-        </div>
+-      </div>
+-      <p class="kit-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
+-    </div>
+-    <p class="kit-aviso-ej">Ejemplo ilustrativo.</p>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-delta-js-antes.html b/partials/mejoras/M27-delta-js-antes.html
+deleted file mode 100644
+index 0984c59..0000000
+--- a/partials/mejoras/M27-delta-js-antes.html
++++ /dev/null
+@@ -1 +0,0 @@
+-<script defer src="/assets/kit-antes.js"></script>
+diff --git a/partials/mejoras/M27-finanzas-comparador-antes.html b/partials/mejoras/M27-finanzas-comparador-antes.html
+deleted file mode 100644
+index 05c6f06..0000000
+--- a/partials/mejoras/M27-finanzas-comparador-antes.html
++++ /dev/null
+@@ -1,42 +0,0 @@
+-<!-- ============ 6. ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
+-<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="fc-antes-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.5">
+-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+-  <div class="kit-caja">
+-    <p class="kit-etq">Antes y después</p>
+-    <h2 id="fc-antes-t" class="kit-h2">De cruzar comprobantes a mano <span class="kit-grad">a una hoja que cuadra.</span></h2>
+-    <p class="kit-intro">Así se ve el mismo mes antes y después del Sábado 2. Arrastra y compara.</p>
+-    <div data-kit-antes-env data-kit-ve>
+-      <div class="kit-dos">
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">A mano</h3><ul class="kit-mal"><li>Capturas de Pago Móvil sueltas en el chat.</li><li>Buscas cada pago en el estado de cuenta.</li><li>No sabes quién falta por pagar.</li></ul></div>
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con tu hoja</h3><ul class="kit-bien"><li>Cada pago, emparejado con su movimiento del banco.</li><li>Los que cuadran y los que faltan, a la vista.</li><li>El reporte del mes sale solo.</li></ul></div>
+-      </div>
+-      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="cruzar comprobantes a mano" data-despues="con la hoja cuadrada" hidden>
+-        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar a mano y con la hoja cuadrada" data-kit-antes-rango>
+-        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-d">Con tu hoja</p>
+-          <div class="kit-orden">
+-            <div class="kit-orden-cab"><span class="kit-ini">FV</span><div><p class="kit-maq-t" data-ej="dNeg"></p><p class="kit-maq-s">Cuadrado con el banco</p></div></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b data-ej="d1"></b><small data-ej="d1s"></small></span><span class="kit-pill">Cuadra</span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b data-ej="d2"></b><small data-ej="d2s"></small></span><span class="kit-pill">Cuadra</span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b data-ej="d3"></b><small data-ej="d3s"></small></span><span class="kit-pill">Cuadra</span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">4</span><span><b data-ej="d4"></b><small data-ej="d4s"></small></span><span class="kit-pill kit-pill-2">Falta</span></div>
+-          </div>
+-        </div>
+-        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-a">A mano</p>
+-          <div class="kit-caos-pieza kit-caos-hoja fc-caos-1"><b data-ej="aHoja"></b><span>María <i>¿30 o 35?</i></span><span>José <i>¿pagó?</i></span><span>Ana <i>¿Zelle?</i></span></div>
+-          <div class="kit-caos-pieza kit-caos-chat fc-caos-2"><b data-ej="aChat1"></b>Te mandé la captura ayer.</div>
+-          <div class="kit-caos-pieza kit-caos-chat fc-caos-3"><b data-ej="aChat2"></b>¿Ya te llegó mi pago?</div>
+-          <div class="kit-caos-pieza kit-caos-chat fc-caos-4"><b data-ej="aCap"></b>¿De quién es este?</div>
+-          <div class="kit-caos-pieza kit-caos-nota fc-caos-5">¿Quién falta?</div>
+-        </div>
+-        <div class="kit-antes-mango" aria-hidden="true">
+-          <span class="kit-antes-linea"></span>
+-          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+-        </div>
+-      </div>
+-      <p class="kit-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
+-    </div>
+-    <p class="kit-aviso-ej">Ejemplo ilustrativo con nombres ficticios.</p>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-finanzas-js-antes.html b/partials/mejoras/M27-finanzas-js-antes.html
+deleted file mode 100644
+index 0984c59..0000000
+--- a/partials/mejoras/M27-finanzas-js-antes.html
++++ /dev/null
+@@ -1 +0,0 @@
+-<script defer src="/assets/kit-antes.js"></script>
+diff --git a/partials/mejoras/M27-hexagonal-comparador-antes.html b/partials/mejoras/M27-hexagonal-comparador-antes.html
+deleted file mode 100644
+index 04d06df..0000000
+--- a/partials/mejoras/M27-hexagonal-comparador-antes.html
++++ /dev/null
+@@ -1,42 +0,0 @@
+-<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
+-<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="hx-antes-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.1,0.5">
+-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+-  <div class="kit-caja">
+-    <p class="kit-etq">Antes y después</p>
+-    <h2 id="hx-antes-t" class="kit-h2">Arrastre y vea <span class="kit-grad">la diferencia.</span></h2>
+-    <p class="kit-intro">Así se ve gerenciar con hojas de cálculo que se contradicen, chats y reportes que llegan tarde, y así se ve la misma <span data-k="org">empresa</span> con un plan.</p>
+-    <div data-kit-antes-env data-kit-ve>
+-      <div class="kit-dos">
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">Antes</h3><ul class="kit-mal"><li>Hojas de cálculo de cada área con cifras distintas.</li><li>Las decisiones se discuten por chat.</li><li>El reporte del mes llega cuando ya no sirve para decidir.</li></ul></div>
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con un plan</h3><ul class="kit-bien"><li>Un plan de acción con prioridades.</li><li>Un responsable para cada tarea.</li><li>Metas medibles que se revisan cada tres meses.</li></ul></div>
+-      </div>
+-      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="antes" data-despues="con un plan" hidden>
+-        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y con un plan" data-kit-antes-rango>
+-        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-d">Con un plan</p>
+-          <div class="kit-orden">
+-            <div class="kit-orden-cab"><span class="kit-ini" data-ej="ini"></span><div><p class="kit-maq-t">Plan de acción</p><p class="kit-maq-s" data-ej="org"></p></div></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b data-ej="p1"></b><small data-ej="r1"></small></span><span class="kit-pill" data-ej="m1"></span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b data-ej="p2"></b><small data-ej="r2"></small></span><span class="kit-pill" data-ej="m2"></span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b data-ej="p3"></b><small data-ej="r3"></small></span><span class="kit-pill" data-ej="m3"></span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b>Revisión trimestral</b><small>Avances medidos y rumbo ajustado</small></span><span class="kit-pill kit-pill-2">Cada 3 meses</span></div>
+-          </div>
+-        </div>
+-        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-a">Antes</p>
+-          <div class="kit-caos-pieza kit-caos-hoja hx-caos-1"><b data-ej="hoja1"></b><span>Total del mes <i data-ej="tot1"></i></span><span>Por cobrar <i>¿?</i></span></div>
+-          <div class="kit-caos-pieza kit-caos-hoja hx-caos-2"><b data-ej="hoja2"></b><span>Total del mes <i data-ej="tot2"></i></span><span>Por cobrar <i>#¡REF!</i></span></div>
+-          <div class="kit-caos-pieza kit-caos-chat hx-caos-3"><b data-ej="chat"></b>¿Cuál de los dos números es el bueno?</div>
+-          <div class="kit-caos-pieza kit-caos-chat hx-caos-4"><b data-ej="chat"></b>El reporte del mes llega el 18.</div>
+-          <div class="kit-caos-pieza kit-caos-nota hx-caos-5">¿Quién se encarga?</div>
+-        </div>
+-        <div class="kit-antes-mango" aria-hidden="true">
+-          <span class="kit-antes-linea"></span>
+-          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+-        </div>
+-      </div>
+-      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
+-    </div>
+-    <p class="kit-aviso-ej">Ejemplo ilustrativo con datos ficticios.</p>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-hexagonal-js-antes.html b/partials/mejoras/M27-hexagonal-js-antes.html
+deleted file mode 100644
+index 0984c59..0000000
+--- a/partials/mejoras/M27-hexagonal-js-antes.html
++++ /dev/null
+@@ -1 +0,0 @@
+-<script defer src="/assets/kit-antes.js"></script>
+diff --git a/partials/mejoras/M27-logistica-comparador-antes.html b/partials/mejoras/M27-logistica-comparador-antes.html
+deleted file mode 100644
+index 369ac1b..0000000
+--- a/partials/mejoras/M27-logistica-comparador-antes.html
++++ /dev/null
+@@ -1,105 +0,0 @@
+-<!-- ============ ANTES Y DESPUÉS (efecto: assets/logistica-antes.js) ============ -->
+-<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="log-antes-t">
+-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true">
+-    <span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span>
+-    <span class="kit-mancha kit-mancha-3" data-paralaje="0.2"></span>
+-  </div>
+-  <div class="kit-caja">
+-    <p class="kit-etq">Antes y después</p>
+-    <h2 id="log-antes-t" class="kit-h2">Se acaba el <span class="kit-grad">«¿ya saliste?»</span> por WhatsApp.</h2>
+-    <p class="kit-intro">Así se lleva hoy una flota a punta de mensajes, fotos sueltas y recibos en papel, y así se ve el mismo viaje con Logística.</p>
+-<!-- log:antes:inicio -->
+-    <div class="log-dos" id="log-antes-desc" data-log-antes>
+-      <div class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="log-caja-t">Antes</p>
+-        <ul class="log-lista log-mal">
+-          <li>Preguntarle al chofer por WhatsApp si ya salió, si ya entregó, si ya llegó.</li>
+-          <li>Las fotos de la carga y de la nota de entrega, perdidas en el chat.</li>
+-          <li>Los gastos del viaje en recibos de papel que llegan días después, o no llegan.</li>
+-          <li>No saber cuánto dejó de verdad cada viaje, cada camión ni cada cliente.</li>
+-        </ul>
+-      </div>
+-      <div class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="log-caja-t">Con Logística</p>
+-        <ul class="log-lista log-bien">
+-          <li>El chofer toca «Salí», «Entregué» y «Llegué»: queda la hora exacta de cada paso.</li>
+-          <li>Las fotos quedan unidas al viaje sin que nadie las ordene.</li>
+-          <li>Los gastos se cargan desde la vía, con foto del recibo y en el momento.</li>
+-          <li>La ganancia de cada viaje: la tarifa menos combustible, peajes, viáticos y pago al fletero.</li>
+-        </ul>
+-      </div>
+-    </div>
+-
+-    <div class="log-antes-env" data-log-antes-env hidden>
+-      <div class="log-antes-marco kit-vidrio" data-log-antes-marco>
+-        <input type="range" class="log-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y con Logística" aria-describedby="log-antes-desc" aria-valuetext="Se ve 50 % de antes y 50 % con Logística" data-log-antes-rango>
+-
+-        <!-- Capa de abajo: con Logística (tablero ordenado). Las cifras las escribe assets/logistica-antes.js -->
+-        <div class="log-antes-capa log-antes-despues" aria-hidden="true">
+-          <p class="log-antes-etq log-antes-etq-d">Con Logística</p>
+-          <div class="log-antes-cab">
+-            <span class="log-antes-ini">TT</span>
+-            <div><p class="log-antes-org">Tu Transporte</p><p class="log-antes-sub">Tablero de viajes · <span data-log-antes-flota>Camión 350</span></p></div>
+-          </div>
+-          <ul class="log-antes-estados">
+-            <li><small>Programado</small><b data-log-antes-m="c0"></b></li>
+-            <li><small>En ruta</small><b data-log-antes-m="c1"></b></li>
+-            <li><small>Entregado</small><b data-log-antes-m="c2"></b></li>
+-            <li class="log-antes-cobrado"><small>Cobrado</small><b data-log-antes-m="c3"></b></li>
+-          </ul>
+-          <div class="log-antes-cuerpo">
+-            <ul class="log-antes-viajes">
+-              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Valencia → Caracas</b><small>Salí 6:42 · Entregué 10:15</small></span><span class="log-antes-pill log-antes-pill-ok">Entregado</span></li>
+-              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Maracay → Barquisimeto</b><small>Salí 8:05 · foto de la carga</small></span><span class="log-antes-pill log-antes-pill-ruta">En ruta</span></li>
+-              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Puerto Cabello → Valencia</b><small>Mañana 5:30</small></span><span class="log-antes-pill">Programado</span></li>
+-            </ul>
+-            <div class="log-antes-gan">
+-              <p class="log-antes-gan-t">Valencia → Caracas</p>
+-              <ul class="log-antes-gastos">
+-                <li><span>Tarifa</span><b data-log-antes-m="tarifa"></b></li>
+-                <li><span>Combustible <i class="log-antes-foto">foto</i></span><b data-log-antes-m="comb"></b></li>
+-                <li><span>Peajes <i class="log-antes-foto">foto</i></span><b data-log-antes-m="peaje"></b></li>
+-                <li><span>Viáticos <i class="log-antes-foto">foto</i></span><b data-log-antes-m="viat"></b></li>
+-              </ul>
+-              <p class="log-antes-res"><span>Ganancia del viaje</span><b data-log-antes-gan></b></p>
+-            </div>
+-          </div>
+-        </div>
+-
+-        <!-- Capa de arriba: antes (caos), recortada con clip-path hasta la barra -->
+-        <div class="log-antes-capa log-antes-caos" aria-hidden="true">
+-          <p class="log-antes-etq log-antes-etq-a">Antes</p>
+-          <div class="log-antes-chat">
+-            <p class="log-antes-chat-cab"><b>Choferes</b><span class="log-antes-sinleer" data-log-antes-m="sinleer"></span></p>
+-            <p class="log-antes-burbuja log-antes-sale">¿ya saliste?<small>6:15</small></p>
+-            <p class="log-antes-burbuja">ya voy<small>7:02</small></p>
+-            <p class="log-antes-burbuja log-antes-sale">¿dónde vas?<small>9:30</small></p>
+-            <p class="log-antes-burbuja log-antes-sale">mándame la foto del recibo<small>11:48</small></p>
+-            <p class="log-antes-burbuja log-antes-escribe"><span></span><span></span><span></span></p>
+-          </div>
+-          <div class="log-antes-cuaderno">
+-            <p class="log-antes-cuad-t">Viajes de la semana</p>
+-            <p>Valencia–Ccs <s data-log-antes-m="n1a"></s> <span data-log-antes-m="n1b"></span></p>
+-            <p>gasoil <s data-log-antes-m="n2a"></s> <span data-log-antes-m="n2b"></span> ¿?</p>
+-            <p>peaje <span data-log-antes-m="n3"></span></p>
+-            <p>¿le pagué al fletero?</p>
+-            <p class="log-antes-cuad-tot">queda: <s data-log-antes-m="n4a"></s> <span data-log-antes-m="n4b"></span></p>
+-          </div>
+-          <div class="log-antes-recibo log-antes-recibo-1"><b>PEAJE</b><i></i><span data-log-antes-m="r1"></span></div>
+-          <div class="log-antes-recibo log-antes-recibo-2"><b>GASOIL</b><i></i><i></i><span data-log-antes-m="r2"></span></div>
+-          <div class="log-antes-recibo log-antes-recibo-3"><b>COMIDA</b><i></i><span>ilegible</span></div>
+-          <p class="log-antes-nota">¿cuánto dejó ese viaje?</p>
+-        </div>
+-
+-        <!-- Barra y perilla (decorativas: el control real es el input de arriba) -->
+-        <div class="log-antes-mango" aria-hidden="true">
+-          <span class="log-antes-linea"></span>
+-          <span class="log-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+-        </div>
+-      </div>
+-      <p class="log-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
+-    </div>
+-<!-- log:antes:fin -->
+-    <p class="kit-aviso-ej">Ejemplo ilustrativo.</p>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-logistica-js-antes.html b/partials/mejoras/M27-logistica-js-antes.html
+deleted file mode 100644
+index 0218c19..0000000
+--- a/partials/mejoras/M27-logistica-js-antes.html
++++ /dev/null
+@@ -1 +0,0 @@
+-<script defer src="/assets/logistica-antes.js"></script>
+diff --git a/partials/mejoras/M27-nosotros-comparador-antes.html b/partials/mejoras/M27-nosotros-comparador-antes.html
+deleted file mode 100644
+index 87dac51..0000000
+--- a/partials/mejoras/M27-nosotros-comparador-antes.html
++++ /dev/null
+@@ -1,41 +0,0 @@
+-<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
+-<section id="antes-despues" class="kit-sec scroll-mt-28" aria-labelledby="nos-antes-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.5">
+-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+-  <div class="kit-caja">
+-    <p class="kit-etq">Antes y después</p>
+-    <h2 id="nos-antes-t" class="kit-h2">Varios proveedores <span class="kit-grad">o un solo equipo.</span></h2>
+-    <p class="kit-intro">Cuando cada parte la hace alguien distinto, nadie responde por el todo. Arrastre y compare.</p>
+-    <div data-kit-antes-env data-kit-ve>
+-      <div class="kit-dos">
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con varios proveedores</h3><ul class="kit-mal"><li>Uno hace el diseño, otro el software y otro la automatización.</li><li>Cada uno culpa al otro cuando algo falla.</li><li>Después de entregar, nadie responde.</li></ul></div>
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con un solo equipo</h3><ul class="kit-bien"><li>Los dos socios de F&amp;V en cada etapa.</li><li>Un solo responsable por el resultado.</li><li>Soporte continuo después de entregar.</li></ul></div>
+-      </div>
+-      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="la opción con varios proveedores" data-despues="con un solo equipo" hidden>
+-        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar con varios proveedores y con un solo equipo" data-kit-antes-rango>
+-        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-d">Un solo equipo</p>
+-          <div class="kit-orden">
+-            <div class="kit-orden-cab"><span class="kit-ini">FV</span><div><p class="kit-maq-t">Proyecto de <span data-ej="cliente"></span></p><p class="kit-maq-s">Un solo equipo</p></div></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b>Diagnóstico y arquitectura</b><small>Ricardo y Cristhian</small></span><span class="kit-pill">Listo</span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b>Implementación</b><small>Ricardo y Cristhian</small></span><span class="kit-pill">Listo</span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b>Soporte continuo</b><small>Ricardo y Cristhian</small></span><span class="kit-pill kit-pill-2">Siempre</span></div>
+-          </div>
+-        </div>
+-        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-a">Varios proveedores</p>
+-          <div class="kit-caos-pieza kit-caos-hoja nos-caos-1"><b data-ej="prov1"></b><span>Diseño <i>entregado</i></span><span>Soporte <i>no incluido</i></span></div>
+-          <div class="kit-caos-pieza kit-caos-hoja nos-caos-2"><b data-ej="prov2"></b><span>Software <i>atrasado</i></span><span>Integración <i>¿?</i></span></div>
+-          <div class="kit-caos-pieza kit-caos-chat nos-caos-3"><b data-ej="prov3"></b>Eso no es nuestra parte.</div>
+-          <div class="kit-caos-pieza kit-caos-chat nos-caos-4"><b data-ej="prov1"></b>Habría que preguntarle al programador.</div>
+-          <div class="kit-caos-pieza kit-caos-nota nos-caos-5">¿Quién responde?</div>
+-        </div>
+-        <div class="kit-antes-mango" aria-hidden="true">
+-          <span class="kit-antes-linea"></span>
+-          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+-        </div>
+-      </div>
+-      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
+-    </div>
+-    <p class="kit-aviso-ej">Ejemplo ilustrativo con nombres ficticios.</p>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-nosotros-comparador.html b/partials/mejoras/M27-nosotros-comparador.html
+deleted file mode 100644
+index b28a3cd..0000000
+--- a/partials/mejoras/M27-nosotros-comparador.html
++++ /dev/null
+@@ -1,15 +0,0 @@
+-<!-- ============ UN SOLO EQUIPO (M27): tres láminas sueltas que se alinean al bajar. Sin JS: ya alineadas ============ -->
+-{{css:M27.css}}
+-<section id="un-equipo" class="kit-sec scroll-mt-28" aria-labelledby="nos-equipo-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.1">
+-  <div class="kit-caja">
+-    <p class="kit-etq">Un solo equipo</p>
+-    <h2 id="nos-equipo-t" class="kit-h2">Varios proveedores <span class="kit-grad">o un solo equipo.</span></h2>
+-    <p class="kit-intro">Cuando cada parte la hace alguien distinto, nadie responde por el todo. Con nosotros, los dos socios están en cada etapa.</p>
+-    <ol class="m27" data-avance="0.85,0.4">
+-      <li class="m27-1"><b>Diagnóstico y arquitectura</b><span>Ricardo y Cristhian</span></li>
+-      <li class="m27-2"><b>Implementación</b><span>Ricardo y Cristhian</span></li>
+-      <li class="m27-3"><b>Soporte continuo</b><span>Ricardo y Cristhian</span></li>
+-    </ol>
+-    <p class="m27-pie">Un solo responsable por el resultado.</p>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-nosotros-js-antes.html b/partials/mejoras/M27-nosotros-js-antes.html
+deleted file mode 100644
+index 0984c59..0000000
+--- a/partials/mejoras/M27-nosotros-js-antes.html
++++ /dev/null
+@@ -1 +0,0 @@
+-<script defer src="/assets/kit-antes.js"></script>
+diff --git a/partials/mejoras/M27-triangular-cifras-antes.html b/partials/mejoras/M27-triangular-cifras-antes.html
+deleted file mode 100644
+index 29e36d6..0000000
+--- a/partials/mejoras/M27-triangular-cifras-antes.html
++++ /dev/null
+@@ -1,24 +0,0 @@
+-<!-- ============ LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final) ============ -->
+-<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="tr-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
+-  <div class="kit-caja">
+-    <h2 id="tr-esencial-t" class="sr-only">Lo esencial de Triangular</h2>
+-    <ul class="kit-grid kit-grid-4">
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="3" aria-hidden="true">3</span><span class="kit-cifra-u" aria-hidden="true">formas</span><span class="sr-only">3 formas</span></p>
+-        <h3>De ayudarte</h3><p>Apps Delta, páginas web y cursos.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="2" aria-hidden="true">2</span><span class="kit-cifra-u" aria-hidden="true">monedas</span><span class="sr-only">2 monedas</span></p>
+-        <h3>Bolívares y dólares</h3><p>Con la tasa BCV del día.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="tr-pre kit-grad" aria-hidden="true">$</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="10" aria-hidden="true">10</span><span class="kit-cifra-u" aria-hidden="true">al mes</span><span class="sr-only">Desde $10 al mes</span></p>
+-        <h3>Páginas web</h3><p>Desde $10 al mes, o tuya para siempre desde $100.</p>
+-      </li>
+-      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+-        <p class="kit-cifra"><span class="tr-pre kit-grad" aria-hidden="true">$</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="30" aria-hidden="true">30</span><span class="kit-cifra-u" aria-hidden="true">al mes</span><span class="sr-only">Desde $30 al mes</span></p>
+-        <h3>Delta Logística</h3><p>Cuánto te deja cada viaje y cada camión.</p>
+-      </li>
+-    </ul>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-triangular-comparador-antes.html b/partials/mejoras/M27-triangular-comparador-antes.html
+deleted file mode 100644
+index 280ec86..0000000
+--- a/partials/mejoras/M27-triangular-comparador-antes.html
++++ /dev/null
+@@ -1,41 +0,0 @@
+-<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
+-<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="tr-antes-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.1,0.5">
+-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+-  <div class="kit-caja">
+-    <p class="kit-etq">Antes y después</p>
+-    <h2 id="tr-antes-t" class="kit-h2">Arrastra y mira <span class="kit-grad">la diferencia.</span></h2>
+-    <p class="kit-intro">El cuaderno, las capturas y los chats, y el mismo negocio en orden.</p>
+-    <div data-kit-antes-env data-kit-ve>
+-      <div class="kit-dos">
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">Antes</h3><ul class="kit-mal"><li>Las cuentas en un cuaderno.</li><li>Capturas de pago perdidas en el teléfono.</li><li>Clientes que preguntan por chat y nadie responde a tiempo.</li></ul></div>
+-        <div class="kit-vidrio"><h3 class="kit-caja-t">En orden</h3><ul class="kit-bien"><li>Cada pago registrado, en dólares y bolívares.</li><li>Recordatorios por WhatsApp sin escribirlos tú.</li><li>Sabes quién te debe con solo abrir el teléfono.</li></ul></div>
+-      </div>
+-      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="antes" data-despues="en orden" hidden>
+-        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y en orden" data-kit-antes-rango>
+-        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-d">En orden</p>
+-          <div class="kit-orden">
+-            <div class="kit-orden-cab"><span class="kit-ini" data-ej="ini"></span><div><p class="kit-maq-t">Este mes</p><p class="kit-maq-s" data-ej="negocio"></p></div></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b data-ej="ord1"></b><small data-ej="ord1s"></small></span><span class="kit-pill">Pagó</span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b data-ej="ord2"></b><small data-ej="ord2s"></small></span><span class="kit-pill">Pagó</span></div>
+-            <div class="kit-orden-fila"><span class="kit-orden-p">!</span><span><b data-ej="ord3"></b><small data-ej="ord3s"></small></span><span class="kit-pill kit-pill-2">Recordado</span></div>
+-          </div>
+-        </div>
+-        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
+-          <p class="kit-antes-etq kit-antes-etq-a">Antes</p>
+-          <div class="kit-caos-pieza tr-cuaderno tr-caos-1"><b>Cuaderno</b><span data-ej="cua1"></span><span data-ej="cua2"></span><span class="tr-tacha" data-ej="cua3"></span></div>
+-          <div class="kit-caos-pieza kit-caos-hoja tr-caos-2"><b>captura_pago.jpg</b><span>Pago Móvil <i>¿de quién?</i></span></div>
+-          <div class="kit-caos-pieza kit-caos-chat tr-caos-3"><b data-ej="chat1"></b>¿Ya te pagué el mes pasado?</div>
+-          <div class="kit-caos-pieza kit-caos-chat tr-caos-4"><b data-ej="chat2"></b>Te mandé la captura ayer.</div>
+-          <div class="kit-caos-pieza kit-caos-nota tr-caos-5">¿Quién me debe?</div>
+-        </div>
+-        <div class="kit-antes-mango" aria-hidden="true">
+-          <span class="kit-antes-linea"></span>
+-          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
+-        </div>
+-      </div>
+-      <p class="kit-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
+-    </div>
+-    <p class="kit-aviso-ej">Ejemplo ilustrativo con datos ficticios.</p>
+-  </div>
+-</section>
+diff --git a/partials/mejoras/M27-triangular-js-antes.html b/partials/mejoras/M27-triangular-js-antes.html
+deleted file mode 100644
+index 0984c59..0000000
+--- a/partials/mejoras/M27-triangular-js-antes.html
++++ /dev/null
+@@ -1 +0,0 @@
+-<script defer src="/assets/kit-antes.js"></script>
+diff --git a/src/mejoras/M27.css b/src/mejoras/M27.css
+deleted file mode 100644
+index 2050366..0000000
+--- a/src/mejoras/M27.css
++++ /dev/null
+@@ -1,14 +0,0 @@
+-.m27{position:relative;display:grid;margin:2.75rem 0 0;padding:0;list-style:none;isolation:isolate}
+-.m27 li{--l:calc(1 - var(--p,1));padding:1.35rem 1.4rem;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(48,58,76,.92),rgba(18,23,33,.94));opacity:calc(.55 + var(--p,1)*.45)}
+-.m27 b{display:block;color:#fff;font:700 1.15rem/1.3 'Plus Jakarta Sans','Geist',sans-serif}.m27 span{display:block;margin-top:.35rem;color:#cbd5e1}
+-.m27::before{content:"";position:absolute;z-index:-1;inset:-45% -10%;background:radial-gradient(ellipse 24% 50% at 24% 50%,rgba(0,255,255,.3),transparent),radial-gradient(ellipse 24% 50% at 76% 50%,rgba(255,140,0,.28),transparent);opacity:var(--p,1)}
+-.m27-1{border-radius:1.2rem 1.2rem 0 0;transform:translate(calc(var(--l)*-3%),calc(var(--l)*-1rem)) rotate(calc(var(--l)*-2deg))}.m27-2{border-top:0!important;transform:translateX(calc(var(--l)*3%)) rotate(calc(var(--l)*1.5deg))}.m27-3{border-top:0!important;border-radius:0 0 1.2rem 1.2rem;transform:translate(calc(var(--l)*-2%),calc(var(--l)*1rem)) rotate(calc(var(--l)*-1.5deg))}
+-.m27::after{content:"";height:3px;margin-top:1rem;border-radius:3px;background:linear-gradient(90deg,#00FFFF,#fff,#FF8C00);transform:scaleX(var(--p,1));transform-origin:0 50%}
+-.m27-pie{margin:1rem 0 0;color:#fff;font:700 1.05rem/1.4 'Space Grotesk',sans-serif}
+-@media (min-width:768px){
+-  .m27{grid-template-columns:repeat(3,1fr)}.m27::after{grid-column:1/-1}.m27 li{min-height:8.5rem;padding:1.6rem 1.7rem}
+-  .m27-1{border-radius:1.2rem 0 0 1.2rem;transform:translate(calc(var(--l)*-1.5rem),calc(var(--l)*-1.4rem)) rotate(calc(var(--l)*-4deg))}
+-  .m27-2{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;transform:translateY(calc(var(--l)*1.8rem)) rotate(calc(var(--l)*3deg))}
+-  .m27-3{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;border-radius:0 1.2rem 1.2rem 0;transform:translate(calc(var(--l)*1.5rem),calc(var(--l)*-1rem)) rotate(calc(var(--l)*5deg))}
+-}
+-@media (prefers-reduced-motion:reduce){.m27 li,.m27::after,.m27::before{transform:none!important;opacity:1!important}}
+diff --git a/tests/capacitacion.test.js b/tests/capacitacion.test.js
+index 2452e03..6103d4c 100644
+--- a/tests/capacitacion.test.js
++++ b/tests/capacitacion.test.js
+@@ -142,14 +142,14 @@ ok(/<a [^>]*data-cp-rec-wa/.test(main) && !/<a [^>]*data-cp-rec-wa[^>]*data-kit-
+ 
+ // ---------- 5) estructura y textos que fija el encargo ----------
+ const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+-igual(ids, ['portada', ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['esencial']), 'formato', 'formatos', 'consulta', 'antes-despues', 'calculadora', 'como-se-prepara', 'preguntas', 'cierre'], 'las 10 secciones en el orden del encargo');
++igual(ids, ['portada', 'esencial', 'formato', 'formatos', 'consulta', 'antes-despues', 'calculadora', 'como-se-prepara', 'preguntas', 'cierre'], 'las 10 secciones en el orden del encargo');
+ ok(/<main id="main-content" class="kit linea-hex cp" data-kit data-kit-una-escena>/.test(html), '<main> con el kit, cian y naranja y una sola maqueta en movimiento');
+ ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad cp-marca" style="--kit-letras:12">Capacitación<\/span><span class="kit-titular">Su equipo aprende IA con su propio trabajo\.<\/span><\/h1>/.test(main), 'un solo H1: CAPACITACIÓN + titular');
+ igual([...main.matchAll(/data-kit-sel="([^"]+)" aria-pressed="(true|false)">([^<]+)</g)].map(m => [m[1], m[2], m[3]]), [['yo', 'false', 'A mí'], ['directivos', 'false', 'A mis directivos'], ['equipo', 'false', 'A mi equipo']], 'selector «¿A quién quiere formar?»: las 3 opciones, ninguna elegida');
+ ok((main.match(/data-kit-sel-panel="(base|yo|directivos|equipo)"/g) || []).length === 4, 'una pantalla de la maqueta por opción (y la de inicio)');
+ [
+   'Formación en IA para empresas', '¿A quién quiere formar?', 'Ver qué formato me sirve', 'Escribir por WhatsApp',
+-  'formatos', ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['desde', 'Su sede o nuestra oficina']), 'propias herramientas',
++  'formatos', 'desde', 'Su sede o nuestra oficina', 'propias herramientas',
+   'Pruebe una consulta', 'Administración', 'Ventas', 'Operaciones', 'Gerencia',
+   'No ponga datos confidenciales en una herramienta de IA sin revisar antes su configuración.',
+   'Esta página no se conecta a ninguna IA.',
+diff --git a/tests/consultoria.test.js b/tests/consultoria.test.js
+index 718e1ce..9f3dd4c 100644
+--- a/tests/consultoria.test.js
++++ b/tests/consultoria.test.js
+@@ -91,12 +91,12 @@ ok(/data-kit-pestanas data-kit-evento="consultoria_hallazgo"/.test(main), 'pesta
+ 
+ // ---------- 5) estructura y textos que fija el encargo ----------
+ const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+-igual(ids, ['portada', ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['esencial']), 'hallazgo', 'a-la-mano', 'como-se-hace', 'ia-y-nosotros', 'despues', 'preguntas', 'cierre'], 'las 9 secciones en el orden del encargo');
++igual(ids, ['portada', 'esencial', 'hallazgo', 'a-la-mano', 'como-se-hace', 'ia-y-nosotros', 'despues', 'preguntas', 'cierre'], 'las 9 secciones en el orden del encargo');
+ ok(/<main id="main-content" class="kit linea-hex cs" data-kit data-kit-una-escena>/.test(html), '<main> con el kit, cian y naranja, sin hex-legible y una sola maqueta en movimiento');
+ ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad cs-marca" style="--kit-letras:11">Consultoría<\/span><span class="kit-titular">Su empresa desde 6 lados, para decidir con datos\.<\/span><\/h1>/.test(main), 'un solo H1: CONSULTORÍA + titular');
+ [
+   'Consultoría para empresas e instituciones', '¿Qué le preocupa más hoy?', 'Agende su diagnóstico gratis de 30 min', 'Escribir por WhatsApp',
+-  ...(require('../scripts/mejoras').leerInterruptores().M27 ? [] : ['6 lados', '1 plan de acción', '1 sesión de trabajo']), '30 minutos', 'Diagnóstico gratis',
++  '6 lados', '1 plan de acción', '1 sesión de trabajo', '30 minutos', 'Diagnóstico gratis',
+   'Así se ve un hallazgo.', 'Qué pasa', 'Qué está en juego', 'Qué hacer', 'Quién responde', 'Para cuándo',
+   '¿Qué tiene a la mano?', 'Nada es obligatorio. Empezamos con lo que tenga.',
+   'Conversamos', 'Reunimos la información', 'Analizamos los 6 lados', 'Le presentamos el plan',
+diff --git a/tests/delta.test.js b/tests/delta.test.js
+index e54ced2..f75d0b2 100644
+--- a/tests/delta.test.js
++++ b/tests/delta.test.js
+@@ -52,8 +52,8 @@ ok(!/\busted\b/i.test(txt), 'trato de «tú»');
+ ok((html.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:5">Delta<\/span><span class="kit-titular">Todas las apps de tu negocio, hechas para trabajar juntas\.<\/span><\/h1>/.test(main), 'un solo H1 con DELTA y el titular');
+ ok(txt.includes('Delta es la familia de apps de F&V AI Group. Empiezas con la que tu negocio necesita hoy y sumas otra cuando crezca.'), 'conserva el párrafo de portada');
+ const ids = [...main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+-// capas (M20), esencial y antes-despues (M27) dependen de su interruptor en data/mejoras.json
+-ok(ids.filter(i => !['capas', 'esencial', 'antes-despues'].includes(i)).join(',') === 'portada,problema,apps,arma,como-empiezas,preguntas,cierre', 'secciones en orden (' + ids.join(',') + ')');
++// capas (M20) y antes-despues (M27) dependen de su interruptor en data/mejoras.json
++ok(ids.filter(i => !['capas', 'antes-despues'].includes(i)).join(',') === 'portada,esencial,problema,apps,arma,como-empiezas,preguntas,cierre', 'secciones en orden (' + ids.join(',') + ')');
+ ok(['cobranza', 'logistica', 'cont-app', 'dist-app'].every(i => main.includes('<article id="' + i + '"')), 'un bloque por app');
+ ok((main.match(/data-kit-sel="/g) || []).length === 4 && (main.match(/data-kit-sel-panel="/g) || []).length === 5, 'selector de 4 opciones (+ inicio sin elegir)');
+ ['Los cobros del mes', 'Los viajes de mis camiones', 'Las facturas y cuentas', 'Los pedidos y el almacén', '¿Qué llevas hoy en cuaderno o Excel?'].forEach(t => ok(txt.includes(t), 'selector: «' + t + '»'));
+@@ -81,7 +81,7 @@ ok(/wa: 'Hola F&V, quiero saber de Cont App'/.test(js) && /wa: 'Hola F&V, quiero
+ 
+ // Precios: los del HTML son los de la fuente; ningún otro monto en el HTML
+ for (const m of main.matchAll(/data-dl-precio="([BIA])">\$(\d+)</g)) ok(+m[2] === PLANES.find(p => p.k === m[1]).base, 'precio ' + m[1] + ' del HTML = fuente');
+-ok(require('../scripts/mejoras').leerInterruptores().M27 || /data-kit-cuenta="(\d+)"[^>]*aria-hidden="true">\1<\/span><span class="kit-cifra-u" aria-hidden="true">al mes/.test(main) && main.includes('data-kit-cuenta="' + PLANES[0].base + '"'), 'cifra «desde $… al mes» = Básico de la fuente');
++ok(/data-kit-cuenta="(\d+)"[^>]*aria-hidden="true">\1<\/span><span class="kit-cifra-u" aria-hidden="true">al mes/.test(main) && main.includes('data-kit-cuenta="' + PLANES[0].base + '"'), 'cifra «desde $… al mes» = Básico de la fuente');
+ const montos = [...new Set(txt.match(/\$\d+/g) || [])];
+ ok(montos.every(x => PLANES.some(p => usd(p.base) === x)), 'solo precios de Logística en el HTML (' + montos.join(',') + ')');
+ ok(/window\.LOG_PLANES = API/.test(leer('assets/logistica-calc.js')), 'logistica-calc.js expone sus precios a otras páginas');
+@@ -107,7 +107,7 @@ ok(!/data-ej="[^"]+">[^<\s]/.test(main), 'el HTML no trae datos de ejemplo (los
+ // Rendimiento y kit: solo los efectos que se usan, con defer y en orden; nada de JS en línea en el body
+ const cuerpo = html.slice(html.indexOf('<body'));
+ ok(!/<script>(?!\s*<\/script>)/.test(cuerpo.replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g, '')), 'sin JS en línea en el body');
+-['kit', 'kit-vuelo', 'kit-escena', 'kit-antes', 'logistica-calc', 'delta'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
++['kit', 'kit-vuelo', 'kit-escena', 'kit-antes', 'logistica-calc', 'delta'].reduce((prev, k) => {
+   const i = html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
+   ok(i > prev, 'carga assets/' + k + '.js con defer y en orden'); return i;
+ }, -1);
+diff --git a/tests/hexagonal.test.js b/tests/hexagonal.test.js
+index 41cc482..ade1bc4 100644
+--- a/tests/hexagonal.test.js
++++ b/tests/hexagonal.test.js
+@@ -42,7 +42,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   ok(!VERDE_MORADO.test(p.main) && !VERDE_MORADO.test(bloque('hexagonal:base') + bloque('hexagonal:lados')) && !VERDE_MORADO.test(leer('assets/hexagonal.js')), 'hexagonal: sin verde ni morado');
+   ok(/<main id="main-content" class="kit linea-hex" data-kit>/.test(p.html), 'hexagonal: <main> con el kit en cian y naranja');
+   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+-  ok(ids.filter(i => i !== 'antes-despues').join(',') === 'portada,esencial,problema,lados,como-trabajamos,plan,calculadora,servicios,preguntas,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
++  ok(ids.join(',') === 'portada,esencial,problema,antes-despues,lados,como-trabajamos,plan,calculadora,servicios,preguntas,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
+   ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:9">Hexagonal<\/span><span class="kit-titular">Su empresa vista desde 6 lados\.<\/span><\/h1>/.test(p.main), 'hexagonal: un solo H1 con «HEXAGONAL» y el titular');
+   [
+     'Línea para empresas e instituciones', 'Consultoría estratégica con inteligencia artificial para empresas e instituciones con varias áreas, sedes o junta directiva.',
+@@ -70,7 +70,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   // maquetas: rotuladas, ocultas a lectores y sin JS
+   ok((p.main.match(/Ejemplo ilustrativo/g) || []).length >= 2, 'hexagonal: maquetas con «Ejemplo ilustrativo»');
+   ok(/class="kit-maq hxm kit-maqueta"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="kit-maq hxm/.test(p.main) || /hxm[^"]*"[^>]*aria-hidden="true"/.test(p.main), 'hexagonal: la maqueta de portada con aria-hidden');
+-  ok(require('../scripts/mejoras').leerInterruptores().M27 || /<input[^>]*type="range"[^>]*data-kit-antes-rango|data-kit-antes-rango[^>]*type="range"/.test(p.main) && /class="kit-dos/.test(p.main), 'hexagonal: comparador con input range y respaldo sin JS');
++  ok(/<input[^>]*type="range"[^>]*data-kit-antes-rango|data-kit-antes-rango[^>]*type="range"/.test(p.main) && /class="kit-dos/.test(p.main), 'hexagonal: comparador con input range y respaldo sin JS');
+   ok(/data-kit-tiempo/.test(p.main) && /kit-tiempo-doc/.test(p.main), 'hexagonal: línea de tiempo sobre un documento (no un teléfono)');
+   ok(/data-kit-tablero\b/.test(p.main) && /data-kit-tablero-resp/.test(p.main), 'hexagonal: tablero del plan con respaldo legible');
+   // hexágono: el mismo del inicio
+@@ -80,7 +80,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+     ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+   ok(/abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
+   // scripts: solo los que usa, con defer y en orden; nada de fx*
+-  ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
++  ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].reduce((prev, k) => {
+     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
+     ok(i > prev, 'hexagonal: carga assets/' + k + '.js (con defer y en orden)');
+     return i;
+@@ -118,7 +118,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   ok(!CIAN_NARANJA.test(p.main) && !CIAN_NARANJA.test(bloque('triangular:base')) && !CIAN_NARANJA.test(js), 'triangular: sin cian ni naranja' + (CIAN_NARANJA.test(p.main) ? ' → «' + p.main.match(CIAN_NARANJA)[0] + '»' : ''));
+   ok(/<main id="main-content" class="kit linea-tri" data-kit>/.test(p.html), 'triangular: <main> con el kit en verde y morado');
+   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
+-  ok(ids.filter(i => !['esencial', 'antes-despues'].includes(i)).join(',') === 'portada,problema,triangulo,delta,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
++  ok(ids.join(',') === 'portada,esencial,problema,triangulo,delta,antes-despues,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
+   ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
+   [
+     'Línea para negocios pequeños', 'Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.',
+@@ -150,7 +150,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   ok(/\.tr-app\[hidden\] \{ display: none; \}/.test(bloque('triangular:base')) && /\.trm-pant\[hidden\] \{ display: none; \}/.test(bloque('triangular:base')), 'triangular: paneles ocultos de verdad');
+   // maquetas rotuladas y comparador con input range
+   ok((p.main.match(/[Ee]jemplo ilustrativo/g) || []).length >= 3, 'triangular: maquetas con «Ejemplo ilustrativo»');
+-  ok(require('../scripts/mejoras').leerInterruptores().M27 || /<input[^>]*type="range"[^>]*data-kit-antes-rango/.test(p.main) && /class="kit-dos/.test(p.main), 'triangular: comparador con input range y respaldo sin JS');
++  ok(/<input[^>]*type="range"[^>]*data-kit-antes-rango/.test(p.main) && /class="kit-dos/.test(p.main), 'triangular: comparador con input range y respaldo sin JS');
+   ['data-evento', 'data-cta', 'data-product'].forEach(a => ok((p.main.match(new RegExp(a + '="', 'g')) || []).length >= 3, 'triangular: botones con ' + a));
+   // triángulo: el mismo del inicio, en «tú»
+   ok(/<!-- figura:inicio forma="tri" trato="tu" eventos="triangular"/.test(p.main) && /<article id="fig-tri"/.test(p.main), 'triangular: el triángulo del inicio con trato="tu"');
+@@ -162,7 +162,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
+   ['triangular_delta', 'triangular_cursos'].forEach(e => ok(new RegExp('<div class="kit-botones mt-7">\\s*<a [^>]*class="kit-btn-sec" data-evento="' + e + '"').test(p.main), 'triangular: el botón ' + e + ' va separado de la tarjeta de arriba (28 px)'));
+   // scripts: solo los que usa
+-  ['bcv', 'kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-pestanas', 'kit-antes', 'figuras', 'triangular', 'triangular-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
++  ['bcv', 'kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-pestanas', 'kit-antes', 'figuras', 'triangular', 'triangular-calc'].reduce((prev, k) => {
+     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
+     ok(i > prev, 'triangular: carga assets/' + k + '.js (con defer y en orden)');
+     return i;
+diff --git a/tests/inicio.test.js b/tests/inicio.test.js
+index 3cf0546..d150a63 100644
+--- a/tests/inicio.test.js
++++ b/tests/inicio.test.js
+@@ -422,7 +422,6 @@ const logEfectos = ['hero', 'antes', 'tablero', 'viaje', 'ganancia', 'ruta', 'pa
+ logEfectos.forEach(k => {
+   const ruta = path.join(RAIZ, `assets/logistica-${k}.js`);
+   const js = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : '';
+-  if (k === 'antes' && require('../scripts/mejoras').leerInterruptores().M27) return; // comparador apagado por M27
+   ok(js && logHtml.includes(`<!-- log:${k}:inicio -->`) && logHtml.indexOf(`src="/assets/logistica-${k}.js"`) > logHtml.indexOf('src="/assets/logistica.js"') && /\b(?:LOG|L)\.reducir\b|prefers-reduced-motion/.test(js), `logística: el efecto «${k}» tiene su punto de montaje, su JS cargado tras el núcleo y respeta reduced-motion`);
+   ok(cssTw.includes(`/* ===== logistica:${k} ===== */`) && cssTw.includes(`/* ===== /logistica:${k} ===== */`), `logística: el CSS del efecto «${k}» va en su bloque`);
+ });
+diff --git a/tests/mejoras.test.js b/tests/mejoras.test.js
+index c7d5f11..b278935 100644
+--- a/tests/mejoras.test.js
++++ b/tests/mejoras.test.js
+@@ -23,7 +23,7 @@ fuentes.forEach(([f, h]) => {
+   ok(nueva !== antes, `${f}: la versión nueva y la anterior son distintas`);
+   ok(M.insertarMejoras(antes, f, todas(true)) === nueva && M.insertarMejoras(nueva, f, todas(false)) === antes, `${f}: se puede ir y volver sin pérdidas`);
+   [nueva, antes].forEach(x => {
+-    const ids = [...x.replace(/<!--[\s\S]*?-->/g, '').matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
++    const ids = [...x.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+     ok(new Set(ids).size === ids.length, `${f}: sin id repetidos (${ids.filter((v, i) => ids.indexOf(v) !== i).join(', ')})`);
+     [...x.matchAll(/<script[^>]+src="(\/assets\/[^"]+)"/g)].forEach(m => ok(fs.existsSync(path.join(RAIZ, m[1])), `${f}: existe ${m[1]}`));
+   });
+diff --git a/tests/nosotros.test.js b/tests/nosotros.test.js
+index 074c02b..d8c3643 100644
+--- a/tests/nosotros.test.js
++++ b/tests/nosotros.test.js
+@@ -60,8 +60,7 @@ ok(!ld.some(x => x['@type'] === 'FAQPage'), 'nosotros: sin FAQPage (la página n
+ ok(/Ricardo Freites/.test(JSON.stringify(about)) && /Cristhian Vargas/.test(JSON.stringify(about)), 'nosotros: el JSON-LD nombra a los dos socios');
+ 
+ // ---------- secciones en orden
+-const M27 = require('../scripts/mejoras').leerInterruptores().M27; // comparador (false) o «un solo equipo» (true)
+-const SECCIONES = ['portada', 'esencial', 'equipo', 'proceso', M27 ? 'un-equipo' : 'antes-despues', 'diferencial', 'historia', 'ubicacion', 'cierre'];
++const SECCIONES = ['portada', 'esencial', 'equipo', 'proceso', 'antes-despues', 'diferencial', 'historia', 'ubicacion', 'cierre'];
+ const pos = SECCIONES.map(id => main.indexOf('<section id="' + id + '"'));
+ ok(pos.every(p => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), 'nosotros: secciones en orden ' + SECCIONES.join(', '));
+ 
+@@ -82,7 +81,7 @@ ok(pos.every(p => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), 'no
+   'Supervisión humana, siempre', 'La IA potencia la velocidad, pero el criterio es humano. Validamos cada flujo y cada número antes de entregar.',
+   'Resultados verificables', 'Cero promesas vacías. Cada ahorro de tiempo y de recursos se mide y se demuestra con datos.',
+   'Torre Trébol', 'estacionamiento gratuito', 'Valencia 2001, Carabobo, Venezuela',
+-  ...(M27 ? ['Un solo responsable por el resultado.'] : ['Con varios proveedores', 'Con un solo equipo']),
++  'Con varios proveedores', 'Con un solo equipo',
+   'Diagnóstico', 'Arquitectura', 'Implementación', 'Soporte continuo',
+   'Escribir por WhatsApp'
+ ].forEach(t => ok(txt.includes(t), 'nosotros: texto «' + t.slice(0, 60) + '»'));
+@@ -103,7 +102,7 @@ ok(volteos.every(v => /<button type="button" class="kit-volteo-btn" data-kit-vol
+ // ---------- proceso, comparador, por qué, mapa
+ ok((main.match(/class="kit-tiempo-paso"/g) || []).length === 4 && /data-kit-tiempo/.test(main), 'nosotros: línea de tiempo con 4 etapas');
+ ok((main.match(/class="nos-quien"/g) || []).length === 4, 'nosotros: en cada etapa se dice qué hace cada socio');
+-ok(M27 || /<input type="range" class="kit-antes-rango"[^>]*aria-label="[^"]+"[^>]*data-kit-antes-rango>/.test(main), 'nosotros: comparador sobre un input range con nombre accesible');
++ok(/<input type="range" class="kit-antes-rango"[^>]*aria-label="[^"]+"[^>]*data-kit-antes-rango>/.test(main), 'nosotros: comparador sobre un input range con nombre accesible');
+ ok(/data-kit-escena-grupo/.test(main) && (main.match(/class="nos-demo nos-demo-\w+ kit-maqueta" aria-hidden="true" data-kit-escena/g) || []).length === 4, 'nosotros: las 4 razones con su demo (una animación a la vez)');
+ ok(/class="nos-mapa kit-vidrio" aria-hidden="true" data-kit-escena/.test(main) && /Mapa ilustrativo, no a escala/.test(main), 'nosotros: mapa ilustrado (visible sin JS) y aviso «no a escala»');
+ ok((main.match(/Ejemplo ilustrativo/g) || []).length >= 2, 'nosotros: las maquetas dicen «Ejemplo ilustrativo»');
+@@ -114,7 +113,7 @@ ok(!/id="mapa-embed"|<iframe/.test(main), 'nosotros: sin iframe de Google Maps (
+ ok((main.match(/data-evento="/g) || []).length >= 6 && /data-cta="nosotros_portada"/.test(main) && /data-product="diagnostico"/.test(main), 'nosotros: atributos de medición (data-evento, data-cta, data-product)');
+ 
+ // ---------- scripts: solo los efectos que usa, con defer y el núcleo primero
+-const JS = ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-volteo', 'kit-tiempo', ...(M27 ? [] : ['kit-antes']), 'nosotros'];
++const JS = ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-volteo', 'kit-tiempo', 'kit-antes', 'nosotros'];
+ const orden = JS.map(k => html.indexOf('<script defer src="/assets/' + k + '.js"></script>'));
+ ok(orden.every(i => i > 0) && orden.every((v, i) => i === 0 || v > orden[i - 1]), 'nosotros: scripts del kit con defer y el núcleo primero');
+ ok(!/assets\/(fx[.-]|kit-pestanas|kit-tablero|bcv)/.test(html), 'nosotros: no carga efectos que no usa');
+diff --git a/triangular.html b/triangular.html
+index c77046b..69a2f5d 100644
+--- a/triangular.html
++++ b/triangular.html
+@@ -556,8 +556,30 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="triangular-cifras" -->
+-<!-- mejora:fin -->
++<!-- ============ LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final) ============ -->
++<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="tr-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
++  <div class="kit-caja">
++    <h2 id="tr-esencial-t" class="sr-only">Lo esencial de Triangular</h2>
++    <ul class="kit-grid kit-grid-4">
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="3" aria-hidden="true">3</span><span class="kit-cifra-u" aria-hidden="true">formas</span><span class="sr-only">3 formas</span></p>
++        <h3>De ayudarte</h3><p>Apps Delta, páginas web y cursos.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="2" aria-hidden="true">2</span><span class="kit-cifra-u" aria-hidden="true">monedas</span><span class="sr-only">2 monedas</span></p>
++        <h3>Bolívares y dólares</h3><p>Con la tasa BCV del día.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="tr-pre kit-grad" aria-hidden="true">$</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="10" aria-hidden="true">10</span><span class="kit-cifra-u" aria-hidden="true">al mes</span><span class="sr-only">Desde $10 al mes</span></p>
++        <h3>Páginas web</h3><p>Desde $10 al mes, o tuya para siempre desde $100.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="tr-pre kit-grad" aria-hidden="true">$</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="30" aria-hidden="true">30</span><span class="kit-cifra-u" aria-hidden="true">al mes</span><span class="sr-only">Desde $30 al mes</span></p>
++        <h3>Delta Logística</h3><p>Cuánto te deja cada viaje y cada camión.</p>
++      </li>
++    </ul>
++  </div>
++</section>
+ 
+ <!-- ============ EL PROBLEMA (cambia según lo que elegiste arriba) ============ -->
+ <section id="problema" class="kit-sec" aria-labelledby="tr-problema-t" data-kit-ancla data-kit-puntos="0.92,0.4" data-kit-puntos-movil="0.9,0.5">
+@@ -703,8 +725,47 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="triangular-comparador" -->
+-<!-- mejora:fin -->
++<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
++<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="tr-antes-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.1,0.5">
++  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
++  <div class="kit-caja">
++    <p class="kit-etq">Antes y después</p>
++    <h2 id="tr-antes-t" class="kit-h2">Arrastra y mira <span class="kit-grad">la diferencia.</span></h2>
++    <p class="kit-intro">El cuaderno, las capturas y los chats, y el mismo negocio en orden.</p>
++    <div data-kit-antes-env data-kit-ve>
++      <div class="kit-dos">
++        <div class="kit-vidrio"><h3 class="kit-caja-t">Antes</h3><ul class="kit-mal"><li>Las cuentas en un cuaderno.</li><li>Capturas de pago perdidas en el teléfono.</li><li>Clientes que preguntan por chat y nadie responde a tiempo.</li></ul></div>
++        <div class="kit-vidrio"><h3 class="kit-caja-t">En orden</h3><ul class="kit-bien"><li>Cada pago registrado, en dólares y bolívares.</li><li>Recordatorios por WhatsApp sin escribirlos tú.</li><li>Sabes quién te debe con solo abrir el teléfono.</li></ul></div>
++      </div>
++      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="antes" data-despues="en orden" hidden>
++        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y en orden" data-kit-antes-rango>
++        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-d">En orden</p>
++          <div class="kit-orden">
++            <div class="kit-orden-cab"><span class="kit-ini" data-ej="ini"></span><div><p class="kit-maq-t">Este mes</p><p class="kit-maq-s" data-ej="negocio"></p></div></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b data-ej="ord1"></b><small data-ej="ord1s"></small></span><span class="kit-pill">Pagó</span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b data-ej="ord2"></b><small data-ej="ord2s"></small></span><span class="kit-pill">Pagó</span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">!</span><span><b data-ej="ord3"></b><small data-ej="ord3s"></small></span><span class="kit-pill kit-pill-2">Recordado</span></div>
++          </div>
++        </div>
++        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-a">Antes</p>
++          <div class="kit-caos-pieza tr-cuaderno tr-caos-1"><b>Cuaderno</b><span data-ej="cua1"></span><span data-ej="cua2"></span><span class="tr-tacha" data-ej="cua3"></span></div>
++          <div class="kit-caos-pieza kit-caos-hoja tr-caos-2"><b>captura_pago.jpg</b><span>Pago Móvil <i>¿de quién?</i></span></div>
++          <div class="kit-caos-pieza kit-caos-chat tr-caos-3"><b data-ej="chat1"></b>¿Ya te pagué el mes pasado?</div>
++          <div class="kit-caos-pieza kit-caos-chat tr-caos-4"><b data-ej="chat2"></b>Te mandé la captura ayer.</div>
++          <div class="kit-caos-pieza kit-caos-nota tr-caos-5">¿Quién me debe?</div>
++        </div>
++        <div class="kit-antes-mango" aria-hidden="true">
++          <span class="kit-antes-linea"></span>
++          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
++        </div>
++      </div>
++      <p class="kit-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
++    </div>
++    <p class="kit-aviso-ej">Ejemplo ilustrativo con datos ficticios.</p>
++  </div>
++</section>
+ 
+ <!-- ============ PÁGINAS WEB: un navegador en el que la página se arma sola (assets/kit-escena.js) + las dos formas ============ -->
+ <section id="paginas-web" class="kit-sec scroll-mt-28" aria-labelledby="web-titulo" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.5">
+@@ -1066,8 +1127,7 @@
+ <script defer src="/assets/kit-constelacion.js"></script>
+ <script defer src="/assets/kit-escena.js"></script>
+ <script defer src="/assets/kit-pestanas.js"></script>
+-<!-- mejora:inicio id="M27" pieza="triangular-js" -->
+-<!-- mejora:fin -->
++<script defer src="/assets/kit-antes.js"></script>
+ <script defer src="/assets/figuras.js"></script>
+ <script defer src="/assets/triangular.js"></script>
+ <script defer src="/assets/triangular-calc.js"></script>
+diff --git a/triangular/cursos/finanzas-con-ia.html b/triangular/cursos/finanzas-con-ia.html
+index 7b50138..d2d6fa8 100644
+--- a/triangular/cursos/finanzas-con-ia.html
++++ b/triangular/cursos/finanzas-con-ia.html
+@@ -646,8 +646,48 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="finanzas-comparador" -->
+-<!-- mejora:fin -->
++<!-- ============ 6. ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
++<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="fc-antes-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.5">
++  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
++  <div class="kit-caja">
++    <p class="kit-etq">Antes y después</p>
++    <h2 id="fc-antes-t" class="kit-h2">De cruzar comprobantes a mano <span class="kit-grad">a una hoja que cuadra.</span></h2>
++    <p class="kit-intro">Así se ve el mismo mes antes y después del Sábado 2. Arrastra y compara.</p>
++    <div data-kit-antes-env data-kit-ve>
++      <div class="kit-dos">
++        <div class="kit-vidrio"><h3 class="kit-caja-t">A mano</h3><ul class="kit-mal"><li>Capturas de Pago Móvil sueltas en el chat.</li><li>Buscas cada pago en el estado de cuenta.</li><li>No sabes quién falta por pagar.</li></ul></div>
++        <div class="kit-vidrio"><h3 class="kit-caja-t">Con tu hoja</h3><ul class="kit-bien"><li>Cada pago, emparejado con su movimiento del banco.</li><li>Los que cuadran y los que faltan, a la vista.</li><li>El reporte del mes sale solo.</li></ul></div>
++      </div>
++      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="cruzar comprobantes a mano" data-despues="con la hoja cuadrada" hidden>
++        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar a mano y con la hoja cuadrada" data-kit-antes-rango>
++        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-d">Con tu hoja</p>
++          <div class="kit-orden">
++            <div class="kit-orden-cab"><span class="kit-ini">FV</span><div><p class="kit-maq-t" data-ej="dNeg"></p><p class="kit-maq-s">Cuadrado con el banco</p></div></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b data-ej="d1"></b><small data-ej="d1s"></small></span><span class="kit-pill">Cuadra</span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b data-ej="d2"></b><small data-ej="d2s"></small></span><span class="kit-pill">Cuadra</span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b data-ej="d3"></b><small data-ej="d3s"></small></span><span class="kit-pill">Cuadra</span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">4</span><span><b data-ej="d4"></b><small data-ej="d4s"></small></span><span class="kit-pill kit-pill-2">Falta</span></div>
++          </div>
++        </div>
++        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-a">A mano</p>
++          <div class="kit-caos-pieza kit-caos-hoja fc-caos-1"><b data-ej="aHoja"></b><span>María <i>¿30 o 35?</i></span><span>José <i>¿pagó?</i></span><span>Ana <i>¿Zelle?</i></span></div>
++          <div class="kit-caos-pieza kit-caos-chat fc-caos-2"><b data-ej="aChat1"></b>Te mandé la captura ayer.</div>
++          <div class="kit-caos-pieza kit-caos-chat fc-caos-3"><b data-ej="aChat2"></b>¿Ya te llegó mi pago?</div>
++          <div class="kit-caos-pieza kit-caos-chat fc-caos-4"><b data-ej="aCap"></b>¿De quién es este?</div>
++          <div class="kit-caos-pieza kit-caos-nota fc-caos-5">¿Quién falta?</div>
++        </div>
++        <div class="kit-antes-mango" aria-hidden="true">
++          <span class="kit-antes-linea"></span>
++          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
++        </div>
++      </div>
++      <p class="kit-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
++    </div>
++    <p class="kit-aviso-ej">Ejemplo ilustrativo con nombres ficticios.</p>
++  </div>
++</section>
+ 
+ <!-- ============ 7. QUÉ INCLUYE Y PARA QUIÉN ES ============ -->
+ <section id="incluye" class="kit-sec scroll-mt-28" aria-labelledby="fc-incluye-t" data-kit-ancla data-kit-puntos="0.06,0.4" data-kit-puntos-movil="0.08,0.4">
+@@ -930,8 +970,7 @@
+ <script defer src="/assets/kit-vuelo.js"></script>
+ <script defer src="/assets/kit-escena.js"></script>
+ <script defer src="/assets/kit-tiempo.js"></script>
+-<!-- mejora:inicio id="M27" pieza="finanzas-js" -->
+-<!-- mejora:fin -->
++<script defer src="/assets/kit-antes.js"></script>
+ <script defer src="/assets/kit-marco.js"></script>
+ <script defer src="/assets/finanzas-con-ia.js"></script>
+ <script defer src="/assets/luci.js"></script>
+diff --git a/triangular/delta.html b/triangular/delta.html
+index 7b42aa0..e7ecd83 100644
+--- a/triangular/delta.html
++++ b/triangular/delta.html
+@@ -611,8 +611,30 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="delta-cifras" -->
+-<!-- mejora:fin -->
++<!-- ============ LO ESENCIAL (cifras que cuentan al verse; el HTML trae el valor final). El $30 es el Básico de assets/logistica-calc.js ============ -->
++<section id="esencial" class="kit-sec kit-sec-alt" aria-labelledby="dl-esencial-t" data-kit-ancla data-kit-puntos="0.08,0.5">
++  <div class="kit-caja">
++    <h2 id="dl-esencial-t" class="sr-only">Lo esencial de Delta</h2>
++    <ul class="kit-grid kit-grid-4">
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="4" aria-hidden="true">4</span><span class="kit-cifra-u" aria-hidden="true">apps</span><span class="sr-only">4 apps</span></p>
++        <h3>Una para cada parte</h3><p>Cobranza, Delta Logística, Cont App y Dist App.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="2" aria-hidden="true">2</span><span class="kit-cifra-u" aria-hidden="true">monedas</span><span class="sr-only">2 monedas</span></p>
++        <h3>Bolívares y dólares</h3><p>Con la tasa BCV del día.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="dl-pre kit-grad" aria-hidden="true">$</span><span class="kit-cifra-n kit-grad" data-kit-cuenta="30" aria-hidden="true">30</span><span class="kit-cifra-u" aria-hidden="true">al mes</span><span class="sr-only">Desde <span data-dl-precio="B">$30</span> al mes</span></p>
++        <h3>Delta Logística</h3><p>Desde <span data-dl-precio="B">$30</span> al mes, según cuántos camiones tengas.</p>
++      </li>
++      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="12" aria-hidden="true">12</span><span class="kit-cifra-u" aria-hidden="true">meses</span><span class="sr-only">12 meses por el precio de 10</span></p>
++        <h3>Por el precio de 10</h3><p>Si pagas el año de Delta Logística.</p>
++      </li>
++    </ul>
++  </div>
++</section>
+ 
+ <!-- ============ EL PROBLEMA (cambia según lo que elegiste arriba; sin elegir, una frase por app) ============ -->
+ <section id="problema" class="kit-sec" aria-labelledby="dl-problema-t" data-kit-ancla data-kit-puntos="0.92,0.4" data-kit-puntos-movil="0.9,0.5">
+@@ -780,8 +802,47 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="delta-comparador" -->
+-<!-- mejora:fin -->
++<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
++<section id="antes-despues" class="kit-sec scroll-mt-28" aria-labelledby="dl-antes-t" data-kit-ancla data-kit-puntos="0.94,0.3" data-kit-puntos-movil="0.9,0.5">
++  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
++  <div class="kit-caja">
++    <p class="kit-etq">Antes y después</p>
++    <h2 id="dl-antes-t" class="kit-h2">Cuatro cuadernos, <span class="kit-grad">cuatro apps en orden.</span></h2>
++    <p class="kit-intro">Lo que hoy vive en cuadernos, hojas de Excel y chats sueltos, y las mismas cuatro áreas ordenadas en Delta.</p>
++    <div data-kit-antes-env data-kit-ve>
++      <div class="kit-dos">
++        <div class="kit-vidrio"><h3 class="kit-caja-t">Antes</h3><ul class="kit-mal"><li>Los cobros, en un cuaderno.</li><li>Los viajes, en una hoja de Excel sin los gastos.</li><li>Las facturas, en fotos perdidas en el chat.</li><li>Los pedidos, en notas sueltas y sin saber qué queda en el almacén.</li></ul></div>
++        <div class="kit-vidrio"><h3 class="kit-caja-t">En Delta</h3><ul class="kit-bien"><li>Cobranza: quién pagó y quién debe.</li><li>Delta Logística: cuánto te deja cada viaje.</li><li>Cont App (próximamente): tus facturas, registradas.</li><li>Dist App (próximamente): pedidos, almacén y margen.</li></ul></div>
++      </div>
++      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="antes" data-despues="en Delta" hidden>
++        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y en Delta" data-kit-antes-rango>
++        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-d">En Delta</p>
++          <div class="kit-orden">
++            <div class="kit-orden-cab"><span class="kit-ini">▲</span><div><p class="kit-maq-t">Delta</p><p class="kit-maq-s">Tu negocio, por áreas</p></div></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b>Cobranza</b><small>Quién pagó y quién debe</small></span><span class="kit-pill">Pide tu demo</span></div>
++            <div class="kit-orden-fila"><span class="kit-orden-p">✓</span><span><b>Delta Logística</b><small>Cuánto te deja cada viaje</small></span><span class="kit-pill">Pide tu demo</span></div>
++            <div class="kit-orden-fila dl-orden-pronto"><span class="kit-orden-p">…</span><span><b>Cont App</b><small>Tus facturas, registradas</small></span><span class="kit-pill kit-pill-2">Próximamente</span></div>
++            <div class="kit-orden-fila dl-orden-pronto"><span class="kit-orden-p">…</span><span><b>Dist App</b><small>Pedidos, almacén y margen</small></span><span class="kit-pill kit-pill-2">Próximamente</span></div>
++          </div>
++        </div>
++        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
++          <p class="kit-antes-etq kit-antes-etq-a">Antes</p>
++          <div class="kit-caos-pieza dl-caos dl-cuaderno dl-caos-1"><b>Cobros de diciembre</b><span>José → debe 2 meses</span><span>Ana pagó ¿15 o 20?</span><span class="dl-tacha">María</span></div>
++          <div class="kit-caos-pieza dl-caos kit-caos-hoja dl-caos-2"><b>viajes.xlsx</b><span>Viaje 12 <i>¿gasoil?</i></span><span>Viaje 13 <i>¿peajes?</i></span></div>
++          <div class="kit-caos-pieza dl-caos kit-caos-chat dl-caos-3"><b>Proveedor</b>Te mando la foto de la factura.</div>
++          <div class="kit-caos-pieza dl-caos kit-caos-nota dl-caos-4">¿Cuántas cajas quedan?</div>
++        </div>
++        <div class="kit-antes-mango" aria-hidden="true">
++          <span class="kit-antes-linea"></span>
++          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
++        </div>
++      </div>
++      <p class="kit-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
++    </div>
++    <p class="kit-aviso-ej">Ejemplo ilustrativo.</p>
++  </div>
++</section>
+ 
+ <!-- ============ ARMA TU DELTA: casillas nativas → selección, qué resuelve, estado, precio (solo Logística, de su fuente) y mensaje de WhatsApp ============ -->
+ <section id="arma" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="dl-arma-t" data-kit-ancla data-kit-puntos="0.06,0.3" data-kit-puntos-movil="0.08,0.3">
+@@ -970,8 +1031,7 @@
+ <script defer src="/assets/kit.js"></script>
+ <script defer src="/assets/kit-vuelo.js"></script>
+ <script defer src="/assets/kit-escena.js"></script>
+-<!-- mejora:inicio id="M27" pieza="delta-js" -->
+-<!-- mejora:fin -->
++<script defer src="/assets/kit-antes.js"></script>
+ <script defer src="/assets/logistica-calc.js"></script>
+ <script defer src="/assets/delta.js"></script>
+ <script defer src="/assets/luci.js"></script>
+diff --git a/triangular/delta/logistica.html b/triangular/delta/logistica.html
+index 32ba9e5..87e9ed3 100644
+--- a/triangular/delta/logistica.html
++++ b/triangular/delta/logistica.html
+@@ -519,8 +519,111 @@
+   </div>
+ </section>
+ 
+-<!-- mejora:inicio id="M27" pieza="logistica-comparador" -->
+-<!-- mejora:fin -->
++<!-- ============ ANTES Y DESPUÉS (efecto: assets/logistica-antes.js) ============ -->
++<section id="antes-despues" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="log-antes-t">
++  <div class="kit-mesh kit-mesh-suave" aria-hidden="true">
++    <span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span>
++    <span class="kit-mancha kit-mancha-3" data-paralaje="0.2"></span>
++  </div>
++  <div class="kit-caja">
++    <p class="kit-etq">Antes y después</p>
++    <h2 id="log-antes-t" class="kit-h2">Se acaba el <span class="kit-grad">«¿ya saliste?»</span> por WhatsApp.</h2>
++    <p class="kit-intro">Así se lleva hoy una flota a punta de mensajes, fotos sueltas y recibos en papel, y así se ve el mismo viaje con Logística.</p>
++<!-- log:antes:inicio -->
++    <div class="log-dos" id="log-antes-desc" data-log-antes>
++      <div class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="log-caja-t">Antes</p>
++        <ul class="log-lista log-mal">
++          <li>Preguntarle al chofer por WhatsApp si ya salió, si ya entregó, si ya llegó.</li>
++          <li>Las fotos de la carga y de la nota de entrega, perdidas en el chat.</li>
++          <li>Los gastos del viaje en recibos de papel que llegan días después, o no llegan.</li>
++          <li>No saber cuánto dejó de verdad cada viaje, cada camión ni cada cliente.</li>
++        </ul>
++      </div>
++      <div class="kit-tarjeta kit-vidrio" data-kit-ve>
++        <p class="log-caja-t">Con Logística</p>
++        <ul class="log-lista log-bien">
++          <li>El chofer toca «Salí», «Entregué» y «Llegué»: queda la hora exacta de cada paso.</li>
++          <li>Las fotos quedan unidas al viaje sin que nadie las ordene.</li>
++          <li>Los gastos se cargan desde la vía, con foto del recibo y en el momento.</li>
++          <li>La ganancia de cada viaje: la tarifa menos combustible, peajes, viáticos y pago al fletero.</li>
++        </ul>
++      </div>
++    </div>
++
++    <div class="log-antes-env" data-log-antes-env hidden>
++      <div class="log-antes-marco kit-vidrio" data-log-antes-marco>
++        <input type="range" class="log-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar antes y con Logística" aria-describedby="log-antes-desc" aria-valuetext="Se ve 50 % de antes y 50 % con Logística" data-log-antes-rango>
++
++        <!-- Capa de abajo: con Logística (tablero ordenado). Las cifras las escribe assets/logistica-antes.js -->
++        <div class="log-antes-capa log-antes-despues" aria-hidden="true">
++          <p class="log-antes-etq log-antes-etq-d">Con Logística</p>
++          <div class="log-antes-cab">
++            <span class="log-antes-ini">TT</span>
++            <div><p class="log-antes-org">Tu Transporte</p><p class="log-antes-sub">Tablero de viajes · <span data-log-antes-flota>Camión 350</span></p></div>
++          </div>
++          <ul class="log-antes-estados">
++            <li><small>Programado</small><b data-log-antes-m="c0"></b></li>
++            <li><small>En ruta</small><b data-log-antes-m="c1"></b></li>
++            <li><small>Entregado</small><b data-log-antes-m="c2"></b></li>
++            <li class="log-antes-cobrado"><small>Cobrado</small><b data-log-antes-m="c3"></b></li>
++          </ul>
++          <div class="log-antes-cuerpo">
++            <ul class="log-antes-viajes">
++              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Valencia → Caracas</b><small>Salí 6:42 · Entregué 10:15</small></span><span class="log-antes-pill log-antes-pill-ok">Entregado</span></li>
++              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Maracay → Barquisimeto</b><small>Salí 8:05 · foto de la carga</small></span><span class="log-antes-pill log-antes-pill-ruta">En ruta</span></li>
++              <li><span class="log-antes-silv" data-log-antes-sil></span><span class="log-antes-ruta"><b>Puerto Cabello → Valencia</b><small>Mañana 5:30</small></span><span class="log-antes-pill">Programado</span></li>
++            </ul>
++            <div class="log-antes-gan">
++              <p class="log-antes-gan-t">Valencia → Caracas</p>
++              <ul class="log-antes-gastos">
++                <li><span>Tarifa</span><b data-log-antes-m="tarifa"></b></li>
++                <li><span>Combustible <i class="log-antes-foto">foto</i></span><b data-log-antes-m="comb"></b></li>
++                <li><span>Peajes <i class="log-antes-foto">foto</i></span><b data-log-antes-m="peaje"></b></li>
++                <li><span>Viáticos <i class="log-antes-foto">foto</i></span><b data-log-antes-m="viat"></b></li>
++              </ul>
++              <p class="log-antes-res"><span>Ganancia del viaje</span><b data-log-antes-gan></b></p>
++            </div>
++          </div>
++        </div>
++
++        <!-- Capa de arriba: antes (caos), recortada con clip-path hasta la barra -->
++        <div class="log-antes-capa log-antes-caos" aria-hidden="true">
++          <p class="log-antes-etq log-antes-etq-a">Antes</p>
++          <div class="log-antes-chat">
++            <p class="log-antes-chat-cab"><b>Choferes</b><span class="log-antes-sinleer" data-log-antes-m="sinleer"></span></p>
++            <p class="log-antes-burbuja log-antes-sale">¿ya saliste?<small>6:15</small></p>
++            <p class="log-antes-burbuja">ya voy<small>7:02</small></p>
++            <p class="log-antes-burbuja log-antes-sale">¿dónde vas?<small>9:30</small></p>
++            <p class="log-antes-burbuja log-antes-sale">mándame la foto del recibo<small>11:48</small></p>
++            <p class="log-antes-burbuja log-antes-escribe"><span></span><span></span><span></span></p>
++          </div>
++          <div class="log-antes-cuaderno">
++            <p class="log-antes-cuad-t">Viajes de la semana</p>
++            <p>Valencia–Ccs <s data-log-antes-m="n1a"></s> <span data-log-antes-m="n1b"></span></p>
++            <p>gasoil <s data-log-antes-m="n2a"></s> <span data-log-antes-m="n2b"></span> ¿?</p>
++            <p>peaje <span data-log-antes-m="n3"></span></p>
++            <p>¿le pagué al fletero?</p>
++            <p class="log-antes-cuad-tot">queda: <s data-log-antes-m="n4a"></s> <span data-log-antes-m="n4b"></span></p>
++          </div>
++          <div class="log-antes-recibo log-antes-recibo-1"><b>PEAJE</b><i></i><span data-log-antes-m="r1"></span></div>
++          <div class="log-antes-recibo log-antes-recibo-2"><b>GASOIL</b><i></i><i></i><span data-log-antes-m="r2"></span></div>
++          <div class="log-antes-recibo log-antes-recibo-3"><b>COMIDA</b><i></i><span>ilegible</span></div>
++          <p class="log-antes-nota">¿cuánto dejó ese viaje?</p>
++        </div>
++
++        <!-- Barra y perilla (decorativas: el control real es el input de arriba) -->
++        <div class="log-antes-mango" aria-hidden="true">
++          <span class="log-antes-linea"></span>
++          <span class="log-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
++        </div>
++      </div>
++      <p class="log-antes-ayuda">Arrastra la barra, toca un lado o usa las flechas del teclado.</p>
++    </div>
++<!-- log:antes:fin -->
++    <p class="kit-aviso-ej">Ejemplo ilustrativo.</p>
++  </div>
++</section>
+ 
+ <!-- ============ TABLERO DE VIAJES (efecto: assets/logistica-tablero.js) ============ -->
+ <section id="tablero" class="kit-sec scroll-mt-28" aria-labelledby="log-tablero-t">
+@@ -1446,8 +1549,7 @@
+ <script defer src="/assets/kit.js"></script>
+ <script defer src="/assets/logistica.js"></script>
+ <script defer src="/assets/logistica-hero.js"></script>
+-<!-- mejora:inicio id="M27" pieza="logistica-js" -->
+-<!-- mejora:fin -->
++<script defer src="/assets/logistica-antes.js"></script>
+ <script defer src="/assets/logistica-tablero.js"></script>
+ <script defer src="/assets/logistica-viaje.js"></script>
+ <script defer src="/assets/logistica-ganancia.js"></script>

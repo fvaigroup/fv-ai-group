@@ -133,7 +133,7 @@
     _start() {
       if (this._raf) return;
       var self = this;
-      var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+      var reduce = fvReducir();
       var porScroll = this.hasAttribute("scroll");
       var TURN = +this.getAttribute("turn") || 2200;
       var PAUSE = this.hasAttribute("pause") ? +this.getAttribute("pause") : 450;

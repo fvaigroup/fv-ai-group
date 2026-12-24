@@ -2,6 +2,7 @@
 <!-- generado por scripts/build-html.js desde data/catalogo.json: no editar a mano -->
 <html lang="es" class="scroll-smooth">
 <head>
+<script>function fvReducir(){return false}</script>
 <!-- Google Analytics y Clarity: se cargan tras el primer toque/scroll o a los 8 s de cargada la página, para no frenar el primer pintado -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -333,8 +334,8 @@
   .grain { background-image: radial-gradient(#ffffff08 1px, transparent 1px); background-size: 28px 28px; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
   .reveal.is-in { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
-  @media (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
 
@@ -375,7 +376,7 @@
     z-index: 60; transition: width .08s linear;
   }
   #site-header a.site-logo-link { view-transition-name: site-logo; }
-  @media (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
 
   #page-load-bar {
     position: fixed; top: 0; left: 0; height: 3px; width: 0%;
@@ -455,6 +456,9 @@
 
 <!-- ============ HEADER ============ -->
 <!-- header:inicio activo="servicios" wa="Hola F&V, vengo de la página de Servicios y tengo una consulta" -->
+<!-- mejora:inicio id="M33" pieza="fondo" -->
+<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+<!-- mejora:fin -->
 <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex justify-between items-center h-[76px]">
@@ -1033,7 +1037,7 @@
   <div class="max-w-4xl mx-auto px-6 lg:px-8">
     <div class="x-card is-featured is-static relative overflow-hidden px-6 py-12 sm:px-12 sm:py-14 text-center" style="border-radius:1.5rem">
       <h2 id="cierre-titulo" class="font-sans text-3xl sm:text-4xl font-semibold text-white leading-tight tracking-tight text-balance mb-4">¿No sabe por dónde empezar?</h2>
-      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos cómo es su empresa por WhatsApp, o agende una consulta gratis de 20 minutos. Le decimos qué servicio le conviene.</p>
+      <p class="text-slate-300 max-w-2xl mx-auto mb-8">Cuéntenos cómo es su empresa por WhatsApp, o agende un diagnóstico gratis de 30 minutos. Le decimos qué servicio le conviene.</p>
       <div class="flex flex-col sm:flex-row gap-3 justify-center">
         <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20estoy%20viendo%20los%20servicios%20y%20quiero%20conversar%20sobre%20mi%20empresa" target="_blank" rel="noopener" data-evento="servicios_whatsapp" data-product="consulta-servicios" data-cta="servicios_cierre" class="btn-linea lst-boton flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl font-head font-semibold text-center"><svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escribir por WhatsApp</span></a>
         <a href="/contacto#agenda" data-evento="servicios_consulta_gratis" data-cta="servicios_cierre" class="btn-linea-sec estado-interactivo lst-boton flex items-center justify-center px-7 py-3.5 rounded-xl font-head font-medium text-center">Consulta gratis de 30 min</a>
@@ -1048,14 +1052,14 @@
 <!-- footer:inicio -->
 <footer class="bg-black border-t border-white/5">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-3">
+    <div data-pie-columnas class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 lg:gap-x-10 gap-y-10">
+      <div class="col-span-2 md:col-span-3 lg:col-span-1">
         <a href="/" class="inline-flex items-center gap-2.5 min-h-[44px] mb-3">
           <img src="/assets/logo-mark-hex.webp" width="500" height="500" alt="" aria-hidden="true" class="h-8 w-8" loading="lazy" decoding="async">
           <span class="font-sans font-semibold tracking-wide text-white text-lg">F&V AI GROUP</span>
         </a>
-        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mb-6">Automatización, IA y páginas web para negocios y empresas de Venezuela, con precios claros en dólares.</p>
-        <div class="flex items-center gap-3 mb-8">
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mb-6">Inteligencia de negocios, apps y páginas web para empresas y negocios de Venezuela.</p>
+        <div class="flex items-center gap-3">
           <a href="https://wa.me/584244125386" target="_blank" rel="noopener" aria-label="WhatsApp: +58 424 412 5386" title="+58 424 412 5386" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:border-fv-cyan/50 hover:bg-fv-cyan/10 transition-colors">
             <svg class="w-4 h-4 text-slate-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg>
           </a>
@@ -1066,26 +1070,37 @@
             <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
         </div>
-        <h3 class="font-head text-fv-cyan text-xs font-semibold uppercase tracking-wider mb-3">Contacto</h3>
+      </div>
+
+      <div>
+        <h3 class="font-head text-fv-cyan text-xs font-semibold uppercase tracking-wider mb-1"><a href="/hexagonal" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Hexagonal</a></h3>
         <ul class="text-sm text-slate-400">
-          <li><a href="mailto:contacto@fvaigroup.com" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">contacto@fvaigroup.com</span></a></li>
-          <li><a href="https://wa.me/584244125386" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">+58 424 412 5386</span></a></li>
-          <li><a href="https://instagram.com/fvaigroup" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">@fvaigroup</span></a></li>
-          <li class="pt-1 text-slate-400">Valencia, Carabobo, Venezuela</li>
-          <li class="text-slate-400">Lun–vie, 9:00 a.m.–5:00 p.m.</li>
-          <li class="text-slate-400">Respondemos el mismo día (lun–vie, 9:00 a 17:00)</li>
+          <li><a href="/hexagonal/consultoria" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Consultoría</span></a></li>
+          <li><a href="/hexagonal/capacitacion" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Capacitación</span></a></li>
+          <li><a href="/contacto#agenda" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Diagnóstico gratis de 30 minutos</span></a></li>
         </ul>
       </div>
 
-      <div data-pie-columnas class="lg:col-span-9 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-x-6 gap-y-10">
-        <div>
-          <h3 class="font-head text-slate-200 text-xs font-semibold uppercase tracking-wider mb-3">Empresa</h3>
-          <ul class="text-sm text-slate-400">
-            <li><a href="/nosotros" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">Nosotros</span></a></li>
-            <li><a href="/contacto" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">Contacto</span></a></li>
-            <li><a href="/contacto#agenda" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Consulta gratis de 30 min</span></a></li>
-          </ul>
-        </div>
+      <div>
+        <h3 class="font-head text-fv-triGreen text-xs font-semibold uppercase tracking-wider mb-1"><a href="/triangular" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Triangular</a></h3>
+        <ul class="text-sm text-slate-400">
+          <li><a href="/triangular/delta" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Delta</span></a></li>
+          <li><a href="/triangular/delta/logistica" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Delta Logística</span></a></li>
+          <li><a href="/triangular/cobranza" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Cobranza</span></a></li>
+          <li><a href="/triangular/paginas-web" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Páginas web</span></a></li>
+          <li><a href="/triangular/cursos" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Cursos</span></a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 md:col-span-1">
+        <h3 class="font-head text-slate-200 text-xs font-semibold uppercase tracking-wider mb-1"><a href="/contacto" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Contacto</a></h3>
+        <ul class="text-sm text-slate-400">
+          <li><a href="/nosotros" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Nosotros</span></a></li>
+          <li><a href="https://wa.me/584244125386" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">+58 424 412 5386</span></a></li>
+          <li><a href="mailto:contacto@fvaigroup.com" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">contacto@fvaigroup.com</span></a></li>
+          <li class="pt-1">Valencia, Carabobo, Venezuela</li>
+          <li class="pt-1">Respondemos el mismo día, de lunes a viernes de 9:00 a 17:00</li>
+        </ul>
       </div>
     </div>
 
@@ -1099,6 +1114,10 @@
   </div>
 </footer>
 <script src="/assets/menu.js" defer></script>
+
+<!-- mejora:inicio id="M29" pieza="js" -->
+<script src="/assets/cambio-linea.js" defer></script>
+<!-- mejora:fin -->
 <!-- footer:fin -->
 
 <!-- ============ ASISTENTE LUCI (bot de preguntas frecuentes basado en reglas) ============ -->

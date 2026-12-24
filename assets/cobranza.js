@@ -1,12 +1,13 @@
-/* /triangular/cobranza — selector de sector, paralaje y aparición al bajar.
+/* /triangular/cobranza — datos de cada sector y selector. El motor (aparición al bajar, paralaje, tecleo, tasa BCV) es assets/kit.js, que se
+   carga antes (M36, 23 dic 2026: antes esta página traía su propia copia).
    Sin JS: la página muestra el texto general y los cinco sectores uno debajo del otro.
    Con prefers-reduced-motion: cambia el sector igual, pero sin paralaje ni animaciones. */
 (function () {
   'use strict';
   var raiz = document.querySelector('[data-cob]');
-  if (!raiz) return;
-  document.documentElement.classList.add('cob-js');
-  var reducir = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var KIT = window.KIT;
+  if (!raiz || !KIT) return;
+  var reducir = KIT.reducir;
 
   // Textos que cambian según el sector (los paneles de cada sector están escritos en el HTML)
   var S = {
@@ -51,7 +52,6 @@
       wa: 'Hola F&V, quiero una demo de Cobranza para mi colegio o academia.'
     }
   };
-  var WA = 'https://wa.me/584244125386?text=';
 
   var botones = [].slice.call(raiz.querySelectorAll('[data-cob-sector]'));
   var tabs = [].slice.call(raiz.querySelectorAll('[data-cob-tab]'));
@@ -70,7 +70,7 @@
     });
     var lista = raiz.querySelector('[data-cob-problemas]');
     if (lista) [].forEach.call(lista.children, function (li, i) { if (d.problemas[i]) li.textContent = d.problemas[i]; });
-    [].forEach.call(raiz.querySelectorAll('[data-cob-wa]'), function (a) { a.href = WA + encodeURIComponent(d.wa); a.setAttribute('data-sector', id); });
+    [].forEach.call(raiz.querySelectorAll('[data-cob-wa]'), function (a) { a.href = KIT.wa(d.wa); a.setAttribute('data-sector', id); });
     botones.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cob-sector') === id ? 'true' : 'false'); });
     tabs.forEach(function (t) {
       var si = t.getAttribute('data-cob-tab') === id;
@@ -83,7 +83,7 @@
       if (si && cambio && !reducir) { p.classList.remove('is-in'); void p.offsetWidth; p.classList.add('is-in'); }
     });
     if (cambio) oyentes.forEach(function (fn) { try { fn(id, d); } catch (e) {} });
-    if (cambio && window.gtag) { try { gtag('event', 'cobranza_sector', { sector: id, desde: desdeTab ? 'pestanas' : 'hero' }); } catch (e) {} }
+    if (cambio) KIT.evento('cobranza_sector', { sector: id, desde: desdeTab ? 'pestanas' : 'hero' });
   }
 
   botones.forEach(function (b) { b.addEventListener('click', function () { poner(b.getAttribute('data-cob-sector'), false); }); });
@@ -112,12 +112,6 @@
      COB.teclear(el, texto, ms, listo)  escribe el texto letra por letra (al instante con reduced-motion); devuelve una función para cancelar
      COB.tasa(fn)          fn({ rate, fecha, live }) con la tasa BCV (assets/bcv.js) cuando la haya
      COB.bs(n) / COB.num(n, dec)  formato venezolano: "Bs 1.234,56" / "1.234,56" */
-  var fmtCache = {};
-  function num(n, dec) {
-    dec = dec == null ? 2 : dec;
-    if (!fmtCache[dec]) fmtCache[dec] = new Intl.NumberFormat('es-VE', { minimumFractionDigits: dec, maximumFractionDigits: dec });
-    return fmtCache[dec].format(n);
-  }
   window.COB = {
     S: S,
     raiz: raiz,
@@ -125,67 +119,10 @@
     sector: function () { return actual; },
     datos: function () { return S[actual]; },
     alCambiar: function (fn) { oyentes.push(fn); },
-    alVer: function (el, fn, umbral) {
-      if (!el) return;
-      if (!('IntersectionObserver' in window)) { fn(); return; }
-      var o = new IntersectionObserver(function (es) {
-        if (es[0].isIntersecting) { o.disconnect(); fn(); }
-      }, { threshold: umbral == null ? 0.3 : umbral });
-      o.observe(el);
-    },
-    teclear: function (el, texto, ms, listo) {
-      var vivo = true, i = 0;
-      if (reducir) { el.textContent = texto; if (listo) listo(); return function () {}; }
-      el.textContent = '';
-      (function paso() {
-        if (!vivo) return;
-        i++;
-        el.textContent = texto.slice(0, i);
-        if (i < texto.length) setTimeout(paso, (ms || 28) + Math.random() * 30);
-        else if (listo) listo();
-      })();
-      return function () { vivo = false; };
-    },
-    tasa: function (fn) {
-      var intentos = 0;
-      (function esperar() {
-        if (window.FV_BCV) { window.FV_BCV.onChange(function (st) { if (st && st.rate) fn({ rate: st.rate, fecha: st.fecha, live: st.live }); }); return; }
-        if (++intentos < 40) setTimeout(esperar, 250);
-      })();
-    },
-    num: num,
-    bs: function (n) { return 'Bs ' + num(n, 2); }
+    alVer: KIT.alVer,
+    teclear: KIT.teclear,
+    tasa: KIT.tasa,
+    num: function (n, dec) { return KIT.miles(n, dec == null ? 2 : dec); },
+    bs: KIT.bs
   };
-
-  // Aparición suave al entrar en pantalla
-  var ves = [].slice.call(raiz.querySelectorAll('[data-cob-ve]'));
-  if (reducir || !('IntersectionObserver' in window)) ves.forEach(function (el) { el.classList.add('is-in'); });
-  else {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
-    ves.forEach(function (el) { io.observe(el); });
-  }
-
-  // Paralaje: cada [data-paralaje="0.2"] se desplaza a esa fracción del scroll respecto al centro de su sección
-  if (reducir) return;
-  var capas = [].slice.call(raiz.querySelectorAll('[data-paralaje]')).map(function (el) {
-    return { el: el, v: parseFloat(el.getAttribute('data-paralaje')) || 0, sec: el.closest('section') || raiz };
-  });
-  if (!capas.length) return;
-  var pendiente = false;
-  function pintar() {
-    pendiente = false;
-    var vh = window.innerHeight;
-    capas.forEach(function (c) {
-      var r = c.sec.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
-      var d = (r.top + r.height / 2) - vh / 2;
-      c.el.style.transform = 'translate3d(0,' + (-d * c.v).toFixed(1) + 'px,0)';
-    });
-  }
-  function pedir() { if (!pendiente) { pendiente = true; requestAnimationFrame(pintar); } }
-  addEventListener('scroll', pedir, { passive: true });
-  addEventListener('resize', pedir, { passive: true });
-  pintar();
 })();

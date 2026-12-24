@@ -1,0 +1,21 @@
+/* M16: la luz detrás del vidrio. Cada grupo de tarjetas lleva su mancha con los colores de la línea y, en computadora, la figura de la línea
+   con borde nítido: se ve entre las tarjetas y desenfocada a través de ellas. Son degradados quietos. No aplica al inicio.
+   Donde no hay nada detrás se quita el desenfoque: no se veía y costaba en cada cuadro. */
+.kit-sec .kit-vidrio, .kit-sec-libre .kit-vidrio, .cob-tiempo .kit-vidrio, .cob-sector, .cob-tab, .log-flota-btn { -webkit-backdrop-filter: none; backdrop-filter: none; }
+main:is(.linea-hex, .linea-tri) :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos) { position: relative; isolation: isolate; }
+main:is(.linea-hex, .linea-tri) :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos)::before { content: ""; position: absolute; z-index: -1; inset: -7rem -4rem; pointer-events: none;
+  background: radial-gradient(ellipse 27% 50% at 27% 50%, rgba(var(--k1), .26), rgba(var(--k1), .1) 50%, transparent), radial-gradient(ellipse 27% 50% at 73% 50%, rgba(var(--k2), .28), rgba(var(--k2), .1) 50%, transparent); }
+@media (min-width: 1024px) and (hover: hover) {
+  main:is(.linea-hex, .linea-tri) :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos)::after { content: ""; position: absolute; z-index: -1; right: -5.5rem; top: 50%; width: min(24rem, 120%); aspect-ratio: 1; translate: 0 -50%; pointer-events: none;
+    clip-path: polygon(50% 0, 93.3% 25%, 93.3% 75%, 50% 100%, 6.7% 75%, 6.7% 25%); background: linear-gradient(135deg, rgba(0, 255, 255, .34), rgba(255, 255, 255, .14) 50%, rgba(255, 140, 0, .34)); }
+  main.linea-tri :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos)::after { clip-path: polygon(50% 4%, 100% 92%, 0 92%); background: linear-gradient(135deg, rgba(74, 222, 128, .34), rgba(168, 85, 247, .4)); }
+  main .kit-sec :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos) > .kit-vidrio, main .kit-sec-libre :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos) > .kit-vidrio { -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+}
+/* Una sección sí y otra no cambia de lado; en los pasos de Páginas web no va (chocaría con el panel) */
+@media (min-width: 1024px) and (hover: hover) {
+  main > section:nth-of-type(even) :is(.kit-grid, .kit-problemas, .cob-problemas, .dl-apps, .dl-pasos, .ct-puertas, .kit-dos)::after { right: auto; left: -5.5rem; }
+  main .web-pasos::after { display: none !important; }
+}
+@media (forced-colors: active) { main :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos)::before, main :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos)::after { display: none; } }
+/* Celular: una columna, así que una luz va arriba y la otra abajo */
+@media (max-width: 767px) { main:is(.linea-hex, .linea-tri) :is(.kit-grid, .kit-problemas, .kit-dos, .cob-problemas, .web-cats, .web-pasos, .log-cats, .log-tarjetas-precio, .ct-puertas, .dl-apps, .dl-pasos, .tr-delta, .log-dos)::before { background: radial-gradient(ellipse 55% 27% at 40% 28%, rgba(var(--k1), .22), rgba(var(--k1), .08) 50%, transparent), radial-gradient(ellipse 55% 27% at 60% 73%, rgba(var(--k2), .24), rgba(var(--k2), .08) 50%, transparent); } }

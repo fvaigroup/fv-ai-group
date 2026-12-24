@@ -46,7 +46,7 @@ const cs = pagina('consultoria'), cp = pagina('capacitacion');
   ok(p.meta('property', 'og:url') === url, p.slug + ': og:url = canonical');
   ok(p.meta('property', 'og:title') === p.titulo && p.meta('name', 'twitter:title') === p.titulo, p.slug + ': og:title y twitter:title = título');
   ok(p.meta('property', 'og:description') === d && p.meta('name', 'twitter:description') === d, p.slug + ': og:description y twitter:description = descripción');
-  ok(/^https:\/\/www\.fvaigroup\.com\/assets\/og-image\.png$/.test(p.meta('property', 'og:image')) && p.meta('name', 'twitter:image') === p.meta('property', 'og:image'), p.slug + ': imagen para compartir genérica (sin precios)');
+  ok(/^https:\/\/www\.fvaigroup\.com\/assets\/compartir\/[a-z-]+\.jpg$/.test(p.meta('property', 'og:image')) && p.meta('name', 'twitter:image') === p.meta('property', 'og:image'), p.slug + ': imagen para compartir propia (sin precios)');
   ok(p.meta('name', 'twitter:card') === 'summary_large_image' && p.meta('property', 'og:locale') === 'es_VE', p.slug + ': twitter:card y og:locale');
   ok(/<html lang="es"/.test(p.html), p.slug + ': lang="es"');
   // JSON-LD: parsea; Service sin oferta ni precio; migas; FAQPage = preguntas visibles

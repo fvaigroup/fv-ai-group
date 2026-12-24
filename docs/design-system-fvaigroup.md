@@ -179,7 +179,7 @@ El encabezado sale de `partials/header.html` y se inserta en cada página entre 
 
 **Medición:** al abrir un desplegable o seguir uno de sus enlaces se envía `menu_categoria` (`categoria`: `servicios`, `productos/software`, `servicios/todos`…).
 
-**Cuándo tocarlo:** para cambiar nombres u orden de categorías se edita `tipos.<tipo>.categorias` en `data/catalogo.json` y se corre el build; para cambiar el HTML o los estilos, `partials/header.html` y la sección «Menú: desplegables» de `src/tailwind.css`. Todo el movimiento se apaga con `prefers-reduced-motion`.
+**Cuándo tocarlo:** para cambiar nombres u orden de categorías se edita `tipos.<tipo>.categorias` en `data/catalogo.json` y se corre el build; para cambiar el HTML o los estilos, `partials/header.html` y la sección «Menú: desplegables» de `src/tailwind.css`. El movimiento se apaga con `prefers-reduced-motion` solo si `SIEMPRE_ANIMADO` está en `false` (`data/mejoras.json`).
 
 ---
 
@@ -318,7 +318,7 @@ Reglas en `src/tailwind.css` (bloque «ESTADOS: hover, foco y presionado»); lle
 | Logos de clientes | `brightness(1.1)` (la imagen no cambia) | — | — |
 | Campos | borde más claro; en foco, borde del acento + anillo; inválido (`aria-invalid="true"` o `.input-error`): borde rojo suave y mensaje (`.fv-error`) asociado con `aria-describedby` | — | anillo (rojo si es inválido) |
 
-El foco visible es una sola regla global (`:focus-visible` de `a[href]`, `button`, `summary`, `[role=tab]`, campos e iframes) con `outline: 2px solid var(--acento-1)`; ya no hay anillos verdes fijos en los `<style>` de cada página. Con `prefers-reduced-motion` desaparecen las escalas y los desplazamientos: queda solo el cambio de color, opacidad y sombra.
+El foco visible es una sola regla global (`:focus-visible` de `a[href]`, `button`, `summary`, `[role=tab]`, campos e iframes) con `outline: 2px solid var(--acento-1)`; ya no hay anillos verdes fijos en los `<style>` de cada página. Con `prefers-reduced-motion` (y `SIEMPRE_ANIMADO` en `false`) desaparecen las escalas y los desplazamientos: queda solo el cambio de color, opacidad y sombra.
 
 ### Estados de carga, error y vacío
 

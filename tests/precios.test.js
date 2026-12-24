@@ -56,7 +56,7 @@ MIXTAS.forEach(f => {
 // ---------- 2) Asistentes y datos: Luci, buscador, eventos ----------
 ['assets/luci.js', 'assets/search.js'].forEach(f => {
   const js = leer(f);
-  for (const k of js.match(TOKEN) || []) { const n = num(k); ok(esTri(n) || esHex(n) || [5].includes(n), f + ' ' + k); }
+  for (const k of js.match(TOKEN) || []) { const n = num(k); ok(esTri(n) || esHex(n) || [5].includes(n) || (f === 'assets/luci.js' && [30, 90, 210, 14, 6, 2].includes(n)), f + ' ' + k); } // 23 dic 2026 (M1): Luci da los precios de Delta Logística
 });
 (function eventos() {
   const js = leer('assets/eventos.js');
@@ -102,6 +102,7 @@ const DELTA_RE = /\bDelta\b(?! App| les cobra)/;   // «Delta» sola es la marca
 //   // «Delta App» es el nombre del software desde el 30 oct 2026 (decisión de Ricardo); «Delta les cobra…» es el texto aprobado de la tarjeta en /triangular
 if (FINAL) PROHIBIDO.push(/clubes? y condominios?/i, /clubes? o condominios?/i, /Premium/);
 PAGINAS.forEach(f => {
+  const leer = g => fs.readFileSync(path.join(RAIZ, g), 'utf8').replace(/<footer[\s\S]*?<\/footer>/, ''); // 23 dic 2026 (M8): el pie enlaza Delta en todas las páginas
   const txt = visible(leer(f));
   PROHIBIDO.forEach(re => ok(!re.test(txt), f + ' contiene un texto viejo: ' + re));
   // index.html: la franja Delta del inicio (#delta-app) dice que Delta es la familia de apps ▲ (decisión de Ricardo, 24 nov 2026).
@@ -117,7 +118,7 @@ PAGINAS.forEach(f => {
 ['assets/luci.js', 'assets/search.js', 'assets/eventos.js'].forEach(f => {
   const js = leer(f);
   PROHIBIDO.forEach(re => ok(!re.test(js), f + ' contiene un texto viejo: ' + re));
-  if (f !== 'assets/search.js') ok(!DELTA_RE.test(js), f + ' contiene un texto viejo: ' + DELTA_RE);
+  if (f === 'assets/eventos.js') ok(!DELTA_RE.test(js), f + ' contiene un texto viejo: ' + DELTA_RE);
 });
 
 // ---------- 6) Oferta Hexagonal nueva (17 de octubre de 2026) ----------
@@ -203,7 +204,7 @@ let desdeRevisados = 0;
 PAGINAS.filter(f => !SOLO_SOFTWARE.includes(f)).forEach(f => {
   const html = leer(f).replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/g, s => ' '.repeat(s.length)).replace(/<style[\s\S]*?<\/style>/g, s => ' '.repeat(s.length));
   for (const m of html.matchAll(/desde (?:<[^>]+>\s*)?(\$\d[\d.]*(?:,\d+)?)([^<]{0,20})/gi)) {
-    if (/\/\s*mes|al mes|por mes|mensual/i.test(m[2]) || !esHex(num(m[1]))) continue;      // mensualidades de software y precios Triangulares
+    if (/\/\s*mes|al mes|por mes|mensual|en un solo pago/i.test(m[2]) || !esHex(num(m[1]))) continue;      // mensualidades de software y precios Triangulares
     if (html.lastIndexOf('application/ld+json', m.index) > html.lastIndexOf('</script>', m.index)) continue;   // JSON-LD: se revisa abajo
     // /triangular: «desde $100» es la Página Propia (precios de /triangular/paginas-web, excepción decidida por Ricardo el 23 nov 2026)
     if (f === 'triangular.html' && /página propia|páginas web/i.test(contenedor(html, m.index))) continue;
@@ -215,7 +216,7 @@ PAGINAS.filter(f => !SOLO_SOFTWARE.includes(f)).forEach(f => {
 [['index.html', s => (s.match(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/g) || []).join('\n')], ['assets/luci.js', s => s], ['assets/search.js', s => s]].forEach(([f, js]) => {
   const codigo = js(leer(f));
   for (const cadena of codigo.match(/'(?:[^'\\\n]|\\.)*'/g) || []) for (const m of cadena.matchAll(/desde (\$\d[\d.]*(?:,\d+)?)([^']{0,20})/gi)) {
-    if (/\/\s*mes|al mes|por mes|mensual/i.test(m[2]) || !esHex(num(m[1]))) continue;
+    if (/\/\s*mes|al mes|por mes|mensual|en un solo pago/i.test(m[2]) || !esHex(num(m[1]))) continue;
     desdeRevisados++;
     const linea = codigo.split('\n').find(l => l.includes(cadena)) || cadena;
     ok(linea.includes(FINAL_DIAG), f + ': «desde ' + m[1] + '» sin «' + FINAL_DIAG + '» en la misma respuesta');

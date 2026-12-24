@@ -244,6 +244,16 @@
       "permanent": true
     },
     {
+      "source": "/delta-app",
+      "destination": "/triangular/delta",
+      "permanent": true
+    },
+    {
+      "source": "/delta-app.html",
+      "destination": "/triangular/delta",
+      "permanent": true
+    },
+    {
       "source": "/triangular/delta-app",
       "destination": "/triangular/cobranza",
       "permanent": true

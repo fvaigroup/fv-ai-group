@@ -1,5 +1,5 @@
-/* Kit compartido de /hexagonal, /triangular y /nosotros: núcleo window.KIT. Generaliza el núcleo de las páginas de referencia
-   (window.COB de assets/cobranza.js y window.LOG de assets/logistica.js; patrones en docs/patrones-ui-ux.md). Los textos y datos
+/* Kit compartido: núcleo window.KIT, el único motor del sitio (M36). Cobranza, Logística y Páginas web lo usan desde sus propios archivos
+   (window.COB, window.LOG y window.WEB: solo datos y selectores; patrones en docs/patrones-ui-ux.md). Los textos y datos
    de cada página llegan por configuración desde su propio archivo (assets/hexagonal.js, triangular.js, nosotros.js); los colores
    salen de las variables CSS de la línea (--acento-1-rgb, --acento-2-rgb, --k-grad, --k-claro; CSS en los bloques kit:<clave>).
    Cada efecto vive en assets/kit-<clave>.js y se carga con defer DESPUÉS de este y ANTES del archivo de la página:
@@ -16,7 +16,7 @@
      KIT.alVer(el, fn, umbral)     fn() una sola vez cuando el elemento entra en pantalla
      KIT.alVisible(el, fn)         fn(visible) al entrar o salir de pantalla y al ocultar o mostrar la pestaña (para pausar)
      KIT.porCuadro(fn)             agrupa llamadas en un solo requestAnimationFrame
-     KIT.contar(el, hasta, ms, fmt?, desde?)  cuenta hasta el valor (fmt(v) da el texto); devuelve una función para cancelar
+     KIT.contar(el, hasta, ms, fmt?)  pone el valor final y lo hace entrar con un desenfoque corto (fmt(v) da el texto); devuelve una función para cancelar
      KIT.teclear(el, texto, ms, listo)        escribe letra por letra; devuelve una función para cancelar
      KIT.tasa(fn)                  fn({ rate, fecha, live }) con la tasa BCV (assets/bcv.js) cuando la haya
      KIT.num(n) / KIT.miles(n, dec) / KIT.bs(n)  "$1.234" · "1.234,56" · "Bs 1.234,56"
@@ -24,6 +24,7 @@
      KIT.ejemplos(dic)             datos de ejemplo de la página: llena cada [data-ej="clave"] (dentro de maquetas «Ejemplo ilustrativo»)
      KIT.selector(cfg)             selector que personaliza la página (ver abajo); KIT.sel(), KIT.datos(), KIT.alCambiar(fn)
      KIT.evento(nombre, datos)     gtag si está cargado
+     KIT.paralaje(el, v?)          registra una capa creada por un efecto (v = fracción; por defecto su data-paralaje)
      KIT.pestanas(caja)            (kit-pestanas) .elegir(x) / .actual(): elegir una pestaña desde el JS de la página
      KIT.mapa(caja)                (kit-mapa) casillas que encienden objetivos: .marcadas() / .objetivos() / .limpiar(); evento DOM «kit:mapa»
    Selector: cfg = { opciones: { id: { k: {clave: texto}, listas: {clave: [textos]}, ej: {clave: texto}, wa: 'mensaje' } }, inicial, evento }
@@ -38,7 +39,7 @@
   var mqReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mqFino = window.matchMedia('(hover: hover) and (pointer: fine)');
   var mqMovil = window.matchMedia('(max-width: 767px)');
-  var reducir = !!mqReducido.matches;
+  var reducir = fvReducir(); // función común del <head> (scripts/movimiento.js); mqReducido solo sirve para enterarse si cambia
   if (raiz) document.documentElement.classList.add('kit-js');
   var raf = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
 
@@ -58,7 +59,7 @@
     if (!('IntersectionObserver' in window)) { fn(); return; }
     var o = new IntersectionObserver(function (es) {
       if (es[0].isIntersecting) { o.disconnect(); fn(); }
-    }, { threshold: umbral == null ? 0.3 : umbral });
+    }, { threshold: Math.min(umbral == null ? 0.3 : umbral, 0.2) }); // M7: basta con ver un 20 %
     o.observe(el);
   }
   function alVisible(el, fn) {
@@ -77,24 +78,13 @@
       raf(function () { pendiente = false; fn(); });
     };
   }
-  function suave(t) { return 1 - Math.pow(1 - t, 3); }
-  function contar(el, hasta, ms, fmt, desde) {
+  // M5: el valor final está desde el primer cuadro (nunca un número falso); la cifra solo entra con un desenfoque corto
+  function contar(el, hasta, ms, fmt) {
     if (!el) return function () {};
-    fmt = fmt || function (v) { return String(Math.round(v)); };
-    desde = desde || 0;
-    if (reducir) { el.textContent = fmt(hasta); return function () {}; }
-    var vivo = true, t0 = null, ultimo = fmt(desde);
-    el.textContent = ultimo;
-    function paso(t) {
-      if (!vivo) return;
-      if (t0 === null) t0 = t;
-      var p = Math.min(1, (t - t0) / (ms || 1200));
-      var s = fmt(desde + (hasta - desde) * suave(p));
-      if (s !== ultimo) { el.textContent = s; ultimo = s; }
-      if (p < 1) raf(paso);
-    }
-    raf(paso);
-    return function () { vivo = false; };
+    el.textContent = fmt ? fmt(hasta) : String(Math.round(hasta));
+    if (reducir || !el.animate) return function () {};
+    var a = el.animate([{ opacity: .2, filter: 'blur(8px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 420, easing: 'cubic-bezier(.22, .8, .3, 1)' });
+    return function () { a.cancel(); };
   }
   function teclear(el, texto, ms, listo) {
     var vivo = true, i = 0;
@@ -189,7 +179,7 @@
   window.KIT = {
     raiz: raiz,
     reducir: reducir,
-    reducido: function () { return mqReducido.matches; },
+    reducido: function () { return fvReducir(); },
     mouseFino: function () { return mqFino.matches; },
     movil: function () { return mqMovil.matches; },
     mqReducido: mqReducido,
@@ -220,17 +210,15 @@
   else {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    }, { rootMargin: '0px 0px 300px 0px' }); // M7: se adelanta 300 px
     ves.forEach(function (el) { io.observe(el); });
   }
 
-  // ---------- cifras que cuentan (el HTML ya trae el valor final) ----------
+  // ---------- cifras: el HTML ya trae el valor final; al verse entran con un desenfoque ----------
   [].forEach.call(raiz.querySelectorAll('[data-kit-cuenta]'), function (n) {
     var hasta = parseFloat(n.getAttribute('data-kit-cuenta'));
-    var desde = parseFloat(n.getAttribute('data-kit-desde')) || 0;
     if (isNaN(hasta) || reducir || !('IntersectionObserver' in window)) return;
-    n.textContent = String(desde);
-    alVer((n.closest && n.closest('li')) || n, function () { contar(n, hasta, Math.abs(hasta - desde) > 9 ? 1400 : 900, null, desde); }, 0.5);
+    alVer((n.closest && n.closest('li')) || n, function () { contar(n, hasta); }, 0.5);
   });
 
   // ---------- las manchas de la malla se pausan fuera de pantalla ----------
@@ -241,22 +229,71 @@
     [].forEach.call(raiz.querySelectorAll('.kit-mesh'), function (m) { mo.observe(m); });
   }
 
-  // ---------- paralaje ----------
-  if (reducir) return;
-  var capas = [].slice.call(raiz.querySelectorAll('[data-paralaje]')).map(function (el) {
-    return { el: el, v: parseFloat(el.getAttribute('data-paralaje')) || 0, sec: el.closest('section') || raiz };
-  });
-  if (!capas.length) return;
+  // ---------- malla fija en secciones altas (más de 2 pantallas), solo con <main data-kit-malla-fija>: la malla pasa a un bloque sticky de 100vh ----------
+  // Si no, en una sección de miles de píxeles las manchas quedan arriba y abajo y nunca se ven, pero siguen animándose.
+  if (raiz.hasAttribute('data-kit-malla-fija')) {
+    var mallas = [].slice.call(raiz.querySelectorAll('.kit-sec > .kit-mesh'));
+    var clipDeOrigen = mallas.map(function (m) { return m.parentNode.classList.contains('kit-sec-clip'); });
+    var fijarMallas = function () {
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var altos = mallas.map(function (m) { return m.parentNode.offsetHeight; }); // primero se lee todo…
+      mallas.forEach(function (m, i) { // …y después se escribe
+        var fija = altos[i] > vh * 2;
+        m.classList.toggle('kit-mesh-fija', fija);
+        m.parentNode.classList.toggle('kit-sec-clip', fija || clipDeOrigen[i]); // overflow:clip para que el sticky funcione
+      });
+    };
+    fijarMallas();
+    addEventListener('resize', porCuadro(fijarMallas), { passive: true });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fijarMallas);
+  }
+
+  // ---------- paralaje: cada capa se mueve respecto al centro de su sección (o de su malla, si es fija) ----------
+  // Primero se leen todos los rectángulos (uno por sección) y después se escriben todos los transform.
+  var capas = [], escuchando = false, acotar = raiz.hasAttribute('data-kit-malla-fija');
   var pintar = porCuadro(function () {
-    var vh = window.innerHeight;
-    capas.forEach(function (c) {
-      var r = c.sec.getBoundingClientRect();
-      if (r.bottom < -200 || r.top > vh + 200) return;
+    var vh = window.innerHeight, refs = [], cajas = [];
+    var rects = capas.map(function (c) {
+      if (!c.el.isConnected) return null;
+      var ref = c.malla && c.malla.classList.contains('kit-mesh-fija') ? c.malla : c.sec, j = refs.indexOf(ref);
+      if (j === -1) { j = refs.push(ref) - 1; cajas.push(ref.getBoundingClientRect()); }
+      return cajas[j];
+    });
+    capas.forEach(function (c, i) {
+      var r = rects[i];
+      if (!r || r.bottom < -200 || r.top > vh + 200) return;
       var d = (r.top + r.height / 2) - vh / 2;
+      if (acotar) d = Math.max(-vh, Math.min(vh, d));
       c.el.style.transform = 'translate3d(0,' + (-d * c.v).toFixed(1) + 'px,0)';
     });
   });
-  addEventListener('scroll', pintar, { passive: true });
-  addEventListener('resize', pintar, { passive: true });
-  pintar();
+  // M19: tres velocidades para todo el sitio. Fondo: las manchas. Medio: maquetas (data-paralaje positivo). Frente: piezas flotantes (negativo).
+  // En el celular no hay paralaje. El inicio conserva las de su hexágono.
+  var VEL = { fondo: 0.2, medio: 0.05, frente: -0.14 }, SIN_PARALAJE = window.matchMedia('(max-width: 767px)').matches, delInicio = !/linea-(hex|tri)/.test(raiz.className);
+  function velocidad(el) {
+    var n = parseFloat(el.getAttribute('data-paralaje')) || 0;
+    return delInicio || !n ? n : el.classList.contains('kit-mancha') ? VEL.fondo : n > 0 ? VEL.medio : VEL.frente;
+  }
+  function paralaje(el, v) {
+    if (reducir || !el || SIN_PARALAJE) return;
+    if (v == null) v = velocidad(el);
+    capas.push({ el: el, v: v, sec: el.closest('section') || raiz, malla: el.closest('.kit-mesh') });
+    if (!escuchando) { escuchando = true; addEventListener('scroll', pintar, { passive: true }); addEventListener('resize', pintar, { passive: true }); }
+    pintar();
+  }
+  window.KIT.paralaje = paralaje;
+  [].forEach.call(raiz.querySelectorAll('[data-paralaje]'), function (el) { paralaje(el); });
+
+  // ---------- avance: [data-avance] recibe --p de 0 a 1 mientras cruza la pantalla (láminas que se separan, escáner…). Sin JS o con movimiento
+  // reducido queda en 1, el estado final. data-avance="0.8,0.3": empieza cuando su borde superior va por el 80 % de la pantalla y termina al 30 %. ----------
+  var av = [].slice.call(raiz.querySelectorAll('[data-avance]')).map(function (el) { var q = (el.getAttribute('data-avance') || '').split(','); return { el: el, a: +q[0] || 0.85, b: +q[1] || 0.25, v: false }; });
+  if (av.length && !reducir && 'IntersectionObserver' in window) {
+    var avanzar = porCuadro(function () {
+      var h = window.innerHeight, L = av.filter(function (o) { return o.v; }), T = L.map(function (o) { return o.el.getBoundingClientRect().top; });
+      L.forEach(function (o, k) { o.el.style.setProperty('--p', Math.max(0, Math.min(1, (h * o.a - T[k]) / (h * (o.a - o.b)))).toFixed(3)); });
+    });
+    var ao = new IntersectionObserver(function (es) { es.forEach(function (e) { av.forEach(function (o) { if (o.el === e.target) { o.v = e.isIntersecting; if (!o.v && e.boundingClientRect.top > 0) o.el.style.setProperty('--p', 0); } }); }); avanzar(); }, { rootMargin: '60px 0px' });
+    av.forEach(function (o) { ao.observe(o.el); });
+    addEventListener('scroll', avanzar, { passive: true });
+  }
 })();

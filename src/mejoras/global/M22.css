@@ -1,0 +1,13 @@
+/* M22: /triangular/dist-app. Tres láminas: el pedido entra, bajan dos cajas del almacén y la venta queda por cobrar (una vez al cargar). */
+.da-esc { height: 23rem; }
+.da-capa { position: absolute; left: 50%; width: min(19rem, 78%); min-height: 6.2rem; padding: 1rem 1.2rem; border-radius: 1.2rem; border: 1px solid rgba(255, 255, 255, .18); border-top-color: rgba(255, 255, 255, .42); background: linear-gradient(160deg, rgba(56, 62, 80, .95), rgba(26, 30, 42, .95)); box-shadow: 0 24px 50px rgba(0, 0, 0, .45); color: #fff; }
+.da-capa b { display: block; font: 700 1.05rem/1.2 'Space Grotesk', sans-serif; } .da-capa span { display: block; margin-top: .3rem; color: #e2e8f0; font-size: .8125rem; }
+.da-capa em { display: inline-block; margin-top: .55rem; padding: .25rem .65rem; border-radius: 99px; border: 1px solid rgba(74, 222, 128, .5); color: #bbf7d0; font: 600 .75rem/1.3 'Space Grotesk', sans-serif; }
+.da-c1 { z-index: 3; top: 0; margin-left: -12.5rem; opacity: clamp(0, var(--p, 1) * 5, 1); transform: translateX(calc((1 - clamp(0, var(--p, 1) * 4, 1)) * -4rem)); }
+.da-c2 { z-index: 2; top: 8rem; margin-left: -9.5rem; }
+.da-c3 { z-index: 3; top: 16rem; margin-left: -6.5rem; opacity: clamp(0, (var(--p, 1) - .62) * 5, 1); transform: translateY(calc((1 - clamp(0, (var(--p, 1) - .62) * 4, 1)) * -3rem)); }
+.da-capa .da-cajas { display: grid; grid-template-columns: repeat(8, 1fr); gap: .35rem; margin-top: .7rem; }
+.da-cajas i { aspect-ratio: 1; border-radius: .3rem; background: linear-gradient(135deg, #4ade80, #a855f7); }
+.da-cajas .sale { box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); opacity: calc(1 - clamp(0, (var(--p, 1) - .35) * 5, 1) * .82); transform: translateY(calc(clamp(0, (var(--p, 1) - .35) * 5, 1) * .35rem)); }
+@media (max-width: 479px) { .da-c1 { margin-left: -10.5rem; } .da-c2 { margin-left: -9rem; } .da-c3 { margin-left: -7.5rem; } }
+@media (min-width: 1024px) { .da-capa { width: 21rem; } .da-c1 { margin-left: -15.5rem; } .da-c2 { margin-left: -10.5rem; } .da-c3 { margin-left: -5.5rem; } }

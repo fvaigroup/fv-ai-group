@@ -185,12 +185,12 @@
     a.setAttribute('data-estado', E.vigente ? 'con-fecha' : 'sin-fecha');
     if (E.vigente && a.getAttribute('data-cta') === 'curso_sin_fechas') a.setAttribute('data-cta', 'fecha');
   });
-  // cifras de «Lo esencial»: el valor de la fuente; cuentan al verse (con reduced-motion, directo)
+  // cifras de «Lo esencial»: el valor de la fuente; entran con un desenfoque al verse
   $$('[data-fc-cuenta]').forEach(function (el) {
     var v = Number(E[el.getAttribute('data-fc-cuenta')]);
     if (!v) return;
     poner(el, v);
-    if (!KIT.reducir) { poner(el, 0); KIT.alVer(el.closest('li') || el, function () { KIT.contar(el, v, v > 9 ? 1400 : 900); }, 0.5); }
+    if (!KIT.reducir) KIT.alVer(el.closest('li') || el, function () { KIT.contar(el, v); }, 0.5);
   });
   // sillas: una por persona del aforo; las ocupadas se ven apagadas (solo con una cohorte abierta)
   $$('[data-fc-sillas]').forEach(function (s) {

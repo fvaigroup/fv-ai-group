@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+<script>function fvReducir(){return false}</script>
 <!-- Google Analytics y Clarity: se cargan tras el primer toque/scroll o a los 8 s de cargada la página, para no frenar el primer pintado -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -23,24 +24,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <script>document.documentElement.classList.add('kit-js')</script>
 <title>Nosotros: el equipo de F&V AI Group en Valencia, Venezuela</title>
-<meta name="description" content="Conozca a Ricardo Freitas y Cristhian Vargas, socios de F&V AI Group: un solo equipo, sin subcontratistas, del diagnóstico al soporte continuo. Valencia.">
+<meta name="description" content="Conozca a Ricardo Freites y Cristhian Vargas, socios de F&V AI Group: un solo equipo, sin subcontratistas, del diagnóstico al soporte continuo. Valencia.">
 <link rel="canonical" href="https://www.fvaigroup.com/nosotros">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="F&V AI Group">
 <meta property="og:locale" content="es_VE">
 <meta property="og:title" content="Nosotros: el equipo de F&V AI Group en Valencia, Venezuela">
-<meta property="og:description" content="Conozca a Ricardo Freitas y Cristhian Vargas, socios de F&V AI Group: un solo equipo, sin subcontratistas, del diagnóstico al soporte continuo. Valencia.">
+<meta property="og:description" content="Conozca a Ricardo Freites y Cristhian Vargas, socios de F&V AI Group: un solo equipo, sin subcontratistas, del diagnóstico al soporte continuo. Valencia.">
 <meta property="og:url" content="https://www.fvaigroup.com/nosotros">
-<meta property="og:image" content="https://www.fvaigroup.com/assets/og-image.png">
+<meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/nosotros.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Nosotros: el equipo de F&V AI Group en Valencia, Venezuela">
-<meta name="twitter:description" content="Conozca a Ricardo Freitas y Cristhian Vargas, socios de F&V AI Group: un solo equipo, sin subcontratistas, del diagnóstico al soporte continuo. Valencia.">
-<meta name="twitter:image" content="https://www.fvaigroup.com/assets/og-image.png">
+<meta name="twitter:description" content="Conozca a Ricardo Freites y Cristhian Vargas, socios de F&V AI Group: un solo equipo, sin subcontratistas, del diagnóstico al soporte continuo. Valencia.">
+
+<meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/nosotros.jpg">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="assets/favicon-64.png">
-<link rel="stylesheet" href="assets/css/tailwind.css">
+<link rel="stylesheet" href="/assets/css/p/nosotros.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
@@ -71,8 +73,8 @@
   .grain { background-image: radial-gradient(#ffffff08 1px, transparent 1px); background-size: 28px 28px; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
   .reveal.is-in { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
-  @media (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
   @keyframes hexspin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
   .hex-spin { animation: hexspin 40s linear infinite; }
   @keyframes floaty { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
@@ -143,7 +145,7 @@
     animation: shimmerMove 7s ease-in-out infinite;
   }
   @keyframes shimmerMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  @media (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
 
   /* ---- Texto neón sólido ---- */
   .text-neon-orange { color: #FF8C00 !important; text-shadow: 0 0 8px rgba(255,140,0,0.65), 0 0 18px rgba(255,69,0,0.45); }
@@ -177,7 +179,7 @@
 
   /* ---- Transición compartida del logo entre páginas (View Transitions API) ---- */
   #site-header a.site-logo-link { view-transition-name: site-logo; }
-  @media (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
 
   /* ---- Fondo de constelación (canvas) ---- */
   #constellation-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; }
@@ -268,7 +270,7 @@
   "@type": "AboutPage",
   "name": "Nosotros: el equipo de F&V AI Group en Valencia, Venezuela",
   "url": "https://www.fvaigroup.com/nosotros",
-  "description": "Conozca a Ricardo Freitas y Cristhian Vargas, los dos socios de F&V AI Group: un solo equipo, sin subcontratistas, del diagnóstico al soporte continuo. Torre Trébol, Valencia.",
+  "description": "Conozca a Ricardo Freites y Cristhian Vargas, los dos socios de F&V AI Group: un solo equipo, sin subcontratistas, del diagnóstico al soporte continuo. Torre Trébol, Valencia.",
   "inLanguage": "es-VE",
   "mainEntity": {
     "@type": "Organization",
@@ -277,14 +279,14 @@
     "founder": [
       {
         "@type": "Person",
-        "name": "Ricardo Freitas",
+        "name": "Ricardo Freites",
         "jobTitle": "Fundador · Dirección técnica y finanzas"
       }
     ],
     "employee": [
       {
         "@type": "Person",
-        "name": "Ricardo Freitas",
+        "name": "Ricardo Freites",
         "jobTitle": "Fundador · Dirección técnica y finanzas"
       },
       {
@@ -318,6 +320,9 @@
 
 <!-- ============ HEADER ============ -->
 <!-- header:inicio activo="nosotros" wa="Hola F&V, tengo una consulta" -->
+<!-- mejora:inicio id="M33" pieza="fondo" -->
+<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+<!-- mejora:fin -->
 <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex justify-between items-center h-[76px]">
@@ -423,9 +428,10 @@
     </div>
 
     <div class="kit-escena-col">
+      <p class="kit-frente kit-vidrio kit-flotante" data-paralaje="-0.1" aria-hidden="true"><b>Sin subcontratistas</b>un solo equipo</p>
       <div class="kit-maq kit-vidrio nhm kit-maqueta" aria-hidden="true" data-kit-escena data-pasos="4" data-ms="1300" data-fin="3500" data-bucle>
         <div class="nhm-socios">
-          <div class="nhm-socio"><span class="kit-ini">RF</span><div><p class="kit-maq-t">Ricardo Freitas</p><p class="kit-maq-s">Técnica y finanzas</p></div></div>
+          <div class="nhm-socio"><span class="kit-ini">RF</span><div><p class="kit-maq-t">Ricardo Freites</p><p class="kit-maq-s">Técnica y finanzas</p></div></div>
           <div class="nhm-socio"><span class="kit-ini">CV</span><div><p class="kit-maq-t">Cristhian Vargas</p><p class="kit-maq-s">Diseño, marketing y legal</p></div></div>
         </div>
         <svg class="nhm-lazos" viewBox="0 0 300 60" preserveAspectRatio="none" focusable="false"><path d="M75 0 C75 34 150 26 150 60"/><path d="M225 0 C225 34 150 26 150 60"/></svg>
@@ -459,7 +465,7 @@
         <h3>Ciclo completo</h3><p>Diagnóstico, arquitectura, implementación y soporte continuo.</p>
       </li>
       <li class="kit-tarjeta kit-vidrio" data-kit-ve>
-        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="0" data-kit-desde="9" aria-hidden="true">0</span><span class="kit-cifra-u" aria-hidden="true">subcontratistas</span><span class="sr-only">0 subcontratistas</span></p>
+        <p class="kit-cifra"><span class="kit-cifra-n kit-grad" data-kit-cuenta="0" aria-hidden="true">0</span><span class="kit-cifra-u" aria-hidden="true">subcontratistas</span><span class="sr-only">0 subcontratistas</span></p>
         <h3>Todo lo resolvemos nosotros</h3><p>Usted habla siempre con quien hace el trabajo.</p>
       </li>
       <li class="kit-tarjeta kit-vidrio" data-kit-ve>
@@ -478,11 +484,11 @@
     <p class="kit-intro">Dos socios, un mismo estándar en cada proyecto. Quienes fundamos F&amp;V somos quienes lideramos su solución.</p>
     <div class="nos-equipo">
       <article class="kit-volteo nos-socio" data-kit-volteo data-tarjeta="ricardo" data-evento="nosotros_socio" data-kit-ve>
-        <button type="button" class="kit-volteo-btn" data-kit-volteo-btn aria-pressed="false" aria-label="Ver qué hace Ricardo Freitas en su proyecto" hidden></button>
+        <button type="button" class="kit-volteo-btn" data-kit-volteo-btn aria-pressed="false" aria-label="Ver qué hace Ricardo Freites en su proyecto" hidden></button>
         <div class="kit-volteo-cuerpo">
           <div class="kit-volteo-frente kit-vidrio">
             <span class="nos-monograma" aria-hidden="true">RF</span>
-            <h3 class="nos-nombre">Ricardo Freitas</h3>
+            <h3 class="nos-nombre">Ricardo Freites</h3>
             <p class="nos-cargo">Fundador · Dirección técnica y finanzas</p>
             <p class="kit-volteo-pista" aria-hidden="true">Toque para ver qué hace en su proyecto ↻</p>
           </div>
@@ -605,47 +611,23 @@
   </div>
 </section>
 
-<!-- ============ ANTES Y DESPUÉS: comparador que se arrastra (assets/kit-antes.js). Sin JS: las dos listas de .kit-dos ============ -->
-<section id="antes-despues" class="kit-sec scroll-mt-28" aria-labelledby="nos-antes-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.5">
-  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+<!-- mejora:inicio id="M27" pieza="nosotros-comparador" -->
+<!-- ============ UN SOLO EQUIPO (M27): tres láminas sueltas que se alinean al bajar. Sin JS: ya alineadas ============ -->
+<style>.m27{position:relative;display:grid;margin:2.75rem 0 0;padding:0;list-style:none;isolation:isolate}.m27 li{--l:calc(1 - var(--p,1));padding:1.35rem 1.4rem;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(48,58,76,.92),rgba(18,23,33,.94));opacity:calc(.55 + var(--p,1)*.45)}.m27 b{display:block;color:#fff;font:700 1.15rem/1.3 'Plus Jakarta Sans','Geist',sans-serif}.m27 span{display:block;margin-top:.35rem;color:#cbd5e1}.m27::before{content:"";position:absolute;z-index:-1;inset:-45% -10%;background:radial-gradient(ellipse 24% 50% at 24% 50%,rgba(0,255,255,.3),transparent),radial-gradient(ellipse 24% 50% at 76% 50%,rgba(255,140,0,.28),transparent);opacity:var(--p,1)}.m27-1{border-radius:1.2rem 1.2rem 0 0;transform:translate(calc(var(--l)*-3%),calc(var(--l)*-1rem)) rotate(calc(var(--l)*-2deg))}.m27-2{border-top:0!important;transform:translateX(calc(var(--l)*3%)) rotate(calc(var(--l)*1.5deg))}.m27-3{border-top:0!important;border-radius:0 0 1.2rem 1.2rem;transform:translate(calc(var(--l)*-2%),calc(var(--l)*1rem)) rotate(calc(var(--l)*-1.5deg))}.m27::after{content:"";height:3px;margin-top:1rem;border-radius:3px;background:linear-gradient(90deg,#00FFFF,#fff,#FF8C00);transform:scaleX(var(--p,1));transform-origin:0 50%}.m27-pie{margin:1rem 0 0;color:#fff;font:700 1.05rem/1.4 'Space Grotesk',sans-serif}@media (min-width:768px){.m27{grid-template-columns:repeat(3,1fr)}.m27::after{grid-column:1/-1}.m27 li{min-height:8.5rem;padding:1.6rem 1.7rem}.m27-1{border-radius:1.2rem 0 0 1.2rem;transform:translate(calc(var(--l)*-1.5rem),calc(var(--l)*-1.4rem)) rotate(calc(var(--l)*-4deg))}.m27-2{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;transform:translateY(calc(var(--l)*1.8rem)) rotate(calc(var(--l)*3deg))}.m27-3{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;border-radius:0 1.2rem 1.2rem 0;transform:translate(calc(var(--l)*1.5rem),calc(var(--l)*-1rem)) rotate(calc(var(--l)*5deg))}}@media (max-width: 0) and (prefers-reduced-motion:reduce){.m27 li,.m27::after,.m27::before{transform:none!important;opacity:1!important}}</style>
+<section id="un-equipo" class="kit-sec scroll-mt-28" aria-labelledby="nos-equipo-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.1">
   <div class="kit-caja">
-    <p class="kit-etq">Antes y después</p>
-    <h2 id="nos-antes-t" class="kit-h2">Varios proveedores <span class="kit-grad">o un solo equipo.</span></h2>
-    <p class="kit-intro">Cuando cada parte la hace alguien distinto, nadie responde por el todo. Arrastre y compare.</p>
-    <div data-kit-antes-env data-kit-ve>
-      <div class="kit-dos">
-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con varios proveedores</h3><ul class="kit-mal"><li>Uno hace el diseño, otro el software y otro la automatización.</li><li>Cada uno culpa al otro cuando algo falla.</li><li>Después de entregar, nadie responde.</li></ul></div>
-        <div class="kit-vidrio"><h3 class="kit-caja-t">Con un solo equipo</h3><ul class="kit-bien"><li>Los dos socios de F&amp;V en cada etapa.</li><li>Un solo responsable por el resultado.</li><li>Soporte continuo después de entregar.</li></ul></div>
-      </div>
-      <div class="kit-antes-marco kit-vidrio" data-kit-antes data-antes="la opción con varios proveedores" data-despues="con un solo equipo" hidden>
-        <input type="range" class="kit-antes-rango" min="0" max="100" step="1" value="50" aria-label="Comparar con varios proveedores y con un solo equipo" data-kit-antes-rango>
-        <div class="kit-antes-capa kit-antes-despues" aria-hidden="true">
-          <p class="kit-antes-etq kit-antes-etq-d">Un solo equipo</p>
-          <div class="kit-orden">
-            <div class="kit-orden-cab"><span class="kit-ini">FV</span><div><p class="kit-maq-t">Proyecto de <span data-ej="cliente"></span></p><p class="kit-maq-s">Un solo equipo</p></div></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">1</span><span><b>Diagnóstico y arquitectura</b><small>Ricardo y Cristhian</small></span><span class="kit-pill">Listo</span></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">2</span><span><b>Implementación</b><small>Ricardo y Cristhian</small></span><span class="kit-pill">Listo</span></div>
-            <div class="kit-orden-fila"><span class="kit-orden-p">3</span><span><b>Soporte continuo</b><small>Ricardo y Cristhian</small></span><span class="kit-pill kit-pill-2">Siempre</span></div>
-          </div>
-        </div>
-        <div class="kit-antes-capa kit-antes-caos" aria-hidden="true">
-          <p class="kit-antes-etq kit-antes-etq-a">Varios proveedores</p>
-          <div class="kit-caos-pieza kit-caos-hoja nos-caos-1"><b data-ej="prov1"></b><span>Diseño <i>entregado</i></span><span>Soporte <i>no incluido</i></span></div>
-          <div class="kit-caos-pieza kit-caos-hoja nos-caos-2"><b data-ej="prov2"></b><span>Software <i>atrasado</i></span><span>Integración <i>¿?</i></span></div>
-          <div class="kit-caos-pieza kit-caos-chat nos-caos-3"><b data-ej="prov3"></b>Eso no es nuestra parte.</div>
-          <div class="kit-caos-pieza kit-caos-chat nos-caos-4"><b data-ej="prov1"></b>Habría que preguntarle al programador.</div>
-          <div class="kit-caos-pieza kit-caos-nota nos-caos-5">¿Quién responde?</div>
-        </div>
-        <div class="kit-antes-mango" aria-hidden="true">
-          <span class="kit-antes-linea"></span>
-          <span class="kit-antes-perilla"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6"/></svg></span>
-        </div>
-      </div>
-      <p class="kit-antes-ayuda">Arrastre la barra, toque un lado o use las flechas del teclado.</p>
-    </div>
-    <p class="kit-aviso-ej">Ejemplo ilustrativo con nombres ficticios.</p>
+    <p class="kit-etq">Un solo equipo</p>
+    <h2 id="nos-equipo-t" class="kit-h2">Varios proveedores <span class="kit-grad">o un solo equipo.</span></h2>
+    <p class="kit-intro">Cuando cada parte la hace alguien distinto, nadie responde por el todo. Con nosotros, los dos socios están en cada etapa.</p>
+    <ol class="m27" data-avance="0.85,0.4">
+      <li class="m27-1"><b>Diagnóstico y arquitectura</b><span>Ricardo y Cristhian</span></li>
+      <li class="m27-2"><b>Implementación</b><span>Ricardo y Cristhian</span></li>
+      <li class="m27-3"><b>Soporte continuo</b><span>Ricardo y Cristhian</span></li>
+    </ol>
+    <p class="m27-pie">Un solo responsable por el resultado.</p>
   </div>
 </section>
+<!-- mejora:fin -->
 
 <!-- ============ ¿POR QUÉ F&V?: las 4 razones, cada una con una animación pequeña que la demuestra.
      [data-kit-escena-grupo]: corren una detrás de otra (nunca dos a la vez). Sin JS o con reduced-motion: el estado final. ============ -->
@@ -698,7 +680,6 @@
     <div class="kit-vidrio nos-bloque" data-kit-ve>
       <p class="kit-etq">Nuestra historia</p>
       <h2 id="historia-titulo" class="kit-h2">Cómo <span class="kit-grad">nació F&amp;V.</span></h2>
-      <!-- PENDIENTE: historia real. Este texto es de EJEMPLO; reemplácelo por la historia verdadera de F&V (cómo y por qué nació, qué los mueve). -->
       <p>F&amp;V AI Group nació en Valencia, Carabobo, con una idea simple: que cualquier negocio venezolano pueda usar IA y automatización sin pagar como si fuera una multinacional.</p>
       <p>Somos dos socios que participan en cada proyecto: uno cuida lo técnico y lo financiero; el otro, la marca, el diseño y lo legal.</p>
     </div>
@@ -762,14 +743,14 @@
 <!-- footer:inicio -->
 <footer class="bg-black border-t border-white/5">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-3">
+    <div data-pie-columnas class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 lg:gap-x-10 gap-y-10">
+      <div class="col-span-2 md:col-span-3 lg:col-span-1">
         <a href="/" class="inline-flex items-center gap-2.5 min-h-[44px] mb-3">
           <img src="/assets/logo-mark-hex.webp" width="500" height="500" alt="" aria-hidden="true" class="h-8 w-8" loading="lazy" decoding="async">
           <span class="font-sans font-semibold tracking-wide text-white text-lg">F&V AI GROUP</span>
         </a>
-        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mb-6">Automatización, IA y páginas web para negocios y empresas de Venezuela, con precios claros en dólares.</p>
-        <div class="flex items-center gap-3 mb-8">
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mb-6">Inteligencia de negocios, apps y páginas web para empresas y negocios de Venezuela.</p>
+        <div class="flex items-center gap-3">
           <a href="https://wa.me/584244125386" target="_blank" rel="noopener" aria-label="WhatsApp: +58 424 412 5386" title="+58 424 412 5386" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:border-fv-cyan/50 hover:bg-fv-cyan/10 transition-colors">
             <svg class="w-4 h-4 text-slate-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg>
           </a>
@@ -780,26 +761,37 @@
             <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
         </div>
-        <h3 class="font-head text-fv-cyan text-xs font-semibold uppercase tracking-wider mb-3">Contacto</h3>
+      </div>
+
+      <div>
+        <h3 class="font-head text-fv-cyan text-xs font-semibold uppercase tracking-wider mb-1"><a href="/hexagonal" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Hexagonal</a></h3>
         <ul class="text-sm text-slate-400">
-          <li><a href="mailto:contacto@fvaigroup.com" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">contacto@fvaigroup.com</span></a></li>
-          <li><a href="https://wa.me/584244125386" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">+58 424 412 5386</span></a></li>
-          <li><a href="https://instagram.com/fvaigroup" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">@fvaigroup</span></a></li>
-          <li class="pt-1 text-slate-400">Valencia, Carabobo, Venezuela</li>
-          <li class="text-slate-400">Lun–vie, 9:00 a.m.–5:00 p.m.</li>
-          <li class="text-slate-400">Respondemos el mismo día (lun–vie, 9:00 a 17:00)</li>
+          <li><a href="/hexagonal/consultoria" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Consultoría</span></a></li>
+          <li><a href="/hexagonal/capacitacion" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Capacitación</span></a></li>
+          <li><a href="/contacto#agenda" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Diagnóstico gratis de 30 minutos</span></a></li>
         </ul>
       </div>
 
-      <div data-pie-columnas class="lg:col-span-9 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-x-6 gap-y-10">
-        <div>
-          <h3 class="font-head text-slate-200 text-xs font-semibold uppercase tracking-wider mb-3">Empresa</h3>
-          <ul class="text-sm text-slate-400">
-            <li><a href="/nosotros" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">Nosotros</span></a></li>
-            <li><a href="/contacto" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">Contacto</span></a></li>
-            <li><a href="/contacto#agenda" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Consulta gratis de 30 min</span></a></li>
-          </ul>
-        </div>
+      <div>
+        <h3 class="font-head text-fv-triGreen text-xs font-semibold uppercase tracking-wider mb-1"><a href="/triangular" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Triangular</a></h3>
+        <ul class="text-sm text-slate-400">
+          <li><a href="/triangular/delta" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Delta</span></a></li>
+          <li><a href="/triangular/delta/logistica" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Delta Logística</span></a></li>
+          <li><a href="/triangular/cobranza" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Cobranza</span></a></li>
+          <li><a href="/triangular/paginas-web" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Páginas web</span></a></li>
+          <li><a href="/triangular/cursos" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Cursos</span></a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 md:col-span-1">
+        <h3 class="font-head text-slate-200 text-xs font-semibold uppercase tracking-wider mb-1"><a href="/contacto" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Contacto</a></h3>
+        <ul class="text-sm text-slate-400">
+          <li><a href="/nosotros" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Nosotros</span></a></li>
+          <li><a href="https://wa.me/584244125386" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">+58 424 412 5386</span></a></li>
+          <li><a href="mailto:contacto@fvaigroup.com" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">contacto@fvaigroup.com</span></a></li>
+          <li class="pt-1">Valencia, Carabobo, Venezuela</li>
+          <li class="pt-1">Respondemos el mismo día, de lunes a viernes de 9:00 a 17:00</li>
+        </ul>
       </div>
     </div>
 
@@ -813,6 +805,10 @@
   </div>
 </footer>
 <script src="/assets/menu.js" defer></script>
+
+<!-- mejora:inicio id="M29" pieza="js" -->
+<script src="/assets/cambio-linea.js" defer></script>
+<!-- mejora:fin -->
 <!-- footer:fin -->
 
 <!-- ============ ASISTENTE LUCI (bot de preguntas frecuentes basado en reglas) ============ -->
@@ -889,7 +885,7 @@
   (function () {
     const cyanDot = document.getElementById('trail-cyan');
     const orangeDot = document.getElementById('trail-orange');
-    if (!cyanDot || !orangeDot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cyanDot || !orangeDot || fvReducir()) return;
     if (window.matchMedia('(pointer: coarse)').matches) return; // sin cursor real (touch), no aplica
 
     let mouseX = -100, mouseY = -100;
@@ -920,7 +916,7 @@
   // para no pisar las clases de posicionamiento -translate-x/y-* que ya tienen estos elementos) ----
   (function () {
     const blobs = document.querySelectorAll('.parallax-blob');
-    if (!blobs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!blobs.length || fvReducir()) return;
 
     let ticking = false;
     function updateParallax() {
@@ -972,7 +968,8 @@
 <script defer src="/assets/kit-escena.js"></script>
 <script defer src="/assets/kit-volteo.js"></script>
 <script defer src="/assets/kit-tiempo.js"></script>
-<script defer src="/assets/kit-antes.js"></script>
+<!-- mejora:inicio id="M27" pieza="nosotros-js" -->
+<!-- mejora:fin -->
 <script defer src="/assets/nosotros.js"></script>
 <script defer src="/assets/luci.js"></script>
 <script defer src="/assets/medicion.js"></script>

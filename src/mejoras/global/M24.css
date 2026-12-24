@@ -1,0 +1,14 @@
+/* M24: Páginas web, un plan entero a la vez en el celular (assets/paginas-web-pestanas.js) */
+@media (max-width: 767.98px) {
+  #planes, #propia { overflow: clip; }
+  .m24-pest { position: sticky; z-index: 6; top: 5rem; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .25rem; margin: 0 0 .9rem; padding: .3rem; border-radius: 1rem; border: 1px solid rgba(255, 255, 255, .16); background: rgba(13, 16, 24, .97); box-shadow: 0 12px 30px rgba(0, 0, 0, .5); }
+  .m24-pest button { display: grid; gap: .15rem; justify-items: center; align-content: center; min-height: 58px; padding: .4rem .2rem; border: 0; border-radius: .75rem; background: none; color: #cbd5e1; font: 600 .8125rem/1.2 'Space Grotesk', sans-serif; cursor: pointer; }
+  .m24-pest b { color: #fff; font-size: 1.0625rem; }
+  .m24-pest button[aria-pressed="true"] { background: linear-gradient(90deg, #4ade80, #a855f7); color: #05070B; } .m24-pest button[aria-pressed="true"] b { color: #05070B; }
+  .web-tabla-env.m24.kit-vidrio { padding: .4rem 1.1rem 1.1rem; border: 1px solid rgba(255, 255, 255, .13); border-radius: 1.25rem; background: linear-gradient(160deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .03)); }
+  .m24 .web-tabla tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; align-items: baseline; margin: 0; padding: .85rem 0; border: 0; border-bottom: 1px solid rgba(255, 255, 255, .09); border-radius: 0; background: none; }
+  .m24 .web-tabla tbody th { padding: 0; color: #cbd5e1; font: 500 .9375rem/1.4 'Geist', sans-serif; }
+  .m24 .web-tabla td { display: block; padding: 0; border: 0; color: #fff; text-align: right; } .m24 .web-tabla td::before { content: none; }
+  .m24 .web-tabla td[hidden] { display: none; }
+  .m24 .web-tabla tfoot tr { display: block; padding: 1.1rem 0 0; border: 0; }
+}

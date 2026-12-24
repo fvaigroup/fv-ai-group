@@ -74,7 +74,7 @@
       li.setAttribute('data-nivel', n);
       li.style.setProperty('--i', i);
 
-      var a = el('article', 'web-formas-cara web-vidrio');
+      var a = el('article', 'web-formas-cara kit-vidrio');
       a.setAttribute('data-cara', 'mensual');
       a.setAttribute('aria-label', 'Plan ' + N[n] + ' mensual');
       a.appendChild(el('p', 'web-formas-tipo', 'Mensual'));
@@ -85,7 +85,7 @@
       pa.appendChild(el('span', 'web-formas-per', 'al mes'));
       a.appendChild(pa);
 
-      var b = el('article', 'web-formas-cara web-vidrio');
+      var b = el('article', 'web-formas-cara kit-vidrio');
       b.setAttribute('data-cara', 'propia');
       b.setAttribute('aria-label', q);
       b.appendChild(el('p', 'web-formas-tipo', 'Página Propia'));
@@ -104,7 +104,7 @@
     });
 
     var ir = el('p', 'web-formas-ir');
-    var irA = ir.appendChild(el('a', 'web-link'));
+    var irA = ir.appendChild(el('a', 'kit-link'));
 
     raizF.appendChild(etq);
     raizF.appendChild(seg);

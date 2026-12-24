@@ -1,6 +1,6 @@
 /* /triangular/cobranza — calculadora «¿Cuántas horas pierdes cobrando?» (#calculadora).
    Horas perdidas = personas × minutos ÷ 60; con Cobranza, unos 15 segundos por pago (personas × 0,25 min).
-   Sin JS se ve el ejemplo con los valores por defecto (120 y 8). Con reduced-motion, sin conteo ni barras animadas. */
+   Sin JS se ve el ejemplo con los valores por defecto (120 y 8). Con reduced-motion, sin desenfoque ni barras animadas. */
 (function () {
   'use strict';
   var COB = window.COB;
@@ -21,7 +21,7 @@
   var mostrado = null;      // número que se ve ahora en la cifra grande
   var unidadMostrada = '';
   var listo = false;        // ya entró en pantalla (o no hay animación)
-  var raf = 0, tVivo = 0;
+  var tVivo = 0;
 
   function txt(e, t) { if (e && e.textContent !== t) e.textContent = t; }
   function n0(n) { return COB.num(n, 0); }
@@ -57,27 +57,12 @@
     return r;
   }
 
-  // Cifra grande: cuenta desde el valor anterior con requestAnimationFrame
+  // Cifra grande: siempre el valor final; al cambiar entra con un desenfoque corto (KIT.contar)
   function pintarCifra(n) { txt(eN, n0(n)); }
-  var tFin = 0;
-  function contar(desde, hasta, ms) {
-    if (raf) { cancelAnimationFrame(raf); raf = 0; }
-    clearTimeout(tFin);
-    if (reducir || document.hidden || !listo || desde === hasta || !window.requestAnimationFrame) {
-      mostrado = hasta; pintarCifra(hasta); return;
-    }
-    var t0 = 0;
-    function paso(t) {
-      if (!t0) t0 = t;
-      var k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
-      mostrado = Math.round(desde + (hasta - desde) * e);
-      pintarCifra(mostrado);
-      if (k < 1 && !document.hidden) raf = requestAnimationFrame(paso);
-      else { raf = 0; mostrado = hasta; pintarCifra(hasta); }
-    }
-    raf = requestAnimationFrame(paso);
-    // Por si el navegador frena requestAnimationFrame: la cifra siempre termina en el valor correcto
-    tFin = setTimeout(function () { if (raf) { cancelAnimationFrame(raf); raf = 0; } mostrado = hasta; pintarCifra(hasta); }, ms + 250);
+  function contar(n) {
+    if (reducir || document.hidden || !listo || mostrado === n) pintarCifra(n);
+    else KIT.contar(eN, n, 0, n0);
+    mostrado = n;
   }
 
   function actualizar(anunciar) {
@@ -91,8 +76,8 @@
 
     txt(ePre, r.pre);
     txt(eNsr, n0(r.n));
-    if (r.unidad !== unidadMostrada) { unidadMostrada = r.unidad; txt(eUni, r.unidad); contar(r.n, r.n, 0); }
-    else contar(mostrado == null ? r.n : mostrado, r.n, 450);
+    if (r.unidad !== unidadMostrada) { unidadMostrada = r.unidad; txt(eUni, r.unidad); }
+    contar(r.n);
     txt(eDias, r.dias);
     txt(eCon, r.con);
     txt(eBA, r.barraAntes);
@@ -132,12 +117,11 @@
   } else {
     sec.classList.add('is-espera');
     actualizar(false);
-    mostrado = 0; pintarCifra(0);
     COB.alVer(q('.cob-calc-res') || sec, function () {
       listo = true;
       requestAnimationFrame(function () { sec.classList.remove('is-espera'); });
-      var r = calcular();
-      contar(0, r.n, 1100);
+      mostrado = null;
+      contar(calcular().n);
     }, 0.35);
   }
 })();

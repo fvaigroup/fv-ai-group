@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+<script>function fvReducir(){return false}</script>
 <!-- Google Analytics y Clarity: se cargan tras el primer toque/scroll o a los 8 s de cargada la página, para no frenar el primer pintado -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -30,13 +31,14 @@
 <meta property="og:title" content="Tu página web, lista para vender | F&amp;V AI Group">
 <meta property="og:description" content="Tu página web lista para vender: diseño a la medida, precios en $ y Bs, pedidos por WhatsApp y lista para Google. Al mes o un solo pago.">
 <meta property="og:url" content="https://www.fvaigroup.com/triangular/paginas-web">
-<meta property="og:image" content="https://www.fvaigroup.com/assets/og-image.png">
+<meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/paginas-web.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Tu página web, lista para vender | F&amp;V AI Group">
 <meta name="twitter:description" content="Tu página web lista para vender: diseño a la medida, precios en $ y Bs, pedidos por WhatsApp y lista para Google. Al mes o un solo pago.">
-<meta name="twitter:image" content="https://www.fvaigroup.com/assets/og-image.png">
+
+<meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/paginas-web.jpg">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -212,7 +214,7 @@
 </script>
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
-<link rel="stylesheet" href="/assets/css/tailwind.css">
+<link rel="stylesheet" href="/assets/css/p/triangular-paginas-web.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
@@ -242,8 +244,8 @@
   .grain { background-image: radial-gradient(#ffffff08 1px, transparent 1px); background-size: 28px 28px; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
   .reveal.is-in { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
-  @media (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
 
   .shimmer-text {
     position: relative; display: inline-block;
@@ -253,7 +255,7 @@
     animation: shimmerMove 7s ease-in-out infinite;
   }
   @keyframes shimmerMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  @media (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
 
   .text-neon-orange { color: #FF8C00 !important; text-shadow: 0 0 8px rgba(255,140,0,0.65), 0 0 18px rgba(255,69,0,0.45); }
   .text-neon-cyan { color: #00FFFF !important; text-shadow: 0 0 8px rgba(0,255,255,0.65), 0 0 18px rgba(0,204,255,0.45); }
@@ -346,7 +348,7 @@
     transition: background .1s ease-out;
   }
   #site-header a.site-logo-link { view-transition-name: site-logo; }
-  @media (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
   #constellation-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; }
 
   .firefly-trail-dot { position: fixed; top: 0; left: 0; z-index: 55; pointer-events: none; border-radius: 9999px; will-change: transform, opacity; }
@@ -426,6 +428,37 @@
   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
 </style>
+<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.fvaigroup.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Triangular",
+          "item": "https://www.fvaigroup.com/triangular"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Páginas web",
+          "item": "https://www.fvaigroup.com/triangular/paginas-web"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-fv-black text-slate-300 font-sans antialiased">
 <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -437,6 +470,9 @@
 
 <!-- ============ HEADER ============ -->
 <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+<!-- mejora:inicio id="M33" pieza="fondo" -->
+<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+<!-- mejora:fin -->
 <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex justify-between items-center h-[76px]">
@@ -483,52 +519,52 @@
 <!-- header:fin -->
 <div id="scroll-progress"></div>
 
-<main id="main-content" class="linea-tri web" data-web>
+<main id="main-content" class="kit linea-tri web" data-kit data-kit-malla-fija data-web>
 
 <!-- ============ PORTADA (efecto: assets/paginas-web-hero.js reemplaza el respaldo entre sus marcadores hero) ============ -->
 <section id="inicio-web" class="web-hero" aria-labelledby="web-titulo" data-web-hero>
-  <div class="web-mesh" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.18"></span><span class="web-mancha web-mancha-2" data-paralaje="0.1"></span><span class="web-mancha web-mancha-3" data-paralaje="0.26"></span><span class="web-velo"></span></div>
-  <div class="web-caja web-hero-grid">
+  <div class="kit-mesh" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.18"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.1"></span><span class="kit-mancha kit-mancha-3" data-paralaje="0.26"></span><span class="kit-velo"></span></div>
+  <div class="kit-caja web-hero-grid">
     <div>
       <p class="web-hero-marcas"><span class="ins ins-tri"><span>Páginas web</span></span></p>
-      <h1 id="web-titulo" class="web-h1">Tu página web, <span class="web-grad">lista para vender.</span></h1>
-      <p class="web-lead">Diseño a la medida, precios en dólares y bolívares, pedidos por WhatsApp y todo lo que tu negocio necesita para que te encuentren en Google. Pagas al mes, o pagas una vez y es tuya para siempre.</p>
-      <div class="web-botones">
-        <a href="#planes" class="web-btn" data-evento="paginas_web_ver_planes" data-cta="paginas_web_hero">Ver planes</a>
-        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20mi%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="web-btn-sec" data-evento="paginas_web_whatsapp" data-cta="paginas_web_hero" data-product="paginas-web"><svg class="web-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escríbenos por WhatsApp</span></a>
+      <h1 id="web-titulo" class="web-h1">Tu página web, <span class="kit-grad">lista para vender.</span></h1>
+      <p class="kit-lead">Diseño a la medida, precios en dólares y bolívares, pedidos por WhatsApp y todo lo que tu negocio necesita para que te encuentren en Google. Pagas al mes, o pagas una vez y es tuya para siempre.</p>
+      <div class="kit-botones">
+        <a href="#planes" class="kit-btn" data-evento="paginas_web_ver_planes" data-cta="paginas_web_hero">Ver planes</a>
+        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20mi%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="kit-btn-sec" data-evento="paginas_web_whatsapp" data-cta="paginas_web_hero" data-product="paginas-web"><svg class="web-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Escríbenos por WhatsApp</span></a>
       </div>
     </div>
 
     <div class="web-escena" data-web-hero-escena>
-      <div class="web-escena-capa" data-paralaje="-0.06">
+      <div class="web-escena-capa" data-paralaje="0.06">
 <!-- web:hero:inicio -->
-        <div class="web-hero-arma" data-web-hero-arma data-hero-fase="7" aria-hidden="true"><p class="web-hero-estado web-vidrio"><span class="web-hero-estado-t">▲ <span data-hero-paso>Página lista</span></span><span class="web-hero-barras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
-        <div class="web-hero-marco"><div class="web-nav web-vidrio web-hero-nav"><div class="web-nav-barra"><span class="web-nav-puntos"><i></i><i></i><i></i></span><span class="web-nav-url"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17 10V8A5 5 0 0 0 7 8v2H5v12h14V10zm-8 0V8a3 3 0 0 1 6 0v2z"/></svg><span class="web-hero-url" data-hero-url>tunegocio.com</span></span></div><div class="web-hero-pag"><div class="web-hero-cab"><span class="web-hero-logo" data-hero-ini>T</span><span class="web-hero-marca" data-hero-nombre>Tu negocio</span><span class="web-hero-menu"><i></i><i></i><i></i></span></div><div class="web-hero-banner web-hero-foto"><p class="web-hero-tit" data-hero-nombre>Tu negocio</p><p class="web-hero-lema" data-hero-lema>Lo que vendes, bien presentado</p><span class="web-hero-cta">Ver catálogo</span></div><div class="web-hero-prods"><div class="web-hero-prod"><i class="web-hero-foto"></i><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></div><div class="web-hero-prod"><i class="web-hero-foto"></i><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></div></div><div class="web-hero-pie"><i></i><i></i></div><span class="web-hero-wa"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg></span></div></div>
-        <div class="web-hero-cel-capa" data-paralaje="0.08"><div class="web-hero-cel"><div class="web-hero-cel-pant"><span class="web-hero-cel-isla"></span><div class="web-hero-cab"><span class="web-hero-logo" data-hero-ini>T</span><span class="web-hero-marca" data-hero-nombre>Tu negocio</span></div><div class="web-hero-banner web-hero-foto"><p class="web-hero-tit" data-hero-nombre>Tu negocio</p><span class="web-hero-cta">Ver catálogo</span></div><div class="web-hero-cel-prod"><i class="web-hero-foto"></i><span><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></span></div><div class="web-hero-cel-prod"><i class="web-hero-foto"></i><span><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></span></div><span class="web-hero-wa"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg></span></div></div></div></div>
-        <div class="web-hero-g-capa" data-paralaje="-0.05"><div class="web-nav-google web-vidrio web-hero-google"><span class="web-nav-g">G</span><span><b><span data-hero-nombre>Tu negocio</span> · <span data-hero-ciudad>Valencia</span></b><small data-hero-url>tunegocio.com</small></span></div></div></div>
+        <div class="web-hero-arma" data-web-hero-arma data-hero-fase="7" aria-hidden="true"><p class="web-hero-estado kit-vidrio"><span class="web-hero-estado-t">▲ <span data-hero-paso>Página lista</span></span><span class="web-hero-barras"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></p>
+        <div class="web-hero-marco"><div class="web-nav kit-vidrio web-hero-nav"><div class="web-nav-barra"><span class="web-nav-puntos"><i></i><i></i><i></i></span><span class="web-nav-url"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17 10V8A5 5 0 0 0 7 8v2H5v12h14V10zm-8 0V8a3 3 0 0 1 6 0v2z"/></svg><span class="web-hero-url" data-hero-url>tunegocio.com</span></span></div><div class="web-hero-pag"><div class="web-hero-cab"><span class="web-hero-logo" data-hero-ini>T</span><span class="web-hero-marca" data-hero-nombre>Tu negocio</span><span class="web-hero-menu"><i></i><i></i><i></i></span></div><div class="web-hero-banner web-hero-foto"><p class="web-hero-tit" data-hero-nombre>Tu negocio</p><p class="web-hero-lema" data-hero-lema>Lo que vendes, bien presentado</p><span class="web-hero-cta">Ver catálogo</span></div><div class="web-hero-prods"><div class="web-hero-prod"><i class="web-hero-foto"></i><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></div><div class="web-hero-prod"><i class="web-hero-foto"></i><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></div></div><div class="web-hero-pie"><i></i><i></i></div><span class="web-hero-wa"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg></span></div></div>
+        <div class="web-hero-cel-capa" data-paralaje="-0.08"><div class="web-hero-cel"><div class="web-hero-cel-pant"><span class="web-hero-cel-isla"></span><div class="web-hero-cab"><span class="web-hero-logo" data-hero-ini>T</span><span class="web-hero-marca" data-hero-nombre>Tu negocio</span></div><div class="web-hero-banner web-hero-foto"><p class="web-hero-tit" data-hero-nombre>Tu negocio</p><span class="web-hero-cta">Ver catálogo</span></div><div class="web-hero-cel-prod"><i class="web-hero-foto"></i><span><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></span></div><div class="web-hero-cel-prod"><i class="web-hero-foto"></i><span><b data-hero-prod>Producto</b><em class="web-hero-usd" data-hero-usd>$ · Bs</em><small class="web-hero-bs" data-hero-bs></small></span></div><span class="web-hero-wa"><svg viewBox="0 0 24 24" focusable="false"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg></span></div></div></div></div>
+        <div class="web-hero-g-capa" data-paralaje="-0.05"><div class="web-nav-google kit-vidrio web-hero-google"><span class="web-nav-g">G</span><span><b><span data-hero-nombre>Tu negocio</span> · <span data-hero-ciudad>Valencia</span></b><small data-hero-url>tunegocio.com</small></span></div></div></div>
 <!-- web:hero:fin -->
       </div>
-      <p class="web-aviso-ej">Ejemplo ilustrativo.</p>
+      <p class="kit-aviso-ej">Ejemplo ilustrativo.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ DOS FORMAS (efecto: assets/paginas-web-formas.js reemplaza el respaldo entre sus marcadores formas;
      la tabla completa va FUERA de los marcadores y se ve siempre, con o sin JS) ============ -->
-<section id="formas" class="web-sec scroll-mt-28" aria-labelledby="web-formas-t">
-  <div class="web-mesh web-mesh-suave" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.12"></span><span class="web-mancha web-mancha-2" data-paralaje="0.2"></span></div>
-  <div class="web-caja">
-    <p class="web-etq">Dos formas</p>
-    <h2 id="web-formas-t" class="web-h2">Dos formas de <span class="web-grad">tener tu página</span></h2>
+<section id="formas" class="kit-sec scroll-mt-28" aria-labelledby="web-formas-t">
+  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+  <div class="kit-caja">
+    <p class="kit-etq">Dos formas</p>
+    <h2 id="web-formas-t" class="kit-h2">Dos formas de <span class="kit-grad">tener tu página</span></h2>
     <div class="web-formas-efecto" data-web-formas>
 <!-- web:formas:inicio -->
-      <ul class="web-grid web-grid-2 web-formas-res">
-        <li class="web-tarjeta web-vidrio" data-web-ve><p class="web-forma-nom">Mensual</p><p>Un pago bajo cada mes</p><a href="#planes" class="web-link">Ver planes mensuales</a></li>
-        <li class="web-tarjeta web-vidrio" data-web-ve><p class="web-forma-nom">Página Propia</p><p>Un solo pago, en dos partes</p><a href="#propia" class="web-link">Ver Página Propia</a></li>
+      <ul class="kit-grid kit-grid-2 web-formas-res">
+        <li class="kit-tarjeta kit-vidrio" data-kit-ve><p class="web-forma-nom">Mensual</p><p>Un pago bajo cada mes</p><a href="#planes" class="kit-link">Ver planes mensuales</a></li>
+        <li class="kit-tarjeta kit-vidrio" data-kit-ve><p class="web-forma-nom">Página Propia</p><p>Un solo pago, en dos partes</p><a href="#propia" class="kit-link">Ver Página Propia</a></li>
       </ul>
 <!-- web:formas:fin -->
     </div>
-    <div class="web-tabla-env web-vidrio web-tabla-2">
+    <div class="web-tabla-env kit-vidrio web-tabla-2">
       <table class="web-tabla">
         <caption class="sr-only">Dos formas de tener tu página: Mensual y Página Propia</caption>
         <thead><tr><td></td><th scope="col">Mensual</th><th scope="col">Página Propia</th></tr></thead>
@@ -544,12 +580,12 @@
 </section>
 
 <!-- ============ PLANES MENSUALES ============ -->
-<section id="planes" class="web-sec web-sec-alt scroll-mt-28" aria-labelledby="web-planes-t">
-  <div class="web-mesh web-mesh-suave" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.14"></span><span class="web-mancha web-mancha-2" data-paralaje="0.08"></span><span class="web-mancha web-mancha-3" data-paralaje="0.22"></span></div>
-  <div class="web-caja">
-    <p class="web-etq">Mensual</p>
-    <h2 id="web-planes-t" class="web-h2">Planes <span class="web-grad">mensuales</span></h2>
-    <div class="web-tabla-env web-vidrio web-tabla-3">
+<section id="planes" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="web-planes-t">
+  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.14"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.08"></span><span class="kit-mancha kit-mancha-3" data-paralaje="0.22"></span></div>
+  <div class="kit-caja">
+    <p class="kit-etq">Mensual</p>
+    <h2 id="web-planes-t" class="kit-h2">Planes <span class="kit-grad">mensuales</span></h2>
+    <div class="web-tabla-env kit-vidrio web-tabla-3">
       <table class="web-tabla">
         <caption class="sr-only">Planes mensuales: Básico, Intermedio y Avanzado</caption>
         <thead><tr><td></td><th scope="col">Básico</th><th scope="col">Intermedio</th><th scope="col">Avanzado</th></tr></thead>
@@ -563,21 +599,39 @@
           <tr><th scope="row">Entrega</th><td data-col="Básico">5 días hábiles</td><td data-col="Intermedio">10 días hábiles</td><td data-col="Avanzado">20 días hábiles</td></tr>
           <tr><th scope="row">Cambios incluidos cada mes</th><td data-col="Básico">1 cambio pequeño</td><td data-col="Intermedio">Hasta 2</td><td data-col="Avanzado">Hasta 4 horas</td></tr>
         </tbody>
-        <tfoot><tr><td></td><td data-col="Básico"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20plan%20B%C3%A1sico%20mensual%20de%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="web-btn-sec" data-evento="paginas_web_plan_whatsapp" data-cta="paginas_web_mensual_basico" data-product="paginas-web">Quiero el Básico</a></td><td data-col="Intermedio"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20plan%20Intermedio%20mensual%20de%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="web-btn-sec" data-evento="paginas_web_plan_whatsapp" data-cta="paginas_web_mensual_intermedio" data-product="paginas-web">Quiero el Intermedio</a></td><td data-col="Avanzado"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20plan%20Avanzado%20mensual%20de%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="web-btn-sec" data-evento="paginas_web_plan_whatsapp" data-cta="paginas_web_mensual_avanzado" data-product="paginas-web">Quiero el Avanzado</a></td></tr></tfoot>
+        <tfoot><tr><td></td><td data-col="Básico"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20plan%20B%C3%A1sico%20mensual%20de%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="kit-btn-sec" data-evento="paginas_web_plan_whatsapp" data-cta="paginas_web_mensual_basico" data-product="paginas-web">Quiero el Básico</a></td><td data-col="Intermedio"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20plan%20Intermedio%20mensual%20de%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="kit-btn-sec" data-evento="paginas_web_plan_whatsapp" data-cta="paginas_web_mensual_intermedio" data-product="paginas-web">Quiero el Intermedio</a></td><td data-col="Avanzado"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20el%20plan%20Avanzado%20mensual%20de%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="kit-btn-sec" data-evento="paginas_web_plan_whatsapp" data-cta="paginas_web_mensual_avanzado" data-product="paginas-web">Quiero el Avanzado</a></td></tr></tfoot>
       </table>
     </div>
     <p class="web-asterisco">Sin permanencia mínima. Los plazos de entrega cuentan desde que nos envías tus textos y fotos.</p>
-    <p class="web-frase" data-web-ve><strong>Pasa a ser dueño cuando quieras:</strong> si estás en un plan mensual y quieres quedarte con tu página, la compras por $100 (Básico), $300 (Intermedio) o $700 (Avanzado).</p>
+    <!-- Planes en láminas (M26): el número de funciones sale de la lista de esta misma página -->
+    <div class="m26" data-kit-ve>
+      <div>
+        <h3 class="m26-t">Cada plan es una lámina más.</h3>
+        <p class="m26-p">Elige uno y mira qué agrega sobre el anterior.</p>
+        <fieldset class="m26-sel"><legend class="sr-only">Plan que quieres ver en láminas</legend>
+        <label><input type="radio" name="m26-plan" value="1"><span>Básico</span></label>
+        <label><input type="radio" name="m26-plan" value="2" checked><span>Intermedio</span></label>
+        <label><input type="radio" name="m26-plan" value="3"><span>Avanzado</span></label>
+        </fieldset>
+        <p class="m26-n"><span class="m26-n1">Son 58 de las 90 funciones.</span><span class="m26-n2">Son 77 de las 90 funciones.</span><span class="m26-n3">Son las 90 funciones.</span></p>
+      </div>
+      <ol class="m26-pila">
+        <li class="m26-l1"><b>Básico: estás en internet, bien hecho</b><span>Dominio propio, botón de WhatsApp siempre visible y preparada para Google.</span><em>58 funciones</em></li>
+        <li class="m26-l2"><b>Intermedio agrega ventas</b><span>Catálogo con precios a la tasa BCV, citas en línea y pedidos por WhatsApp.</span><em>+19 funciones</em></li>
+        <li class="m26-l3"><b>Avanzado agrega trabajo automático</b><span>Asistente de IA, cotizador y panel para editar tú mismo.</span><em>+13 funciones</em></li>
+      </ol>
+    </div>
+    <p class="web-frase" data-kit-ve><strong>Pasa a ser dueño cuando quieras:</strong> si estás en un plan mensual y quieres quedarte con tu página, la compras por $100 (Básico), $300 (Intermedio) o $700 (Avanzado).</p>
   </div>
 </section>
 
 <!-- ============ PÁGINA PROPIA ============ -->
-<section id="propia" class="web-sec scroll-mt-28" aria-labelledby="web-propia-t">
-  <div class="web-mesh web-mesh-suave" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.1"></span><span class="web-mancha web-mancha-2" data-paralaje="0.18"></span></div>
-  <div class="web-caja">
-    <p class="web-etq">Página Propia</p>
-    <h2 id="web-propia-t" class="web-h2">Página Propia: <span class="web-grad">pagas una vez y es tuya</span></h2>
-    <div class="web-tabla-env web-vidrio web-tabla-3">
+<section id="propia" class="kit-sec scroll-mt-28" aria-labelledby="web-propia-t">
+  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.1"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.18"></span></div>
+  <div class="kit-caja">
+    <p class="kit-etq">Página Propia</p>
+    <h2 id="web-propia-t" class="kit-h2">Página Propia: <span class="kit-grad">pagas una vez y es tuya</span></h2>
+    <div class="web-tabla-env kit-vidrio web-tabla-3">
       <table class="web-tabla">
         <caption class="sr-only">Página Propia: precio único, pagos y mantenimiento opcional</caption>
         <thead><tr><td></td><th scope="col">Propia Básica</th><th scope="col">Propia Intermedia</th><th scope="col">Propia Avanzada</th></tr></thead>
@@ -588,11 +642,11 @@
           <tr><th scope="row">Contenido</th><td data-col="Propia Básica">El mismo del Básico</td><td data-col="Propia Intermedia">El mismo del Intermedio</td><td data-col="Propia Avanzada">El mismo del Avanzado</td></tr>
           <tr><th scope="row">Mantenimiento opcional</th><td data-col="Propia Básica">$5 al mes</td><td data-col="Propia Intermedia">$15 al mes</td><td data-col="Propia Avanzada">$35 al mes</td></tr>
         </tbody>
-        <tfoot><tr><td></td><td data-col="Propia Básica"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20P%C3%A1gina%20Propia%20B%C3%A1sica" target="_blank" rel="noopener" class="web-btn-sec" data-evento="paginas_web_propia_whatsapp" data-cta="paginas_web_propia_basica" data-product="paginas-web">Quiero la Propia Básica</a></td><td data-col="Propia Intermedia"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20P%C3%A1gina%20Propia%20Intermedia" target="_blank" rel="noopener" class="web-btn-sec" data-evento="paginas_web_propia_whatsapp" data-cta="paginas_web_propia_intermedia" data-product="paginas-web">Quiero la Propia Intermedia</a></td><td data-col="Propia Avanzada"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20P%C3%A1gina%20Propia%20Avanzada" target="_blank" rel="noopener" class="web-btn-sec" data-evento="paginas_web_propia_whatsapp" data-cta="paginas_web_propia_avanzada" data-product="paginas-web">Quiero la Propia Avanzada</a></td></tr></tfoot>
+        <tfoot><tr><td></td><td data-col="Propia Básica"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20P%C3%A1gina%20Propia%20B%C3%A1sica" target="_blank" rel="noopener" class="kit-btn-sec" data-evento="paginas_web_propia_whatsapp" data-cta="paginas_web_propia_basica" data-product="paginas-web">Quiero la Propia Básica</a></td><td data-col="Propia Intermedia"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20P%C3%A1gina%20Propia%20Intermedia" target="_blank" rel="noopener" class="kit-btn-sec" data-evento="paginas_web_propia_whatsapp" data-cta="paginas_web_propia_intermedia" data-product="paginas-web">Quiero la Propia Intermedia</a></td><td data-col="Propia Avanzada"><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20me%20interesa%20la%20P%C3%A1gina%20Propia%20Avanzada" target="_blank" rel="noopener" class="kit-btn-sec" data-evento="paginas_web_propia_whatsapp" data-cta="paginas_web_propia_avanzada" data-product="paginas-web">Quiero la Propia Avanzada</a></td></tr></tfoot>
       </table>
     </div>
     <div class="web-dos web-propia-det">
-      <div class="web-tarjeta web-vidrio" data-web-ve>
+      <div class="kit-tarjeta kit-vidrio" data-kit-ve>
         <h3 class="web-caja-t">Qué recibes:</h3>
         <ul class="web-lista web-bien">
           <li>Tu página terminada, con el mismo contenido del plan de su nivel.</li>
@@ -604,11 +658,11 @@
         </ul>
       </div>
       <div class="web-col-der">
-        <div class="web-tarjeta web-vidrio" data-web-ve>
+        <div class="kit-tarjeta kit-vidrio" data-kit-ve>
           <h3 class="web-caja-t">Mantenimiento opcional</h3>
           <p><strong>El mantenimiento opcional incluye</strong> monitoreo, aviso y gestión de la renovación del dominio, actualizaciones de seguridad, soporte y los cambios de tu nivel.</p>
         </div>
-        <div class="web-tarjeta web-vidrio" data-web-ve>
+        <div class="kit-tarjeta kit-vidrio" data-kit-ve>
           <h3 class="web-caja-t">Lo que pagas aparte, directo a cada proveedor:</h3>
           <ul class="web-pildoras">
             <li>Dominio .com</li>
@@ -625,19 +679,19 @@
 
 <!-- ============ ¿QUÉ ME CONVIENE? (efecto: assets/paginas-web-conviene.js reemplaza el respaldo entre sus marcadores conviene;
      las tres respuestas del dueño van FUERA y se ven siempre) ============ -->
-<section id="conviene" class="web-sec web-sec-alt scroll-mt-28" aria-labelledby="web-conviene-t">
-  <div class="web-mesh web-mesh-suave" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.16"></span><span class="web-mancha web-mancha-2" data-paralaje="0.1"></span></div>
-  <div class="web-caja">
-    <p class="web-etq">Elige</p>
-    <h2 id="web-conviene-t" class="web-h2">¿Qué me <span class="web-grad">conviene?</span></h2>
-    <ul class="web-grid web-grid-3 web-conviene-lista">
-      <li class="web-tarjeta web-vidrio" data-web-ve data-web-conviene="mensual"><h3>¿Quieres empezar con poco y no preocuparte por nada técnico?</h3><p>El plan mensual.</p></li>
-      <li class="web-tarjeta web-vidrio" data-web-ve data-web-conviene="propia"><h3>¿Piensas tener la página muchos años y prefieres pagar una sola vez?</h3><p>Página Propia. La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 9. Si le sumas el mantenimiento, desde el mes 19 o 20.</p></li>
-      <li class="web-tarjeta web-vidrio" data-web-ve data-web-conviene="avanzado"><h3>¿Vas a tener tienda, reservas o asistente de IA?</h3><p>Generalmente te conviene el Avanzado mensual, porque la base de datos y la IA ya van incluidas.</p></li>
+<section id="conviene" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="web-conviene-t">
+  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.16"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.1"></span></div>
+  <div class="kit-caja">
+    <p class="kit-etq">Elige</p>
+    <h2 id="web-conviene-t" class="kit-h2">¿Qué me <span class="kit-grad">conviene?</span></h2>
+    <ul class="kit-grid kit-grid-3 web-conviene-lista">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve data-web-conviene="mensual"><h3>¿Quieres empezar con poco y no preocuparte por nada técnico?</h3><p>El plan mensual.</p></li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve data-web-conviene="propia"><h3>¿Piensas tener la página muchos años y prefieres pagar una sola vez?</h3><p>Página Propia. La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 10. Si le sumas el mantenimiento, desde el mes 19.</p></li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve data-web-conviene="avanzado"><h3>¿Vas a tener tienda, reservas o asistente de IA?</h3><p>Generalmente te conviene el Avanzado mensual, porque la base de datos y la IA ya van incluidas.</p></li>
     </ul>
     <div class="web-conviene-efecto" data-web-conviene-calc>
 <!-- web:conviene:inicio -->
-      <div class="web-calc-resp web-vidrio">
+      <div class="web-calc-resp kit-vidrio">
         <p class="web-caja-t">Cálculo aproximado</p>
         <p>Plan mensual: el primer pago más la mensualidad de cada mes siguiente. Página Propia: el precio único, más el mantenimiento de cada mes si lo eliges. Esta cuenta no incluye adicionales ni pago anual.</p>
       </div>
@@ -648,11 +702,11 @@
 
 <!-- ============ FUNCIONES: las 90, por categoría, con su nivel (li[data-nivel]); efecto: assets/paginas-web-funciones.js
      reemplaza el respaldo entre sus marcadores funciones (controles); la lista va FUERA y se ve siempre ============ -->
-<section id="funciones" class="web-sec scroll-mt-28" aria-labelledby="web-funciones-t">
-  <div class="web-mesh web-mesh-suave" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.08"></span><span class="web-mancha web-mancha-2" data-paralaje="0.16"></span><span class="web-mancha web-mancha-3" data-paralaje="0.24"></span></div>
-  <div class="web-caja">
-    <p class="web-etq">Funciones</p>
-    <h2 id="web-funciones-t" class="web-h2">Todo lo que <span class="web-grad">incluye tu página</span></h2>
+<section id="funciones" class="kit-sec scroll-mt-28" aria-labelledby="web-funciones-t">
+  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.08"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.16"></span><span class="kit-mancha kit-mancha-3" data-paralaje="0.24"></span></div>
+  <div class="kit-caja">
+    <p class="kit-etq">Funciones</p>
+    <h2 id="web-funciones-t" class="kit-h2">Todo lo que <span class="kit-grad">incluye tu página</span></h2>
     <p class="web-leyenda"><span class="web-chip" data-chip="todos">Todos</span> viene en los tres niveles · <span class="web-chip" data-chip="intermedio">Intermedio</span> viene en Intermedio y Avanzado · <span class="web-chip" data-chip="avanzado">Avanzado</span> solo en Avanzado. Vale igual para el plan mensual y para Página Propia del mismo nivel.</p>
     <div class="web-fn-efecto" data-web-funciones-ctl>
 <!-- web:funciones:inicio -->
@@ -673,7 +727,7 @@
 <!-- web:funciones:fin -->
     </div>
     <div class="web-cats" data-web-cats>
-      <section class="web-cat web-vidrio" id="fn-direccion-alojamiento-y-seguridad" aria-labelledby="fn-direccion-alojamiento-y-seguridad-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-direccion-alojamiento-y-seguridad" aria-labelledby="fn-direccion-alojamiento-y-seguridad-t" data-web-cat>
         <h3 id="fn-direccion-alojamiento-y-seguridad-t" class="web-cat-t">Dirección, alojamiento y seguridad</h3>
         <ol class="web-fns" start="1">
           <li class="web-fn" data-nivel="todos" data-fn="1"><span class="web-fn-n" aria-hidden="true">1</span><div><p class="web-fn-t"><strong>Dominio propio (tunegocio.com)</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">tu dirección en internet, registrada a nombre de tu negocio.</p></div></li>
@@ -691,7 +745,7 @@
           <li class="web-fn" data-nivel="todos" data-fn="13"><span class="web-fn-n" aria-hidden="true">13</span><div><p class="web-fn-t"><strong>Tus correos no caen en spam</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">la configuración que le dice a Gmail que tus correos son legítimos.</p></div></li>
         </ol>
       </section>
-      <section class="web-cat web-vidrio" id="fn-diseno" aria-labelledby="fn-diseno-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-diseno" aria-labelledby="fn-diseno-t" data-web-cat>
         <h3 id="fn-diseno-t" class="web-cat-t">Diseño</h3>
         <ol class="web-fns" start="14">
           <li class="web-fn" data-nivel="todos" data-fn="14"><span class="web-fn-n" aria-hidden="true">14</span><div><p class="web-fn-t"><strong>Diseño a la medida, no plantilla</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">hecha para tu negocio, no un tema que usan miles.</p></div></li>
@@ -710,7 +764,7 @@
           <li class="web-fn" data-nivel="avanzado" data-fn="27"><span class="web-fn-n" aria-hidden="true">27</span><div><p class="web-fn-t"><strong>Logo básico</strong> <span class="web-chip" data-chip="avanzado">Avanzado</span></p><p class="web-fn-d">si no tienes logo o necesitas ordenarlo.</p></div></li>
         </ol>
       </section>
-      <section class="web-cat web-vidrio" id="fn-contenido" aria-labelledby="fn-contenido-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-contenido" aria-labelledby="fn-contenido-t" data-web-cat>
         <h3 id="fn-contenido-t" class="web-cat-t">Contenido</h3>
         <ol class="web-fns" start="28">
           <li class="web-fn" data-nivel="todos" data-fn="28"><span class="web-fn-n" aria-hidden="true">28</span><div><p class="web-fn-t"><strong>Textos escritos para vender</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">redacción clara y persuasiva, revisada contigo.</p></div></li>
@@ -724,7 +778,7 @@
           <li class="web-fn" data-nivel="avanzado" data-fn="36"><span class="web-fn-n" aria-hidden="true">36</span><div><p class="web-fn-t"><strong>Página en español e inglés</strong> <span class="web-chip" data-chip="avanzado">Avanzado</span></p></div></li>
         </ol>
       </section>
-      <section class="web-cat web-vidrio" id="fn-contacto-y-ventas" aria-labelledby="fn-contacto-y-ventas-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-contacto-y-ventas" aria-labelledby="fn-contacto-y-ventas-t" data-web-cat>
         <h3 id="fn-contacto-y-ventas-t" class="web-cat-t">Contacto y ventas</h3>
         <ol class="web-fns" start="37">
           <li class="web-fn" data-nivel="todos" data-fn="37"><span class="web-fn-n" aria-hidden="true">37</span><div><p class="web-fn-t"><strong>Botón de WhatsApp siempre visible</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">un toque y te escriben, con el mensaje ya escrito.</p></div></li>
@@ -744,7 +798,7 @@
           <li class="web-fn" data-nivel="avanzado" data-fn="51"><span class="web-fn-n" aria-hidden="true">51</span><div><p class="web-fn-t"><strong>Un módulo grande a elegir</strong> <span class="web-chip" data-chip="avanzado">Avanzado</span></p><p class="web-fn-d"><strong>tienda</strong> con pago por Pago Móvil, Zelle o USDT con comprobante; <strong>reservas</strong> de canchas, salones o habitaciones; o <strong>área de clientes</strong> con usuario y clave. Cada módulo adicional: <strong>$100, pago único</strong>.</p></div></li>
         </ol>
       </section>
-      <section class="web-cat web-vidrio" id="fn-google-y-visibilidad" aria-labelledby="fn-google-y-visibilidad-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-google-y-visibilidad" aria-labelledby="fn-google-y-visibilidad-t" data-web-cat>
         <h3 id="fn-google-y-visibilidad-t" class="web-cat-t">Google y visibilidad</h3>
         <ol class="web-fns" start="52">
           <li class="web-fn" data-nivel="todos" data-fn="52"><span class="web-fn-n" aria-hidden="true">52</span><div><p class="web-fn-t"><strong>Preparada para aparecer en Google</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">títulos, descripciones y estructura que Google entiende.</p></div></li>
@@ -760,7 +814,7 @@
           <li class="web-fn" data-nivel="avanzado" data-fn="62"><span class="web-fn-n" aria-hidden="true">62</span><div><p class="web-fn-t"><strong>Investigación de palabras clave</strong> <span class="web-chip" data-chip="avanzado">Avanzado</span></p><p class="web-fn-d">qué escribe la gente en Google para encontrarte.</p></div></li>
         </ol>
       </section>
-      <section class="web-cat web-vidrio" id="fn-medicion" aria-labelledby="fn-medicion-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-medicion" aria-labelledby="fn-medicion-t" data-web-cat>
         <h3 id="fn-medicion-t" class="web-cat-t">Medición</h3>
         <ol class="web-fns" start="63">
           <li class="web-fn" data-nivel="todos" data-fn="63"><span class="web-fn-n" aria-hidden="true">63</span><div><p class="web-fn-t"><strong>Estadísticas de visitas</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">cuántos entran, de dónde vienen y qué miran.</p></div></li>
@@ -771,7 +825,7 @@
           <li class="web-fn" data-nivel="avanzado" data-fn="68"><span class="web-fn-n" aria-hidden="true">68</span><div><p class="web-fn-t"><strong>Pruebas de dos versiones</strong> <span class="web-chip" data-chip="avanzado">Avanzado</span></p><p class="web-fn-d">se prueban dos títulos o botones y se deja el que más vende.</p></div></li>
         </ol>
       </section>
-      <section class="web-cat web-vidrio" id="fn-correo-y-presencia" aria-labelledby="fn-correo-y-presencia-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-correo-y-presencia" aria-labelledby="fn-correo-y-presencia-t" data-web-cat>
         <h3 id="fn-correo-y-presencia-t" class="web-cat-t">Correo y presencia</h3>
         <ol class="web-fns" start="69">
           <li class="web-fn" data-nivel="todos" data-fn="69"><span class="web-fn-n" aria-hidden="true">69</span><div><p class="web-fn-t"><strong>Correo con tu dominio, gratis</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">ventas@tunegocio.com, que te llega a tu Gmail de siempre.</p></div></li>
@@ -782,7 +836,7 @@
           <li class="web-fn" data-nivel="avanzado" data-fn="74"><span class="web-fn-n" aria-hidden="true">74</span><div><p class="web-fn-t"><strong>Se instala como app</strong> <span class="web-chip" data-chip="avanzado">Avanzado</span></p><p class="web-fn-d">tus clientes la agregan a la pantalla de inicio de su teléfono.</p></div></li>
         </ol>
       </section>
-      <section class="web-cat web-vidrio" id="fn-entrega-y-autonomia" aria-labelledby="fn-entrega-y-autonomia-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-entrega-y-autonomia" aria-labelledby="fn-entrega-y-autonomia-t" data-web-cat>
         <h3 id="fn-entrega-y-autonomia-t" class="web-cat-t">Entrega y autonomía</h3>
         <ol class="web-fns" start="75">
           <li class="web-fn" data-nivel="todos" data-fn="75"><span class="web-fn-n" aria-hidden="true">75</span><div><p class="web-fn-t"><strong>Página de prueba privada</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">la ves publicada en un enlace privado antes de que salga al público.</p></div></li>
@@ -796,7 +850,7 @@
           <li class="web-fn" data-nivel="avanzado" data-fn="83"><span class="web-fn-n" aria-hidden="true">83</span><div><p class="web-fn-t"><strong>Migración desde tu página anterior</strong> <span class="web-chip" data-chip="avanzado">Avanzado</span></p><p class="web-fn-d">pasamos tu contenido de Wix, WordPress u otra plataforma.</p></div></li>
         </ol>
       </section>
-      <section class="web-cat web-vidrio" id="fn-despues-de-publicar" aria-labelledby="fn-despues-de-publicar-t" data-web-cat>
+      <section class="web-cat kit-vidrio" id="fn-despues-de-publicar" aria-labelledby="fn-despues-de-publicar-t" data-web-cat>
         <h3 id="fn-despues-de-publicar-t" class="web-cat-t">Después de publicar</h3>
         <ol class="web-fns" start="84">
           <li class="web-fn" data-nivel="todos" data-fn="84"><span class="web-fn-n" aria-hidden="true">84</span><div><p class="web-fn-t"><strong>Mantenimiento mensual</strong> <span class="web-chip" data-chip="todos">Todos</span></p><p class="web-fn-d">los cambios de tu plan cada mes (en Página Propia, si contratas el mantenimiento).</p></div></li>
@@ -809,17 +863,17 @@
         </ol>
       </section>
     </div>
-    <p class="web-frase web-pronto" data-web-ve><strong>Próximamente:</strong> pago con tarjeta en línea, cuando haya una pasarela que funcione en Venezuela.</p>
+    <p class="web-frase web-pronto" data-kit-ve><strong>Próximamente:</strong> pago con tarjeta en línea, cuando haya una pasarela que funcione en Venezuela.</p>
   </div>
 </section>
 
 <!-- ============ ADICIONALES ============ -->
-<section id="adicionales" class="web-sec web-sec-alt scroll-mt-28" aria-labelledby="web-adicionales-t">
-  <div class="web-mesh web-mesh-suave" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.12"></span><span class="web-mancha web-mancha-2" data-paralaje="0.2"></span></div>
-  <div class="web-caja">
-    <p class="web-etq">Adicionales</p>
-    <h2 id="web-adicionales-t" class="web-h2"><span class="web-grad">Adicionales</span></h2>
-    <div class="web-tabla-env web-vidrio web-tabla-3 web-tabla-adic">
+<section id="adicionales" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="web-adicionales-t">
+  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.12"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.2"></span></div>
+  <div class="kit-caja">
+    <p class="kit-etq">Adicionales</p>
+    <h2 id="web-adicionales-t" class="kit-h2"><span class="kit-grad">Adicionales</span></h2>
+    <div class="web-tabla-env kit-vidrio web-tabla-3 web-tabla-adic">
       <table class="web-tabla">
         <caption class="sr-only">Adicionales al mes por plan</caption>
         <thead><tr><th scope="col" class="web-th-esq">Adicional (al mes)</th><th scope="col">Básico</th><th scope="col">Intermedio</th><th scope="col">Avanzado</th></tr></thead>
@@ -834,7 +888,7 @@
       </table>
     </div>
     <p class="web-asterisco">El descuento del pago anual no aplica a los adicionales. En Página Propia, el .com.ve y Workspace los pagas directo al proveedor.</p>
-    <div class="web-tarjeta web-vidrio web-comve" data-web-ve>
+    <div class="kit-tarjeta kit-vidrio web-comve" data-kit-ve>
       <h3 class="web-caja-t">¿Por qué el .com.ve cuesta más?</h3>
       <p>Lo administra CONATEL a través de NIC.ve, con requisitos propios y un trámite que puede tardar más de lo normal. No es una compra instantánea como un .com, cuesta más y tiene reglas técnicas propias. Por eso lo recomendamos junto a tu .com, no en su lugar.</p>
     </div>
@@ -843,26 +897,26 @@
 
 <!-- ============ CÓMO TRABAJAMOS (efecto: assets/paginas-web-proceso.js reemplaza el respaldo entre sus marcadores proceso;
      los 7 pasos (li[data-web-paso]) van FUERA y se ven siempre) ============ -->
-<section id="proceso" class="web-sec web-sec-clip scroll-mt-28" aria-labelledby="web-proceso-t">
-  <div class="web-mesh web-mesh-suave" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.14"></span><span class="web-mancha web-mancha-2" data-paralaje="0.08"></span><span class="web-mancha web-mancha-3" data-paralaje="0.2"></span></div>
-  <div class="web-caja">
-    <p class="web-etq">Proceso</p>
-    <h2 id="web-proceso-t" class="web-h2">Cómo <span class="web-grad">trabajamos</span></h2>
+<section id="proceso" class="kit-sec kit-sec-clip scroll-mt-28" aria-labelledby="web-proceso-t">
+  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.14"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.08"></span><span class="kit-mancha kit-mancha-3" data-paralaje="0.2"></span></div>
+  <div class="kit-caja">
+    <p class="kit-etq">Proceso</p>
+    <h2 id="web-proceso-t" class="kit-h2">Cómo <span class="kit-grad">trabajamos</span></h2>
     <div class="web-proceso-grid">
       <ol class="web-pasos" data-web-pasos>
-        <li class="web-paso web-vidrio" data-web-paso="1" data-web-ve><p><strong class="web-paso-t">Conversamos</strong> por WhatsApp sobre tu negocio y lo que necesitas.</p></li>
-        <li class="web-paso web-vidrio" data-web-paso="2" data-web-ve><p><strong class="web-paso-t">Pagas para empezar:</strong> el primer pago del plan mensual, el año completo o el 50 % de Página Propia.</p></li>
-        <li class="web-paso web-vidrio" data-web-paso="3" data-web-ve><p><strong class="web-paso-t">Nos envías tus textos y fotos.</strong> Si no los tienes, te ayudamos.</p></li>
-        <li class="web-paso web-vidrio" data-web-paso="4" data-web-ve><p><strong class="web-paso-t">Te mostramos la maqueta</strong> y la apruebas.</p></li>
-        <li class="web-paso web-vidrio" data-web-paso="5" data-web-ve><p><strong class="web-paso-t">Construimos tu página</strong> y la revisas en un enlace privado, con tus rondas de cambios.</p></li>
-        <li class="web-paso web-vidrio" data-web-paso="6" data-web-ve><p><strong class="web-paso-t">Publicamos</strong>, te capacitamos y te entregamos el manual en video. En Página Propia, pagas el otro 50 % y te entregamos todo a tu nombre.</p></li>
-        <li class="web-paso web-vidrio" data-web-paso="7" data-web-ve><p><strong class="web-paso-t">Te acompañamos:</strong> 30 días de garantía y mantenimiento según tu plan.</p></li>
+        <li class="web-paso kit-vidrio" data-web-paso="1" data-kit-ve><p><strong class="web-paso-t">Conversamos</strong> por WhatsApp sobre tu negocio y lo que necesitas.</p></li>
+        <li class="web-paso kit-vidrio" data-web-paso="2" data-kit-ve><p><strong class="web-paso-t">Pagas para empezar:</strong> el primer pago del plan mensual, el año completo o el 50 % de Página Propia.</p></li>
+        <li class="web-paso kit-vidrio" data-web-paso="3" data-kit-ve><p><strong class="web-paso-t">Nos envías tus textos y fotos.</strong> Si no los tienes, te ayudamos.</p></li>
+        <li class="web-paso kit-vidrio" data-web-paso="4" data-kit-ve><p><strong class="web-paso-t">Te mostramos la maqueta</strong> y la apruebas.</p></li>
+        <li class="web-paso kit-vidrio" data-web-paso="5" data-kit-ve><p><strong class="web-paso-t">Construimos tu página</strong> y la revisas en un enlace privado, con tus rondas de cambios.</p></li>
+        <li class="web-paso kit-vidrio" data-web-paso="6" data-kit-ve><p><strong class="web-paso-t">Publicamos</strong>, te capacitamos y te entregamos el manual en video. En Página Propia, pagas el otro 50 % y te entregamos todo a tu nombre.</p></li>
+        <li class="web-paso kit-vidrio" data-web-paso="7" data-kit-ve><p><strong class="web-paso-t">Te acompañamos:</strong> 30 días de garantía y mantenimiento según tu plan.</p></li>
       </ol>
       <div class="web-proceso-efecto" data-web-proceso>
 <!-- web:proceso:inicio -->
-        <div class="web-proceso-panel web-vidrio" aria-hidden="true">
+        <div class="web-proceso-panel kit-vidrio" aria-hidden="true">
           <div class="web-proceso-cab">
-            <p class="web-proceso-k"><span class="web-proceso-big web-grad" data-web-proceso-n>7</span><span data-web-proceso-de>pasos</span></p>
+            <p class="web-proceso-k"><span class="web-proceso-big kit-grad" data-web-proceso-n>7</span><span data-web-proceso-de>pasos</span></p>
             <p class="web-proceso-t" data-web-proceso-t>Conversamos · Te acompañamos</p>
           </div>
           <svg class="web-proceso-svg" viewBox="0 0 420 250" focusable="false">
@@ -920,64 +974,69 @@
 <!-- web:proceso:fin -->
       </div>
     </div>
-    <div class="web-pago web-vidrio" data-web-ve>
-      <p><strong>Formas de pago:</strong> Pago Móvil, Transferencia o USDT. En bolívares, a la tasa BCV del día.</p>
-      <ul class="web-metodos"><li>Pago Móvil</li><li>Transferencia</li><li>USDT</li></ul>
-      <p class="web-bcv" data-bcv-chip><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20%C2%BFcu%C3%A1l%20es%20la%20tasa%20BCV%20de%20hoy%3F" target="_blank" rel="noopener" class="web-link">Consulta la tasa del día por WhatsApp</a></p>
+    <div class="web-pago kit-vidrio" data-kit-ve>
+      <p><strong>Cómo pagas:</strong> En dólares, a la tasa BCV del día. Te damos las formas de pago por WhatsApp.</p>
+      <p class="web-bcv" data-bcv-chip><a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20%C2%BFcu%C3%A1l%20es%20la%20tasa%20BCV%20de%20hoy%3F" target="_blank" rel="noopener" class="kit-link">Consulta la tasa del día por WhatsApp</a></p>
     </div>
   </div>
 </section>
 
 <!-- ============ PREGUNTAS FRECUENTES (texto exacto; también en el JSON-LD FAQPage del <head>) ============ -->
-<section id="preguntas" class="web-sec web-sec-alt scroll-mt-28" aria-labelledby="web-preguntas-t">
-  <div class="web-mesh web-mesh-suave" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.1"></span><span class="web-mancha web-mancha-2" data-paralaje="0.18"></span></div>
-  <div class="web-caja">
-    <p class="web-etq">Preguntas</p>
-    <h2 id="web-preguntas-t" class="web-h2">Preguntas <span class="web-grad">frecuentes</span></h2>
+<section id="preguntas" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="web-preguntas-t">
+  <div class="kit-mesh kit-mesh-suave" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.1"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.18"></span></div>
+  <div class="kit-caja">
+    <p class="kit-etq">Preguntas</p>
+    <h2 id="web-preguntas-t" class="kit-h2">Preguntas <span class="kit-grad">frecuentes</span></h2>
     <div class="web-faqs">
-      <details class="web-faq web-vidrio">
+      <details class="web-faq kit-vidrio">
         <summary><span>¿El dominio es mío?</span><span class="web-faq-mas" aria-hidden="true"></span></summary>
         <p>Sí, siempre se registra a nombre de tu negocio.</p>
       </details>
-      <details class="web-faq web-vidrio">
+      <details class="web-faq kit-vidrio">
         <summary><span>¿Hay contrato o permanencia?</span><span class="web-faq-mas" aria-hidden="true"></span></summary>
         <p>No. En el plan mensual puedes cancelar cuando quieras.</p>
       </details>
-      <details class="web-faq web-vidrio">
+      <details class="web-faq kit-vidrio">
         <summary><span>¿Qué pasa si cancelo el plan mensual?</span><span class="web-faq-mas" aria-hidden="true"></span></summary>
         <p>Tu dominio sigue siendo tuyo y la página deja de estar publicada. Si quieres quedarte con ella, la compras por el precio de Página Propia de tu nivel.</p>
       </details>
-      <details class="web-faq web-vidrio">
+      <details class="web-faq kit-vidrio">
         <summary><span>¿Cuánto tardan?</span><span class="web-faq-mas" aria-hidden="true"></span></summary>
         <p>5, 10 o 20 días hábiles según el plan, contados desde que nos envías tu contenido.</p>
       </details>
-      <details class="web-faq web-vidrio">
+      <details class="web-faq kit-vidrio">
         <summary><span>¿Puedo cambiar cosas después?</span><span class="web-faq-mas" aria-hidden="true"></span></summary>
         <p>Sí. Cada plan incluye cambios al mes, y en el Avanzado tienes un panel para hacerlos tú mismo.</p>
       </details>
-      <details class="web-faq web-vidrio">
+      <details class="web-faq kit-vidrio">
         <summary><span>¿Me garantizan el primer lugar en Google?</span><span class="web-faq-mas" aria-hidden="true"></span></summary>
         <p>Nadie puede garantizarlo. Lo que sí hacemos es dejar tu página preparada para Google, rápida y con SEO local, y medimos cómo te encuentran.</p>
       </details>
-      <details class="web-faq web-vidrio">
+      <details class="web-faq kit-vidrio">
         <summary><span>¿Qué es Página Propia?</span><span class="web-faq-mas" aria-hidden="true"></span></summary>
         <p>Pagas una vez, en dos partes, y tu página, tu código y tu dominio quedan a tu nombre para siempre.</p>
       </details>
-      <details class="web-faq web-vidrio">
+      <details class="web-faq kit-vidrio">
         <summary><span>¿Tengo que pagar algo más en Página Propia?</span><span class="web-faq-mas" aria-hidden="true"></span></summary>
         <p>Solo tu dominio desde el segundo año (unos $1 al mes). En la Avanzada, también la base de datos y la IA si las usas.</p>
       </details>
     </div>
+    <!-- Preguntas con compañía (M28) -->
+    <aside class="m28">
+      <h3>¿Tu pregunta no está?</h3>
+      <p>Escríbenos y te respondemos por WhatsApp.</p>
+      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20tengo%20una%20pregunta%20sobre%20las%20p%C3%A1ginas%20web." target="_blank" rel="noopener" class="kit-btn-sec" data-evento="pregunta_whatsapp">Escribir por WhatsApp</a>
+    </aside>
   </div>
 </section>
 
 <!-- ============ CIERRE ============ -->
 <section id="cierre" class="web-hero web-cierre" aria-labelledby="web-cierre-t">
-  <div class="web-mesh" aria-hidden="true"><span class="web-mancha web-mancha-1" data-paralaje="0.14"></span><span class="web-mancha web-mancha-2" data-paralaje="0.22"></span></div>
-  <div class="web-caja web-centro">
-    <h2 id="web-cierre-t" class="web-h2">Tu negocio merece una página <span class="web-grad">que trabaje por ti.</span></h2>
-    <div class="web-botones web-botones-centro">
-      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20mi%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="web-btn" data-evento="paginas_web_whatsapp_cierre" data-cta="paginas_web_cierre" data-product="paginas-web"><svg class="web-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Quiero mi página</span></a>
+  <div class="kit-mesh" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.14"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.22"></span></div>
+  <div class="kit-caja web-centro">
+    <h2 id="web-cierre-t" class="kit-h2">Tu negocio merece una página <span class="kit-grad">que trabaje por ti.</span></h2>
+    <div class="kit-botones kit-botones-centro">
+      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20mi%20p%C3%A1gina%20web" target="_blank" rel="noopener" class="kit-btn" data-evento="paginas_web_whatsapp_cierre" data-cta="paginas_web_cierre" data-product="paginas-web"><svg class="web-ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg><span>Quiero mi página</span></a>
     </div>
   </div>
 </section>
@@ -988,14 +1047,14 @@
 <!-- footer:inicio -->
 <footer class="bg-black border-t border-white/5">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-3">
+    <div data-pie-columnas class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 lg:gap-x-10 gap-y-10">
+      <div class="col-span-2 md:col-span-3 lg:col-span-1">
         <a href="/" class="inline-flex items-center gap-2.5 min-h-[44px] mb-3">
           <img src="/assets/logo-mark-hex.webp" width="500" height="500" alt="" aria-hidden="true" class="h-8 w-8" loading="lazy" decoding="async">
           <span class="font-sans font-semibold tracking-wide text-white text-lg">F&V AI GROUP</span>
         </a>
-        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mb-6">Automatización, IA y páginas web para negocios y empresas de Venezuela, con precios claros en dólares.</p>
-        <div class="flex items-center gap-3 mb-8">
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mb-6">Inteligencia de negocios, apps y páginas web para empresas y negocios de Venezuela.</p>
+        <div class="flex items-center gap-3">
           <a href="https://wa.me/584244125386" target="_blank" rel="noopener" aria-label="WhatsApp: +58 424 412 5386" title="+58 424 412 5386" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:border-fv-cyan/50 hover:bg-fv-cyan/10 transition-colors">
             <svg class="w-4 h-4 text-slate-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg>
           </a>
@@ -1006,26 +1065,37 @@
             <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
         </div>
-        <h3 class="font-head text-fv-cyan text-xs font-semibold uppercase tracking-wider mb-3">Contacto</h3>
+      </div>
+
+      <div>
+        <h3 class="font-head text-fv-cyan text-xs font-semibold uppercase tracking-wider mb-1"><a href="/hexagonal" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Hexagonal</a></h3>
         <ul class="text-sm text-slate-400">
-          <li><a href="mailto:contacto@fvaigroup.com" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">contacto@fvaigroup.com</span></a></li>
-          <li><a href="https://wa.me/584244125386" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">+58 424 412 5386</span></a></li>
-          <li><a href="https://instagram.com/fvaigroup" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">@fvaigroup</span></a></li>
-          <li class="pt-1 text-slate-400">Valencia, Carabobo, Venezuela</li>
-          <li class="text-slate-400">Lun–vie, 9:00 a.m.–5:00 p.m.</li>
-          <li class="text-slate-400">Respondemos el mismo día (lun–vie, 9:00 a 17:00)</li>
+          <li><a href="/hexagonal/consultoria" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Consultoría</span></a></li>
+          <li><a href="/hexagonal/capacitacion" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Capacitación</span></a></li>
+          <li><a href="/contacto#agenda" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Diagnóstico gratis de 30 minutos</span></a></li>
         </ul>
       </div>
 
-      <div data-pie-columnas class="lg:col-span-9 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-x-6 gap-y-10">
-        <div>
-          <h3 class="font-head text-slate-200 text-xs font-semibold uppercase tracking-wider mb-3">Empresa</h3>
-          <ul class="text-sm text-slate-400">
-            <li><a href="/nosotros" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">Nosotros</span></a></li>
-            <li><a href="/contacto" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">Contacto</span></a></li>
-            <li><a href="/contacto#agenda" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Consulta gratis de 30 min</span></a></li>
-          </ul>
-        </div>
+      <div>
+        <h3 class="font-head text-fv-triGreen text-xs font-semibold uppercase tracking-wider mb-1"><a href="/triangular" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Triangular</a></h3>
+        <ul class="text-sm text-slate-400">
+          <li><a href="/triangular/delta" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Delta</span></a></li>
+          <li><a href="/triangular/delta/logistica" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Delta Logística</span></a></li>
+          <li><a href="/triangular/cobranza" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Cobranza</span></a></li>
+          <li><a href="/triangular/paginas-web" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Páginas web</span></a></li>
+          <li><a href="/triangular/cursos" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Cursos</span></a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 md:col-span-1">
+        <h3 class="font-head text-slate-200 text-xs font-semibold uppercase tracking-wider mb-1"><a href="/contacto" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Contacto</a></h3>
+        <ul class="text-sm text-slate-400">
+          <li><a href="/nosotros" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Nosotros</span></a></li>
+          <li><a href="https://wa.me/584244125386" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">+58 424 412 5386</span></a></li>
+          <li><a href="mailto:contacto@fvaigroup.com" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">contacto@fvaigroup.com</span></a></li>
+          <li class="pt-1">Valencia, Carabobo, Venezuela</li>
+          <li class="pt-1">Respondemos el mismo día, de lunes a viernes de 9:00 a 17:00</li>
+        </ul>
       </div>
     </div>
 
@@ -1039,6 +1109,10 @@
   </div>
 </footer>
 <script src="/assets/menu.js" defer></script>
+
+<!-- mejora:inicio id="M29" pieza="js" -->
+<script src="/assets/cambio-linea.js" defer></script>
+<!-- mejora:fin -->
 <!-- footer:fin -->
 
 <!-- ============ ASISTENTE LUCI (bot de preguntas frecuentes basado en reglas) ============ -->
@@ -1113,7 +1187,7 @@
   // ---- Spotlight que sigue el mouse ----
   (function () {
     const spotlight = document.getElementById('mouse-spotlight');
-    if (!spotlight || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!spotlight || fvReducir()) return;
     window.addEventListener('mousemove', (e) => {
       spotlight.style.setProperty('--x', e.clientX + 'px');
       spotlight.style.setProperty('--y', e.clientY + 'px');
@@ -1124,7 +1198,7 @@
   (function () {
     const canvas = document.getElementById('constellation-canvas');
     if (!canvas || window.matchMedia('(max-width: 1023px)').matches) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = fvReducir();
     if (reduceMotion) return;
 
     const ctx = canvas.getContext('2d');
@@ -1201,7 +1275,7 @@
   (function () {
     const cyanDot = document.getElementById('trail-cyan');
     const orangeDot = document.getElementById('trail-orange');
-    if (!cyanDot || !orangeDot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cyanDot || !orangeDot || fvReducir()) return;
     if (window.matchMedia('(pointer: coarse)').matches) return;
 
     let mouseX = -100, mouseY = -100;
@@ -1256,10 +1330,12 @@
 
 </script>
 <script defer src="/assets/bcv.js"></script>
+<script defer src="/assets/kit.js"></script>
 <script defer src="/assets/paginas-web.js"></script>
 <script defer src="/assets/paginas-web-hero.js"></script>
 <script defer src="/assets/paginas-web-formas.js"></script>
 <script defer src="/assets/paginas-web-funciones.js"></script>
+<script defer src="/assets/paginas-web-pestanas.js"></script>
 <script defer src="/assets/paginas-web-conviene.js"></script>
 <script defer src="/assets/paginas-web-proceso.js"></script>
 <script defer src="/assets/luci.js"></script>

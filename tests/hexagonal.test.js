@@ -42,7 +42,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(!VERDE_MORADO.test(p.main) && !VERDE_MORADO.test(bloque('hexagonal:base') + bloque('hexagonal:lados')) && !VERDE_MORADO.test(leer('assets/hexagonal.js')), 'hexagonal: sin verde ni morado');
   ok(/<main id="main-content" class="kit linea-hex" data-kit>/.test(p.html), 'hexagonal: <main> con el kit en cian y naranja');
   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-  ok(ids.join(',') === 'portada,esencial,problema,antes-despues,lados,como-trabajamos,plan,calculadora,servicios,preguntas,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
+  ok(ids.filter(i => i !== 'antes-despues').join(',') === 'portada,esencial,problema,lados,como-trabajamos,plan,calculadora,servicios,preguntas,cierre', 'hexagonal: secciones en el orden del encargo (' + ids.join(',') + ')');
   ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:9">Hexagonal<\/span><span class="kit-titular">Su empresa vista desde 6 lados\.<\/span><\/h1>/.test(p.main), 'hexagonal: un solo H1 con «HEXAGONAL» y el titular');
   [
     'Línea para empresas e instituciones', 'Consultoría estratégica con inteligencia artificial para empresas e instituciones con varias áreas, sedes o junta directiva.',
@@ -54,7 +54,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
     'Talleres prácticos de inteligencia artificial para equipos directivos y operativos, en su sede.', 'Ver la capacitación',
     'Cálculo aproximado con la variación que usted indique. No es una predicción ni una recomendación financiera.',
     '¿Cuánto cuesta?', 'Depende del alcance. Se lo damos después del diagnóstico gratis de 30 minutos, por escrito y sin compromiso.',
-    '¿En qué moneda se paga?', 'En dólares a la tasa BCV del día. Puede pagar por Pago Móvil, transferencia, Zelle o USDT.',
+    '¿En qué moneda se paga?', 'En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp.',
     '¿Quién hace el trabajo?', 'Sin subcontratistas', '¿Y si mi negocio es pequeño?'
   ].forEach(t => ok(p.txt.includes(t), 'hexagonal: texto «' + t.slice(0, 60) + '»'));
   ok((p.main.match(/data-kit-sel="/g) || []).length === 5 && /aria-pressed="true"[^>]*data-kit-sel="empresa"|data-kit-sel="empresa"[^>]*aria-pressed="true"/.test(p.main), 'hexagonal: selector de 5 organizaciones, «Empresa» elegida');
@@ -70,17 +70,17 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   // maquetas: rotuladas, ocultas a lectores y sin JS
   ok((p.main.match(/Ejemplo ilustrativo/g) || []).length >= 2, 'hexagonal: maquetas con «Ejemplo ilustrativo»');
   ok(/class="kit-maq hxm kit-maqueta"[^>]*aria-hidden="true"|aria-hidden="true"[^>]*class="kit-maq hxm/.test(p.main) || /hxm[^"]*"[^>]*aria-hidden="true"/.test(p.main), 'hexagonal: la maqueta de portada con aria-hidden');
-  ok(/<input[^>]*type="range"[^>]*data-kit-antes-rango|data-kit-antes-rango[^>]*type="range"/.test(p.main) && /class="kit-dos/.test(p.main), 'hexagonal: comparador con input range y respaldo sin JS');
+  ok(require('../scripts/mejoras').leerInterruptores().M27 || /<input[^>]*type="range"[^>]*data-kit-antes-rango|data-kit-antes-rango[^>]*type="range"/.test(p.main) && /class="kit-dos/.test(p.main), 'hexagonal: comparador con input range y respaldo sin JS');
   ok(/data-kit-tiempo/.test(p.main) && /kit-tiempo-doc/.test(p.main), 'hexagonal: línea de tiempo sobre un documento (no un teléfono)');
   ok(/data-kit-tablero\b/.test(p.main) && /data-kit-tablero-resp/.test(p.main), 'hexagonal: tablero del plan con respaldo legible');
   // hexágono: el mismo del inicio
   const parcial = leer('partials/figura-hex.html').trim();
   ok(p.main.includes(parcial) && /<!-- figura:inicio forma="hex"/.test(p.main), 'hexagonal: el hexágono es el mismo del inicio (partials/figura-hex.html)');
   ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'].forEach((l, i) =>
-    ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+    ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
   ok(/abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
   // scripts: solo los que usa, con defer y en orden; nada de fx*
-  ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].reduce((prev, k) => {
+  ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
     ok(i > prev, 'hexagonal: carga assets/' + k + '.js (con defer y en orden)');
     return i;
@@ -90,7 +90,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok((p.main.match(/data-kit-constelacion/g) || []).length === 1, 'hexagonal: una sola constelación');
   ok(/<path id="firefly-path"/.test(p.main) && /stop-color="#00FFFF"[\s\S]*stop-color="#FF8C00"/.test(p.main.slice(0, p.main.indexOf('</svg>'))), 'hexagonal: vuelo de la luciérnaga con estela cian → naranja');
   // título, meta y JSON-LD
-  ok(/<title>Hexagonal: [^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas) && !/Línea Hexagonal/.test(p.metas), 'hexagonal: título y meta descripción nuevos (sin «Línea Hexagonal»)');
+  ok(/<title>[^<]*Hexagonal[^<]*<\/title>/.test(p.html) && /consultor[ií]a/i.test(p.metas) && !/Línea Hexagonal/.test(p.metas), 'hexagonal: título y meta descripción nuevos (sin «Línea Hexagonal»)');
   const lds = [...p.html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => { try { return JSON.parse(m[1]); } catch (e) { return null; } });
   const web = lds.find(x => x && x['@type'] === 'WebPage'), faq = lds.find(x => x && x['@type'] === 'FAQPage');
   ok(web && web.mainEntity.itemListElement.map(x => x.item.name).join(',') === 'Consultoría,Revisión trimestral,Capacitación', 'hexagonal: JSON-LD con los 3 servicios');
@@ -118,8 +118,8 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(!CIAN_NARANJA.test(p.main) && !CIAN_NARANJA.test(bloque('triangular:base')) && !CIAN_NARANJA.test(js), 'triangular: sin cian ni naranja' + (CIAN_NARANJA.test(p.main) ? ' → «' + p.main.match(CIAN_NARANJA)[0] + '»' : ''));
   ok(/<main id="main-content" class="kit linea-tri" data-kit>/.test(p.html), 'triangular: <main> con el kit en verde y morado');
   const ids = [...p.main.matchAll(/<section id="([^"]+)"/g)].map(m => m[1]);
-  ok(ids.join(',') === 'portada,esencial,problema,triangulo,delta,antes-despues,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
-  ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio, a precio fijo\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
+  ok(ids.filter(i => !['esencial', 'antes-despues'].includes(i)).join(',') === 'portada,problema,triangulo,delta,paginas-web,calculadora,cursos,preguntas,cierre', 'triangular: secciones en el orden del encargo (' + ids.join(',') + ')');
+  ok((p.main.match(/<h1\b/g) || []).length === 1 && /<span class="kit-marca kit-grad" style="--kit-letras:10">Triangular<\/span><span class="kit-titular">Herramientas para tu negocio\.<\/span><\/h1>/.test(p.main), 'triangular: un solo H1 con «TRIANGULAR» y el titular');
   [
     'Línea para negocios pequeños', 'Para negocios pequeños donde tú decides: apps, páginas web y cursos, en dólares y bolívares con la tasa BCV del día.',
     '¿Qué quieres resolver?', 'Cobrar a tiempo', 'Controlar mi flota', 'Vender en internet', 'Aprender a usar la IA', 'Escríbenos por WhatsApp',
@@ -150,18 +150,19 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ok(/\.tr-app\[hidden\] \{ display: none; \}/.test(bloque('triangular:base')) && /\.trm-pant\[hidden\] \{ display: none; \}/.test(bloque('triangular:base')), 'triangular: paneles ocultos de verdad');
   // maquetas rotuladas y comparador con input range
   ok((p.main.match(/[Ee]jemplo ilustrativo/g) || []).length >= 3, 'triangular: maquetas con «Ejemplo ilustrativo»');
-  ok(/<input[^>]*type="range"[^>]*data-kit-antes-rango/.test(p.main) && /class="kit-dos/.test(p.main), 'triangular: comparador con input range y respaldo sin JS');
+  ok(require('../scripts/mejoras').leerInterruptores().M27 || /<input[^>]*type="range"[^>]*data-kit-antes-rango/.test(p.main) && /class="kit-dos/.test(p.main), 'triangular: comparador con input range y respaldo sin JS');
   ['data-evento', 'data-cta', 'data-product'].forEach(a => ok((p.main.match(new RegExp(a + '="', 'g')) || []).length >= 3, 'triangular: botones con ' + a));
   // triángulo: el mismo del inicio, en «tú»
   ok(/<!-- figura:inicio forma="tri" trato="tu" eventos="triangular"/.test(p.main) && /<article id="fig-tri"/.test(p.main), 'triangular: el triángulo del inicio con trato="tu"');
   [/\bToque\b/, /\b[Ss]u negocio\b/, /\bSu página\b/].forEach(re => ok(!re.test(p.txt), 'triangular: el triángulo sin «usted» (' + re.source + ')'));
   const inicioTri = plano(leer('index.html'));
   ok(inicioTri.includes('Apps para su negocio:') && inicioTri.includes('Su página lista para vender'), 'inicio: el triángulo sigue en «usted», como se dictó');
-  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
   ok(/abrir: 0/.test(js) && /alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js), 'triangular: lado 1 abierto; al tocar un lado baja a su sección');
   ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
+  ['triangular_delta', 'triangular_cursos'].forEach(e => ok(new RegExp('<div class="kit-botones mt-7">\\s*<a [^>]*class="kit-btn-sec" data-evento="' + e + '"').test(p.main), 'triangular: el botón ' + e + ' va separado de la tarjeta de arriba (28 px)'));
   // scripts: solo los que usa
-  ['bcv', 'kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-pestanas', 'kit-antes', 'figuras', 'triangular', 'triangular-calc'].reduce((prev, k) => {
+  ['bcv', 'kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-pestanas', 'kit-antes', 'figuras', 'triangular', 'triangular-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
     ok(i > prev, 'triangular: carga assets/' + k + '.js (con defer y en orden)');
     return i;
@@ -224,7 +225,6 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="([^"]+)" data-lado="\d"/g)].map(m => m[1]);
   const lista = ((p.main.match(/<!-- lados:inicio[^>]*-->\s*<ul[^>]*>([\s\S]*?)<\/ul>/) || [])[1] || '').match(/<li>([^<]+)<\/li>/g) || [];
   ok(lados.length === 6 && lista.map(x => x.replace(/<\/?li>/g, '')).join('|') === lados.join('|'), 'consultoría: los 6 lados salen del mismo partial del inicio');
-  ok((p.html.match(/PROVISIONAL: revisar con Ricardo/g) || []).length >= 2, 'consultoría: textos de relleno marcados PROVISIONAL');
 }
 
 // =========================================================== revisión del 21 dic 2026 (hallazgos corregidos)

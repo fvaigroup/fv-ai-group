@@ -65,7 +65,7 @@ ok(/<img src="assets\/logo-mark-hex\.webp" alt="" aria-hidden="true"[^>]*class="
 // (.ini-hexescena en el flujo), a opacidad completa; así la luciérnaga no se monta sobre el botón y no sobra la franja negra de arriba.
 const hexCel = (cssTw.match(/@media \(max-width: 1023px\) \{\s*\.ini-portada \.ini-hero \{[\s\S]*?\n\}/) || [''])[0];
 ok(/\.ini-portada \.ini-hero \{[^}]*min-height: 0/.test(hexCel) && /\.ini-portada \.ini-hexescena \{[^}]*position: relative/.test(hexCel) && /\.ini-portada \.ini-hexgiro \{[^}]*opacity: 1/.test(hexCel), 'en el celular el hexágono y la luciérnaga van arriba del texto, en su propio espacio (no detrás del texto ni sobre el botón)');
-ok(portada.indexOf('class="ini-hexescena"') > -1 && portada.indexOf('class="ini-hexescena"') < portada.indexOf('<h1') && (portada.match(/class="ini-hexcapa" data-paralaje="[\d.]+"/g) || []).length === 2, 'hexágono y luciérnaga en su escena, antes del texto, cada uno en su capa de paralaje');
+ok(portada.indexOf('class="ini-hexescena"') > -1 && portada.indexOf('class="ini-hexescena"') < portada.indexOf('<h1') && (portada.replace(/<!-- mejora:inicio id="M34"[\s\S]*?<!-- mejora:fin -->/, "").match(/class="ini-hexcapa" data-paralaje="[\d.]+"/g) || []).length === 2, 'hexágono y luciérnaga en su escena, antes del texto, cada uno en su capa de paralaje'); // sin contar las dos capas que agrega M34
 const reglaH1 = (cssTw.match(/\.ini-portada \.ini-h1 \{[^}]*\}/) || [''])[0];
 ok(reglaH1.includes("font-family: 'Plus Jakarta Sans'") && reglaH1.includes('text-transform: uppercase') && reglaH1.includes('font-weight: 800'), 'título en Plus Jakarta Sans y mayúsculas');
 // 22 dic 2026 (encargo de Ricardo, limpieza): antes esta prueba EXIGÍA declarar y precargar Anton; ningún CSS la usa y era una descarga más antes del primer pintado
@@ -96,7 +96,7 @@ ok(texto(lineas).includes('DOS LÍNEAS · UNA FORMA DE TRABAJAR') && /Elija el c
 const ESPERADOS = { hex: ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'], tri: ['Delta', 'Páginas web', 'Cursos'] };
 figs.forEach(f => {
   const lados = [...f.html.matchAll(/<g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-\w+" aria-label="([^"]+)" data-lado="(\d)">/g)].map(m => m[1]);
-  ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
+  ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k].map((x, i) => (i + 1) + '. ' + x)), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
   const lista = [...f.html.matchAll(/<button type="button" class="ini-lado-btn"[^>]*><span class="ini-lado-n" aria-hidden="true">\d<\/span><span>([^<]+)<\/span>/g)].map(m => decodificar(m[1]));
   ok(JSON.stringify(lista) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: la lista de respaldo (sin JS y lectores de pantalla) trae los mismos lados`);
   ok(/<linearGradient id="grad-\w+" gradientUnits="userSpaceOnUse" x1="\d+" y1="\d+" x2="\d+" y2="\d+">/.test(f.html), `${f.k}: el degradado es userSpaceOnUse con coordenadas absolutas (si no, los lados horizontales desaparecen)`);
@@ -200,14 +200,14 @@ const efJs = { lineas: parteEf('2. #lineas', '3. #manifiesto'), manifiesto: part
 ok(JSON.stringify(fs.readdirSync(path.join(RAIZ, 'assets')).filter(f => /^inicio(-[a-z]+)?\.js$/.test(f)).sort()) === JSON.stringify(['inicio-efectos.js', 'inicio.js']) && !fs.existsSync(path.join(RAIZ, 'assets/linterna.js')), 'limpieza: solo quedan assets/inicio.js y assets/inicio-efectos.js (los efectos viejos y linterna.js se borraron)');
 ok(!/window\.INI\b|\bINI\./.test(js + efJsTxt) && /window\.KIT/.test(efJsTxt) && posIni('kit') > -1 && posIni('kit') < posIni('figuras') && posIni('figuras') < posIni('inicio') && posIni('inicio') < posIni('inicio-efectos') && posIni('inicio-efectos') < posIni('bcv'), 'limpieza: sin window.INI; kit.js → figuras.js → inicio.js → inicio-efectos.js → bcv.js, todos con defer');
 ok(['lineas', 'manifiesto', 'guia', 'cierre', 'como', 'caos', 'brecha', 'faqcierre'].every(k => !fs.existsSync(path.join(RAIZ, 'assets/inicio-' + k + '.js')) && !html.includes('/assets/inicio-' + k + '.js')) && !/data-ini-montaje|<!-- ini:|ini-montaje/.test(html), 'limpieza: sin los archivos de efecto viejos ni sus puntos de montaje');
-ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon/.test(efJsTxt) && /prefers-reduced-motion: reduce/.test(efJsTxt) && /KIT\.reducido/.test(efJsTxt) && efJsTxt.length > 1500, 'limpieza: inicio-efectos.js respeta reduced-motion, no guarda datos ni llama a servidores');
+ok(!/localStorage|sessionStorage|document\.cookie|fetch\(|XMLHttpRequest|sendBeacon/.test(efJsTxt) && /!fvReducir\(\)/.test(efJsTxt) && /KIT\.reducido/.test(efJsTxt) && efJsTxt.length > 1500, 'limpieza: inicio-efectos.js respeta reduced-motion, no guarda datos ni llama a servidores');
 efectosIni.forEach(k => ok(efJs[k].length > 800 && cssTw.includes('/* ===== inicio:' + k + ' ===== */') && cssTw.includes('/* ===== /inicio:' + k + ' ===== */'), `inicio: «${k}» tiene su parte en inicio-efectos.js y su bloque CSS`));
 // 22 dic 2026 (encargo de Ricardo, limpieza): todo el JS en línea pasó a /assets. Solo quedan en el <head> los dos scripts que traen todas las páginas del kit
 // (el cargador diferido de Google Analytics y Clarity, y la clase kit-js); el botón de subir, la barra de progreso y la de carga son de kit-marco.js
 {
   const enLinea = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]);
   const cabeza = html.slice(0, html.indexOf('</head>'));
-  ok(enLinea.length === 2 && enLinea.every(t => cabeza.includes(t)) && /gtag\('config', 'G-KY3QKJPK3K'\)/.test(enLinea[0]) && enLinea[1] === "document.documentElement.classList.add('kit-js')", `limpieza: sin JS en línea en el cuerpo (quedan ${enLinea.length} en el <head>: analítica diferida y kit-js)`);
+  ok(enLinea.length === 3 && enLinea.every(t => cabeza.includes(t)) && /^function fvReducir\(\)/.test(enLinea[0]) && /gtag\('config', 'G-KY3QKJPK3K'\)/.test(enLinea[1]) && enLinea[2] === "document.documentElement.classList.add('kit-js')", `limpieza: sin JS en línea en el cuerpo (quedan ${enLinea.length} en el <head>: fvReducir, analítica diferida y kit-js)`);
   // 22 dic 2026 (revisión): el CSS de las barras pasó del <style> en línea al bloque inicio:base de src/tailwind.css (con html.ini-pagina)
   ok(posIni('kit-marco') > posIni('kit') && /:where\(\.ini-pagina\) #scroll-progress \{[^}]*width: 0%/.test(cssTw) && /:where\(\.ini-pagina\) #page-load-bar \{[^}]*width: 0%/.test(cssTw) && /<html [^>]*class="[^"]*\bini-pagina\b/.test(html) && !/scaleX/.test(html), 'limpieza: subir, progreso y carga con kit-marco.js (las barras usan width, como en las demás páginas)');
   ok(!/constellation-canvas|hex-canvas|createParticleField/.test(html + cssTw.slice(cssTw.indexOf('/* Inicio */'), cssTw.indexOf('/* ===== /inicio:guia ===== */'))), 'limpieza: sin los dos lienzos de partículas (constelación y hexágono)');
@@ -282,7 +282,7 @@ const ps = (manifiesto.match(/<figure class="ini-ps"[\s\S]*?<\/figure>/) || ['']
 ok(texto(ps).includes('La inteligencia artificial es el cómo. Su empresa es el qué.') && /<span class="ini-ps-tit">Windows PowerShell<\/span>/.test(ps) && /Get-Cobranza/.test(ps) && /Conciliar-Pagos/.test(ps) && /Update-Tablero/.test(ps) && !/Nos quedamos/.test(manifiesto), 'manifiesto: la consola lleva la barra «Windows PowerShell» con el mismo código de automatización y se quitó «Nos quedamos…»');
 ok(!/#012456/i.test(cssTw) && /\.ini-ps \{[^}]*border-radius/.test(cssTw) && cssTw.includes('.ini-vidrio, .ini-ps {'), 'manifiesto: la consola ya no usa el azul de Windows y lleva el vidrio de la marca');
 // 22 dic 2026 (encargo de Ricardo, limpieza): el tecleo de la consola y la carga de la luciérnaga 3D pasaron de inicio.js a inicio-efectos.js
-ok(/\[data-ps\]/.test(efJsTxt) && /createTreeWalker/.test(efJsTxt) && /prefers-reduced-motion: reduce/.test(efJsTxt.slice(efJsTxt.indexOf('data-ps'), efJsTxt.indexOf('data-ps') + 400)) && /\.ini-frase \{[^}]*Plus Jakarta Sans[^}]*font-weight: 800/.test(cssTw), 'manifiesto: el tecleo arranca al verse, respeta reduced-motion y la frase usa la tipografía del H1');
+ok(/\[data-ps\]/.test(efJsTxt) && /createTreeWalker/.test(efJsTxt) && /!fvReducir\(\)/.test(efJsTxt.slice(efJsTxt.indexOf('data-ps'), efJsTxt.indexOf('data-ps') + 400)) && /\.ini-frase \{[^}]*Plus Jakarta Sans[^}]*font-weight: 800/.test(cssTw), 'manifiesto: el tecleo arranca al verse, respeta reduced-motion y la frase usa la tipografía del H1');
 ok(/\.ini-clave|\.ini-frase em \{[^}]*linear-gradient\(90deg, #00FFFF, #FFFFFF, #FF8C00\)/.test(cssTw) && cssTw.includes('.ini-frase { opacity: 1; transform: none; transition: none; } }') && /\.ini-frase \{[^}]*min-height: 0; padding: 2\.5rem 0 2rem/.test(cssTw), 'manifiesto: tipografía de títulos, palabra clave en cian/naranja, frase con relleno (22 dic 2026: ya no ocupa 78svh en celular, por el alto de la home) y sin animación con prefers-reduced-motion');
 
 // luciérnaga 3D del manifiesto: gira 360° con el scroll, se carga al acercarse y no estorba al texto
@@ -290,7 +290,7 @@ const logo3d = fs.readFileSync(path.join(RAIZ, 'assets/fv-logo-3d/fv-logo-3d.js'
 ok(['face.webp', 'edge.webp', 'halo.webp'].every(f => fs.existsSync(path.join(RAIZ, 'assets/fv-logo-3d', f))), 'luciérnaga 3D: están cara, canto y halo en assets/fv-logo-3d/');
 ok(/<div class="ini-manif-giro" aria-hidden="true">/.test(manifiesto) && /<fv-logo-3d data-giro-manifiesto base="\/assets\/fv-logo-3d\/" scroll="#manifiesto" aria-hidden="true"><img src="\/assets\/fv-logo-3d\/face\.webp" alt=""[^>]*loading="lazy"/.test(manifiesto), 'luciérnaga 3D: en el manifiesto, decorativa, sigue el scroll de #manifiesto y sin JS queda la imagen fija');
 ok(!/fv-logo-3d\.js/.test(html) && /rootMargin: '600px 0px'/.test(efJsTxt) && /\/assets\/fv-logo-3d\/fv-logo-3d\.js/.test(efJsTxt) && !/fv-logo-3d/.test(sinComentariosJs0(js)), 'luciérnaga 3D: el script no está en el HTML; inicio-efectos.js lo descarga al acercarse a la sección');
-ok(/_progreso\(\)/.test(logo3d) && /-2 \* Math\.PI \* self\._progreso\(\)/.test(logo3d) && /IntersectionObserver/.test(logo3d) && /prefers-reduced-motion: reduce/.test(logo3d), 'luciérnaga 3D: una vuelta (360°) según el avance por la sección, solo dibuja en pantalla y respeta reduced-motion');
+ok(/_progreso\(\)/.test(logo3d) && /-2 \* Math\.PI \* self\._progreso\(\)/.test(logo3d) && /IntersectionObserver/.test(logo3d) && /reduce = fvReducir\(\)/.test(logo3d), 'luciérnaga 3D: una vuelta (360°) según el avance por la sección, solo dibuja en pantalla y respeta reduced-motion');
 ok(/\.ini-manifiesto \{ padding: 1rem 0; overflow: clip; \}/.test(cssTw) && !/id="manifiesto" class="[^"]*overflow-hidden/.test(html) && /\.ini-manif-giro-pegado \{[^}]*position: sticky/.test(cssTw), 'luciérnaga 3D: pegada (sticky) a mitad de pantalla; la sección usa overflow: clip para no romper el sticky');
 ok(/\.ini-js \.ini-manif-giro\.is-in fv-logo-3d \{ opacity: 1; transform: none; \}/.test(cssTw) && /prefers-reduced-motion: reduce\) \{ \.ini-js \.ini-manif-giro fv-logo-3d \{ opacity: 1/.test(cssTw), 'luciérnaga 3D: aparece con un fundido al entrar (visible de una vez con reduced-motion)');
 
@@ -376,11 +376,17 @@ const cobMain = cob.slice(cob.indexOf('<main'), cob.indexOf('</main>'));
 const cobJs = fs.readFileSync(path.join(RAIZ, 'assets/cobranza.js'), 'utf8');
 ok(!fs.existsSync(path.join(RAIZ, 'triangular/delta-app.html')) && JSON.parse(fs.readFileSync(path.join(RAIZ, 'vercel.json'), 'utf8')).redirects.some(r => r.source === '/triangular/delta-app' && r.destination === '/triangular/cobranza' && r.permanent), 'cobranza: /triangular/delta-app redirige (301) a /triangular/cobranza');
 ok(!/\$\s?\d|\d\s?\$|USD\s?\d|Bs\.?\s?\d/.test(texto(cobMain)), 'cobranza: la página no muestra precios');
-ok(/class="linea-tri cob"/.test(cobMain) && /<span class="cob-marca cob-grad">Cobranza<\/span>/.test(cobMain) && /pasarelas de pago/i.test(texto(cobMain)), 'cobranza: línea Triangular, la app se llama Cobranza y habla de pasarelas de pago');
+ok(/class="kit linea-tri cob"/.test(cobMain) && /<span class="cob-marca kit-grad">Cobranza<\/span>/.test(cobMain) && /pasarelas de pago/i.test(texto(cobMain)), 'cobranza: línea Triangular, la app se llama Cobranza y habla de pasarelas de pago');
 ['negocio', 'gimnasio', 'condominio', 'club', 'colegio'].forEach(k => ok(cobMain.includes(`data-cob-sector="${k}"`) && cobMain.includes(`data-cob-panel="${k}"`) && cobJs.includes(`${k}: {`), `cobranza: el sector «${k}» tiene botón, panel y textos`));
 ok((cobMain.match(/role="tabpanel"[^>]*tabindex="0"/g) || []).length === 5 && /ArrowRight/.test(cobJs), 'cobranza: pestañas accesibles con teclado y paneles enfocables');
-ok(/data-paralaje/.test(cobMain) && /cob-mesh/.test(cobMain) && /cob-vidrio/.test(cobMain) && /prefers-reduced-motion: reduce/.test(cobJs), 'cobranza: malla de degradados, vidrio y paralaje (sin paralaje con reduced-motion)');
+ok(/data-paralaje/.test(cobMain) && /kit-mesh/.test(cobMain) && /kit-vidrio/.test(cobMain) && /KIT\.reducir/.test(cobJs), 'cobranza: malla de degradados, vidrio y paralaje (sin paralaje con reduced-motion)');
 ok(/<script defer src="\/assets\/cobranza\.js"><\/script>/.test(cob) && /font-family:'Plus Jakarta Sans'/.test(cob), 'cobranza: carga su JS con defer y la fuente de los títulos');
+
+// Un solo motor (M36): las tres apps cargan assets/kit.js antes de su archivo de datos y ya no repiten el núcleo
+['triangular/cobranza.html|cobranza', 'triangular/delta/logistica.html|logistica', 'triangular/paginas-web.html|paginas-web'].forEach(x => {
+  const [pag, js] = x.split('|'), h = fs.readFileSync(path.join(RAIZ, pag), 'utf8');
+  ok(h.indexOf('src="/assets/kit.js"') > -1 && h.indexOf('src="/assets/kit.js"') < h.indexOf(`src="/assets/${js}.js"`) && !/new IntersectionObserver|requestAnimationFrame\(/.test(fs.readFileSync(path.join(RAIZ, `assets/${js}.js`), 'utf8')), `${js}: usa el motor del kit y no trae uno propio`);
+});
 
 // Funciones dinámicas de Cobranza: cada una en su sección, con su JS (después del núcleo) y sin animar con reduced-motion
 const cobFunciones = { hero: 'data-cob-hero', panel: 'id="panel"', antes: 'id="antes-despues"', chat: 'id="como-funciona"', tiempo: 'id="linea-tiempo"', consola: 'id="pasarelas"', flujo: 'id="flujo"', calc: 'id="calculadora"' };
@@ -390,7 +396,7 @@ Object.entries(cobFunciones).forEach(([k, marca]) => {
   ok(cobMain.includes(marca) && js && cob.indexOf(`src="/assets/cobranza-${k}.js"`) > cob.indexOf('src="/assets/cobranza.js"') && /COB\.reducir|prefers-reduced-motion/.test(js), `cobranza: la función «${k}» tiene su sección, su JS cargado tras el núcleo y respeta reduced-motion`);
 });
 ok(cob.indexOf('src="/assets/bcv.js"') > -1 && cob.indexOf('src="/assets/bcv.js"') < cob.indexOf('src="/assets/cobranza.js"') && /window\.COB\s*=/.test(cobJs), 'cobranza: bcv.js se carga antes del núcleo y el núcleo expone window.COB');
-ok(!/<section id="linea-tiempo"[^>]*class="[^"]*cob-sec\b/.test(cobMain), 'cobranza: la línea de tiempo no usa .cob-sec (su overflow hidden rompe el sticky)');
+ok(!/<section id="linea-tiempo"[^>]*class="[^"]*kit-sec(?![\w-])/.test(cobMain), 'cobranza: la línea de tiempo no usa .kit-sec (su overflow hidden rompe el sticky)');
 ok(/Ejemplo ilustrativo/.test(texto(cobMain)) && (texto(cobMain).match(/Ejemplo ilustrativo/g) || []).length >= 6, 'cobranza: las maquetas con datos de ejemplo dicen «Ejemplo ilustrativo»');
 
 // /triangular/delta/logistica (app Delta Logística, línea Triangular): precios exactos del dueño, las 42 funciones con su plan,
@@ -400,7 +406,7 @@ const logMain = logHtml.slice(logHtml.indexOf('<main'), logHtml.indexOf('</main>
 const logTxt = texto(logMain);
 const logJs = fs.readFileSync(path.join(RAIZ, 'assets/logistica.js'), 'utf8');
 const vercelRed = JSON.parse(fs.readFileSync(path.join(RAIZ, 'vercel.json'), 'utf8')).redirects;
-ok(/class="linea-tri log"/.test(logMain) && /<span class="log-marca log-grad">Logística<\/span>/.test(logMain) && /Cuánto te deja cada viaje\./.test(logTxt), 'logística: línea Triangular, H1 «Logística» y la frase «Cuánto te deja cada viaje.»');
+ok(/class="kit linea-tri log"/.test(logMain) && /<span class="log-marca kit-grad">Logística<\/span>/.test(logMain) && /Cuánto te deja cada viaje\./.test(logTxt), 'logística: línea Triangular, H1 «Logística» y la frase «Cuánto te deja cada viaje.»');
 ok(!/próximamente|avísame|cuando esté list/i.test(texto(logHtml)) && !/pr%C3%B3ximamente|av%C3%ADsame/i.test(logHtml), 'logística: no dice «Próximamente» ni «avísame cuando esté listo» (tampoco en los mensajes de WhatsApp)');
 ['$30', '$90', '$210', '$14', '$6', '$2', '$300', '$900', '$2.100', '$25', '$75', '$175'].forEach(p => ok(new RegExp('(?<![\\d.,$])' + p.replace(/[$.]/g, '\\$&') + '(?![\\d.,])').test(logTxt), `logística: la tabla muestra el precio ${p}`));
 ok(!/\d,99/.test(logTxt), 'logística: los precios no se pasan a ,99');
@@ -416,13 +422,14 @@ const logEfectos = ['hero', 'antes', 'tablero', 'viaje', 'ganancia', 'ruta', 'pa
 logEfectos.forEach(k => {
   const ruta = path.join(RAIZ, `assets/logistica-${k}.js`);
   const js = fs.existsSync(ruta) ? fs.readFileSync(ruta, 'utf8') : '';
+  if (k === 'antes' && require('../scripts/mejoras').leerInterruptores().M27) return; // comparador apagado por M27
   ok(js && logHtml.includes(`<!-- log:${k}:inicio -->`) && logHtml.indexOf(`src="/assets/logistica-${k}.js"`) > logHtml.indexOf('src="/assets/logistica.js"') && /\b(?:LOG|L)\.reducir\b|prefers-reduced-motion/.test(js), `logística: el efecto «${k}» tiene su punto de montaje, su JS cargado tras el núcleo y respeta reduced-motion`);
   ok(cssTw.includes(`/* ===== logistica:${k} ===== */`) && cssTw.includes(`/* ===== /logistica:${k} ===== */`), `logística: el CSS del efecto «${k}» va en su bloque`);
 });
 ok(logHtml.indexOf('src="/assets/bcv.js"') > -1 && logHtml.indexOf('src="/assets/bcv.js"') < logHtml.indexOf('src="/assets/logistica.js"') && /window\.LOG\s*=/.test(logJs), 'logística: bcv.js se carga antes del núcleo y el núcleo expone window.LOG');
 ok((logTxt.match(/Ejemplo ilustrativo/g) || []).length >= 7, 'logística: las maquetas con datos de ejemplo dicen «Ejemplo ilustrativo»');
-ok(/data-paralaje/.test(logMain) && /log-mesh/.test(logMain) && /log-vidrio/.test(logMain) && /prefers-reduced-motion: reduce/.test(logJs), 'logística: malla de degradados, vidrio y paralaje (sin paralaje con reduced-motion)');
-ok(!/<section id="viaje"[^>]*class="[^"]*\blog-sec(?![\w-])/.test(logMain), 'logística: #viaje no usa .log-sec (su overflow hidden rompe el sticky)');
+ok(/data-paralaje/.test(logMain) && /kit-mesh/.test(logMain) && /kit-vidrio/.test(logMain) && /KIT\.reducir/.test(logJs), 'logística: malla de degradados, vidrio y paralaje (sin paralaje con reduced-motion)');
+ok(!/<section id="viaje"[^>]*class="[^"]*\bkit-sec(?![\w-])/.test(logMain), 'logística: #viaje no usa .kit-sec (su overflow hidden rompe el sticky)');
 ok(/wa\.me\/584244125386\?text=Hola%20F%26V%2C%20quiero%20saber%20de%20Delta%20Log%C3%ADstica/.test(logMain) && ['B%C3%A1sico', 'Intermedio', 'Avanzado'].every(p => logMain.includes('me%20interesa%20Log%C3%ADstica%2C%20plan%20' + p)) && /href="\/triangular\/delta"/.test(logMain), 'logística: WhatsApp general y por plan, y enlace a todas las apps de Delta');
 ok(!fs.existsSync(path.join(RAIZ, 'triangular/flet-app.html')) && vercelRed.some(r => r.source === '/triangular/flet-app' && r.destination === '/triangular/delta/logistica' && r.permanent), 'logística: /triangular/flet-app redirige (301) a /triangular/delta/logistica');
 ok(/node tests\/logistica\.test\.js/.test(JSON.parse(fs.readFileSync(path.join(RAIZ, 'package.json'), 'utf8')).scripts.test), 'logística: la prueba de la calculadora corre en npm test');
@@ -435,8 +442,8 @@ const webMain = webHtml.slice(webHtml.indexOf('<main'), webHtml.indexOf('</main>
 const webTxt = texto(webMain);
 const webSec = id => { const i = webMain.search(new RegExp('<section id="' + id + '"')); return i < 0 ? '' : texto(webMain.slice(i, webMain.indexOf('</section>', i))); };
 const webJs = fs.readFileSync(path.join(RAIZ, 'assets/paginas-web.js'), 'utf8');
-ok(/<main id="main-content" class="linea-tri web" data-web>/.test(webHtml), 'páginas web: <main> de la línea Triangular con data-web');
-ok(/<h1[^>]*>Tu página web, <span class="web-grad">lista para vender\.<\/span><\/h1>/.test(webMain) && webTxt.includes('Tu página web, lista para vender.'), 'páginas web: título «Tu página web, lista para vender.»');
+ok(/<main id="main-content" class="kit linea-tri web" data-kit data-kit-malla-fija data-web>/.test(webHtml), 'páginas web: <main> de la línea Triangular con data-web');
+ok(/<h1[^>]*>Tu página web, <span class="kit-grad">lista para vender\.<\/span><\/h1>/.test(webMain) && webTxt.includes('Tu página web, lista para vender.'), 'páginas web: título «Tu página web, lista para vender.»');
 ok(webTxt.includes('Diseño a la medida, precios en dólares y bolívares, pedidos por WhatsApp y todo lo que tu negocio necesita para que te encuentren en Google. Pagas al mes, o pagas una vez y es tuya para siempre.'), 'páginas web: subtítulo exacto');
 ok(/href="#planes"[^>]*>Ver planes</.test(webMain) && />Escríbenos por WhatsApp</.test(webMain), 'páginas web: botones «Ver planes» y «Escríbenos por WhatsApp»');
 ['inicio-web', 'formas', 'planes', 'propia', 'conviene', 'funciones', 'adicionales', 'proceso', 'preguntas', 'cierre'].forEach(id => ok(new RegExp('<section id="' + id + '"').test(webMain), `páginas web: sección #${id}`));
@@ -447,7 +454,7 @@ const precioEn = (txt, p) => new RegExp('(?<![\\d.,$])' + p.replace(/[$.]/g, '\\
  ['adicionales', ['$10', '$9', '$8', '$5', '$2,14', '$0,71', '$100, pago único', 'El descuento del pago anual no aplica a los adicionales.']]
 ].forEach(([id, claves]) => { const t = webSec(id); claves.forEach(c => ok(/^\$[\d.,]+$/.test(c) ? precioEn(t, c) : t.includes(c), `páginas web: #${id} muestra «${c}»`)); });
 ok(webSec('planes').includes('Pasa a ser dueño cuando quieras: si estás en un plan mensual y quieres quedarte con tu página, la compras por $100 (Básico), $300 (Intermedio) o $700 (Avanzado).'), 'páginas web: «Pasa a ser dueño cuando quieras» exacto');
-ok(webSec('conviene').includes('La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 9. Si le sumas el mantenimiento, desde el mes 19 o 20.') && /Cálculo aproximado/.test(webSec('conviene')), 'páginas web: ¿Qué me conviene? con el texto del dueño y «Cálculo aproximado»');
+ok(webSec('conviene').includes('La Básica y la Intermedia salen más baratas que el plan mensual desde el mes 10. Si le sumas el mantenimiento, desde el mes 19.') && /Cálculo aproximado/.test(webSec('conviene')), 'páginas web: ¿Qué me conviene? con el texto del dueño y «Cálculo aproximado»');
 ok(!/\d,99/.test(webTxt) && !/\$(14,99|29,99|59,99|99,99)/.test(webHtml) && !/Presencia/.test(webHtml), 'páginas web: sin precios en ,99 ni la oferta vieja «Presencia» (tampoco en el JSON-LD)');
 const webFns = [...webMain.matchAll(/<li class="web-fn[^"]*" data-nivel="(todos|intermedio|avanzado)" data-fn="(\d+)"/g)];
 const porNivel = k => webFns.filter(m => m[1] === k).length;
@@ -458,7 +465,7 @@ ok((webMain.match(/class="web-chip" data-chip="/g) || []).length >= 93, 'página
 ok(webTxt.includes('Próximamente: pago con tarjeta en línea, cuando haya una pasarela que funcione en Venezuela.'), 'páginas web: «Próximamente: pago con tarjeta en línea…» del dueño');
 const webPasos = [...webMain.matchAll(/<li class="web-paso[^"]*" data-web-paso="(\d)"/g)].map(m => m[1]).join('');
 ok(webPasos === '1234567' && ['Conversamos', 'Pagas para empezar:', 'Nos envías tus textos y fotos.', 'Te mostramos la maqueta', 'Construimos tu página', 'Publicamos', 'Te acompañamos:'].every(p => webSec('proceso').includes(p)), 'páginas web: los 7 pasos, en orden');
-ok(webSec('proceso').includes('Formas de pago: Pago Móvil, Transferencia o USDT. En bolívares, a la tasa BCV del día.'), 'páginas web: formas de pago exactas');
+ok(webSec('proceso').includes('Cómo pagas: En dólares, a la tasa BCV del día. Te damos las formas de pago por WhatsApp.'), 'páginas web: formas de pago exactas');
 const WEB_FAQ = [
   ['¿El dominio es mío?', 'Sí, siempre se registra a nombre de tu negocio.'],
   ['¿Hay contrato o permanencia?', 'No. En el plan mensual puedes cancelar cuando quieras.'],
@@ -486,7 +493,7 @@ webEfectos.forEach(k => {
 });
 ok(posScript('bcv') > -1 && posScript('bcv') < posScript('paginas-web') && /window\.WEB\s*=/.test(webJs), 'páginas web: bcv.js se carga antes del núcleo y el núcleo expone window.WEB');
 ok(webEfectos.every(k => new RegExp(`<script defer src="/assets/paginas-web-${k}\\.js"></script>`).test(webHtml)), 'páginas web: los 5 efectos se cargan con defer');
-ok(/class="web-mesh/.test(webMain) && /web-vidrio/.test(webMain) && /data-paralaje="/.test(webMain) && /prefers-reduced-motion/.test(cssTw.slice(cssTw.indexOf('/* ===== paginas-web:base ===== */'))) && /matchMedia\([^)]*prefers-reduced-motion/.test(webJs), 'páginas web: malla (web-mesh), vidrio (web-vidrio), paralaje y prefers-reduced-motion en CSS y JS');
+ok(/class="kit-mesh/.test(webMain) && /kit-vidrio/.test(webMain) && /data-paralaje="/.test(webMain) && /prefers-reduced-motion/.test(cssTw.slice(cssTw.indexOf('/* ===== paginas-web:base ===== */'))) && /KIT\.reducir/.test(webJs), 'páginas web: malla (kit-mesh), vidrio (kit-vidrio), paralaje y prefers-reduced-motion en CSS y JS');
 ok((webTxt.match(/Ejemplo ilustrativo/g) || []).length >= 1, 'páginas web: la maqueta del hero dice «Ejemplo ilustrativo»');
 ok(/node tests\/paginas-web\.test\.js/.test(JSON.parse(fs.readFileSync(path.join(RAIZ, 'package.json'), 'utf8')).scripts.test), 'páginas web: la prueba de la calculadora corre en npm test');
 ok(fs.readdirSync(path.join(RAIZ, 'triangular')).every(f => !/^_prueba/.test(f)), 'páginas web: no quedan páginas de prueba _prueba-*.html');

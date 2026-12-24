@@ -4,7 +4,7 @@ Referencias: **/triangular/cobranza** (`triangular/cobranza.html`, `assets/cobra
 
 Revisado en el código y en el navegador a 375, 768 y 1280 px (21 dic 2026). Lo que hace buenas a estas dos páginas: **demuestran en vez de describir**. El visitante elige su caso, toca, arrastra, calcula y ve el producto funcionando con datos de ejemplo.
 
-El kit compartido que generaliza estos patrones es `window.KIT` (`assets/kit.js` + `assets/kit-<efecto>.js`, CSS en los bloques `kit:<clave>`). Lo usan /hexagonal, /triangular, /nosotros y el inicio (desde el 22 dic 2026; piezas propias de la home en los bloques `inicio:*`). Las dos referencias no se tocaron.
+El motor es uno solo desde el 23 dic 2026 (M36): `window.KIT` (`assets/kit.js` + `assets/kit-<efecto>.js`, CSS en los bloques `kit:<clave>`). /triangular/cobranza, /triangular/delta/logistica y /triangular/paginas-web ya no traen copia propia: `window.COB`, `window.LOG` y `window.WEB` solo guardan sus datos y selectores, sus piezas comunes usan `.kit-*` y `[data-kit-ve]`, y lo que hacen distinto está en el bloque `apps:base`. Donde este documento diga `.cob-`, `.log-` o `.web-` seguido de sec, caja, mesh, mancha, velo, vidrio, etq, h2, intro, btn, link, nota, botones, grid o tarjeta, léase `.kit-`.
 
 ---
 
@@ -207,7 +207,10 @@ Regla de las dos: cada animación explica algo; todo dato de ejemplo vive dentro
 - **Marco de la página (21 dic 2026):** `assets/kit-marco.js` reúne el botón de subir, la barra de progreso, la barra de carga entre páginas y la estela del cursor (el mismo código que traen `contacto.js` y `delta.js`, que no se tocaron). Lo usa /triangular/cursos; las páginas nuevas lo cargan con defer después de `kit.js` en vez de copiar ese código.
 - **Núcleo + un archivo por efecto:** `cobranza.js` / `logistica.js` crean `window.COB` / `window.LOG` (raíz, `reducir`, `alCambiar`, `alVer`, `teclear`, `contar`, `tasa`, formatos). Cada efecto es `assets/<pagina>-<clave>.js` con `defer` después del núcleo. Kit: `window.KIT` en `assets/kit.js` y `assets/kit-<efecto>.js`.
 - **Mejora progresiva:** sin JS se lee todo (las maquetas tienen respaldo de texto o quedan `hidden`); la clase `.cob-js` / `.log-js` (kit: `.kit-js`) activa las apariciones.
-- **Movimiento reducido:** `prefers-reduced-motion` muestra el estado final (sin paralaje, sin conteos, sin manchas que flotan).
+- **Siempre animado (decisión de Ricardo, 24 dic 2026):** el sitio muestra todas las animaciones aunque el equipo pida «reducir movimiento». Se controla solo con `"SIEMPRE_ANIMADO"` en `data/mejoras.json` (`false` = se respeta la opción del equipo). Lo aplica `scripts/movimiento.js` en el build; no se edita regla por regla.
+  - Se siguen escribiendo las reglas `@media (prefers-reduced-motion: reduce)` con su estado final: son las que valen con el interruptor en `false`.
+  - Los scripts preguntan con `fvReducir()` (o `KIT.reducir` / `KIT.reducido()`), nunca con `matchMedia`. La función la escribe el build al inicio del `<head>`.
+  - Nada destella más de 3 veces por segundo, con el interruptor en cualquier posición.
 - **Pausas:** IntersectionObserver + `visibilitychange`: nada corre fuera de pantalla ni con la pestaña oculta.
 - **Cifras ficticias:** solo las escribe el JS, dentro de maquetas rotuladas; el HTML no las trae (las pruebas de precios lo vigilan).
 

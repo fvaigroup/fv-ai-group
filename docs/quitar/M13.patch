@@ -1,0 +1,271 @@
+diff --git a/hexagonal.html b/hexagonal.html
+index 9ef829e..f2fde37 100644
+--- a/hexagonal.html
++++ b/hexagonal.html
+@@ -601,32 +601,32 @@
+           <defs>
+             <linearGradient id="grad-hex" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="350" y2="310"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="1. Mercado y sector" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Mercado y sector" data-lado="0">
+             <line class="hit" x1="275" y1="50" x2="350" y2="180"/>
+             <line class="vis" x1="275" y1="50" x2="350" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="115" r="15"/><text x="312.5" y="115">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="2. Competencia" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Competencia" data-lado="1">
+             <line class="hit" x1="350" y1="180" x2="275" y2="310"/>
+             <line class="vis" x1="350" y1="180" x2="275" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="245" r="15"/><text x="312.5" y="245">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="3. Clientes y ventas" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Clientes y ventas" data-lado="2">
+             <line class="hit" x1="275" y1="310" x2="125" y2="310"/>
+             <line class="vis" x1="275" y1="310" x2="125" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="310" r="15"/><text x="200" y="310">3</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="4. Números y control" data-lado="3">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Números y control" data-lado="3">
+             <line class="hit" x1="125" y1="310" x2="50" y2="180"/>
+             <line class="vis" x1="125" y1="310" x2="50" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="245" r="15"/><text x="87.5" y="245">4</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="5. Procesos y tecnología" data-lado="4">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Procesos y tecnología" data-lado="4">
+             <line class="hit" x1="50" y1="180" x2="125" y2="50"/>
+             <line class="vis" x1="50" y1="180" x2="125" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="115" r="15"/><text x="87.5" y="115">5</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="6. Estrategia" data-lado="5">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Estrategia" data-lado="5">
+             <line class="hit" x1="125" y1="50" x2="275" y2="50"/>
+             <line class="vis" x1="125" y1="50" x2="275" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="50" r="15"/><text x="200" y="50">6</text></g>
+diff --git a/hexagonal/consultoria.html b/hexagonal/consultoria.html
+index 0ef58be..3eb7829 100644
+--- a/hexagonal/consultoria.html
++++ b/hexagonal/consultoria.html
+@@ -686,12 +686,12 @@
+             <p>La IA lee, ordena y compara; nosotros validamos cada hallazgo antes de llevarlo al plan.</p>
+             <!-- lados:inicio forma="hex" clase="cs-lados-lista" (nombres de los lados: partials/figura-hex.html, los mismos del inicio) -->
+             <ul class="cs-lados-lista">
+-              <li>1. Mercado y sector</li>
+-              <li>2. Competencia</li>
+-              <li>3. Clientes y ventas</li>
+-              <li>4. Números y control</li>
+-              <li>5. Procesos y tecnología</li>
+-              <li>6. Estrategia</li>
++              <li>Mercado y sector</li>
++              <li>Competencia</li>
++              <li>Clientes y ventas</li>
++              <li>Números y control</li>
++              <li>Procesos y tecnología</li>
++              <li>Estrategia</li>
+             </ul>
+             <!-- lados:fin -->
+           </div>
+diff --git a/index.html b/index.html
+index e4e57b6..fc7d32e 100644
+--- a/index.html
++++ b/index.html
+@@ -359,32 +359,32 @@
+           <defs>
+             <linearGradient id="grad-hex" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="350" y2="310"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="1. Mercado y sector" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Mercado y sector" data-lado="0">
+             <line class="hit" x1="275" y1="50" x2="350" y2="180"/>
+             <line class="vis" x1="275" y1="50" x2="350" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="115" r="15"/><text x="312.5" y="115">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="2. Competencia" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Competencia" data-lado="1">
+             <line class="hit" x1="350" y1="180" x2="275" y2="310"/>
+             <line class="vis" x1="350" y1="180" x2="275" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="245" r="15"/><text x="312.5" y="245">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="3. Clientes y ventas" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Clientes y ventas" data-lado="2">
+             <line class="hit" x1="275" y1="310" x2="125" y2="310"/>
+             <line class="vis" x1="275" y1="310" x2="125" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="310" r="15"/><text x="200" y="310">3</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="4. Números y control" data-lado="3">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Números y control" data-lado="3">
+             <line class="hit" x1="125" y1="310" x2="50" y2="180"/>
+             <line class="vis" x1="125" y1="310" x2="50" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="245" r="15"/><text x="87.5" y="245">4</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="5. Procesos y tecnología" data-lado="4">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Procesos y tecnología" data-lado="4">
+             <line class="hit" x1="50" y1="180" x2="125" y2="50"/>
+             <line class="vis" x1="50" y1="180" x2="125" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="115" r="15"/><text x="87.5" y="115">5</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="6. Estrategia" data-lado="5">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Estrategia" data-lado="5">
+             <line class="hit" x1="125" y1="50" x2="275" y2="50"/>
+             <line class="vis" x1="125" y1="50" x2="275" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="50" r="15"/><text x="200" y="50">6</text></g>
+@@ -471,17 +471,17 @@
+           <defs>
+             <linearGradient id="grad-tri" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="350" y2="300"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="1. Delta" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Delta" data-lado="0">
+             <line class="hit" x1="200" y1="40" x2="350" y2="300"/>
+             <line class="vis" x1="200" y1="40" x2="350" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="275" cy="170" r="15"/><text x="275" y="170">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="2. Páginas web" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Páginas web" data-lado="1">
+             <line class="hit" x1="350" y1="300" x2="50" y2="300"/>
+             <line class="vis" x1="350" y1="300" x2="50" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="300" r="15"/><text x="200" y="300">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="3. Cursos" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Cursos" data-lado="2">
+             <line class="hit" x1="50" y1="300" x2="200" y2="40"/>
+             <line class="vis" x1="50" y1="300" x2="200" y2="40" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="125" cy="170" r="15"/><text x="125" y="170">3</text></g>
+diff --git a/partials/figura-hex.html b/partials/figura-hex.html
+index 6205faa..855f62e 100644
+--- a/partials/figura-hex.html
++++ b/partials/figura-hex.html
+@@ -2,32 +2,32 @@
+           <defs>
+             <linearGradient id="grad-hex" gradientUnits="userSpaceOnUse" x1="50" y1="50" x2="350" y2="310"><stop offset="0" stop-color="#00FFFF"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FF8C00"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="1. Mercado y sector" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Mercado y sector" data-lado="0">
+             <line class="hit" x1="275" y1="50" x2="350" y2="180"/>
+             <line class="vis" x1="275" y1="50" x2="350" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="115" r="15"/><text x="312.5" y="115">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="2. Competencia" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Competencia" data-lado="1">
+             <line class="hit" x1="350" y1="180" x2="275" y2="310"/>
+             <line class="vis" x1="350" y1="180" x2="275" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="312.5" cy="245" r="15"/><text x="312.5" y="245">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="3. Clientes y ventas" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Clientes y ventas" data-lado="2">
+             <line class="hit" x1="275" y1="310" x2="125" y2="310"/>
+             <line class="vis" x1="275" y1="310" x2="125" y2="310" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="310" r="15"/><text x="200" y="310">3</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="4. Números y control" data-lado="3">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Números y control" data-lado="3">
+             <line class="hit" x1="125" y1="310" x2="50" y2="180"/>
+             <line class="vis" x1="125" y1="310" x2="50" y2="180" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="245" r="15"/><text x="87.5" y="245">4</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="5. Procesos y tecnología" data-lado="4">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Procesos y tecnología" data-lado="4">
+             <line class="hit" x1="50" y1="180" x2="125" y2="50"/>
+             <line class="vis" x1="50" y1="180" x2="125" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="87.5" cy="115" r="15"/><text x="87.5" y="115">5</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="6. Estrategia" data-lado="5">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-hex" aria-label="Estrategia" data-lado="5">
+             <line class="hit" x1="125" y1="50" x2="275" y2="50"/>
+             <line class="vis" x1="125" y1="50" x2="275" y2="50" stroke="url(#grad-hex)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="50" r="15"/><text x="200" y="50">6</text></g>
+diff --git a/partials/figura-tri.html b/partials/figura-tri.html
+index 475f5e3..e7a5c61 100644
+--- a/partials/figura-tri.html
++++ b/partials/figura-tri.html
+@@ -2,17 +2,17 @@
+           <defs>
+             <linearGradient id="grad-tri" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="350" y2="300"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="1. Delta" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Delta" data-lado="0">
+             <line class="hit" x1="200" y1="40" x2="350" y2="300"/>
+             <line class="vis" x1="200" y1="40" x2="350" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="275" cy="170" r="15"/><text x="275" y="170">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="2. Páginas web" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Páginas web" data-lado="1">
+             <line class="hit" x1="350" y1="300" x2="50" y2="300"/>
+             <line class="vis" x1="350" y1="300" x2="50" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="300" r="15"/><text x="200" y="300">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="3. Cursos" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Cursos" data-lado="2">
+             <line class="hit" x1="50" y1="300" x2="200" y2="40"/>
+             <line class="vis" x1="50" y1="300" x2="200" y2="40" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="125" cy="170" r="15"/><text x="125" y="170">3</text></g>
+diff --git a/tests/consultoria.test.js b/tests/consultoria.test.js
+index 718e1ce..c5ecb3e 100644
+--- a/tests/consultoria.test.js
++++ b/tests/consultoria.test.js
+@@ -27,7 +27,7 @@ const css = leer('src/tailwind.css');
+ const bloque = (css.match(/\/\* ===== consultoria:base ===== \*\/([\s\S]*?)\/\* ===== \/consultoria:base ===== \*\//) || [])[1] || '';
+ 
+ // ---------- 1) los 6 lados: los del sitio (partials/figura-hex.html), en el mismo orden ----------
+-const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="\d\. ([^"]+)" data-lado="\d"/g)].map(m => m[1]);
++const lados = [...leer('partials/figura-hex.html').matchAll(/aria-label="([^"]+)" data-lado="\d"/g)].map(m => m[1]);
+ igual(C.LADOS.map(l => l.nombre), lados, 'los 6 lados con los nombres del sitio');
+ const NOMBRE = {}; C.LADOS.forEach(l => { NOMBRE[l.id] = l.nombre; });
+ 
+diff --git a/tests/hexagonal.test.js b/tests/hexagonal.test.js
+index 41cc482..a27608d 100644
+--- a/tests/hexagonal.test.js
++++ b/tests/hexagonal.test.js
+@@ -77,7 +77,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   const parcial = leer('partials/figura-hex.html').trim();
+   ok(p.main.includes(parcial) && /<!-- figura:inicio forma="hex"/.test(p.main), 'hexagonal: el hexágono es el mismo del inicio (partials/figura-hex.html)');
+   ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'].forEach((l, i) =>
+-    ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
++    ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'hexagonal: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+   ok(/abrir: 0/.test(leer('assets/hexagonal.js')), 'hexagonal: el lado 1 abierto al cargar');
+   // scripts: solo los que usa, con defer y en orden; nada de fx*
+   ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-antes', 'kit-tiempo', 'kit-tablero', 'figuras', 'hexagonal', 'hexagonal-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
+@@ -157,7 +157,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
+   [/\bToque\b/, /\b[Ss]u negocio\b/, /\bSu página\b/].forEach(re => ok(!re.test(p.txt), 'triangular: el triángulo sin «usted» (' + re.source + ')'));
+   const inicioTri = plano(leer('index.html'));
+   ok(inicioTri.includes('Apps para su negocio:') && inicioTri.includes('Su página lista para vender'), 'inicio: el triángulo sigue en «usted», como se dictó');
+-  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
++  ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
+   ok(/abrir: 0/.test(js) && /alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js), 'triangular: lado 1 abierto; al tocar un lado baja a su sección');
+   ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
+   ['triangular_delta', 'triangular_cursos'].forEach(e => ok(new RegExp('<div class="kit-botones mt-7">\\s*<a [^>]*class="kit-btn-sec" data-evento="' + e + '"').test(p.main), 'triangular: el botón ' + e + ' va separado de la tarjeta de arriba (28 px)'));
+diff --git a/tests/inicio.test.js b/tests/inicio.test.js
+index 3cf0546..aeafbf7 100644
+--- a/tests/inicio.test.js
++++ b/tests/inicio.test.js
+@@ -96,7 +96,7 @@ ok(texto(lineas).includes('DOS LÍNEAS · UNA FORMA DE TRABAJAR') && /Elija el c
+ const ESPERADOS = { hex: ['Mercado y sector', 'Competencia', 'Clientes y ventas', 'Números y control', 'Procesos y tecnología', 'Estrategia'], tri: ['Delta', 'Páginas web', 'Cursos'] };
+ figs.forEach(f => {
+   const lados = [...f.html.matchAll(/<g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-\w+" aria-label="([^"]+)" data-lado="(\d)">/g)].map(m => m[1]);
+-  ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k].map((x, i) => (i + 1) + '. ' + x)), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
++  ok(JSON.stringify(lados) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: lados de la figura, en orden (${lados.join(' | ')})`);
+   const lista = [...f.html.matchAll(/<button type="button" class="ini-lado-btn"[^>]*><span class="ini-lado-n" aria-hidden="true">\d<\/span><span>([^<]+)<\/span>/g)].map(m => decodificar(m[1]));
+   ok(JSON.stringify(lista) === JSON.stringify(ESPERADOS[f.k]), `${f.k}: la lista de respaldo (sin JS y lectores de pantalla) trae los mismos lados`);
+   ok(/<linearGradient id="grad-\w+" gradientUnits="userSpaceOnUse" x1="\d+" y1="\d+" x2="\d+" y2="\d+">/.test(f.html), `${f.k}: el degradado es userSpaceOnUse con coordenadas absolutas (si no, los lados horizontales desaparecen)`);
+diff --git a/triangular.html b/triangular.html
+index c77046b..13555a5 100644
+--- a/triangular.html
++++ b/triangular.html
+@@ -585,17 +585,17 @@
+           <defs>
+             <linearGradient id="grad-tri" gradientUnits="userSpaceOnUse" x1="50" y1="40" x2="350" y2="300"><stop offset="0" stop-color="#4ade80"/><stop offset="1" stop-color="#a855f7"/></linearGradient>
+           </defs>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="1. Delta" data-lado="0">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Delta" data-lado="0">
+             <line class="hit" x1="200" y1="40" x2="350" y2="300"/>
+             <line class="vis" x1="200" y1="40" x2="350" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="275" cy="170" r="15"/><text x="275" y="170">1</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="2. Páginas web" data-lado="1">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Páginas web" data-lado="1">
+             <line class="hit" x1="350" y1="300" x2="50" y2="300"/>
+             <line class="vis" x1="350" y1="300" x2="50" y2="300" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="200" cy="300" r="15"/><text x="200" y="300">2</text></g>
+           </g>
+-          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="3. Cursos" data-lado="2">
++          <g class="ini-lado-svg" role="button" tabindex="0" aria-pressed="false" aria-controls="tarj-tri" aria-label="Cursos" data-lado="2">
+             <line class="hit" x1="50" y1="300" x2="200" y2="40"/>
+             <line class="vis" x1="50" y1="300" x2="200" y2="40" stroke="url(#grad-tri)"/>
+             <g class="num" aria-hidden="true"><circle cx="125" cy="170" r="15"/><text x="125" y="170">3</text></g>

@@ -35,7 +35,6 @@ const PAGINAS_ESTATICAS = [
   ['/triangular/delta/logistica', '0.7', 'monthly'],
   ['/hexagonal/consultoria', '0.7', 'monthly'],
   ['/hexagonal/capacitacion', '0.7', 'monthly'],
-  ['/delta-app', '0.7', 'monthly'],
   ['/triangular/cursos', '0.7', 'monthly'],
   ['/triangular/cursos/finanzas-con-ia', '0.7', 'monthly'],
   ['/club', '0.6', 'monthly'],

@@ -57,10 +57,11 @@ const ld = [...head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/
 const about = ld.find(x => x['@type'] === 'AboutPage');
 ok(about && about.mainEntity && /F&V/.test(JSON.stringify(about)), 'nosotros: JSON-LD AboutPage');
 ok(!ld.some(x => x['@type'] === 'FAQPage'), 'nosotros: sin FAQPage (la página no tiene preguntas)');
-ok(/Ricardo Freitas/.test(JSON.stringify(about)) && /Cristhian Vargas/.test(JSON.stringify(about)), 'nosotros: el JSON-LD nombra a los dos socios');
+ok(/Ricardo Freites/.test(JSON.stringify(about)) && /Cristhian Vargas/.test(JSON.stringify(about)), 'nosotros: el JSON-LD nombra a los dos socios');
 
 // ---------- secciones en orden
-const SECCIONES = ['portada', 'esencial', 'equipo', 'proceso', 'antes-despues', 'diferencial', 'historia', 'ubicacion', 'cierre'];
+const M27 = require('../scripts/mejoras').leerInterruptores().M27; // comparador (false) o «un solo equipo» (true)
+const SECCIONES = ['portada', 'esencial', 'equipo', 'proceso', M27 ? 'un-equipo' : 'antes-despues', 'diferencial', 'historia', 'ubicacion', 'cierre'];
 const pos = SECCIONES.map(id => main.indexOf('<section id="' + id + '"'));
 ok(pos.every(p => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), 'nosotros: secciones en orden ' + SECCIONES.join(', '));
 
@@ -71,7 +72,7 @@ ok(pos.every(p => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), 'no
   'Consultoría estratégica de IA, automatización e ingeniería web para empresas que exigen resultados medibles.',
   'Agende su diagnóstico gratis',
   'Dos socios, un mismo estándar en cada proyecto. Quienes fundamos F&V somos quienes lideramos su solución.',
-  'Ricardo Freitas', 'Fundador · Dirección técnica y finanzas',
+  'Ricardo Freites', 'Fundador · Dirección técnica y finanzas',
   'Dirige la arquitectura técnica, la ingeniería de IA y la estructura financiera de cada proyecto. Su obsesión: que cada implementación entregue resultados medibles, estables y sin fricción.',
   'Cristhian Vargas', 'Socio · Marketing, diseño y legal',
   'Lidera la dirección visual, la experiencia de usuario, la estrategia comercial y los marcos legales. Se asegura de que cada solución sea clara, cumpla lo prometido y eleve el valor percibido del negocio.',
@@ -81,14 +82,14 @@ ok(pos.every(p => p >= 0) && pos.every((p, i) => i === 0 || p > pos[i - 1]), 'no
   'Supervisión humana, siempre', 'La IA potencia la velocidad, pero el criterio es humano. Validamos cada flujo y cada número antes de entregar.',
   'Resultados verificables', 'Cero promesas vacías. Cada ahorro de tiempo y de recursos se mide y se demuestra con datos.',
   'Torre Trébol', 'estacionamiento gratuito', 'Valencia 2001, Carabobo, Venezuela',
-  'Con varios proveedores', 'Con un solo equipo',
+  ...(M27 ? ['Un solo responsable por el resultado.'] : ['Con varios proveedores', 'Con un solo equipo']),
   'Diagnóstico', 'Arquitectura', 'Implementación', 'Soporte continuo',
   'Escribir por WhatsApp'
 ].forEach(t => ok(txt.includes(t), 'nosotros: texto «' + t.slice(0, 60) + '»'));
 ok(/<span class="kit-marca kit-grad"[^>]*>F&amp;V<\/span>/.test(main), 'nosotros: palabra gigante «F&V» en el hero');
 ok(/href="\/contacto#agenda"/.test(main) && /href="https:\/\/wa\.me\/584244125386\?text=/.test(main), 'nosotros: diagnóstico en /contacto#agenda y WhatsApp del sitio');
 ok(/maps\.app\.goo\.gl/.test(main) && /target="_blank" rel="noopener"/.test(main), 'nosotros: enlace a Google Maps');
-ok(/<!-- PENDIENTE: historia real/.test(html), 'nosotros: se mantiene el aviso PENDIENTE de la historia');
+// M14: la nota interna PENDIENTE se quitó por pedido de Ricardo (la historia queda con su texto)
 
 // ---------- lo esencial: 2 · 1 · 0 · 30
 const cuentas = [...main.matchAll(/data-kit-cuenta="(\d+)"/g)].map(m => m[1]).join(',');
@@ -102,7 +103,7 @@ ok(volteos.every(v => /<button type="button" class="kit-volteo-btn" data-kit-vol
 // ---------- proceso, comparador, por qué, mapa
 ok((main.match(/class="kit-tiempo-paso"/g) || []).length === 4 && /data-kit-tiempo/.test(main), 'nosotros: línea de tiempo con 4 etapas');
 ok((main.match(/class="nos-quien"/g) || []).length === 4, 'nosotros: en cada etapa se dice qué hace cada socio');
-ok(/<input type="range" class="kit-antes-rango"[^>]*aria-label="[^"]+"[^>]*data-kit-antes-rango>/.test(main), 'nosotros: comparador sobre un input range con nombre accesible');
+ok(M27 || /<input type="range" class="kit-antes-rango"[^>]*aria-label="[^"]+"[^>]*data-kit-antes-rango>/.test(main), 'nosotros: comparador sobre un input range con nombre accesible');
 ok(/data-kit-escena-grupo/.test(main) && (main.match(/class="nos-demo nos-demo-\w+ kit-maqueta" aria-hidden="true" data-kit-escena/g) || []).length === 4, 'nosotros: las 4 razones con su demo (una animación a la vez)');
 ok(/class="nos-mapa kit-vidrio" aria-hidden="true" data-kit-escena/.test(main) && /Mapa ilustrativo, no a escala/.test(main), 'nosotros: mapa ilustrado (visible sin JS) y aviso «no a escala»');
 ok((main.match(/Ejemplo ilustrativo/g) || []).length >= 2, 'nosotros: las maquetas dicen «Ejemplo ilustrativo»');
@@ -113,7 +114,7 @@ ok(!/id="mapa-embed"|<iframe/.test(main), 'nosotros: sin iframe de Google Maps (
 ok((main.match(/data-evento="/g) || []).length >= 6 && /data-cta="nosotros_portada"/.test(main) && /data-product="diagnostico"/.test(main), 'nosotros: atributos de medición (data-evento, data-cta, data-product)');
 
 // ---------- scripts: solo los efectos que usa, con defer y el núcleo primero
-const JS = ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-volteo', 'kit-tiempo', 'kit-antes', 'nosotros'];
+const JS = ['kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-volteo', 'kit-tiempo', ...(M27 ? [] : ['kit-antes']), 'nosotros'];
 const orden = JS.map(k => html.indexOf('<script defer src="/assets/' + k + '.js"></script>'));
 ok(orden.every(i => i > 0) && orden.every((v, i) => i === 0 || v > orden[i - 1]), 'nosotros: scripts del kit con defer y el núcleo primero');
 ok(!/assets\/(fx[.-]|kit-pestanas|kit-tablero|bcv)/.test(html), 'nosotros: no carga efectos que no usa');

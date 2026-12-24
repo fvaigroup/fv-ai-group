@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+<script>function fvReducir(){return false}</script>
 <!-- Google Analytics y Clarity: se cargan tras el primer toque/scroll o a los 8 s de cargada la página, para no frenar el primer pintado -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -21,28 +22,34 @@
 </script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cont App: tu contabilidad sale sola | F&amp;V AI Group</title>
+<script>document.documentElement.classList.add('kit-js')</script>
+<title>App de contabilidad por WhatsApp: Cont App | F&amp;V AI Group</title>
 <meta name="description" content="Cont App: manda la foto de tus facturas por WhatsApp, registra tus ventas y cobros y ve cuánto ganas en dólares. Próximamente.">
 <link rel="canonical" href="https://www.fvaigroup.com/triangular/cont-app">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="F&V AI Group">
 <meta property="og:locale" content="es_VE">
-<meta property="og:title" content="Cont App: tu contabilidad sale sola | F&amp;V AI Group">
+<meta property="og:title" content="App de contabilidad por WhatsApp: Cont App | F&amp;V AI Group">
 <meta property="og:description" content="Cont App: manda la foto de tus facturas por WhatsApp, registra tus ventas y cobros y ve cuánto ganas en dólares. Próximamente.">
 <meta property="og:url" content="https://www.fvaigroup.com/triangular/cont-app">
-<meta property="og:image" content="https://www.fvaigroup.com/assets/og-image.png">
+<meta property="og:image" content="https://www.fvaigroup.com/assets/compartir/cont-app.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Cont App: tu contabilidad sale sola | F&amp;V AI Group">
+<meta name="twitter:title" content="App de contabilidad por WhatsApp: Cont App | F&amp;V AI Group">
 <meta name="twitter:description" content="Cont App: manda la foto de tus facturas por WhatsApp, registra tus ventas y cobros y ve cuánto ganas en dólares. Próximamente.">
-<meta name="twitter:image" content="https://www.fvaigroup.com/assets/og-image.png">
+
+<meta name="twitter:image" content="https://www.fvaigroup.com/assets/compartir/cont-app.jpg">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="/assets/favicon-64.png">
-<link rel="stylesheet" href="/assets/css/tailwind.css">
+<link rel="stylesheet" href="/assets/css/p/triangular-cont-app.css">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9TR_V.woff2" crossorigin>
+<style>@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:block;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9Qx_VIKg.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:block;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIbaomQNQcsA88c7O9yZ4KMCoOg4IA6-91aHEjcWuA_KUn9TR_V.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+</style>
 <style>/* Space Grotesk y Geist (Google Fonts), incluidas en la página y precargadas: sin pedir CSS aparte y sin saltos de diseño */
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:block;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2) format('woff2');unicode-range:U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF}
 @font-face{font-family:'Geist';font-style:normal;font-weight:300 800;font-display:block;src:url(https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2) format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
@@ -67,8 +74,8 @@
   .grain { background-image: radial-gradient(#ffffff08 1px, transparent 1px); background-size: 28px 28px; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
   .reveal.is-in { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
-  @media (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
   @keyframes hexspin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
   .hex-spin { animation: hexspin 40s linear infinite; }
   @keyframes floaty { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
@@ -139,7 +146,7 @@
     animation: shimmerMove 7s ease-in-out infinite;
   }
   @keyframes shimmerMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  @media (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
 
   /* ---- Texto neón sólido ---- */
   .text-neon-orange { color: #FF8C00 !important; text-shadow: 0 0 8px rgba(255,140,0,0.65), 0 0 18px rgba(255,69,0,0.45); }
@@ -173,7 +180,7 @@
 
   /* ---- Transición compartida del logo entre páginas (View Transitions API) ---- */
   #site-header a.site-logo-link { view-transition-name: site-logo; }
-  @media (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
 
   /* ---- Fondo de constelación (canvas) ---- */
   #constellation-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; }
@@ -258,6 +265,57 @@
   #search-hint-row { display: flex; gap: 14px; padding: 10px 18px; border-top: 1px solid #1F232B; font-size: 11px; color: #475569; font-family: 'Space Grotesk', sans-serif; }
   #search-hint-row kbd { background: rgba(255,255,255,0.06); padding: 1px 5px; border-radius: 4px; border: 1px solid rgba(255,255,255,0.08); }
 </style>
+<!-- M10: datos para Google (sin precio, disponibilidad ni calificaciones) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Cont App",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://www.fvaigroup.com/triangular/cont-app",
+      "description": "Cont App: manda la foto de tus facturas por WhatsApp, registra tus ventas y cobros y ve cuánto ganas en dólares. Próximamente.",
+      "inLanguage": "es-VE",
+      "provider": {
+        "@type": "Organization",
+        "name": "F&V AI Group",
+        "url": "https://www.fvaigroup.com/"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.fvaigroup.com/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Triangular",
+          "item": "https://www.fvaigroup.com/triangular"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Delta",
+          "item": "https://www.fvaigroup.com/triangular/delta"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "Cont App",
+          "item": "https://www.fvaigroup.com/triangular/cont-app"
+        }
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body class="bg-fv-black text-slate-300 font-sans antialiased">
 <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
@@ -273,6 +331,9 @@
 
 <!-- ============ HEADER ============ -->
 <!-- header:inicio activo="triangular" hijo="si" wa="Hola F&V, tengo una consulta" -->
+<!-- mejora:inicio id="M33" pieza="fondo" -->
+<div class="m33" aria-hidden="true"><div class="m33-hex"><i></i><i></i></div><div class="m33-tri"><i></i><i></i></div></div>
+<!-- mejora:fin -->
 <header id="site-header" class="fixed w-full top-0 z-50 bg-black/70 backdrop-blur-md border-b border-white/5 transition-all duration-300">
   <div class="max-w-7xl mx-auto px-6 lg:px-8">
     <div class="flex justify-between items-center h-[76px]">
@@ -320,31 +381,79 @@
 <div id="scroll-progress"></div>
 
 
-<main id="main-content" class="linea-tri">
+<main id="main-content" class="kit linea-tri" data-kit>
 
-<!-- ============ PRODUCTO ============ -->
-<section class="relative pt-40 pb-24 overflow-hidden border-b border-white/5">
-  <div class="absolute inset-0 grain opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_0%,transparent_65%)]"></div>
-  <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-fv-triPurple/10 rounded-full blur-[140px] pointer-events-none translate-x-1/4 -translate-y-1/3" aria-hidden="true"></div>
-  <div class="max-w-4xl mx-auto px-6 lg:px-8 relative z-10">
-    <p class="mb-5"><span class="tri-etq tri-etq-pronto">Próximamente</span></p>
-    <h1 class="font-sans text-4xl sm:text-5xl font-extrabold text-white leading-tight tracking-tight mb-5 text-balance">Cont App</h1>
-    <p class="text-xl sm:text-2xl text-slate-300 leading-relaxed max-w-2xl mb-12">Tu contabilidad sale sola.</p>
+<!-- ============ PORTADA ============ -->
+<section id="portada" class="kit-hero" aria-labelledby="ap-h1">
+  <div class="kit-mesh" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.18"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.1"></span><span class="kit-velo"></span></div>
+  <div class="kit-caja kit-hero-grid">
+    <div>
+      <p class="kit-etq">Próximamente</p>
+      <h1 id="ap-h1" class="kit-h1"><span class="kit-marca kit-grad" style="--kit-letras:8">Cont App</span><span class="kit-titular">Tu contabilidad sale sola.</span></h1>
+      <p class="kit-lead">Manda la foto de tus facturas por WhatsApp. Cont App la lee y la registra por ti.</p>
+      <div class="kit-botones">
+        <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20saber%20de%20Cont%20App" target="_blank" rel="noopener" data-evento="triangular_cont_app_whatsapp" data-cta="triangular_producto" data-product="cont-app" class="kit-btn">Avísame cuando esté listo</a>
+        <a href="/triangular/delta" data-evento="triangular_cont_app_volver" class="kit-link">Ver las apps de Delta</a>
+      </div>
+    </div>
+    <div class="kit-escena-col">
+      <div class="ap-escena ca-esc" role="img" aria-label="Una factura en foto pasa por un escáner y sale registrada en el libro de compras">
+        <div class="ca-fac"><b>FACTURA</b><s></s><s></s><s class="c"></s><s></s><s class="c"></s><small>Foto por WhatsApp</small></div>
+        <div class="ca-lente"><i></i></div>
+        <ul class="ca-reg"><li><span>Proveedor</span><b>Comercial Ejemplo</b></li><li><span>Fecha</span><b>Hoy</b></li><li><span>Tipo</span><b>Compra</b></li><li class="ok"><span>Libro de compras</span><b>Registrada ✓</b></li></ul>
+      </div>
+      <p class="kit-aviso-ej">Ejemplo ilustrativo. Cont App todavía no está disponible.</p>
+    </div>
+  </div>
+</section>
 
-    <h2 class="font-sans text-xl sm:text-2xl font-semibold text-white mb-6 tracking-tight">Qué hace</h2>
-    <ul class="space-y-4 mb-10">
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Manda la foto de tus facturas por WhatsApp.</li>
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Registra tus ventas y tus cobros.</li>
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Ve cuánto ganas en dólares.</li>
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Tu contador recibe los libros listos.</li>
-      <li class="tri-beneficio"><span class="tri-check" aria-hidden="true"></span>Si eres contador, lleva todas tus empresas en un solo panel.</li>
+<!-- ============ QUÉ HACE ============ -->
+<section id="que-hace" class="kit-sec kit-sec-alt scroll-mt-28" aria-labelledby="ap-hace-t">
+  <div class="kit-caja">
+    <p class="kit-etq">Qué hace</p>
+    <h2 id="ap-hace-t" class="kit-h2">Tres cosas que <span class="kit-grad">dejas de hacer a mano.</span></h2>
+    <p class="kit-intro">Tú sigues vendiendo. Los números se ordenan mientras tanto.</p>
+    <ul class="kit-grid kit-grid-3">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <div class="ap-mini" aria-hidden="true"><p>Venta de hoy<span class="kit-pill">Registrada</span></p><p>Cobro por Pago Móvil<span class="kit-pill">Registrado</span></p><p>Venta a crédito<span class="kit-pill kit-pill-2">Por cobrar</span></p></div>
+        <h3>Registra tus ventas y tus cobros</h3>
+        <p>Lo que vendiste, lo que te pagaron y lo que falta por cobrar.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <div class="ap-mini" aria-hidden="true"><span class="ap-barra ap-barra-2">Vendiste<i style="--w:100%"></i></span><span class="ap-barra ap-barra-2">Gastaste<i style="--w:64%"></i></span><span class="ap-barra">Ganaste<i style="--w:36%"></i></span></div>
+        <h3>Ve cuánto ganas en dólares</h3>
+        <p>Lo que queda después de restar los gastos, no solo lo que entró.</p>
+      </li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve>
+        <div class="ap-mini" aria-hidden="true"><p>Libro de ventas<span class="kit-pill">Listo</span></p><p>Libro de compras<span class="kit-pill">Listo</span></p><p>Enviado a tu contador<span class="kit-pill">✓</span></p></div>
+        <h3>Tu contador recibe los libros listos</h3>
+        <p>Sin cajas de facturas a fin de mes.</p>
+      </li>
     </ul>
+    <p class="kit-aviso-ej">Ejemplos ilustrativos con datos ficticios.</p>
+  </div>
+</section>
 
-    <p class="text-lg text-slate-300 mb-10"><span class="font-head text-sm uppercase tracking-wider text-slate-400">Para quién es</span><br>Para dueños de negocio y para contadores.</p>
+<!-- ============ PARA QUIÉN ============ -->
+<section id="para-quien" class="kit-sec scroll-mt-28" aria-labelledby="ap-quien-t">
+  <div class="kit-caja">
+    <p class="kit-etq">Para quién es</p>
+    <h2 id="ap-quien-t" class="kit-h2">Para el dueño <span class="kit-grad">y para su contador.</span></h2>
+    <ul class="kit-grid kit-grid-2">
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve><h3>Dueños de negocio</h3><p>Mandas la foto, ves tu ganancia y le entregas todo ordenado a tu contador.</p></li>
+      <li class="kit-tarjeta kit-vidrio" data-kit-ve><h3>Contadores</h3><p>Llevas todas tus empresas en un solo panel.</p></li>
+    </ul>
+  </div>
+</section>
 
-    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
-      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20saber%20de%20Cont%20App" target="_blank" rel="noopener" data-evento="triangular_cont_app_whatsapp" data-cta="triangular_producto" data-product="cont-app" class="btn-linea estado-interactivo inline-flex justify-center items-center min-h-[52px] px-7 py-3.5 font-head font-semibold rounded-xl">Avísame cuando esté listo</a>
-      <a href="/triangular#productos" data-evento="triangular_cont_app_volver" class="tri-volver">Ver todos los productos</a>
+<!-- ============ CIERRE ============ -->
+<section id="cierre" class="kit-cierre" aria-labelledby="ap-cierre-t">
+  <div class="kit-mesh" aria-hidden="true"><span class="kit-mancha kit-mancha-1" data-paralaje="0.14"></span><span class="kit-mancha kit-mancha-2" data-paralaje="0.22"></span></div>
+  <div class="kit-caja">
+    <h2 id="ap-cierre-t" class="kit-h2">¿Quieres ser de los primeros <span class="kit-grad">en usarla?</span></h2>
+    <p class="kit-intro">Escríbenos y te avisamos por WhatsApp.</p>
+    <div class="kit-botones kit-botones-centro">
+      <a href="https://wa.me/584244125386?text=Hola%20F%26V%2C%20quiero%20saber%20de%20Cont%20App" target="_blank" rel="noopener" data-evento="triangular_cont_app_whatsapp" data-cta="cont_app_cierre" data-product="cont-app" class="kit-btn">Avísame cuando esté listo</a>
     </div>
   </div>
 </section>
@@ -354,14 +463,14 @@
 <!-- footer:inicio -->
 <footer class="bg-black border-t border-white/5">
   <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-3">
+    <div data-pie-columnas class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-6 lg:gap-x-10 gap-y-10">
+      <div class="col-span-2 md:col-span-3 lg:col-span-1">
         <a href="/" class="inline-flex items-center gap-2.5 min-h-[44px] mb-3">
           <img src="/assets/logo-mark-hex.webp" width="500" height="500" alt="" aria-hidden="true" class="h-8 w-8" loading="lazy" decoding="async">
           <span class="font-sans font-semibold tracking-wide text-white text-lg">F&V AI GROUP</span>
         </a>
-        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mb-6">Automatización, IA y páginas web para negocios y empresas de Venezuela, con precios claros en dólares.</p>
-        <div class="flex items-center gap-3 mb-8">
+        <p class="text-sm text-slate-400 leading-relaxed max-w-xs mb-6">Inteligencia de negocios, apps y páginas web para empresas y negocios de Venezuela.</p>
+        <div class="flex items-center gap-3">
           <a href="https://wa.me/584244125386" target="_blank" rel="noopener" aria-label="WhatsApp: +58 424 412 5386" title="+58 424 412 5386" class="w-11 h-11 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center hover:border-fv-cyan/50 hover:bg-fv-cyan/10 transition-colors">
             <svg class="w-4 h-4 text-slate-300" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 6.32A7.85 7.85 0 0012.05 4a7.94 7.94 0 00-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 003.85 1h.01a7.94 7.94 0 007.94-7.94 7.87 7.87 0 00-2.4-5.64zm-5.55 12.2h-.01a6.6 6.6 0 01-3.36-.92l-.24-.14-2.5.65.66-2.43-.16-.25a6.6 6.6 0 01-1.02-3.52 6.62 6.62 0 016.63-6.62 6.58 6.58 0 014.68 1.95 6.58 6.58 0 011.94 4.68 6.62 6.62 0 01-6.62 6.6zm3.63-4.95c-.2-.1-1.17-.58-1.35-.64-.18-.07-.31-.1-.45.1-.13.2-.51.64-.62.77-.11.13-.23.14-.42.05-.2-.1-.83-.31-1.58-.98-.58-.52-.98-1.16-1.09-1.36-.11-.2-.01-.3.09-.4.09-.09.2-.23.3-.35.1-.11.13-.2.2-.32.06-.13.03-.24-.02-.34-.05-.1-.45-1.08-.61-1.48-.16-.39-.33-.33-.45-.34-.12 0-.25-.01-.38-.01-.13 0-.35.05-.53.24-.18.2-.7.68-.7 1.66s.72 1.93.82 2.06c.1.13 1.4 2.15 3.41 3.01.48.2.85.33 1.14.42.48.15.91.13 1.26.08.38-.06 1.17-.48 1.34-.94.16-.46.16-.86.11-.94-.05-.09-.18-.14-.38-.24z"/></svg>
           </a>
@@ -372,26 +481,37 @@
             <svg class="w-4 h-4 text-slate-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke-width="1.5"/><circle cx="12" cy="12" r="3.2" stroke-width="1.5"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
           </a>
         </div>
-        <h3 class="font-head text-fv-cyan text-xs font-semibold uppercase tracking-wider mb-3">Contacto</h3>
+      </div>
+
+      <div>
+        <h3 class="font-head text-fv-cyan text-xs font-semibold uppercase tracking-wider mb-1"><a href="/hexagonal" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Hexagonal</a></h3>
         <ul class="text-sm text-slate-400">
-          <li><a href="mailto:contacto@fvaigroup.com" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">contacto@fvaigroup.com</span></a></li>
-          <li><a href="https://wa.me/584244125386" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">+58 424 412 5386</span></a></li>
-          <li><a href="https://instagram.com/fvaigroup" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">@fvaigroup</span></a></li>
-          <li class="pt-1 text-slate-400">Valencia, Carabobo, Venezuela</li>
-          <li class="text-slate-400">Lun–vie, 9:00 a.m.–5:00 p.m.</li>
-          <li class="text-slate-400">Respondemos el mismo día (lun–vie, 9:00 a 17:00)</li>
+          <li><a href="/hexagonal/consultoria" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Consultoría</span></a></li>
+          <li><a href="/hexagonal/capacitacion" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Capacitación</span></a></li>
+          <li><a href="/contacto#agenda" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Diagnóstico gratis de 30 minutos</span></a></li>
         </ul>
       </div>
 
-      <div data-pie-columnas class="lg:col-span-9 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-2 gap-x-6 gap-y-10">
-        <div>
-          <h3 class="font-head text-slate-200 text-xs font-semibold uppercase tracking-wider mb-3">Empresa</h3>
-          <ul class="text-sm text-slate-400">
-            <li><a href="/nosotros" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">Nosotros</span></a></li>
-            <li><a href="/contacto" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline">Contacto</span></a></li>
-            <li><a href="/contacto#agenda" class="inline-flex items-center justify-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Consulta gratis de 30 min</span></a></li>
-          </ul>
-        </div>
+      <div>
+        <h3 class="font-head text-fv-triGreen text-xs font-semibold uppercase tracking-wider mb-1"><a href="/triangular" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Triangular</a></h3>
+        <ul class="text-sm text-slate-400">
+          <li><a href="/triangular/delta" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Delta</span></a></li>
+          <li><a href="/triangular/delta/logistica" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Delta Logística</span></a></li>
+          <li><a href="/triangular/cobranza" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Cobranza</span></a></li>
+          <li><a href="/triangular/paginas-web" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Páginas web</span></a></li>
+          <li><a href="/triangular/cursos" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Cursos</span></a></li>
+        </ul>
+      </div>
+
+      <div class="col-span-2 md:col-span-1">
+        <h3 class="font-head text-slate-200 text-xs font-semibold uppercase tracking-wider mb-1"><a href="/contacto" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors">Contacto</a></h3>
+        <ul class="text-sm text-slate-400">
+          <li><a href="/nosotros" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">Nosotros</span></a></li>
+          <li><a href="https://wa.me/584244125386" target="_blank" rel="noopener" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">+58 424 412 5386</span></a></li>
+          <li><a href="mailto:contacto@fvaigroup.com" class="inline-flex items-center min-h-[44px] min-w-[44px] hover:text-white transition-colors"><span class="link-underline !whitespace-normal">contacto@fvaigroup.com</span></a></li>
+          <li class="pt-1">Valencia, Carabobo, Venezuela</li>
+          <li class="pt-1">Respondemos el mismo día, de lunes a viernes de 9:00 a 17:00</li>
+        </ul>
       </div>
     </div>
 
@@ -405,6 +525,10 @@
   </div>
 </footer>
 <script src="/assets/menu.js" defer></script>
+
+<!-- mejora:inicio id="M29" pieza="js" -->
+<script src="/assets/cambio-linea.js" defer></script>
+<!-- mejora:fin -->
 <!-- footer:fin -->
 
 <!-- ============ ASISTENTE LUCI (bot de preguntas frecuentes basado en reglas) ============ -->
@@ -480,7 +604,7 @@
   // ---- Spotlight que sigue el mouse ----
   (function () {
     const spotlight = document.getElementById('mouse-spotlight');
-    if (!spotlight || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!spotlight || fvReducir()) return;
     window.addEventListener('mousemove', (e) => {
       spotlight.style.setProperty('--x', e.clientX + 'px');
       spotlight.style.setProperty('--y', e.clientY + 'px');
@@ -491,7 +615,7 @@
   (function () {
     const canvas = document.getElementById('constellation-canvas');
     if (!canvas || window.matchMedia('(max-width: 1023px)').matches) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = fvReducir();
     if (reduceMotion) return; // se deja el canvas vacío/transparente, no penaliza nada
 
     const ctx = canvas.getContext('2d');
@@ -569,7 +693,7 @@
   (function () {
     const cyanDot = document.getElementById('trail-cyan');
     const orangeDot = document.getElementById('trail-orange');
-    if (!cyanDot || !orangeDot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cyanDot || !orangeDot || fvReducir()) return;
     if (window.matchMedia('(pointer: coarse)').matches) return; // sin cursor real (touch), no aplica
 
     let mouseX = -100, mouseY = -100;
@@ -600,7 +724,7 @@
   // para no pisar las clases de posicionamiento -translate-x/y-* que ya tienen estos elementos) ----
   (function () {
     const blobs = document.querySelectorAll('.parallax-blob');
-    if (!blobs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!blobs.length || fvReducir()) return;
 
     let ticking = false;
     function updateParallax() {
@@ -665,6 +789,7 @@
 </script>
 <script defer src="/assets/eventos.js"></script>
 <script defer src="/assets/estados.js"></script>
+<script defer src="/assets/kit.js"></script>
 <script defer src="/assets/luci.js"></script>
 <script defer src="/assets/medicion.js"></script>
 <script defer src="/assets/search.js"></script>

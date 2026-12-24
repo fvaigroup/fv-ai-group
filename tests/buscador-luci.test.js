@@ -180,6 +180,7 @@ ok(B.buscar('zzzzzz').length === 0 && /Sin resultados/.test(B.html()), 'sin resu
 ok(B.buscar('PLAN  arranque')[0].url === '/productos/plan-arranque', 'mayúsculas y espacios dobles no importan');
 
 // ---------- Luci ----------
+// 23 dic 2026 (M1): Luci solo habla de lo publicado. Los precios se comparan con los de su propia página, no con data/catalogo.json.
 function cargarLuci(ruta) {
   const e = entorno(ruta, { eventos: EVENTOS });
   ['luci-toggle', 'luci-panel', 'luci-close', 'luci-messages', 'luci-quick', 'luci-form', 'luci-input'].forEach(id => { e.ids[id] = nodo(id); });
@@ -188,110 +189,92 @@ function cargarLuci(ruta) {
   vm.runInContext(leer('assets/luci.js'), e.ctx, { filename: 'luci.js' });
   return e.ventana.FV_LUCI;
 }
-const L = cargarLuci('/');
-const LH = cargarLuci('/servicios');
-const resp = (l, q) => { const r = l.buscar(q); return r ? { r, a: typeof r.a === 'function' ? r.a() : r.a, c: r.c } : null; };
-const textoDe = r => r.a + ' | ' + r.c.l + ' | ' + r.c.h + ' | ' + decodeURIComponent(r.c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
-function urlLuci(c) { return /^https:\/\/wa\.me\//.test(c.h) ? null : c.h; }
-
-ok(L.respuestas.length >= 40, 'Luci tiene al menos 40 intenciones: ' + L.respuestas.length);
-L.respuestas.forEach((r, i) => {
-  const a = typeof r.a === 'function' ? r.a() : r.a;
-  const donde = 'Luci #' + i + ' (' + r.k[0] + ')';
-  sinProhibido(a + ' | ' + r.c.l + ' | ' + decodeURIComponent(r.c.h) + ' | ' + (r.c.p || ''), donde);
-  const u = urlLuci(r.c);
-  if (u) ok(!existe(u), donde + ' -> ' + u + ': ' + existe(u));
-  else { // mensajes de WhatsApp: empiezan con «Hola F&V» y llevan la forma, nunca el nombre de la línea
-    const m = decodeURIComponent(r.c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
-    ok(/^Hola F&V/.test(m), donde + ': el mensaje empieza con «Hola F&V»');
-    if (r.c.p) ok(/\((⬡|▲)(, [^)]+)?\)/.test(m), donde + ': el mensaje lleva la forma (⬡ o ▲): ' + m);
-  }
+const L = cargarLuci('/');               // «usted»
+const LT = cargarLuci('/triangular');    // «tú»
+const textoA = r => (typeof r.a === 'function' ? r.a() : r.a);
+const waDe = c => decodeURIComponent(c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
+const resp = (l, q) => { const r = l.buscar(q); return r ? { a: textoA(r), c: r.c } : null; };
+const esWa = c => /^https:\/\/wa\.me\//.test(c.h);
+// páginas ocultas (vercel.json) y la vieja /delta-app: ningún botón puede llevar ahí
+const REDIR = JSON.parse(leer('vercel.json')).redirects.map(r => r.source.replace(/\/:.*$/, ''));
+const oculta = u => REDIR.includes(u.split('#')[0]) || /^\/delta-app/.test(u);
+const NO_VA = /auditor[ií]a|asesor[ií]a financiera|asesor financiero|\bOdoo\b|Dynamics|Caja Clara|Plan Arranque|Mis Finanzas Claras|Tablero (Ejecutivo|Gerencial)|Acompañamiento (Continuo|Estándar|Prioritario)|Director de IA|plata de tu negocio clara|\bPresencia Cat|\bplan Presencia|[⬡▲]|\$270|\$960/i;
+[['usted', L], ['tú', LT]].forEach(([trato, l]) => {
+  ok(l.respuestas.length >= 28, 'Luci tiene al menos 28 intenciones: ' + l.respuestas.length);
+  l.respuestas.forEach((r, i) => {
+    const a = textoA(r), donde = 'Luci (' + trato + ') #' + i + ' (' + r.k[0] + ')', todo = a + ' | ' + r.c.l + ' | ' + (esWa(r.c) ? waDe(r.c) : r.c.h);
+    if (r.k[0] === 'pago') return; // cómo se le paga a F&V: se revisa aparte (M2)
+    sinProhibido(todo, donde);
+    ok(!NO_VA.test(todo), donde + ' no nombra lo retirado ni lo oculto: ' + (todo.match(NO_VA) || [''])[0]);
+    ok(!/\b20 minutos\b/.test(a), donde + ': el diagnóstico gratis es de 30 minutos');
+    if (esWa(r.c)) ok(/^Hola F&V/.test(waDe(r.c)), donde + ': el mensaje empieza con «Hola F&V»');
+    else ok(!existe(r.c.h) && !oculta(r.c.h), donde + ' -> ' + r.c.h + ': ' + (existe(r.c.h) || 'página oculta'));
+    ok(a.length <= 620, donde + ': respuesta corta (' + a.length + ')');
+    if (trato === 'usted') ok(!/(^|[^\wáéíóúñ])(tú|tu|tus|te|ti|contigo)([^\wáéíóúñ]|$)/i.test(a), donde + ' trata de «usted»: ' + a);
+    else ok(!/(^|[^\wáéíóúñ])usted([^\wáéíóúñ]|$)/i.test(a), donde + ' trata de «tú»: ' + a);
+  });
 });
-
-// definiciones oficiales, descuentos y recomendados
-const dif = resp(L, '¿Qué diferencia hay entre servicios y productos?');
-ok(dif.a.indexOf('Servicio: el equipo de F&V trabaja con usted, en su empresa o con su equipo. Producto: listo para usar, con el mismo precio y la misma entrega para todos.') === 0, 'diferencia: definiciones oficiales');
+// los precios que dice Luci están en la página de cada producto
+const PRECIOS_EN = { logistica: 'triangular/delta/logistica.html', 'pagina web': 'triangular/paginas-web.html', catalogo: 'triangular/paginas-web.html' };
+Object.keys(PRECIOS_EN).forEach(k => {
+  const r = L.respuestas.find(x => x.k[0] === k), h = leer(PRECIOS_EN[k]);
+  (textoA(r).match(/\$\d[\d.]*(,\d\d)?/g) || []).forEach(p => ok(h.includes(p), 'Luci «' + k + '»: ' + p + ' está en ' + PRECIOS_EN[k]));
+});
 const rec = resp(L, 'si te recomiendo a alguien, ¿qué pasa?');
-ok(/tu recomendado recibe 10 % de descuento en su primer pago/.test(rec.a), 'recomendados: 10 % de descuento en su primer pago');
-ok(!/refiere y gana|comisi[oó]n|te llevas|ganas/i.test(rec.a), 'recomendados: nada de dinero para quien recomienda');
-ok(/30 % de descuento si pagas 12 meses por adelantado/.test(resp(L, '¿hay descuento?').a), 'descuento: 30 % por 12 meses por adelantado');
-L.respuestas.forEach(r => ok(!/[uú]nico descuento/i.test(typeof r.a === 'function' ? r.a() : r.a), 'ninguna respuesta dice «único descuento»'));
-// el Asesor F&V desapareció: ninguna palabra clave viva lleva a su lógica
-['sesion clara', 'pack enfoque', 'asesor mensual', 'asesor pro', 'asesor fv'].forEach(k => L.respuestas.forEach(r => ok(r.k.indexOf(k) === -1, 'sin la palabra clave «' + k + '»')));
-
-// 21 dic 2026 (encargo de Ricardo, 7.1): Luci ya no nombra el Asesor financiero con IA, el Acompañamiento Estándar/Prioritario ni el Director de IA
-L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/Asesor financiero|asesoría financiera|Acompañamiento (Continuo|Estándar|Prioritario)|Director de IA/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin los servicios retirados de la consultoría'); });
+ok(/recibe 10 % de descuento en su primer pago/.test(rec.a) && !/refiere y gana|comisi[oó]n|te llevas|ganas/i.test(rec.a), 'recomendados: 10 % en su primer pago y nada de dinero para quien recomienda');
 ok(!/Asesor financiero|Acompañamiento Continuo|Director de IA/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]), 'contacto: el formulario no ofrece los servicios retirados');
-
-// 21 dic 2026 (7.2): Luci ya no ofrece el taller «La plata de tu negocio clara» (3 horas)
-L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/plata de tu negocio clara|taller de 3 horas|\$24,99/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin el taller de 3 horas'); });
 ok(!/[Tt]aller/.test(leer('contacto.html').match(/<select[\s\S]*?<\/select>/)[0]), 'contacto: el formulario no ofrece el taller');
+ok(!/En qué se va la plata|\$270|un día presencial|30 días/.test(leer('contacto.html').replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')), 'contacto: sin el Diagnóstico de un día ni sus $270');
 
-// revisión del 21 dic 2026: las respuestas reescritas no llevan a páginas ocultas y el diagnóstico gratis es de 30 minutos en todas
-const OCULTA = /^\/(servicios|productos|club|condominio|gym|casos|calculadora|calculadora-roi|ejecutivos)([\/#?]|$)/;
-['¿Qué servicios tienen?', 'soy dueño de una empresa', '¿Dan capacitación?', '¿Por dónde empiezo?', '¿Qué es la consultoría?', '¿Dan soporte después?'].forEach(q => { const r = resp(L, q); ok(r && !OCULTA.test(r.c.h), 'Luci «' + q + '» no enlaza a una página oculta (' + (r && r.c.h) + ')'); });
-L.respuestas.forEach((r, i) => { const a = typeof r.a === 'function' ? r.a() : r.a; ok(!/(diagn[oó]stico|llamada|consulta)[^.]{0,40}\b20 minutos\b/i.test(a), 'Luci #' + i + ' (' + r.k[0] + '): el diagnóstico gratis no es de 20 minutos'); });
-ok(/PAGINA_HEX = \/\^\\\/\(hexagonal\|/.test(leer('assets/luci.js')), 'Luci: /hexagonal cuenta como página Hexagonal');
-
-// 10 preguntas típicas (y algunas más): la respuesta, el botón y los precios
+// preguntas típicas: respuesta y botón
 const P = [
-  ['¿Cuánto cuesta el Diagnóstico?', '/hexagonal/consultoria', /diagnóstico gratis de 30 minutos.*Consultoría.*6 lados/],
-  ['¿Qué es la revisión trimestral?', 'wa', /cada tres meses revisamos los avances del plan y ajustamos el rumbo/],
-  ['¿Cuánto cuesta la formación ejecutiva?', 'wa', /\$960/],
-  ['¿Cuánto cuesta el programa ejecutivo?', '/ejecutivos#programa-ejecutivo', /\$270 individual o \$180 por persona/],
-  ['¿Cuánto cuesta Club?', '/club', /\$89,99.*\$190|\$190.*\$89,99/],
-  ['¿Cuánto cuesta Condominio?', '/condominio', /\$89,99.*\$190/],
-  ['¿Cuánto cuesta Gym?', '/gym', /\$89,99.*\$190/],
-  ['¿Qué incluye el Plan Arranque?', 'wa', /\$39,99/],
-  ['¿Cuánto cuesta Caja Clara?', 'wa', /\$14,99.*\$29,99.*\$39,99/],
-  ['¿Cuánto cuesta el tablero ejecutivo?', 'wa', /\$79,99.*\$149,99/],
-  ['¿Cuánto cuesta el asistente de WhatsApp?', 'wa', /\$119,99.*\$179,99/],
-  ['¿Cuándo es el próximo taller?', '/triangular/cursos', /Finanzas con IA/],
-  ['¿Cuándo es el próximo curso?', '/triangular/cursos/finanzas-con-ia', /Finanzas con IA/],
-  ['¿Cuánto cuesta el curso de Finanzas con IA?', '/triangular/cursos/finanzas-con-ia', /\$299,99/],
+  ['¿Qué es Delta?', '/triangular/delta', /Delta Logística.*Cobranza.*Cont App.*Dist App/],
+  ['¿Cuándo está lista Delta?', 'wa', /No tengo una fecha.*WhatsApp/],
+  ['¿Cuándo sale Cont App?', 'wa|/triangular/cont-app', /fecha/],
+  ['¿Cuánto cuesta Logística?', '/triangular/delta/logistica', /\$30 al mes.*\$90.*\$210/],
+  ['¿Tienen algo para mis camiones?', '/triangular/delta/logistica', /camiones/],
+  ['¿Cuánto cuesta Cobranza?', '/triangular/cobranza', /depende del tamaño/],
+  ['¿Sirve para mi gimnasio?', '/triangular/cobranza', /gimnasios/],
+  ['quiero cobrar el condominio', '/triangular/cobranza', /condominios/],
+  ['¿Qué es Dist App?', '/triangular/dist-app', /Próximamente/],
+  ['quiero una demo', 'wa', /demo es gratis/],
   ['¿Cuánto cuesta una página web?', '/triangular/paginas-web', /Básico \$10, Intermedio \$30 y Avanzado \$70 al mes.*\$20, \$60 o \$140.*12 meses por el precio de 10.*Página Propia.*\$100, \$300 o \$700, en dos partes/],
-  ['¿El dominio es mío?', '/triangular/paginas-web', /dominio se registra a nombre de tu negocio/],
-  ['¿Qué es Página Propia?', '/triangular/paginas-web', /un solo pago.*tu página, tu código y tu dominio quedan a tu nombre para siempre/],
-  ['¿Cuánto tarda?', '/hexagonal', /páginas web en 5, 10 o 20 días hábiles/],
-  ['¿Qué hace el tablero gerencial?', '/servicios#implementacion', /\$600/],
+  ['¿El dominio es mío?', '/triangular/paginas-web', /dominio se registra a nombre/],
+  ['¿Qué es Página Propia?', '/triangular/paginas-web', /un solo pago.*para siempre/],
+  ['¿Cuándo es el próximo curso?', '/triangular/cursos/finanzas-con-ia', /7, 14 y 21 de noviembre.*\$299,99/],
+  ['¿Cómo reservo mi cupo?', '/triangular/cursos/finanzas-con-ia', /3 sábados/],
+  ['¿Cuánto cuesta el Diagnóstico?', '/contacto#agenda', /gratis y dura 30 minutos/],
+  ['¿Cómo agendo el diagnóstico?', '/contacto#agenda', /calendario de Contacto/],
+  ['¿Qué es la consultoría?', '/hexagonal/consultoria', /6 lados.*por escrito y sin compromiso/],
+  ['¿Dan capacitación?', '/hexagonal/capacitacion', /Formación para su equipo/],
+  ['soy gerente de una empresa', '/hexagonal/capacitacion|/hexagonal/consultoria', /./],
+  ['¿Implementan Odoo?', '/hexagonal/consultoria', /a la medida/],
+  ['¿Qué es la revisión trimestral?', 'wa', /cada tres meses revisamos los avances del plan y ajustamos el rumbo/],
   ['¿Dan soporte después?', 'wa', /Revisión trimestral/],
-  ['¿Qué hace un asesor?', '/hexagonal/consultoria', /Consultoría analiza los 6 lados de su empresa/],
-  ['¿Cómo pago?', 'wa', /30 % de descuento/],
-  ['¿Qué servicios tienen?', '/hexagonal', /Diagnóstico.*Implementación.*Formación.*Revisión trimestral/],
-  ['¿Qué productos tienen?', '/productos', /Software.*Cursos.*Para empezar.*Páginas web.*Control.*Ventas/],
+  ['¿Cuál me conviene?', '/hexagonal', /Hexagonal.*Triangular/],
+  ['¿Qué servicios tienen?', '/hexagonal', /Consultoría.*Capacitación.*Delta.*páginas web/],
+  ['¿Cuánto cuesta?', '/hexagonal', /\$30 al mes.*\$10 al mes.*\$100/],
+  ['¿Cuánto tarda?', '/contacto#agenda', /5, 10 o 20 días hábiles/],
+  ['¿Hay permanencia?', '/hexagonal', /no tienen permanencia/],
+  ['¿Hay descuento?', '/triangular', /12 meses por el precio de 10/],
+  ['¿Dónde están?', '/contacto#mapa', /Torre Trébol/],
+  ['¿En cuánto tiempo responden?', 'wa', /lunes a viernes/],
+  ['¿Cómo pago?', 'wa', /dólares/],
   ['quiero hablar con un asesor', 'wa', /WhatsApp/]
 ];
 P.forEach(([q, destino, re]) => {
   const r = resp(L, q);
-  ok(r, 'Luci responde «' + q + '»');
-  ok(re.test(r.a), 'Luci «' + q + '»: la respuesta trae los precios del catálogo (' + re + '): ' + r.a);
-  sinProhibido(textoDe(r), 'Luci «' + q + '»');
-  const u = urlLuci(r.c);
-  if (destino === 'wa') ok(!u, 'Luci «' + q + '»: botón de WhatsApp (' + r.c.h + ')');
-  else destino.split('|').forEach(d => d === 'wa' || ok(u === d || !u, 'Luci «' + q + '»: botón a ' + d + ' (salió ' + r.c.h + ')'));
-  if (u) ok(!existe(u), 'Luci «' + q + '» -> ' + u + ': ' + existe(u));
+  ok(r && re.test(r.a), 'Luci «' + q + '»: ' + (r && r.a));
+  ok(destino.split('|').some(d => (d === 'wa' ? esWa(r.c) : r.c.h === d)), 'Luci «' + q + '»: botón a ' + destino + ' (salió ' + r.c.h + ')');
 });
-// 21 dic 2026 (7.3): el Diagnóstico de $270 («un día en su empresa», plan de 30 días) se reemplazó por el diagnóstico gratis de 30 minutos + la Consultoría
-L.respuestas.forEach((r, i) => { const a = (typeof r.a === 'function' ? r.a() : r.a) + ' ' + r.c.l + ' ' + decodeURIComponent(r.c.h); ok(!/un día (presencial )?en su empresa|En qué se va la plata de su empresa|próximos 30 días|plan de (acción de )?30 días|Diagnóstico de \$270|\(\$270\)/i.test(a), 'Luci #' + i + ' (' + r.k[0] + ') sin el Diagnóstico de un día'); });
-ok(!/En qué se va la plata|\$270|un día presencial|30 días/.test(leer('contacto.html').replace(/<script[\s\S]*?<\/script>|<!--[\s\S]*?-->/g, '')), 'contacto: sin el Diagnóstico de un día ni sus $270');
-ok(resp(L, '¿Qué es la consultoría?').c.h === '/hexagonal/consultoria', 'el atajo «¿Qué es la consultoría?» lleva a /hexagonal/consultoria');
-// «tablero» a secas nombra los dos, Hexagonal primero
-const tab = resp(L, 'tablero');
-ok(tab.a.indexOf('Tablero Gerencial') < tab.a.indexOf('Tablero Ejecutivo'), 'tablero: ⬡ antes que ▲');
-// registro: usted en lo Hexagonal, tú en lo Triangular
-['¿Qué es la revisión trimestral?', '¿Cuánto cuesta la formación ejecutiva?', '¿Cuánto cuesta el Diagnóstico?'].forEach(q => ok(!/\b(tu|tus|tienes|puedes|quieres)\b/i.test(resp(L, q).a), 'registro «usted»: ' + q));
-['¿Qué incluye el Plan Arranque?', '¿Cuánto cuesta Caja Clara?', '¿Cuánto cuesta el tablero ejecutivo?'].forEach(q => ok(!/\b(usted|su empresa|le entregamos)\b/i.test(resp(L, q).a), 'registro «tú»: ' + q));
-// botón de la consulta gratis según la página
-ok(resp(L, 'quiero agendar una cita').c.l === 'Agendar diagnóstico gratis' && resp(LH, 'quiero agendar una cita').c.l === 'Agendar consulta gratis de 30 min', 'consulta gratis: nombre según la página');
-// mensajes de WhatsApp del catálogo: los de Luci coinciden con los del catálogo (misma forma y mismo precio)
-const mensajes = items.map(i => i.wa.mensaje);
-[['¿Cuánto cuesta la formación ejecutiva?'], ['¿Qué incluye el Plan Arranque?'], ['quiero Mis Finanzas Claras']].forEach(([q]) => {
-  const r = resp(L, q), m = decodeURIComponent(r.c.h.replace(/^https:\/\/wa\.me\/\d+\?text=/, ''));
-  ok(mensajes.some(x => x.replace(/ ¿Podemos conversar\?| ¿Cómo pago\?/, '') === m.replace(/ ¿Podemos conversar\?| ¿Cómo pago\?/, '')), 'el mensaje de Luci «' + q + '» es el del catálogo: ' + m);
-});
-// las páginas que cargan Luci y el buscador existen; los atajos por página son útiles
-ok(/QUICK_HEX/.test(leer('assets/luci.js')) && !/'\/(cursos)'/.test(leer('assets/luci.js')), 'los atajos por página usan las rutas nuevas');
-ok(!/PAGINA_HEX = .*(asesoria-estrategica|despliegue|masterclasses|acompanamiento-continuo)/.test(leer('assets/luci.js')), 'PAGINA_HEX sin rutas viejas');
+// 23 dic 2026 (M2): cómo se le paga a F&V: una sola frase en todo el sitio, sin lista de métodos
+ok(resp(L, '¿Cómo pago?').a === 'En dólares, a la tasa BCV del día. Le damos las formas de pago por WhatsApp.', 'Luci «usted»: cómo se paga');
+ok(resp(LT, '¿Aceptan Zelle o Zinli?').a === 'En dólares, a la tasa BCV del día. Te damos las formas de pago por WhatsApp.', 'Luci «tú»: cómo se paga');
+['contacto.html', 'hexagonal.html', 'ejecutivos.html', 'club.html'].forEach(f => ok(leer(f).includes('Le damos las formas de pago por WhatsApp.'), f + ': cómo se paga'));
+['triangular.html', 'triangular/delta/logistica.html', 'triangular/paginas-web.html', 'triangular/cursos/finanzas-con-ia.html', 'productos.html'].forEach(f => ok(leer(f).includes('Te damos las formas de pago por WhatsApp.'), f + ': cómo se paga'));
+fs.readdirSync(RAIZ).filter(f => /\.html$/.test(f) && f !== 'terminos.html').forEach(f => ok(!/(Puedes? pagar|pagaderos|Pagas)[^<]{0,80}(Zinli|USDT|Zelle)/.test(leer(f)), f + ': sin lista de métodos para pagarle a F&V'));
+// todos los atajos de cada página tienen respuesta
+[...leer('assets/luci.js').match(/var QUICK_HEX[\s\S]*?var css/)[0].matchAll(/'([^'\/][^']{8,})'/g)].forEach(m => ok(L.buscar(m[1]), 'atajo «' + m[1] + '» con respuesta'));
 
 // ---------- Mapa del sitio de la lupa: líneas → Servicios / Productos → grupos que se abren y se cierran ----------
 B.buscar('');
@@ -310,6 +293,18 @@ const nGrupos = (mapa.match(/<details class="sr-g"/g) || []).length;
 ok(nGrupos === 12 && (mapa.match(/class="sr-chev"/g) || []).length === 12, 'doce grupos desplegables, cada uno con su flecha (hay ' + nGrupos + ')');
 ok(!/<details class="sr-g" open>/.test(mapa), 'al abrir la lupa todos los grupos están cerrados (menos densidad)');
 ok(/<button type="button" id="search-toggle-all">Expandir todo<\/button>/.test(leer('assets/search.js').replace(/'\s*\+\s*\n\s*'/g, '')), 'hay un botón «Expandir todo» para abrir o cerrar todos los grupos');
+// 23 dic 2026 (M11): lo que ve el visitante hoy: sin grupos, con las páginas que existen en su columna
+(function () {
+  const V = cargarBuscador('/'); V.buscar(''); const h = V.html();
+  const c = (a, z) => [...h.slice(h.indexOf('sr-col sr-' + a), z ? h.indexOf('sr-col sr-' + z) : h.length).matchAll(/href="([^"]+)"/g)].map(m => m[1]);
+  const hx = c('hex', 'tri'), tr = c('tri', 'pag'), pg = c('pag');
+  ok(JSON.stringify(hx) === JSON.stringify(['/hexagonal', '/hexagonal/consultoria', '/hexagonal/capacitacion', '/contacto#agenda']), 'lupa: columna Hexagonal: ' + hx);
+  ok(['/triangular', '/triangular/delta', '/triangular/delta/logistica', '/triangular/cobranza', '/triangular/cont-app', '/triangular/dist-app', '/triangular/cursos', '/triangular/cursos/finanzas-con-ia', '/triangular/paginas-web'].every(u => tr.includes(u)), 'lupa: columna Triangular: ' + tr);
+  ok(['/', '/nosotros', '/contacto', '/privacidad', '/terminos'].every(u => pg.includes(u)) && !/<details|Ver todos los/.test(h), 'lupa: páginas generales y sin grupos vacíos');
+  ok(V.buscar('consultoría')[0].url === '/hexagonal/consultoria' && V.buscar('capacitación')[0].url === '/hexagonal/capacitacion', 'lupa: encuentra Consultoría y Capacitación');
+  const p404 = leer('404.html').replace(/<!--[\s\S]*?-->|<footer[\s\S]*?<\/footer>/g, '');
+  ok(['/hexagonal', '/triangular', '/triangular/delta', '/contacto'].every(u => p404.includes('href="' + u + '"')) && !/href="\/(servicios|productos|club)"/.test(p404), '404: cuatro salidas que existen');
+})();
 B.buscar('tablero');
 const mapaQ = B.html();
 const gq = (mapaQ.match(/<details class="sr-g"/g) || []).length, gqAbiertos = (mapaQ.match(/<details class="sr-g" open>/g) || []).length;
@@ -367,7 +362,7 @@ ok((G4.e.ventana.oyentes.pagehide || []).length === 1, 'hay limpieza de temporiz
 G4.e.ventana.oyentes.pagehide.forEach(f => f());
 ok(!G4.visible() && G4.vivos() === 0, 'pagehide cancela los temporizadores y oculta el globo');
 const css = leer('assets/luci.js');
-ok(/#luci-pill\{[^}]*opacity:0;visibility:hidden/.test(css) && /transition:opacity \.3s ease/.test(css) && /prefers-reduced-motion:reduce\)\{#luci-pill,#luci-pill\.is-visible\{transition:none\}/.test(css), 'el globo entra y sale con transición de opacidad, y sin animación con prefers-reduced-motion');
+ok(/#luci-pill\{[^}]*opacity:0;visibility:hidden/.test(css) && /transition:opacity \.3s ease/.test(css) && /fvReducir\(\) \? '#luci-pill,#luci-pill\.is-visible\{transition:none\}'/.test(css), 'el globo entra y sale con transición de opacidad, y sin animación si fvReducir() lo pide');
 ok(!/luci-hint/.test(leer('index.html')) && !/luci-hint/.test(css), 'ya no existe el aviso aparte de Luci (un solo globo)');
 
 console.log(n + ' comprobaciones correctas (buscador y Luci)');

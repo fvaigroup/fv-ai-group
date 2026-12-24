@@ -40,7 +40,7 @@ const PRODUCTOS = {
   },
 };
 
-const PRECIOS_IG = { arranque: '$39,99/mes', webs: '$29,99/mes', diagnostico: '20 min' };
+const PRECIOS_IG = { arranque: '$39,99/mes', webs: '$29,99/mes', diagnostico: '30 min' };
 
 async function captura(browser, { html, gotoUrl, ancho, alto, salida, transparente = false, preparar }) {
   const page = await browser.newPage({ viewport: { width: ancho, height: alto }, deviceScaleFactor: 1 });
