@@ -1,7 +1,8 @@
 /* Quita una mejora del camino C sin tocar las demás:   node scripts/quitar.js M16
    Hace un commit nuevo en la rama actual (no sube nada). Para arrepentirse: git revert HEAD.
    Casi todas se quitan con git revert de su commit. Las que comparten líneas con otra mejora usan el parche ya probado de docs/quitar/.
-   M20, M27, M29, M32, M33 y M34 también se apagan sin quitar nada: true -> false en data/mejoras.json. */
+   M20, M27, M29, M32, M33 y M34 también se apagan sin quitar nada: true -> false en data/mejoras.json (M34 ya está en false).
+   SIEMPRE_ANIMADO, en el mismo archivo, no es una mejora MNN: solo se apaga con false. */
 const { spawnSync } = require('child_process'), fs = require('fs'), path = require('path');
 const raiz = path.join(__dirname, '..'), m = (process.argv[2] || '').toUpperCase();
 const git = (...a) => spawnSync('git', a, { cwd: raiz, encoding: 'utf8' });

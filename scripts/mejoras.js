@@ -10,6 +10,8 @@
 //   se usa solo con el interruptor en false; los demás, solo en true. Las mejoras sin interruptor se usan siempre (se quitan con git revert).
 //   Resultado: assets/css/entrada.css (no se sube a git), que es lo que compila Tailwind.
 //
+// SIEMPRE_ANIMADO, en el mismo data/mejoras.json, no tiene piezas ni CSS: lo aplica scripts/movimiento.js.
+//
 // Uso: node scripts/mejoras.js   escribe assets/css/entrada.css
 const fs = require('fs');
 const path = require('path');
