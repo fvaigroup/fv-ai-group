@@ -1763,6 +1763,24 @@ html:not(.kit-js) .kit-opciones-js { display: none; } /* sin JS el selector no h
 }
 /* ===== /kit:base ===== */
 
+/* ===== kit:figura-preguntas ===== */
+/* La figura de la línea a la izquierda de cada pregunta frecuente (24 dic 2026, pedido de Ricardo). Se decide aquí una sola vez: hexágono cian → blanco → naranja
+   por defecto y en .linea-hex; triángulo verde → morado dentro de .linea-tri. Cualquier .kit-faq, .web-faq o .x-faq la recibe sola; un acordeón suelto
+   usa la clase .preg. Al abrir gira (30° el hexágono, 180° el triángulo) y se enciende en naranja o morado. Su brillo suave es una EXCEPCIÓN pedida a la
+   regla «sin halos ni destellos». Es fondo de un ::before vacío: decorativo, los lectores de pantalla no lo anuncian. */
+:root, .linea-hex { --preg-fig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,255)'/%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='rgb(255,140,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5 22 7.25v11.5L12 24.5 2 18.75V7.25z' fill='none' stroke='url(%23g)' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); --preg-fig-ab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,255)'/%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='rgb(255,140,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5 22 7.25v11.5L12 24.5 2 18.75V7.25z' fill='rgba(255,140,0,.12)' stroke='url(%23g)' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); --preg-giro: 30deg; --preg-brillo: rgba(255, 140, 0, .7); }
+.linea-tri { --preg-fig: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(74,222,128)'/%3E%3Cstop offset='1' stop-color='rgb(168,85,247)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 3.9 22.5 22.1H1.5z' fill='none' stroke='url(%23g)' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); --preg-fig-ab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(74,222,128)'/%3E%3Cstop offset='1' stop-color='rgb(168,85,247)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 3.9 22.5 22.1H1.5z' fill='rgba(168,85,247,.12)' stroke='url(%23g)' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E"); --preg-giro: 180deg; --preg-brillo: rgba(168, 85, 247, .7); }
+.kit-faq { --preg-px: 1.4rem; }
+details.web-faq { --preg-px: 1.25rem; }
+:is(.kit-faq > details, details.web-faq, details.x-faq, details.preg) > summary { justify-content: flex-start; gap: .875rem; }
+:is(.kit-faq > details, details.web-faq, details.x-faq, details.preg) > summary > span:not([aria-hidden]) { flex: 1 1 auto; min-width: 0; }
+:is(.kit-faq > details, details.web-faq, details.x-faq, details.preg) > summary::after { margin-left: auto; }
+:is(.kit-faq > details, details.web-faq, details.x-faq, details.preg) > summary::before { content: ""; flex: none; width: 18px; height: 20px; background: var(--preg-fig) center / contain no-repeat; transition: filter .3s, transform .35s cubic-bezier(.23, 1, .32, 1); }
+:is(.kit-faq > details, details.web-faq, details.x-faq, details.preg)[open] > summary::before { background-image: var(--preg-fig-ab); filter: drop-shadow(0 0 6px var(--preg-brillo)); transform: rotate(var(--preg-giro)); }
+:is(.kit-faq > details, details.web-faq, details.x-faq, details.preg) > p { padding-left: calc(var(--preg-px, 0px) + 18px + .875rem); } /* la respuesta, alineada con la pregunta */
+@media (prefers-reduced-motion: reduce) { :is(.kit-faq > details, details.web-faq, details.x-faq, details.preg) > summary::before { transition: none; } }
+/* ===== /kit:figura-preguntas ===== */
+
 /* ===== kit:hero ===== */
 /* Portada a dos columnas (1.1fr / .9fr): texto a la izquierda, maqueta viva a la derecha; en el celular se apilan. Una palabra gigante en
    mayúsculas con el degradado de la línea y, debajo, el titular en blanco (los dos dentro del mismo H1). La constelación va tenue, sobre la malla.
@@ -5283,18 +5301,10 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 
 /* #faq: acordeón del kit; cada pregunta con el vidrio del kit pero sin desenfoque (más liviano) y sin efecto hover (pedido de Ricardo) */
 .ini-faq .kit-faq > details { border: 1px solid rgba(255, 255, 255, .13); border-radius: var(--k-radio); background: linear-gradient(145deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .03)); }
-.ini-faq .kit-faq { gap: .6rem; }
+.ini-faq .kit-faq { gap: .6rem; --preg-px: 1.25rem; }
 .ini-faq .kit-faq summary { min-height: 52px; padding: .85rem 1.25rem; }
-.ini-faq .kit-faq details p { padding: 0 1.25rem; }
+.ini-faq .kit-faq details p { padding: 0 1.25rem 0 calc(var(--preg-px) + 18px + .875rem); }
 .ini-faq .kit-faq details p::after { content: ""; display: block; height: 1.25rem; } /* el aire de abajo va dentro de la respuesta: se pliega con ella */
-/* Hexágono de contorno a la izquierda de cada pregunta (23 dic 2026, pedido de Ricardo: vuelve de main tal como era; solo en el inicio). Al abrir gira 30°
-   y se enciende en naranja. Su brillo suave es la otra EXCEPCIÓN pedida a la regla «sin halos ni destellos» (ver inicio:diagnostico). Es fondo CSS: decorativo. */
-.ini-faq .kit-faq summary { justify-content: flex-start; gap: .875rem; }
-.ini-faq .kit-faq summary > span { flex: 1 1 auto; min-width: 0; }
-.ini-faq .kit-faq summary::before { content: ""; flex: none; width: 18px; height: 20px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,255)'/%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='rgb(255,140,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5 22 7.25v11.5L12 24.5 2 18.75V7.25z' fill='none' stroke='url(%23g)' stroke-width='1.8'/%3E%3C/svg%3E") center / contain no-repeat; transition: filter .3s, transform .35s cubic-bezier(.23, 1, .32, 1); }
-.ini-faq .kit-faq details[open] summary::before { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,255)'/%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='rgb(255,140,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5 22 7.25v11.5L12 24.5 2 18.75V7.25z' fill='rgba(255,140,0,.12)' stroke='url(%23g)' stroke-width='1.8'/%3E%3C/svg%3E"); filter: drop-shadow(0 0 6px rgba(255, 140, 0, .7)); transform: rotate(30deg); }
-@media (min-width: 640px) { .ini-faq .kit-faq details p { padding-left: calc(1.25rem + 18px + .875rem); } } /* la respuesta, alineada con la pregunta */
-@media (prefers-reduced-motion: reduce) { .ini-faq .kit-faq summary::before { transition: none; } }
 
 /* #cierre: con «gerencia» manda «Agendar diagnóstico gratis»; con «mi negocio», «Escribir por WhatsApp». El otro llamado queda como enlace.
    Espacio abajo para que Luci (abajo a la izquierda) no tape los botones. */
