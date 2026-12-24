@@ -8,3 +8,5 @@
   .kit-caja:has(> .m28) > * { grid-column: 1; } .kit-caja > :is(.kit-faq, .web-faqs) { width: 100%; }
   .kit-caja > .m28 { grid-column: 2; grid-row: 3; align-self: start; position: sticky; top: 7rem; margin: 0; }
 }
+/* El separador (hexágono y línea) queda a medias sobre el borde de arriba: en esas secciones solo se recorta a los lados (24 dic 2026, arreglo). */
+@media (min-width: 1024px) { .kit-sec.ini-sep:has(.m28) { overflow-x: clip; overflow-y: visible; } }
