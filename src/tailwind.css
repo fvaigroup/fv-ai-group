@@ -1005,7 +1005,7 @@ a.ini-aviso-link:focus-visible, .ini-aviso-x:focus-visible { outline: 2px solid 
    puntos de montaje: las secciones usan .kit-mesh / .kit-sec del kit. Queda:
    - .ini-sec            sección con su propio contexto de apilamiento (isolation)
    - .ini-vidrio         vidrio con borde de luz cian → blanco → naranja (::before); también la consola .ini-ps. Variante .ini-vidrio-tri
-   - .ini-sep            separador hexagonal en el borde superior de #delta-app y #faq
+   - .ini-sep            separador hexagonal (línea + hexágono) arriba, por dentro, de #delta-app y #faq
    - [data-ini-ve]       aparece suave al entrar en pantalla (solo con JS: html.ini-fx, lo pone assets/inicio-efectos.js)
    - [data-ini-pausa]    sus animaciones CSS se pausan fuera de pantalla (.is-pausa, assets/inicio-efectos.js) */
 .ini-sec { position: relative; isolation: isolate; }
@@ -1024,8 +1024,14 @@ a.ini-aviso-link:focus-visible, .ini-aviso-x:focus-visible { outline: 2px solid 
 }
 
 /* Separador hexagonal entre secciones */
-.ini-sep::before { content: ""; position: absolute; left: 50%; top: -.5px; z-index: 2; width: min(560px, 72%); height: 1px; transform: translateX(-50%); background: linear-gradient(90deg, rgba(0, 255, 255, 0), rgba(0, 255, 255, .5) 28%, rgba(255, 255, 255, .7) 50%, rgba(255, 140, 0, .5) 72%, rgba(255, 140, 0, 0)); pointer-events: none; }
-.ini-sep::after { content: ""; position: absolute; left: 50%; top: 0; z-index: 2; width: 24px; height: 26px; transform: translate(-50%, -50%); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 26'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,255)'/%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='rgb(255,140,0)'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M12 1.5 22 7.25v11.5L12 24.5 2 18.75V7.25z' fill='rgb(5,7,11)' stroke='url(%23g)' stroke-width='1.6'/%3E%3C/svg%3E") center / contain no-repeat; filter: drop-shadow(0 0 6px rgba(0, 255, 255, .5)); pointer-events: none; }
+/* Una sola pieza (línea + hexágono) entera DENTRO de la sección: no depende de overflow. La línea mide 2 px y engorda con el zoom por debajo de 50 %,
+   para que ocupe siempre al menos 1 píxel real y el navegador no la borre según la posición (24 dic 2026). No volver a 1 px. */
+.ini-sep { --sep-grosor: 2px; }
+.kit-sec.ini-k.ini-sep { padding-top: 4.5rem; } /* mismo aire entre el separador y el contenido en los dos, en cualquier ancho */
+@media (max-resolution: .5dppx) { .ini-sep { --sep-grosor: 3px; } }
+@media (max-resolution: .4dppx) { .ini-sep { --sep-grosor: 4px; } }
+@media (max-resolution: .3dppx) { .ini-sep { --sep-grosor: 5px; } }
+.ini-sep::before { content: ""; position: absolute; top: .5rem; left: 0; right: 0; z-index: 2; width: min(560px, 72%); height: 38px; margin-inline: auto; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-6 -6 36 38'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='rgb(0,255,255)'/%3E%3Cstop offset='.5' stop-color='white'/%3E%3Cstop offset='1' stop-color='rgb(255,140,0)'/%3E%3C/linearGradient%3E%3Cfilter id='b' x='-6' y='-6' width='36' height='38' filterUnits='userSpaceOnUse'%3E%3CfeDropShadow dx='0' dy='0' stdDeviation='3' flood-color='rgb(0,255,255)' flood-opacity='.5'/%3E%3C/filter%3E%3C/defs%3E%3Cpath d='M12 1.5 22 7.25v11.5L12 24.5 2 18.75V7.25z' fill='rgb(5,7,11)' stroke='url(%23g)' stroke-width='1.6' filter='url(%23b)'/%3E%3C/svg%3E") center / 36px 38px no-repeat, linear-gradient(90deg, rgba(0, 255, 255, 0), rgba(0, 255, 255, .5) 28%, rgba(255, 255, 255, .7) 50%, rgba(255, 140, 0, .5) 72%, rgba(255, 140, 0, 0)) center / 100% var(--sep-grosor) no-repeat; pointer-events: none; }
 
 /* Títulos de sección: blancos, en mayúsculas (6 dic 2026, ronda 2); la parte resaltada en .ini-h1-grad (cian → blanco → naranja). Los de la franja ▲ usan .ini-grad-tri. */
 h2.ini-h2 { color: #fff; }
@@ -5273,7 +5279,6 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .ini-brecha-aviso { margin: 0; color: #94a3b8; font-size: .8125rem; line-height: 1.45; }
 
 /* #delta-app: texto y una ventana pequeña con las cuatro apps (piezas .dl-* de /triangular/delta, sin selector ni pasos). Con «gerencia» se reduce. */
-.kit-sec.ini-sep { overflow: visible; } /* el hexágono del separador queda a medias sobre el borde (estas secciones no tienen malla que recortar) */
 .ini-delta-caja { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 900px) { .ini-delta-caja { grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: 3rem; } }
 /* 22 dic 2026 (revisión, «la home más corta»): en la tableta, texto y ventana lado a lado (antes uno debajo del otro) */
@@ -5295,7 +5300,7 @@ html:not(.kit-js) .ini-como .kit-tiempo-pant { display: none; } /* sin JS no hay
 .ini-delta-ven .dl-mosaico { margin: 0; gap: .45rem; }
 .ini-delta-ven .dl-mosaico li { min-height: 0; gap: .25rem; padding: .55rem .6rem; }
 .ini-delta-ven .dl-ven-barra { padding: .55rem .9rem; }
-.ini-delta[data-elegida="hex"] { padding: 2.5rem 0; }
+.ini-delta[data-elegida="hex"] { padding-bottom: 2.5rem; }
 .ini-delta[data-elegida="hex"] .ini-delta-caja { grid-template-columns: minmax(0, 1fr); }
 .ini-delta[data-elegida="hex"] .ini-delta-ven { display: none; }
 
