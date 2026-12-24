@@ -156,7 +156,7 @@
     // consola de PowerShell que se teclea sola; cada línea se ilumina al aparecer y la consola destella al terminar.
     // Sin JS, o con prefers-reduced-motion, queda todo el texto a la vista.
     var ps = sec.querySelector('[data-ps]');
-    if (ps && hayIO && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+    if (ps && hayIO && !fvReducir()) {
       var psLineas = [].slice.call(ps.querySelectorAll('.ps-l')).map(function (el) {
         var nodos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), n;
         while ((n = w.nextNode())) nodos.push({ n: n, t: n.nodeValue });

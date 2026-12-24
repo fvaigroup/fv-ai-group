@@ -362,7 +362,7 @@ ok((G4.e.ventana.oyentes.pagehide || []).length === 1, 'hay limpieza de temporiz
 G4.e.ventana.oyentes.pagehide.forEach(f => f());
 ok(!G4.visible() && G4.vivos() === 0, 'pagehide cancela los temporizadores y oculta el globo');
 const css = leer('assets/luci.js');
-ok(/#luci-pill\{[^}]*opacity:0;visibility:hidden/.test(css) && /transition:opacity \.3s ease/.test(css) && /prefers-reduced-motion:reduce\)\{#luci-pill,#luci-pill\.is-visible\{transition:none\}/.test(css), 'el globo entra y sale con transición de opacidad, y sin animación con prefers-reduced-motion');
+ok(/#luci-pill\{[^}]*opacity:0;visibility:hidden/.test(css) && /transition:opacity \.3s ease/.test(css) && /fvReducir\(\) \? '#luci-pill,#luci-pill\.is-visible\{transition:none\}'/.test(css), 'el globo entra y sale con transición de opacidad, y sin animación si fvReducir() lo pide');
 ok(!/luci-hint/.test(leer('index.html')) && !/luci-hint/.test(css), 'ya no existe el aviso aparte de Luci (un solo globo)');
 
 console.log(n + ' comprobaciones correctas (buscador y Luci)');

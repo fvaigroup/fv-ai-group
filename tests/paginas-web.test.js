@@ -15,7 +15,7 @@ const lista = () => [];
 const raiz = { hasAttribute: () => false, querySelectorAll: lista, querySelector: () => null, closest: () => null };
 const sandbox = {
   document: { querySelector: s => (s === '[data-web]' || s === '[data-kit]' ? raiz : null), documentElement: { classList: { add: nada } } },
-  matchMedia: () => ({ matches: false }),
+  matchMedia: () => ({ matches: false }), fvReducir: () => false,
   addEventListener: nada,
   setTimeout, clearTimeout
 };

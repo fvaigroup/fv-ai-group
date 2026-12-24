@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth overflow-x-hidden">
 <head>
+<script>function fvReducir(){return false}</script>
 <!-- Google Analytics y Clarity: se cargan tras el primer toque/scroll o a los 8 s de cargada la página, para no frenar el primer pintado -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -40,7 +41,7 @@
   // ---- Spotlight que sigue el mouse ----
   (function () {
     const spotlight = document.getElementById('mouse-spotlight');
-    if (!spotlight || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!spotlight || fvReducir()) return;
     window.addEventListener('mousemove', (e) => {
       spotlight.style.setProperty('--x', e.clientX + 'px');
       spotlight.style.setProperty('--y', e.clientY + 'px');
@@ -51,7 +52,7 @@
   (function () {
     const canvas = document.getElementById('constellation-canvas');
     if (!canvas || window.matchMedia('(max-width: 1023px)').matches) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduceMotion = fvReducir();
     if (reduceMotion) return; // se deja el canvas vacío/transparente, no penaliza nada
 
     const ctx = canvas.getContext('2d');
@@ -129,7 +130,7 @@
   (function () {
     const cyanDot = document.getElementById('trail-cyan');
     const orangeDot = document.getElementById('trail-orange');
-    if (!cyanDot || !orangeDot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cyanDot || !orangeDot || fvReducir()) return;
     if (window.matchMedia('(pointer: coarse)').matches) return; // sin cursor real (touch), no aplica
 
     let mouseX = -100, mouseY = -100;
@@ -160,7 +161,7 @@
   // para no pisar las clases de posicionamiento -translate-x/y-* que ya tienen estos elementos) ----
   (function () {
     const blobs = document.querySelectorAll('.parallax-blob');
-    if (!blobs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!blobs.length || fvReducir()) return;
 
     let ticking = false;
     function updateParallax() {
@@ -252,7 +253,7 @@
     transform: scale(0.96); transition: transform .2s var(--ease-out);
   }
   #search-overlay.is-open #search-panel { transform: scale(1); }
-  @media (prefers-reduced-motion: reduce) { #search-overlay, #search-panel { transition: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #search-overlay, #search-panel { transition: none !important; } }
   #search-input-row { display: flex; align-items: center; gap: 10px; padding: 16px 18px; border-bottom: 1px solid #1F232B; }
   #search-input { flex: 1; background: transparent; border: none; outline: none; color: #fff; font-size: 15px; font-family: 'Geist', sans-serif; }
   #search-input::placeholder { color: #475569; }

@@ -140,7 +140,7 @@
     '#search-hint-row{display:flex;gap:14px;padding:12px 4px 0;margin-top:10px;border-top:1px solid #1F232B;font-size:11px;color:#94a3b8;font-family:"Space Grotesk",sans-serif}' +
     '#search-hint-row kbd{background:rgba(255,255,255,.06);padding:1px 5px;border-radius:4px;border:1px solid rgba(255,255,255,.08)}' +
     '@media (max-width:639px){.sr-wrap{padding:10px 14px 16px}#search-input{font-size:17px}#search-hint-row{display:none}}' +
-    '@media (prefers-reduced-motion:reduce){#search-overlay,#search-panel,.sr-chev{transition:none!important}}';
+    (window.fvReducir && window.fvReducir() ? '#search-overlay,#search-panel,.sr-chev{transition:none!important}' : '');
 
   var overlay, input, resultsEl, toggleAll, closeBtn, lastFocus, mejorActual = null, currentResults = [];
 

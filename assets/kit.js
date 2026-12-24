@@ -39,7 +39,7 @@
   var mqReducido = window.matchMedia('(prefers-reduced-motion: reduce)');
   var mqFino = window.matchMedia('(hover: hover) and (pointer: fine)');
   var mqMovil = window.matchMedia('(max-width: 767px)');
-  var reducir = !!mqReducido.matches;
+  var reducir = fvReducir(); // función común del <head> (scripts/movimiento.js); mqReducido solo sirve para enterarse si cambia
   if (raiz) document.documentElement.classList.add('kit-js');
   var raf = window.requestAnimationFrame ? function (f) { return window.requestAnimationFrame(f); } : function (f) { return setTimeout(function () { f(Date.now()); }, 16); };
 
@@ -179,7 +179,7 @@
   window.KIT = {
     raiz: raiz,
     reducir: reducir,
-    reducido: function () { return mqReducido.matches; },
+    reducido: function () { return fvReducir(); },
     mouseFino: function () { return mqFino.matches; },
     movil: function () { return mqMovil.matches; },
     mqReducido: mqReducido,

@@ -2,6 +2,7 @@
 <!-- generado por scripts/build-html.js desde data/catalogo.json: no editar a mano -->
 <html lang="es" class="scroll-smooth">
 <head>
+<script>function fvReducir(){return false}</script>
 <!-- Google Analytics y Clarity: se cargan tras el primer toque/scroll o a los 8 s de cargada la página, para no frenar el primer pintado -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -126,8 +127,8 @@
   .grain { background-image: radial-gradient(#ffffff08 1px, transparent 1px); background-size: 28px 28px; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
   .reveal.is-in { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
-  @media (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
   details > summary { list-style: none; }
   details > summary::-webkit-details-marker { display: none; }
 
@@ -168,7 +169,7 @@
     z-index: 60; transition: width .08s linear;
   }
   #site-header a.site-logo-link { view-transition-name: site-logo; }
-  @media (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
 
   #page-load-bar {
     position: fixed; top: 0; left: 0; height: 3px; width: 0%;

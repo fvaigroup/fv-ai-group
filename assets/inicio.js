@@ -8,7 +8,7 @@
   var raiz = document.documentElement;
   raiz.classList.add('ini-js');
   var WA = 'https://wa.me/584244125386?text=';
-  var reducido = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reducido = fvReducir();
 
   /* Nada sigue al mouse (6 dic 2026), salvo la constelación de la portada (23 dic). */
 

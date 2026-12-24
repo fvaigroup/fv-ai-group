@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+<script>function fvReducir(){return false}</script>
 <!-- Google Analytics y Clarity: se cargan tras el primer toque/scroll o a los 8 s de cargada la página, para no frenar el primer pintado -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -72,8 +73,8 @@
   .grain { background-image: radial-gradient(#ffffff08 1px, transparent 1px); background-size: 28px 28px; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
   .reveal.is-in { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
-  @media (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
   @keyframes hexspin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
   .hex-spin { animation: hexspin 40s linear infinite; }
   @keyframes floaty { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
@@ -144,7 +145,7 @@
     animation: shimmerMove 7s ease-in-out infinite;
   }
   @keyframes shimmerMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  @media (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
 
   /* ---- Texto neón sólido ---- */
   .text-neon-orange { color: #FF8C00 !important; text-shadow: 0 0 8px rgba(255,140,0,0.65), 0 0 18px rgba(255,69,0,0.45); }
@@ -178,7 +179,7 @@
 
   /* ---- Transición compartida del logo entre páginas (View Transitions API) ---- */
   #site-header a.site-logo-link { view-transition-name: site-logo; }
-  @media (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
 
   /* ---- Fondo de constelación (canvas) ---- */
   #constellation-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; }
@@ -612,7 +613,7 @@
 
 <!-- mejora:inicio id="M27" pieza="nosotros-comparador" -->
 <!-- ============ UN SOLO EQUIPO (M27): tres láminas sueltas que se alinean al bajar. Sin JS: ya alineadas ============ -->
-<style>.m27{position:relative;display:grid;margin:2.75rem 0 0;padding:0;list-style:none;isolation:isolate}.m27 li{--l:calc(1 - var(--p,1));padding:1.35rem 1.4rem;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(48,58,76,.92),rgba(18,23,33,.94));opacity:calc(.55 + var(--p,1)*.45)}.m27 b{display:block;color:#fff;font:700 1.15rem/1.3 'Plus Jakarta Sans','Geist',sans-serif}.m27 span{display:block;margin-top:.35rem;color:#cbd5e1}.m27::before{content:"";position:absolute;z-index:-1;inset:-45% -10%;background:radial-gradient(ellipse 24% 50% at 24% 50%,rgba(0,255,255,.3),transparent),radial-gradient(ellipse 24% 50% at 76% 50%,rgba(255,140,0,.28),transparent);opacity:var(--p,1)}.m27-1{border-radius:1.2rem 1.2rem 0 0;transform:translate(calc(var(--l)*-3%),calc(var(--l)*-1rem)) rotate(calc(var(--l)*-2deg))}.m27-2{border-top:0!important;transform:translateX(calc(var(--l)*3%)) rotate(calc(var(--l)*1.5deg))}.m27-3{border-top:0!important;border-radius:0 0 1.2rem 1.2rem;transform:translate(calc(var(--l)*-2%),calc(var(--l)*1rem)) rotate(calc(var(--l)*-1.5deg))}.m27::after{content:"";height:3px;margin-top:1rem;border-radius:3px;background:linear-gradient(90deg,#00FFFF,#fff,#FF8C00);transform:scaleX(var(--p,1));transform-origin:0 50%}.m27-pie{margin:1rem 0 0;color:#fff;font:700 1.05rem/1.4 'Space Grotesk',sans-serif}@media (min-width:768px){.m27{grid-template-columns:repeat(3,1fr)}.m27::after{grid-column:1/-1}.m27 li{min-height:8.5rem;padding:1.6rem 1.7rem}.m27-1{border-radius:1.2rem 0 0 1.2rem;transform:translate(calc(var(--l)*-1.5rem),calc(var(--l)*-1.4rem)) rotate(calc(var(--l)*-4deg))}.m27-2{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;transform:translateY(calc(var(--l)*1.8rem)) rotate(calc(var(--l)*3deg))}.m27-3{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;border-radius:0 1.2rem 1.2rem 0;transform:translate(calc(var(--l)*1.5rem),calc(var(--l)*-1rem)) rotate(calc(var(--l)*5deg))}}@media (prefers-reduced-motion:reduce){.m27 li,.m27::after,.m27::before{transform:none!important;opacity:1!important}}</style>
+<style>.m27{position:relative;display:grid;margin:2.75rem 0 0;padding:0;list-style:none;isolation:isolate}.m27 li{--l:calc(1 - var(--p,1));padding:1.35rem 1.4rem;border:1px solid rgba(255,255,255,.2);background:linear-gradient(160deg,rgba(48,58,76,.92),rgba(18,23,33,.94));opacity:calc(.55 + var(--p,1)*.45)}.m27 b{display:block;color:#fff;font:700 1.15rem/1.3 'Plus Jakarta Sans','Geist',sans-serif}.m27 span{display:block;margin-top:.35rem;color:#cbd5e1}.m27::before{content:"";position:absolute;z-index:-1;inset:-45% -10%;background:radial-gradient(ellipse 24% 50% at 24% 50%,rgba(0,255,255,.3),transparent),radial-gradient(ellipse 24% 50% at 76% 50%,rgba(255,140,0,.28),transparent);opacity:var(--p,1)}.m27-1{border-radius:1.2rem 1.2rem 0 0;transform:translate(calc(var(--l)*-3%),calc(var(--l)*-1rem)) rotate(calc(var(--l)*-2deg))}.m27-2{border-top:0!important;transform:translateX(calc(var(--l)*3%)) rotate(calc(var(--l)*1.5deg))}.m27-3{border-top:0!important;border-radius:0 0 1.2rem 1.2rem;transform:translate(calc(var(--l)*-2%),calc(var(--l)*1rem)) rotate(calc(var(--l)*-1.5deg))}.m27::after{content:"";height:3px;margin-top:1rem;border-radius:3px;background:linear-gradient(90deg,#00FFFF,#fff,#FF8C00);transform:scaleX(var(--p,1));transform-origin:0 50%}.m27-pie{margin:1rem 0 0;color:#fff;font:700 1.05rem/1.4 'Space Grotesk',sans-serif}@media (min-width:768px){.m27{grid-template-columns:repeat(3,1fr)}.m27::after{grid-column:1/-1}.m27 li{min-height:8.5rem;padding:1.6rem 1.7rem}.m27-1{border-radius:1.2rem 0 0 1.2rem;transform:translate(calc(var(--l)*-1.5rem),calc(var(--l)*-1.4rem)) rotate(calc(var(--l)*-4deg))}.m27-2{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;transform:translateY(calc(var(--l)*1.8rem)) rotate(calc(var(--l)*3deg))}.m27-3{border:1px solid rgba(255,255,255,.2)!important;border-left:0!important;border-radius:0 1.2rem 1.2rem 0;transform:translate(calc(var(--l)*1.5rem),calc(var(--l)*-1rem)) rotate(calc(var(--l)*5deg))}}@media (max-width: 0) and (prefers-reduced-motion:reduce){.m27 li,.m27::after,.m27::before{transform:none!important;opacity:1!important}}</style>
 <section id="un-equipo" class="kit-sec scroll-mt-28" aria-labelledby="nos-equipo-t" data-kit-ancla data-kit-puntos="0.92,0.3" data-kit-puntos-movil="0.9,0.1">
   <div class="kit-caja">
     <p class="kit-etq">Un solo equipo</p>
@@ -884,7 +885,7 @@
   (function () {
     const cyanDot = document.getElementById('trail-cyan');
     const orangeDot = document.getElementById('trail-orange');
-    if (!cyanDot || !orangeDot || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!cyanDot || !orangeDot || fvReducir()) return;
     if (window.matchMedia('(pointer: coarse)').matches) return; // sin cursor real (touch), no aplica
 
     let mouseX = -100, mouseY = -100;
@@ -915,7 +916,7 @@
   // para no pisar las clases de posicionamiento -translate-x/y-* que ya tienen estos elementos) ----
   (function () {
     const blobs = document.querySelectorAll('.parallax-blob');
-    if (!blobs.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!blobs.length || fvReducir()) return;
 
     let ticking = false;
     function updateParallax() {

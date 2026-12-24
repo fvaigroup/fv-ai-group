@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
+<script>function fvReducir(){return false}</script>
 <!-- Google Analytics y Clarity: se cargan tras el primer toque/scroll o a los 8 s de cargada la página, para no frenar el primer pintado -->
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -72,8 +73,8 @@
   .grain { background-image: radial-gradient(#ffffff08 1px, transparent 1px); background-size: 28px 28px; }
   .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
   .reveal.is-in { opacity: 1; transform: translateY(0); }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
-  @media (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .reveal { opacity: 1 !important; transform: none !important; transition: none !important; } * { animation: none !important; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #search-overlay, #search-panel, #mobile-menu, #luci-panel { transition: none !important; } }
   @keyframes hexspin { from { transform: rotate(0deg);} to { transform: rotate(360deg);} }
   .hex-spin { animation: hexspin 40s linear infinite; }
   @keyframes floaty { 0%,100% { transform: translateY(0);} 50% { transform: translateY(-10px);} }
@@ -144,7 +145,7 @@
     animation: shimmerMove 7s ease-in-out infinite;
   }
   @keyframes shimmerMove { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
-  @media (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { .shimmer-text { animation: none; background-position: 30% 50%; } }
 
   /* ---- Texto neón sólido ---- */
   .text-neon-orange { color: #FF8C00 !important; text-shadow: 0 0 8px rgba(255,140,0,0.65), 0 0 18px rgba(255,69,0,0.45); }
@@ -178,7 +179,7 @@
 
   /* ---- Transición compartida del logo entre páginas (View Transitions API) ---- */
   #site-header a.site-logo-link { view-transition-name: site-logo; }
-  @media (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
+  @media (max-width: 0) and (prefers-reduced-motion: reduce) { #site-header a.site-logo-link { view-transition-name: none; } }
 
   /* ---- Fondo de constelación (canvas) ---- */
   #constellation-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.5; }

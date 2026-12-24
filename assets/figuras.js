@@ -82,7 +82,7 @@
   // (queda en la tarjeta) y dibuja los lados uno por uno cuando la figura entra en pantalla. Con reduced-motion ya están dibujados.
   function montar(art, op) {
     if (!art) return;
-    var reducido = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var reducido = fvReducir();
     art.classList.add('fig-js');
     activar(art, op);
     preparar(art, (op && op.paso) || .4, reducido);

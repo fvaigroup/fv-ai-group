@@ -78,7 +78,7 @@
 
   // ---------- la página ----------
   var KIT = window.KIT;
-  var reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reducir = fvReducir();
   var raiz = document.querySelector('[data-kit]');
   var trato = 'usted';
   function $(s, ctx) { return (ctx || document).querySelector(s); }

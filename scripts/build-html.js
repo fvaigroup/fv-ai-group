@@ -44,6 +44,7 @@ const { reemplazarMarcadores } = require('./catalogo/tarjetas');
 const sitemap = require('./catalogo/sitemap');
 const { insertarCursosJsonLd } = require('./eventos-jsonld');
 const { insertarMejoras } = require('./mejoras');
+const { aplicarPagina } = require('./movimiento');
 
 const RAIZ = path.resolve(__dirname, '..');
 const PARCIALES = path.join(RAIZ, 'partials');
@@ -317,7 +318,7 @@ function procesarPagina(html, opciones) {
   html = insertarMejoras(html.replace(/\r\n/g, '\n'), opciones.archivo); // versión nueva o anterior de cada pieza (data/mejoras.json)
   let conTarjetas = insertarLados(insertarFiguras(reemplazarMarcadores(html.replace(/\r\n/g, '\n'), cat, opciones.archivo), opciones.archivo), opciones.archivo);
   conTarjetas = insertarCursosJsonLd(conTarjetas, { archivo: opciones.archivo, check: opciones.check, hoy: opciones.hoy });
-  return insertar(conTarjetas, { catalogo: cat, archivo: opciones.archivo });
+  return aplicarPagina(insertar(conTarjetas, { catalogo: cat, archivo: opciones.archivo })); // SIEMPRE_ANIMADO (scripts/movimiento.js)
 }
 
 // Aviso que llevan las páginas generadas (scripts/catalogo/listados.js)

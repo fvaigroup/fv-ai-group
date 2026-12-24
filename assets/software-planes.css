@@ -34,4 +34,4 @@
 .swp-incluye li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--p-acento-claro); font-weight: 700; }
 .swp-aviso { margin-top: 1rem; font-size: .9rem; color: #94a3b8; }
 .swp-aviso a { color: var(--p-acento-claro); text-decoration: underline; text-underline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .swp-cta, .swp-cta:active { transition: none; transform: none; } }
+@media (max-width: 0) and (prefers-reduced-motion: reduce) { .swp-cta, .swp-cta:active { transition: none; transform: none; } }

@@ -1,7 +1,7 @@
 /* M29: al tocar un enlace a Hexagonal o Triangular, de ese enlace crece la figura de la línea (el resto está en el CSS de M29). */
 (function () {
   'use strict';
-  if (!('PageRevealEvent' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (!('PageRevealEvent' in window) || fvReducir()) return;
   var de = null;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
