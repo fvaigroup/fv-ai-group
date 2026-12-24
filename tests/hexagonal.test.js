@@ -160,6 +160,7 @@ const CIAN_NARANJA = /#00FFFF|#FF8C00|#00CCFF|0, ?255, ?255|255, ?140, ?0|fv-(cy
   ['Delta', 'Páginas web', 'Cursos'].forEach((l, i) => ok(new RegExp('aria-label="' + (i + 1) + '\\. ' + l + '" data-lado="' + i + '"').test(p.main), 'triangular: lado ' + (i + 1) + ' «' + l + '» con nombre accesible'));
   ok(/abrir: 0/.test(js) && /alElegir/.test(js) && /if \(!usuario\) return/.test(js) && /scrollIntoView/.test(js), 'triangular: lado 1 abierto; al tocar un lado baja a su sección');
   ['delta', 'paginas-web', 'cursos'].forEach(a => ok(new RegExp('data-area="' + a + '"').test(p.main) && p.main.includes('<section id="' + a + '"'), 'triangular: el lado «' + a + '» tiene su sección'));
+  ['triangular_delta', 'triangular_cursos'].forEach(e => ok(new RegExp('<div class="kit-botones mt-7">\\s*<a [^>]*class="kit-btn-sec" data-evento="' + e + '"').test(p.main), 'triangular: el botón ' + e + ' va separado de la tarjeta de arriba (28 px)'));
   // scripts: solo los que usa
   ['bcv', 'kit', 'kit-vuelo', 'kit-constelacion', 'kit-escena', 'kit-pestanas', 'kit-antes', 'figuras', 'triangular', 'triangular-calc'].filter(k => k !== 'kit-antes' || !require('../scripts/mejoras').leerInterruptores().M27).reduce((prev, k) => {
     const i = p.html.indexOf('<script defer src="/assets/' + k + '.js"></script>');
