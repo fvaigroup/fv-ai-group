@@ -574,7 +574,8 @@ ok(!/ini-hexgrid/.test(htmlSinComentarios) && !/\.ini-hexgrid\s*\{/.test(cssTw) 
 // 2. separador hexagonal: solo arriba y abajo de Delta (la prueba de arriba cuida que esté solo en #delta-app y #faq)
 ok(!/\.ini-manifiesto\.ini-sep/.test(cssTw) && /\.ini-sep::before \{[^}]*top: -\.5px/.test(cssTw) && /\.ini-sep::after \{[^}]*top: 0;[^}]*translate\(-50%, -50%\)/.test(cssTw), '6 dic: el separador se dibuja sobre el borde superior de la sección (#delta-app = arriba de Delta, #faq = abajo de Delta)');
 // 24 dic 2026: la tarjeta de M28 no puede cortar por la mitad el hexágono ni la línea del separador (#delta-app, #faq)
-ok(/\.kit-sec\.ini-sep:has\(\.m28\) \{ overflow-x: clip; overflow-y: visible; \}/.test(fs.readFileSync(require('path').join(__dirname, '..', 'src', 'mejoras', 'global', 'M28.css'), 'utf8')), 'separador: con la tarjeta de WhatsApp al lado, la sección solo recorta a los lados');
+{ const m28 = require('path').join(__dirname, '..', 'src', 'mejoras', 'global', 'M28.css'); // si se quita M28, no hay tarjeta ni recorte
+  ok(!fs.existsSync(m28) || /\.kit-sec\.ini-sep:has\(\.m28\) \{ overflow-x: clip; overflow-y: visible; \}/.test(fs.readFileSync(m28, 'utf8')), 'separador: con la tarjeta de WhatsApp al lado, la sección solo recorta a los lados'); }
 // 3 y 6. sin halo, sin barrido de luz y sin las 4 tarjetas de vidrio alrededor del hexágono (el efecto «hero» se quitó entero); las chispas quedan, solo CSS
 ok(!/ini-hr[-"\s]/.test(htmlSinComentarios) && !/\.ini-hr[-\s{]/.test(cssTw) && !fs.existsSync(path.join(RAIZ, 'assets/inicio-hero.js')) && !/inicio-hero\.js/.test(html), '6 dic: sin halo, barrido de luz ni tarjetas de vidrio en la portada (ni .ini-hr-* ni assets/inicio-hero.js)');
 // 21 dic 2026, pedido de Ricardo: también se quitan las 7 chispas que salían de la luciérnaga

@@ -114,6 +114,7 @@ El motor es uno solo desde el 23 dic 2026 (M36): `window.KIT` (`assets/kit.js` +
 ### 3.8 Reducción de dudas y camino al contacto
 - **Qué es:** preguntas frecuentes en `<details>` (acordeón nativo, foco visible, «+» que gira); nota de horario bajo el botón («Respondemos el mismo día…»); cierre con un solo llamado a la acción.
 - **Cómo:** `.cob-faq`; kit: `.kit-faq`.
+- **Figura de la línea:** cada pregunta lleva a la izquierda un hexágono (cian → blanco → naranja; al abrir gira 30° y se enciende en naranja) o, dentro de `.linea-tri`, un triángulo (verde → morado; gira 180° y se enciende en morado). La pone sola el bloque `kit:figura-preguntas` de `src/tailwind.css` en `.kit-faq`, `.web-faq` y `.x-faq`; un acordeón suelto usa la clase `.preg`. No copiar reglas por página. `tests/preguntas.test.js` recorre todas las páginas con preguntas.
 
 ### 3.9 Tasa BCV en vivo
 - **Qué es:** los montos en bolívares de las maquetas se calculan con la tasa del día (`assets/bcv.js` → `FV_BCV.onChange`) y solo se muestran si la tasa llegó en vivo.

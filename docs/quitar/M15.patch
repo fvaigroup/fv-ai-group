@@ -103,7 +103,7 @@ index a53598f..68f14d1 100644
  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2" crossorigin>
  <link rel="preload" as="font" type="font/woff2" href="https://fonts.gstatic.com/s/spacegrotesk/v22/V8mDoQDjQSkFtoMM3T6r8E7mPbF4Cw.woff2" crossorigin>
 diff --git a/package.json b/package.json
-index 60b7712..8400ecb 100644
+index ef52bb7..0fb71ac 100644
 --- a/package.json
 +++ b/package.json
 @@ -1,7 +1,7 @@
@@ -112,7 +112,7 @@ index 60b7712..8400ecb 100644
    "scripts": {
 -    "build": "node scripts/build-html.js && node scripts/mejoras.js && tailwindcss -i ./assets/css/entrada.css -o ./assets/css/tailwind.css --minify && node scripts/movimiento.js && node scripts/css-por-pagina.js",
 +    "build": "node scripts/build-html.js && node scripts/mejoras.js && tailwindcss -i ./assets/css/entrada.css -o ./assets/css/tailwind.css --minify && node scripts/movimiento.js",
-     "test": "node tests/mejoras.test.js && node tests/planes.test.js && node tests/precios.test.js && node tests/software.test.js && node tests/club.test.js && node tests/eventos.test.js && node tests/catalogo.test.js && node tests/listados.test.js && node tests/detalle.test.js && node tests/estructura.test.js && node tests/inicio.test.js && node tests/extras.test.js && node tests/buscador-luci.test.js && node tests/enlaces.test.js && node tests/redirecciones.test.js && node tests/sitemap.test.js && node tests/meta.test.js && node tests/brecha.test.js && node tests/logistica.test.js && node tests/paginas-web.test.js && node tests/nosotros.test.js && node tests/hexagonal.test.js && node tests/contacto.test.js && node tests/cursos-datos.test.js && node tests/delta.test.js && node tests/cursos.test.js && node tests/finanzas-con-ia.test.js && node tests/kit.test.js && node tests/consultoria.test.js && node tests/capacitacion.test.js && node tests/hexagonal-sub.test.js"
+     "test": "node tests/mejoras.test.js && node tests/planes.test.js && node tests/precios.test.js && node tests/software.test.js && node tests/club.test.js && node tests/eventos.test.js && node tests/catalogo.test.js && node tests/listados.test.js && node tests/detalle.test.js && node tests/estructura.test.js && node tests/inicio.test.js && node tests/preguntas.test.js && node tests/extras.test.js && node tests/buscador-luci.test.js && node tests/enlaces.test.js && node tests/redirecciones.test.js && node tests/sitemap.test.js && node tests/meta.test.js && node tests/brecha.test.js && node tests/logistica.test.js && node tests/paginas-web.test.js && node tests/nosotros.test.js && node tests/hexagonal.test.js && node tests/contacto.test.js && node tests/cursos-datos.test.js && node tests/delta.test.js && node tests/cursos.test.js && node tests/finanzas-con-ia.test.js && node tests/kit.test.js && node tests/consultoria.test.js && node tests/capacitacion.test.js && node tests/hexagonal-sub.test.js"
    },
    "devDependencies": {
 diff --git a/privacidad.html b/privacidad.html
