@@ -318,6 +318,8 @@ Reglas en `src/tailwind.css` (bloque «ESTADOS: hover, foco y presionado»); lle
 | Logos de clientes | `brightness(1.1)` (la imagen no cambia) | — | — |
 | Campos | borde más claro; en foco, borde del acento + anillo; inválido (`aria-invalid="true"` o `.input-error`): borde rojo suave y mensaje (`.fv-error`) asociado con `aria-describedby` | — | anillo (rojo si es inválido) |
 
+Cada pregunta frecuente lleva la figura de su línea (hexágono ⬡ o triángulo ▲): ver «Figura de la línea» en `docs/patrones-ui-ux.md`.
+
 El foco visible es una sola regla global (`:focus-visible` de `a[href]`, `button`, `summary`, `[role=tab]`, campos e iframes) con `outline: 2px solid var(--acento-1)`; ya no hay anillos verdes fijos en los `<style>` de cada página. Con `prefers-reduced-motion` (y `SIEMPRE_ANIMADO` en `false`) desaparecen las escalas y los desplazamientos: queda solo el cambio de color, opacidad y sombra.
 
 ### Estados de carga, error y vacío
